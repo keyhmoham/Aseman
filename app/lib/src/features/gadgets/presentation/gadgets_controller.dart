@@ -42,14 +42,26 @@ class GadgetState {
 /// signed-in person. Account gadgets are universal; space gadgets are filtered
 /// by [spaceId] and [GadgetPlacement].
 class GadgetsController extends ChangeNotifier {
-  GadgetsController(this.dependencies);
+  /// [api] stands in for the node's gadget actions (tests); by default they
+  /// are called as the signed-in person.
+  GadgetsController(this.dependencies, {GadgetsApi? api})
+      : _api = api ?? GadgetsApi.of(dependencies.service);
 
   final AppDependencies dependencies;
 
-  late final GadgetsApi _api = GadgetsApi.of(dependencies.service);
+  final GadgetsApi _api;
 
   List<GadgetInfo> _gadgets = const [];
   final Map<String, GadgetState> _layout = {};
+
+  /// Every gadget id this person's listings have shown, and the scopes whose
+  /// first listing has landed (`''` is the account, else a space id). A gadget
+  /// first seen in a scope already listed was made while the person was here,
+  /// so it floats open; the first listing of a scope only restores what
+  /// already exists, docked (layout lives in memory, not on the node).
+  final Set<String> _seen = {};
+  final Set<String> _listed = {};
+  String _account = '';
   Object? error;
   bool loading = false;
   String _spaceId = '';
@@ -134,6 +146,12 @@ class GadgetsController extends ChangeNotifier {
 
   Future<void> refresh({bool force = false}) async {
     final account = dependencies.sessionController.session?.accountId ?? '';
+    if (account != _account) {
+      // Another person (or none): their first listing is a restore, not news.
+      _account = account;
+      _seen.clear();
+      _listed.clear();
+    }
     if (account.isEmpty) {
       if (_gadgets.isNotEmpty) {
         _gadgets = const [];
@@ -156,14 +174,21 @@ class GadgetsController extends ChangeNotifier {
       _layout.removeWhere(
           (id, _) => !list.any((p) => p.id == id && !p.removed));
       for (final p in list.where((p) => !p.removed)) {
+        final fresh = _seen.add(p.id) &&
+            _listed.contains(p.appWide ? '' : p.spaceId) &&
+            // A space's page gadget opens as a route of its own, never floats.
+            (p.appWide || p.placement != GadgetPlacement.page);
         _layout.putIfAbsent(
           p.id,
           () => GadgetState(
-            mode: GadgetMode.docked,
+            mode: fresh ? GadgetMode.open : GadgetMode.docked,
             size: _defaultSize(p),
           ),
         );
       }
+      _listed
+        ..add('')
+        ..addAll([if (_spaceId.isNotEmpty) _spaceId]);
     } catch (e) {
       if (_disposed || epoch != _epoch) return;
       error = e;

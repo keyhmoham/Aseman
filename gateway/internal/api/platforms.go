@@ -12,6 +12,7 @@ import (
 	"github.com/keyhmoham/aseman/gateway/internal/bridge"
 	"github.com/keyhmoham/aseman/gateway/internal/identity"
 	"github.com/keyhmoham/aseman/gateway/internal/platform"
+	"github.com/keyhmoham/aseman/gateway/internal/plugins"
 	"github.com/keyhmoham/aseman/gateway/internal/unified"
 )
 
@@ -408,4 +409,35 @@ func (s *Server) createDM(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, http.StatusOK, map[string]any{"chat_id": chatID, "chat": chat})
+}
+
+// GET /plugins: the messenger plugins the app may load, with the hash of each.
+func (s *Server) pluginList(w http.ResponseWriter, r *http.Request) {
+	list := []plugins.Summary{}
+	if s.Plugins != nil {
+		list = s.Plugins.List()
+	}
+	write(w, http.StatusOK, map[string]any{"plugins": list})
+}
+
+// GET /plugins/{id}/main.js: one plugin's code. Its hash is its ETag, so the app can
+// keep it until the hash it is told about changes.
+func (s *Server) pluginCode(w http.ResponseWriter, r *http.Request) {
+	var p *plugins.Plugin
+	if s.Plugins != nil {
+		p, _ = s.Plugins.Get(r.PathValue("id"))
+	}
+	if p == nil {
+		failCode(w, http.StatusNotFound, "no_such_plugin", "there is no such plugin")
+		return
+	}
+	etag := `"` + p.Hash + `"`
+	w.Header().Set("ETag", etag)
+	w.Header().Set("Cache-Control", "private, max-age=3600")
+	if r.Header.Get("If-None-Match") == etag {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
+	_, _ = w.Write(p.Code)
 }

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/keyhmoham/aseman/gateway/internal/plugins"
 	"io"
 	"log/slog"
 	"net/http"
@@ -15,6 +16,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	"github.com/keyhmoham/aseman/gateway/internal/bridge"
@@ -339,7 +341,9 @@ func TestTheOnlyWaysToWriteToAChatArePinned(t *testing.T) {
 		"DELETE /chats/{chat}/messages/{event}/reactions/{key}",
 		"POST /chats/{chat}/media",
 		"POST /chats/{chat}/messages",
+		"POST /chats/{chat}/polls",
 		"PUT /chats/{chat}/messages/{event}/reactions/{key}",
+		"PUT /chats/{chat}/polls/{event}/vote",
 	}
 	got := append([]string(nil), ChatWriters...)
 	sort.Strings(got)
@@ -701,5 +705,53 @@ func TestOnlyAnAuthenticationRefusalIsASetupFault(t *testing.T) {
 		if isCredentialFault(code) != want {
 			t.Errorf("%q: want %v", code, want)
 		}
+	}
+}
+
+func TestPluginsAreListedWithAHashAndServedByIt(t *testing.T) {
+	fs := fstest.MapFS{
+		"pp/manifest.json": {Data: []byte(`{"id":"pp","name":"P","version":"1","networks":["whatsapp"],"runtime":"quickjs","entry":"main.js","hooks":["renderMessage"],"capabilities":["messenger.render"]}`)},
+		"pp/main.js":       {Data: []byte("function renderMessage(){return 'null'}")},
+	}
+	reg, err := plugins.Load(fs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := newRig(t, func(s *Server) { s.Plugins = reg })
+	tok := r.login(t, acctA)
+
+	code, out := r.do(t, "GET", "/plugins", tok, nil)
+	list, _ := out["plugins"].([]any)
+	if code != 200 || len(list) != 1 {
+		t.Fatalf("%d %v", code, out)
+	}
+	hash := list[0].(map[string]any)["hash"].(string)
+	if hash == "" || list[0].(map[string]any)["id"] != "pp" {
+		t.Fatalf("%v", list[0])
+	}
+
+	req, _ := http.NewRequest("GET", r.srv.URL+Prefix+"/plugins/pp/main.js", nil)
+	req.Header.Set("Authorization", "Bearer "+tok)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if resp.StatusCode != 200 || !strings.Contains(string(body), "renderMessage") || resp.Header.Get("ETag") != `"`+hash+`"` || !strings.Contains(resp.Header.Get("Content-Type"), "javascript") {
+		t.Fatalf("%d %q %v", resp.StatusCode, body, resp.Header)
+	}
+	// Asking again with the hash it has costs nothing.
+	req.Header.Set("If-None-Match", `"`+hash+`"`)
+	resp, _ = http.DefaultClient.Do(req)
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusNotModified {
+		t.Fatalf("%d", resp.StatusCode)
+	}
+	if code, _ := r.do(t, "GET", "/plugins/none/main.js", tok, nil); code != 404 {
+		t.Fatalf("%d", code)
+	}
+	if code, _ := r.do(t, "GET", "/plugins", "", nil); code != 401 {
+		t.Fatalf("plugins are for signed-in people: %d", code)
 	}
 }

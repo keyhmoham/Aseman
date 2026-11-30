@@ -5,7 +5,10 @@
 // is carried as data in Chat.Caps and Chat.Platform, never as a different type.
 package unified
 
-import "encoding/base64"
+import (
+	"encoding/base64"
+	"encoding/json"
+)
 
 // Kind is what sort of conversation a chat is.
 type Kind string
@@ -31,6 +34,31 @@ type Caps struct {
 	MaxText      int   `json:"max_text,omitempty"`
 	ReadReceipts bool  `json:"read_receipts"`
 	Typing       bool  `json:"typing"`
+
+	// What the room's bridge says it takes beyond text, as com.beeper.room_features
+	// declares it. Nothing is assumed: a feature not declared is off.
+	EditMaxCount        int      `json:"edit_max_count,omitempty"`
+	DeleteForMe         bool     `json:"delete_for_me,omitempty"`
+	DeleteMaxAge        int64    `json:"delete_max_age_s,omitempty"`
+	Location            bool     `json:"location,omitempty"`
+	Poll                bool     `json:"poll,omitempty"`
+	PollEnd             bool     `json:"poll_end,omitempty"`
+	PollHiddenVotes     bool     `json:"poll_hidden_votes,omitempty"`
+	PollMaxOptions      int      `json:"poll_max_options,omitempty"`
+	PollMultipleOnly    bool     `json:"poll_multiple_choice_only,omitempty"`
+	PollOptionMaxLength int      `json:"poll_option_max_length,omitempty"`
+	ReactionLimit       int      `json:"reaction_limit,omitempty"`
+	AllowedReactions    []string `json:"allowed_reactions,omitempty"`
+	CustomEmoji         bool     `json:"custom_emoji,omitempty"`
+	Disappearing        []int64  `json:"disappearing_ms,omitempty"`
+	Formatting          []string `json:"formatting,omitempty"`
+	Image               bool     `json:"image,omitempty"`
+	Video               bool     `json:"video,omitempty"`
+	Audio               bool     `json:"audio,omitempty"`
+	Voice               bool     `json:"voice,omitempty"`
+	Gif                 bool     `json:"gif,omitempty"`
+	Sticker             bool     `json:"sticker,omitempty"`
+	Caption             bool     `json:"caption,omitempty"`
 }
 
 // Sender is who wrote a message.
@@ -55,9 +83,29 @@ type Media struct {
 
 // Reaction is one emoji on a message.
 type Reaction struct {
-	Key   string `json:"key"`
-	Count int    `json:"count"`
+	Key   string   `json:"key"`
+	Count int      `json:"count"`
+	Mine  bool     `json:"mine"`
+	By    []string `json:"by,omitempty"` // who, by name (at most 20)
+}
+
+// PollAnswer is one choice of a poll.
+type PollAnswer struct {
+	ID    string `json:"id"`
+	Text  string `json:"text"`
+	Votes int    `json:"votes"`
 	Mine  bool   `json:"mine"`
+}
+
+// Poll is a poll message with its votes counted. Votes are hidden (zero) while an
+// undisclosed poll is open.
+type Poll struct {
+	Question      string       `json:"question"`
+	Answers       []PollAnswer `json:"answers"`
+	MaxSelections int          `json:"max_selections"`
+	Disclosed     bool         `json:"disclosed"`
+	Ended         bool         `json:"ended"`
+	Voters        int          `json:"voters"`
 }
 
 // Message is one message of a chat.
@@ -76,6 +124,17 @@ type Message struct {
 	TS        int64      `json:"ts"`
 	TxnID     string     `json:"txn_id,omitempty"` // lets a client match its own pending message
 	Location  string     `json:"location,omitempty"`
+
+	// Html is the message's formatted body (HTML), for a client that draws bold,
+	// links and quotes. A client must parse it itself against a short allow-list of
+	// tags and never render it as HTML.
+	Html string `json:"html,omitempty"`
+	// Poll is set when the message is a poll.
+	Poll *Poll `json:"poll,omitempty"`
+	// Native is what the network's bridge added to the event beyond the standard
+	// fields (fi.mau.*, com.beeper.*, org.matrix.msc*): the data a network-specific
+	// plugin draws a message from. Only keys with those prefixes, and only small ones.
+	Native map[string]json.RawMessage `json:"native,omitempty"`
 }
 
 // Chat is one conversation on one network.

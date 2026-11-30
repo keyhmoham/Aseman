@@ -74,7 +74,7 @@ umask 022
 if [ "$PG_BUNDLED" = 1 ]; then rm -f "$RUN/pg-external"; else : > "$RUN/pg-external"; fi
 
 # ── the web server ───────────────────────────────────────────────────────────
-sed -i "s/listen 80;/listen ${PORT};/" /etc/nginx/http.d/default.conf
+sed -i -E "s/^([[:space:]]*)listen [0-9]+;/\1listen ${PORT};/" /etc/nginx/http.d/default.conf   # whatever port it had
 /usr/local/bin/aseman-render-api-conf
 cat /opt/aseman/nginx/messenger.conf >> /etc/nginx/aseman-api.conf
 nginx -t >/dev/null 2>&1 || { nginx -t; die "the web server's config is not valid"; }

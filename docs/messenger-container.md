@@ -115,3 +115,26 @@ Flutter stage) and the HEALTHCHECK; the build of **Signal** (its Rust step is
 upstream's own `build-rust.sh`, but was not run) and of every bridge other than
 Telegram; logging in to any real network (no accounts, and the sandbox cannot
 reach them); the Flutter client.
+
+## Deploying on Render
+
+Use the Dockerfile in the **repository root**, not `app/Dockerfile` (which builds the
+app alone behind a plain nginx: no gateway, Synapse or bridges).
+
+| Render setting | Value |
+|---|---|
+| Root Directory | empty |
+| Dockerfile Path | `./Dockerfile` |
+| Docker Build Context Directory | `.` |
+| Health Check Path | `/_aseman/v1/health` |
+| Plan | Standard (2 GB) or larger: Synapse, Postgres and each bridge are separate processes |
+| Disk | mounted at `/data` (the homeserver, the bridges' logins and the secrets live there) |
+| Environment | `DECILLION_API_URL`, `ASEMAN_SERVER_NAME` (choose once), `ASEMAN_BRIDGES` (e.g. `whatsapp,gmessages`) |
+
+A service made in the dashboard does not read `render.yaml`; edit its settings
+(Settings → Build & Deploy). A disk turns off zero-downtime deploys.
+
+**Check it:** `curl https://<host>/_aseman/v1/health` must answer
+`{"bridges":[…],"status":"ok"}`. An HTML page means the app-only image is running.
+The first start log line, `[aseman] server name: …; bridges: …`, shows what was read from
+`ASEMAN_BRIDGES`. A name that is not built into the image is logged and skipped.

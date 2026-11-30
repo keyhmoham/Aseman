@@ -35,6 +35,10 @@ abstract class MessengerApi {
   /// A URL a picture or file can be shown from (it carries the session).
   Future<String> mediaUrl(String relative);
 
+  /// The same without waiting: null while there is no session to put in it (the
+  /// caller shows initials and asks again once the chats have loaded).
+  String? mediaUrlNow(String relative);
+
   /// Live changes. Throws [UnsupportedError] where streaming is not possible.
   Stream<GatewayEvent> events();
 }
@@ -282,6 +286,14 @@ class MessengerGateway implements MessengerApi {
   Future<String> mediaUrl(String relative) async {
     if (relative.isEmpty) return '';
     final token = await _ensureToken();
+    return _uri('/$relative', {'token': token}).toString();
+  }
+
+  @override
+  String? mediaUrlNow(String relative) {
+    if (relative.isEmpty) return null;
+    final token = _token;
+    if (token == null || !_expires.isAfter(DateTime.now())) return null;
     return _uri('/$relative', {'token': token}).toString();
   }
 

@@ -117,6 +117,9 @@ class FakeMessengerApi implements MessengerApi {
   Future<String> mediaUrl(String relative) async => 'http://example.test/$relative';
 
   @override
+  String? mediaUrlNow(String relative) => relative.isEmpty ? null : 'http://example.test/$relative';
+
+  @override
   Stream<GatewayEvent> events() {
     if (!streaming) throw UnsupportedError('no streams');
     return _events.stream;

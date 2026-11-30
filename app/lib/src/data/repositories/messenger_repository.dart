@@ -151,6 +151,21 @@ class MessengerRepository extends ChangeNotifier {
 
   /// Starts following changes: the gateway's event stream where the platform
   /// can read one, otherwise a gentle poll.
+  int _liveUsers = 0;
+
+  /// Follows changes for as long as at least one screen wants them: each screen
+  /// that does calls this once and [releaseLive] when it goes away, and the
+  /// stream or poll stops with the last of them.
+  void retainLive() {
+    _liveUsers++;
+    startLive();
+  }
+
+  void releaseLive() {
+    if (_liveUsers > 0) _liveUsers--;
+    if (_liveUsers == 0) stopLive();
+  }
+
   void startLive() {
     if (_liveOn || available != true) return;
     _liveOn = true;

@@ -509,6 +509,8 @@ class ChatSummary {
     this.blocked = false,
     this.canSend = true,
     this.typing = false,
+    this.network = '',
+    this.imageUrl = '',
   });
 
   final String spaceId;
@@ -548,6 +550,15 @@ class ChatSummary {
   /// Whether someone else is typing in it right now.
   final bool typing;
 
+  /// The messenger this chat is on ("whatsapp", "telegram", ...) when it is a
+  /// bridged chat, "" for Decillion's own chats. A bridged chat's [roomId] is
+  /// its gateway chat id and its [spaceId] is `bridge:<network>[:<workspace>]`.
+  final String network;
+
+  /// Its picture, as a URL the app can load (bridged chats only).
+  final String imageUrl;
+
+  bool get isBridged => network.isNotEmpty;
   bool get pinned => pinnedAt != null;
   bool get canManage => role == 'owner' || role == 'admin';
 
@@ -596,6 +607,8 @@ class ChatSummary {
     blocked: blocked ?? this.blocked,
     canSend: canSend ?? this.canSend,
     typing: typing,
+    network: network,
+    imageUrl: imageUrl,
   );
 
   factory ChatSummary.fromJson(Map<String, dynamic> json) {

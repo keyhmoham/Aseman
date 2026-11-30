@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/repositories/agent_overlay_repository.dart';
+import '../../shared/widgets/app_form.dart';
+import '../../shared/widgets/app_inputs.dart';
 
 /// The words the app uses wherever an agent's work appears next to a chat. They
 /// say the one thing that must never be in doubt: it stays with the person.
@@ -9,33 +11,35 @@ String onlyYouNotice(String platformName) => 'Only visible to you — not sent t
 
 /// Asks to let the person's agents read a chat. Returns true when allowed.
 Future<bool> showAgentConsent(BuildContext context, {required String platformName, required String chatTitle}) async {
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      icon: const Icon(Icons.lock_person_outlined),
-      title: const Text('Let your agents read this chat?'),
-      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('When you ask an agent about "$chatTitle", the messages you choose are sent to your Decillion to be read and answered.'),
-        const SizedBox(height: 12),
-        _bullet('Only when you ask. Agents do not read this chat on their own.'),
-        _bullet('What they write stays with you. It is never sent to $platformName or to anyone in this chat.'),
-        _bullet('Sending something is always your own, separate action.'),
-        _bullet('You can turn this off for this chat at any time.'),
-      ]),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Not now')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Allow for this chat')),
-      ],
+  final ok = await showAppForm<bool>(
+    context,
+    Builder(
+      builder: (ctx) => AppFormFrame(
+        icon: Icons.lock_person_outlined,
+        title: 'Let your agents read this chat?',
+        subtitle: 'When you ask an agent about "$chatTitle", the messages you choose are sent to your Decillion to be read and answered.',
+        submit: 'Allow for this chat',
+        onSubmit: () => Navigator.pop(ctx, true),
+        children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _bullet(ctx, Icons.touch_app_outlined, 'Only when you ask. Agents do not read this chat on their own.'),
+            _bullet(ctx, Icons.visibility_off_outlined, 'What they write stays with you. It is never sent to $platformName or to anyone in this chat.'),
+            _bullet(ctx, Icons.send_outlined, 'Sending something is always your own, separate action.'),
+            _bullet(ctx, Icons.toggle_off_outlined, 'You can turn this off for this chat at any time.'),
+          ]),
+        ],
+      ),
     ),
   );
   return ok ?? false;
 }
 
-Widget _bullet(String text) => Padding(
-      padding: const EdgeInsets.only(top: 6),
+Widget _bullet(BuildContext context, IconData icon, String text) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Padding(padding: EdgeInsets.only(top: 6, right: 8), child: Icon(Icons.circle, size: 6)),
-        Expanded(child: Text(text)),
+        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text, style: const TextStyle(fontSize: 14, height: 1.4))),
       ]),
     );
 
@@ -63,14 +67,9 @@ Future<AskChoice?> showAskAgentSheet(
   String? initial,
   int? selectedCount,
 }) {
-  return showModalBottomSheet<AskChoice>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (ctx) => Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-      child: _AskSheet(platformName: platformName, agents: agents, initial: initial, selectedCount: selectedCount),
-    ),
+  return showAppForm<AskChoice>(
+    context,
+    _AskSheet(platformName: platformName, agents: agents, initial: initial, selectedCount: selectedCount),
   );
 }
 
@@ -90,6 +89,12 @@ class _AskSheetState extends State<_AskSheet> {
   bool _computer = true;
 
   @override
+  void initState() {
+    super.initState();
+    _text.addListener(() => setState(() {}));
+  }
+
+  @override
   void dispose() {
     _text.dispose();
     super.dispose();
@@ -103,54 +108,41 @@ class _AskSheetState extends State<_AskSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(Icons.auto_awesome_rounded, color: scheme.primary),
-            const SizedBox(width: 8),
-            Text('Ask an agent', style: Theme.of(context).textTheme.titleLarge),
-          ]),
-          const SizedBox(height: 4),
-          Text(onlyYouNotice(widget.platformName), style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
-          const SizedBox(height: 12),
-          if (widget.selectedCount != null) Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Chip(avatar: const Icon(Icons.check_rounded, size: 16), label: Text('About ${widget.selectedCount == 1 ? 'the message you chose' : '${widget.selectedCount} messages'}')),
-          ),
+    return AppFormFrame(
+      icon: Icons.auto_awesome_rounded,
+      title: 'Ask an agent',
+      subtitle: onlyYouNotice(widget.platformName),
+      submit: 'Ask',
+      onSubmit: _text.text.trim().isEmpty ? null : _go,
+      children: [
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (widget.selectedCount != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Chip(avatar: const Icon(Icons.check_rounded, size: 16), label: Text('About ${widget.selectedCount == 1 ? 'the message you chose' : '${widget.selectedCount} messages'}')),
+            ),
           Wrap(spacing: 8, runSpacing: 4, children: [
             for (final q in quickAsks) ActionChip(label: Text(q.$1), onPressed: () => setState(() => _text.text = q.$2)),
           ]),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _text,
-            minLines: 2,
-            maxLines: 6,
-            autofocus: true,
-            textInputAction: TextInputAction.newline,
-            decoration: const InputDecoration(border: OutlineInputBorder(), hintText: 'What should it do?'),
-          ),
-          const SizedBox(height: 12),
-          if (widget.agents.length > 1)
-            DropdownButtonFormField<String>(
-              initialValue: _agent,
-              decoration: const InputDecoration(labelText: 'Agent'),
-              items: [for (final a in widget.agents) DropdownMenuItem(value: a.id, child: Text(a.kind == 'brain' ? 'Decillion (yours)' : a.name))],
-              onChanged: (v) => setState(() => _agent = v ?? _agent),
-            ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Use my computer'),
-            subtitle: const Text('Lets it run code and open files on your personal computer.'),
-            value: _computer,
-            onChanged: (v) => setState(() => _computer = v),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: _go, icon: const Icon(Icons.send_rounded, size: 18), label: const Text('Ask'))),
+          const SizedBox(height: 14),
+          const AppFieldLabel('What should it do?'),
+          TextField(controller: _text, minLines: 2, maxLines: 6, autofocus: true, textInputAction: TextInputAction.newline, decoration: const InputDecoration(hintText: 'Ask anything about this conversation')),
         ]),
-      ),
+        if (widget.agents.length > 1)
+          AppChoiceField<String>(
+            label: 'Agent',
+            value: _agent,
+            choices: [for (final a in widget.agents) AppChoice(a.id, a.kind == 'brain' ? 'Decillion (yours)' : a.name)],
+            onChanged: (v) => setState(() => _agent = v),
+          ),
+        AppSwitchCard(
+          icon: Icons.computer_outlined,
+          title: 'Use my computer',
+          subtitle: 'Lets it run code and open files on your personal computer.',
+          value: _computer,
+          onChanged: (v) => setState(() => _computer = v),
+        ),
+      ],
     );
   }
 }
@@ -193,26 +185,14 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
   }
 
   Future<void> _confirmSend(String text) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Send to ${widget.platformName} as you?'),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('This will be sent now, and the people in this chat will see it as your message:'),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: Theme.of(ctx).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
-            child: Text(text, maxLines: 8, overflow: TextOverflow.ellipsis),
-          ),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Send')),
-        ],
-      ),
+    final ok = await confirmAppAction(
+      context,
+      icon: Icons.send_rounded,
+      title: 'Send to ${widget.platformName} as you?',
+      message: 'This will be sent now, and the people in this chat will see it as your message:\n\n“$text”',
+      action: 'Send',
     );
-    if (ok == true) await widget.onSendAsMe(text);
+    if (ok) await widget.onSendAsMe(text);
   }
 
   @override

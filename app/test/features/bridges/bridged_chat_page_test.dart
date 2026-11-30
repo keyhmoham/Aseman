@@ -58,12 +58,12 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('asking an agent first asks permission, and "Not now" reads and sends nothing', (tester) async {
+  testWidgets('asking an agent first asks permission, and "Cancel" reads and sends nothing', (tester) async {
     await open(tester);
     await askSummary(tester);
     expect(find.text('Let your agents read this chat?'), findsOneWidget);
     expect(find.textContaining('never sent to Telegram'), findsOneWidget);
-    await tester.tap(find.text('Not now'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(api.accessCalls, isEmpty);
     expect(agents.started, isEmpty);

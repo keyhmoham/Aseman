@@ -1,6 +1,8 @@
 package plugins_test
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"os/exec"
 	"strings"
 	"testing"
@@ -63,7 +65,11 @@ func TestAHashChangesWhenThePluginDoes(t *testing.T) {
 		return p.Hash
 	}
 	if mk("a") == mk("b") || mk("a") != mk("a") {
-		t.Fatal("the hash must follow the code, and only the code")
+		t.Fatal("the hash must follow the code")
+	}
+	sum := sha256.Sum256([]byte("a"))
+	if mk("a") != hex.EncodeToString(sum[:]) {
+		t.Fatal("the hash is the SHA-256 of the code, so the app can check what it fetched")
 	}
 }
 

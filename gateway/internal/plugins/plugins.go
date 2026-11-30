@@ -37,7 +37,7 @@ type Manifest struct {
 type Plugin struct {
 	Manifest Manifest
 	Code     []byte
-	// Hash is the SHA-256 of the manifest and the code, in hex. It changes when either does.
+	// Hash is the SHA-256 of the code, in hex: what the app checks the code it fetched against.
 	Hash string
 }
 
@@ -85,10 +85,8 @@ func Load(fsys fs.FS) (*Registry, error) {
 		if err != nil {
 			return nil, fmt.Errorf("plugin %s: %w", e.Name(), err)
 		}
-		sum := sha256.New()
-		sum.Write(raw)
-		sum.Write(code)
-		r.byID[m.ID] = &Plugin{Manifest: m, Code: code, Hash: hex.EncodeToString(sum.Sum(nil))}
+		sum := sha256.Sum256(code)
+		r.byID[m.ID] = &Plugin{Manifest: m, Code: code, Hash: hex.EncodeToString(sum[:])}
 	}
 	return r, nil
 }

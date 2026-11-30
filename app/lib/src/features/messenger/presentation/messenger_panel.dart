@@ -22,6 +22,10 @@ import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/sky_ui.dart';
 import '../../../shared/widgets/workspace_header.dart'
     show promptCreateWorkspace;
+import '../../bridges/bridged_chat_view.dart';
+import '../../bridges/bridged_summary.dart';
+import '../../bridges/network_mark.dart';
+import '../../bridges/new_messenger_chat.dart';
 import '../../search_feed/presentation/rich_post_parser.dart'
     show markupPreview;
 import 'chat_page.dart';
@@ -171,7 +175,7 @@ class _DepthObserver extends NavigatorObserver {
 }
 
 /// Expo Home segments: All | Rooms | Personal (saved/Decillion excluded).
-enum _Filter { all, personal, rooms }
+enum _Filter { all, personal, rooms, messengers }
 
 class _ChatList extends StatefulWidget {
   const _ChatList({
@@ -217,7 +221,32 @@ class _ChatList extends StatefulWidget {
 
 class _ChatListState extends State<_ChatList> {
   final _search = TextEditingController();
-  List<ChatSummary> _chats = const [];
+  /// Decillion's own chats and projects.
+  List<ChatSummary> _native = const [];
+
+  /// Every chat of the list: Decillion's and the ones from connected messengers,
+  /// ordered and filtered together.
+  List<ChatSummary> get _chats => [..._native, ..._bridged];
+
+  List<ChatSummary> get _bridged {
+    final repo = widget.dependencies.messengers;
+    if (repo == null || repo.available != true) return const [];
+    final api = widget.dependencies.messengerApi;
+    return [
+      for (final c in repo.chats)
+        summaryOfBridged(c, imageUrl: api?.mediaUrlNow(c.avatar) ?? ''),
+    ];
+  }
+
+  bool get _hasMessengers => _bridged.isNotEmpty || (widget.dependencies.messengers?.hasAccounts ?? false);
+
+  /// The filters on offer: Messengers only once a messenger is connected.
+  List<_Filter> get _filters => [
+        _Filter.all,
+        _Filter.personal,
+        _Filter.rooms,
+        if (_hasMessengers) _Filter.messengers,
+      ];
 
   /// Owned agents keyed by bot id and account id, so a chat row uses the same
   /// face as the open conversation instead of a look seeded from the account.
@@ -252,11 +281,29 @@ class _ChatListState extends State<_ChatList> {
     super.initState();
     _load();
     _poll = Timer.periodic(const Duration(seconds: 8), (_) => _load());
+    final repo = widget.dependencies.messengers;
+    if (repo != null) {
+      repo.addListener(_messengersChanged);
+      unawaited(repo.init().then((_) {
+        if (!mounted) return;
+        _liveRetained = true;
+        repo.retainLive();
+      }));
+    }
+  }
+
+  bool _liveRetained = false;
+
+  void _messengersChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
     _poll?.cancel();
+    final repo = widget.dependencies.messengers;
+    repo?.removeListener(_messengersChanged);
+    if (_liveRetained) repo?.releaseLive();
     _search.dispose();
     super.dispose();
   }
@@ -280,7 +327,7 @@ class _ChatListState extends State<_ChatList> {
         if (bot.accountId.isNotEmpty) agents[bot.accountId] = bot;
       }
       setState(() {
-        _chats = [
+        _native = [
           ...(results[0] as List<ChatSummary>),
           ...(results[1] as List<ChatSummary>),
         ];
@@ -293,11 +340,12 @@ class _ChatListState extends State<_ChatList> {
       setState(() {
         _loading = false;
         // Keep showing what loaded before; only an empty list shows the error.
-        if (_chats.isEmpty) _error = '$e';
+        if (_native.isEmpty) _error = '$e';
       });
     } finally {
       _refreshing = false;
     }
+    unawaited(widget.dependencies.messengers?.refreshChats());
     try {
       final requests = await _service.fetchPendingRequests();
       if (mounted && requests.length != _requests) {
@@ -307,6 +355,10 @@ class _ChatListState extends State<_ChatList> {
   }
 
   Future<void> _open(ChatSummary chat) async {
+    if (chat.isBridged && widget.onSelect == null) {
+      await showBridgedChat(context, widget.dependencies, chat);
+      return;
+    }
     final select = widget.onSelect;
     if (select != null) {
       select(chat);
@@ -338,6 +390,29 @@ class _ChatListState extends State<_ChatList> {
     Offset? at,
     BuildContext? anchor,
   }) async {
+    if (chat.isBridged) {
+      final repo = widget.dependencies.messengers;
+      final picked = await showAppPicker<String>(
+        context: context,
+        anchor: anchor,
+        anchorPoint: at,
+        builder: (context) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.mark_chat_read_outlined),
+                title: const Text('Mark as read'),
+                onTap: () => Navigator.pop(context, 'read'),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        ),
+      );
+      if (picked == 'read') await repo?.markRead(chat.roomId);
+      return;
+    }
     final picked = await showAppPicker<String>(
       context: context,
       anchor: anchor,
@@ -444,8 +519,17 @@ class _ChatListState extends State<_ChatList> {
         Rect.fromPoints(topLeft, bottomRight),
         Offset.zero & overlay.size,
       ),
-      items: const [
-        PopupMenuItem(
+      items: [
+        if (_hasMessengers)
+          const PopupMenuItem(
+            value: 'messenger',
+            child: ListTile(
+              dense: true,
+              leading: Icon(Icons.chat_bubble_outline_rounded),
+              title: Text('New messenger chat'),
+            ),
+          ),
+        const PopupMenuItem(
           value: 'space',
           child: ListTile(
             dense: true,
@@ -453,7 +537,7 @@ class _ChatListState extends State<_ChatList> {
             title: Text('New space'),
           ),
         ),
-        PopupMenuItem(
+        const PopupMenuItem(
           value: 'chat',
           child: ListTile(
             dense: true,
@@ -464,7 +548,10 @@ class _ChatListState extends State<_ChatList> {
       ],
     );
     if (!mounted || picked == null) return;
-    if (picked == 'space') {
+    if (picked == 'messenger') {
+      final chat = await promptNewMessengerChat(context, widget.dependencies);
+      if (chat != null && mounted) await _open(chat);
+    } else if (picked == 'space') {
       await _newSpace();
     } else if (picked == 'chat') {
       await _newChat();
@@ -479,8 +566,7 @@ class _ChatListState extends State<_ChatList> {
     final rooms = <_SpaceEntry>[];
     for (final chat in _chats) {
       if (chat.isAseman || chat.home) continue;
-      if (_filter == _Filter.personal && !chat.direct) continue;
-      if (_filter == _Filter.rooms && chat.direct) continue;
+      if (!_inFilter(_filter, chat)) continue;
       if (chat.direct) {
         if (_chatMatches(chat, q)) directs.add(_DirectEntry(chat));
         continue;
@@ -499,6 +585,21 @@ class _ChatListState extends State<_ChatList> {
     final entries = <_ChatEntry>[...directs, ...rooms];
     entries.sort(_newerFirst);
     return entries;
+  }
+
+  /// Whether a chat belongs under a filter. Messengers is the one filter that
+  /// follows where a chat lives; the others follow what it is, whichever it is on.
+  bool _inFilter(_Filter f, ChatSummary chat) {
+    switch (f) {
+      case _Filter.all:
+        return true;
+      case _Filter.personal:
+        return chat.direct && !chat.isBridged;
+      case _Filter.rooms:
+        return !chat.direct && !chat.isBridged;
+      case _Filter.messengers:
+        return chat.isBridged;
+    }
   }
 
   bool _chatMatches(ChatSummary chat, String q) {
@@ -523,6 +624,8 @@ class _ChatListState extends State<_ChatList> {
     return bu.compareTo(au);
   }
 
+  int _unreadIn(_Filter f) => _chats.where((c) => _inFilter(f, c)).fold(0, (sum, c) => sum + c.unread);
+
   int _unread(bool? direct) => _chats
       .where((c) => direct == null || c.direct == direct)
       .fold(0, (sum, c) => sum + c.unread);
@@ -536,8 +639,7 @@ class _ChatListState extends State<_ChatList> {
     var n = 0;
     for (final chat in _chats) {
       if (chat.isAseman || chat.home) continue;
-      if (f == _Filter.personal && !chat.direct) continue;
-      if (f == _Filter.rooms && chat.direct) continue;
+      if (!_inFilter(f, chat)) continue;
       if (chat.direct) {
         n++;
       } else if (spaces.add(chat.spaceId)) {
@@ -644,15 +746,20 @@ class _ChatListState extends State<_ChatList> {
       search: _search,
       onSearchChanged: () => setState(() {}),
       onClearSearch: () => setState(_search.clear),
-      filterIndex: _filter.index,
-      onFilter: (i) => setState(() => _filter = _Filter.values[i]),
+      filterIndex: _filters.contains(_filter) ? _filters.indexOf(_filter) : 0,
+      onFilter: (i) => setState(() => _filter = _filters[i.clamp(0, _filters.length - 1)]),
       filterLabels: [
         _label('All', unreadAll),
-        _label('Personal', _unread(true)),
-        _label('Rooms', _unread(false)),
+        _label('Personal', _unreadIn(_Filter.personal)),
+        _label('Rooms', _unreadIn(_Filter.rooms)),
       ],
-      filterNames: const ['All', 'Personal', 'Rooms'],
-      filterCounts: [for (final f in _Filter.values) _count(f)],
+      filterNames: [
+        'All',
+        'Personal',
+        'Rooms',
+        if (_hasMessengers) 'Messengers',
+      ],
+      filterCounts: [for (final f in _filters) _count(f)],
       agents: pageScroll ? _agentStatuses : const [],
       onOpenAgent: _open,
       me: _me,
@@ -1186,6 +1293,12 @@ class _ChatTile extends StatelessWidget {
                       userId: me,
                       agent: agent,
                     ),
+                    if (chat.isBridged)
+                      Positioned(
+                        right: -3,
+                        bottom: -3,
+                        child: NetworkMark(network: chat.network, size: topic ? 11 : (dense ? 12 : 14)),
+                      ),
                     if (chat.working)
                       Positioned(
                         right: -1,

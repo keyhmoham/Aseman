@@ -319,12 +319,51 @@ class BridgedCaps {
     this.maxFileBytes = 0,
     this.readReceipts = false,
     this.typing = false,
+    this.editMaxAgeSeconds = 0,
+    this.editMaxCount = 0,
+    this.deleteMaxAgeSeconds = 0,
+    this.deleteForMe = false,
+    this.location = false,
+    this.poll = false,
+    this.pollEnd = false,
+    this.pollHiddenVotes = false,
+    this.pollMaxOptions = 0,
+    this.pollMultipleOnly = false,
+    this.pollOptionMaxLength = 0,
+    this.reactionLimit = 0,
+    this.allowedReactions = const [],
+    this.customEmoji = false,
+    this.disappearingMs = const [],
+    this.formatting = const [],
+    this.image = false,
+    this.video = false,
+    this.audio = false,
+    this.voice = false,
+    this.gif = false,
+    this.sticker = false,
+    this.caption = false,
   });
   final bool reply, edit, delete, reaction, thread, files, readReceipts, typing;
   final int maxText;
   final int maxFileBytes;
+
+  /// What the room's bridge declares (com.beeper.room_features); nothing declared is off.
+  final int editMaxAgeSeconds, editMaxCount, deleteMaxAgeSeconds;
+  final bool deleteForMe, location, poll, pollEnd, pollHiddenVotes, pollMultipleOnly, customEmoji;
+  final int pollMaxOptions, pollOptionMaxLength;
+
+  /// How many reactions one person may leave on a message (0: not said), and which emoji are allowed (empty: any).
+  final int reactionLimit;
+  final List<String> allowedReactions;
+  final List<int> disappearingMs;
+  final List<String> formatting;
+  final bool image, video, audio, voice, gif, sticker, caption;
+
+  bool formats(String feature) => formatting.contains(feature);
+
   factory BridgedCaps.fromJson(Object? v) {
     final j = v is Map ? v.cast<String, dynamic>() : const <String, dynamic>{};
+    List<T> list<T>(Object? x, T Function(Object?) f) => x is List ? [for (final e in x) f(e)] : <T>[];
     return BridgedCaps(
       reply: _bool(j['reply']),
       edit: _bool(j['edit']),
@@ -336,6 +375,29 @@ class BridgedCaps {
       maxFileBytes: _int(j['max_file_bytes']),
       readReceipts: _bool(j['read_receipts']),
       typing: _bool(j['typing']),
+      editMaxAgeSeconds: _int(j['edit_max_age_s']),
+      editMaxCount: _int(j['edit_max_count']),
+      deleteMaxAgeSeconds: _int(j['delete_max_age_s']),
+      deleteForMe: _bool(j['delete_for_me']),
+      location: _bool(j['location']),
+      poll: _bool(j['poll']),
+      pollEnd: _bool(j['poll_end']),
+      pollHiddenVotes: _bool(j['poll_hidden_votes']),
+      pollMaxOptions: _int(j['poll_max_options']),
+      pollMultipleOnly: _bool(j['poll_multiple_choice_only']),
+      pollOptionMaxLength: _int(j['poll_option_max_length']),
+      reactionLimit: _int(j['reaction_limit']),
+      allowedReactions: list(j['allowed_reactions'], _str),
+      customEmoji: _bool(j['custom_emoji']),
+      disappearingMs: list(j['disappearing_ms'], _int),
+      formatting: list(j['formatting'], _str),
+      image: _bool(j['image']),
+      video: _bool(j['video']),
+      audio: _bool(j['audio']),
+      voice: _bool(j['voice']),
+      gif: _bool(j['gif']),
+      sticker: _bool(j['sticker']),
+      caption: _bool(j['caption']),
     );
   }
 }
@@ -375,10 +437,50 @@ class BridgedMedia {
 }
 
 class BridgedReaction {
-  const BridgedReaction({required this.key, required this.count, this.mine = false});
+  const BridgedReaction({required this.key, required this.count, this.mine = false, this.by = const []});
   final String key;
   final int count;
   final bool mine;
+
+  /// Who reacted, by name (at most 20).
+  final List<String> by;
+}
+
+class PollAnswer {
+  const PollAnswer({required this.id, required this.text, this.votes = 0, this.mine = false});
+  final String id;
+  final String text;
+  final int votes;
+  final bool mine;
+}
+
+/// A poll message, its votes counted by the gateway.
+class BridgedPoll {
+  const BridgedPoll({required this.question, required this.answers, this.maxSelections = 1, this.disclosed = true, this.ended = false, this.voters = 0});
+  final String question;
+  final List<PollAnswer> answers;
+  final int maxSelections;
+  final bool disclosed;
+  final bool ended;
+  final int voters;
+
+  factory BridgedPoll.fromJson(Map<String, dynamic> j) => BridgedPoll(
+        question: _str(j['question']),
+        answers: _list(j['answers'], (a) => PollAnswer(id: _str(a['id']), text: _str(a['text']), votes: _int(a['votes']), mine: _bool(a['mine']))),
+        maxSelections: _int(j['max_selections']) <= 0 ? 1 : _int(j['max_selections']),
+        disclosed: j['disclosed'] != false,
+        ended: _bool(j['ended']),
+        voters: _int(j['voters']),
+      );
+
+  Map<String, dynamic> toJson() => {
+        'question': question,
+        'max_selections': maxSelections,
+        'disclosed': disclosed,
+        'ended': ended,
+        'voters': voters,
+        'answers': [for (final a in answers) {'id': a.id, 'text': a.text, 'votes': a.votes, 'mine': a.mine}],
+      };
 }
 
 class BridgedMessage {
@@ -396,6 +498,9 @@ class BridgedMessage {
     this.redacted = false,
     this.reactions = const [],
     this.location = '',
+    this.html = '',
+    this.poll,
+    this.native = const {},
   });
   final String id;
   final String chatId;
@@ -413,6 +518,13 @@ class BridgedMessage {
   final List<BridgedReaction> reactions;
   final String location;
 
+  /// The formatted body (HTML). Parse it against a short allow-list; never render it as HTML.
+  final String html;
+  final BridgedPoll? poll;
+
+  /// What the network's bridge added (fi.mau.*, com.beeper.*, org.matrix.msc*): the data a plugin draws from.
+  final Map<String, dynamic> native;
+
   DateTime get at => DateTime.fromMillisecondsSinceEpoch(ts);
 
   factory BridgedMessage.fromJson(Map<String, dynamic> j) => BridgedMessage(
@@ -427,8 +539,11 @@ class BridgedMessage {
         thread: _str(j['thread']),
         edited: _bool(j['edited']),
         redacted: _bool(j['redacted']),
-        reactions: _list(j['reactions'], (r) => BridgedReaction(key: _str(r['key']), count: _int(r['count']), mine: _bool(r['mine']))),
+        reactions: _list(j['reactions'], (r) => BridgedReaction(key: _str(r['key']), count: _int(r['count']), mine: _bool(r['mine']), by: [for (final n in (r['by'] as List? ?? const [])) '$n'])),
         location: _str(j['location']),
+        html: _str(j['html']),
+        poll: j['poll'] is Map ? BridgedPoll.fromJson((j['poll'] as Map).cast()) : null,
+        native: j['native'] is Map ? (j['native'] as Map).cast<String, dynamic>() : const {},
       );
 }
 
@@ -513,4 +628,41 @@ class GatewayEvent {
       typing: [for (final t in (j['typing'] as List? ?? const [])) '$t'],
     );
   }
+}
+
+
+/// A messenger plugin the gateway offers: what it is, which networks it draws, and the hash of its code.
+class PluginInfo {
+  const PluginInfo({
+    required this.id,
+    required this.name,
+    required this.version,
+    required this.hash,
+    this.networks = const [],
+    this.hooks = const [],
+    this.capabilities = const [],
+    this.size = 0,
+  });
+  final String id;
+  final String name;
+  final String version;
+  final String hash;
+  final List<String> networks;
+  final List<String> hooks;
+  final List<String> capabilities;
+  final int size;
+
+  /// Whether it draws messages of [network] ("*" is every network).
+  bool drawsFor(String network) => networks.contains('*') || networks.contains(network);
+
+  factory PluginInfo.fromJson(Map<String, dynamic> j) => PluginInfo(
+        id: _str(j['id']),
+        name: _str(j['name']),
+        version: _str(j['version']),
+        hash: _str(j['hash']),
+        networks: [for (final n in (j['networks'] as List? ?? const [])) '$n'],
+        hooks: [for (final n in (j['hooks'] as List? ?? const [])) '$n'],
+        capabilities: [for (final n in (j['capabilities'] as List? ?? const [])) '$n'],
+        size: _int(j['size']),
+      );
 }

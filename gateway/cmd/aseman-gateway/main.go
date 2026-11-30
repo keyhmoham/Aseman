@@ -28,7 +28,9 @@ import (
 	"github.com/keyhmoham/aseman/gateway/internal/identity"
 	"github.com/keyhmoham/aseman/gateway/internal/matrix"
 	"github.com/keyhmoham/aseman/gateway/internal/platform"
+	"github.com/keyhmoham/aseman/gateway/internal/plugins"
 	"github.com/keyhmoham/aseman/gateway/internal/store"
+	gatewayplugins "github.com/keyhmoham/aseman/gateway/plugins"
 )
 
 func main() {
@@ -133,7 +135,12 @@ func run(log *slog.Logger) error {
 	defer stop()
 
 	h := hub.New(ctx, matrix.New(cfg.MatrixURL, cfg.ASToken), cfg.ServerName, st, log)
+	plug, err := plugins.Load(gatewayplugins.FS)
+	if err != nil {
+		return fmt.Errorf("the plugins: %w", err)
+	}
 	srv := api.New(&api.Server{
+		Plugins:  plug,
 		Sessions: &identity.Sessions{Secret: cfg.SessionSecret, TTL: cfg.SessionTTL},
 		Verifier: &identity.Verifier{NodeURL: cfg.DecillionURL},
 		Hub:      h, Live: live, Log: log, Allowed: cfg.AllowedAccounts,

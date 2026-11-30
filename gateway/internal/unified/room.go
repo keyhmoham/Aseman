@@ -42,19 +42,36 @@ func (r *RoomInfo) Bridged() bool { return r.Platform != "" }
 func NewRoomInfo(id string) *RoomInfo { return &RoomInfo{RoomID: id, Members: map[string]Member{}} }
 
 type features struct {
-	Reply        int  `json:"reply"`
-	Edit         int  `json:"edit"`
-	EditMaxCount int  `json:"edit_max_count"`
-	EditMaxAge   int  `json:"edit_max_age"`
-	Delete       int  `json:"delete"`
-	Reaction     int  `json:"reaction"`
-	Thread       int  `json:"thread"`
-	MaxText      int  `json:"max_text_length"`
-	ReadReceipts bool `json:"read_receipts"`
-	Typing       bool `json:"typing_notifications"`
-	File         map[string]struct {
+	Reply        int      `json:"reply"`
+	Edit         int      `json:"edit"`
+	EditMaxCount int      `json:"edit_max_count"`
+	EditMaxAge   int      `json:"edit_max_age"`
+	Delete       int      `json:"delete"`
+	DeleteForMe  bool     `json:"delete_for_me"`
+	DeleteMaxAge int      `json:"delete_max_age"`
+	Reaction     int      `json:"reaction"`
+	ReactionMax  int      `json:"reaction_count"`
+	Allowed      []string `json:"allowed_reactions"`
+	CustomEmoji  bool     `json:"custom_emoji_reactions"`
+	Thread       int      `json:"thread"`
+	MaxText      int      `json:"max_text_length"`
+	ReadReceipts bool     `json:"read_receipts"`
+	Typing       bool     `json:"typing_notifications"`
+	Location     int      `json:"location_message"`
+	Poll         int      `json:"poll"`
+	PollEnd      int      `json:"poll_end"`
+	PollHidden   int      `json:"poll_hidden_votes"`
+	PollMax      int      `json:"poll_max_options"`
+	PollMultiple bool     `json:"poll_multiple_choice_only"`
+	PollOptLen   int      `json:"poll_option_max_length"`
+	Disappearing *struct {
+		Timers []int64 `json:"timers"`
+	} `json:"disappearing_timer"`
+	Formatting map[string]int `json:"formatting"`
+	File       map[string]struct {
 		MimeTypes map[string]int `json:"mime_types"`
 		MaxSize   int64          `json:"max_size"`
+		Caption   int            `json:"caption"`
 	} `json:"file"`
 }
 
@@ -183,15 +200,52 @@ func (r *RoomInfo) Caps() Caps {
 		Reply: f.Reply >= 1, Edit: f.Edit >= 1, EditMaxAge: int64(f.EditMaxAge), Delete: f.Delete >= 1,
 		Reaction: f.Reaction >= 1, Thread: f.Thread >= 1, MaxText: f.MaxText,
 		ReadReceipts: f.ReadReceipts, Typing: f.Typing,
+		DeleteForMe: f.DeleteForMe, DeleteMaxAge: int64(f.DeleteMaxAge), CustomEmoji: f.CustomEmoji, Location: f.Location >= 1,
+		Poll: f.Poll >= 1, PollEnd: f.PollEnd >= 1, PollHiddenVotes: f.PollHidden >= 1,
+		PollMaxOptions: f.PollMax, PollMultipleOnly: f.PollMultiple, PollOptionMaxLength: f.PollOptLen,
+		ReactionLimit: f.ReactionMax, AllowedReactions: f.Allowed, EditMaxCount: f.EditMaxCount,
 	}
-	for _, ft := range f.File {
-		for _, lvl := range ft.MimeTypes {
+	if f.Disappearing != nil {
+		c.Disappearing = f.Disappearing.Timers
+	}
+	for name, lvl := range f.Formatting {
+		if lvl >= 1 {
+			c.Formatting = append(c.Formatting, name)
+		}
+	}
+	sort.Strings(c.Formatting)
+	supports := func(m map[string]int) bool {
+		for _, lvl := range m {
 			if lvl >= 1 {
-				c.Files = true
+				return true
 			}
+		}
+		return false
+	}
+	for kind, ft := range f.File {
+		ok := supports(ft.MimeTypes)
+		if ok {
+			c.Files = true
 		}
 		if ft.MaxSize > c.MaxFileBytes {
 			c.MaxFileBytes = ft.MaxSize
+		}
+		if ok && ft.Caption >= 1 {
+			c.Caption = true
+		}
+		switch kind {
+		case "m.image":
+			c.Image = ok
+		case "m.video":
+			c.Video = ok
+		case "m.audio":
+			c.Audio = ok
+		case "org.matrix.msc3245.voice":
+			c.Voice = ok
+		case "fi.mau.gif":
+			c.Gif = ok
+		case "m.sticker":
+			c.Sticker = ok
 		}
 	}
 	return c

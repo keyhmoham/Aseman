@@ -21,12 +21,15 @@ type relation struct {
 }
 
 type msgContent struct {
-	MsgType  string `json:"msgtype"`
-	Body     string `json:"body"`
-	URL      string `json:"url"`
-	FileName string `json:"filename"`
-	GeoURI   string `json:"geo_uri"`
-	Info     struct {
+	MsgType string `json:"msgtype"`
+	Body    string `json:"body"`
+	Format  string `json:"format"`
+	// FormattedBody is HTML when Format says so.
+	FormattedBody string `json:"formatted_body"`
+	URL           string `json:"url"`
+	FileName      string `json:"filename"`
+	GeoURI        string `json:"geo_uri"`
+	Info          struct {
 		MimeType string `json:"mimetype"`
 		Size     int64  `json:"size"`
 		W        int    `json:"w"`
@@ -59,12 +62,13 @@ type Aggregator struct {
 	order     []string
 	senders   map[string]string // message id -> sender mxid (edits must come from the author)
 	reactions map[string]reactionRef
+	polls     map[string]*pollState
 }
 
 // NewAggregator starts an empty aggregator for a room.
 func NewAggregator(me string, room *RoomInfo) *Aggregator {
 	return &Aggregator{Me: me, Room: room, ChatID: ChatID(room.RoomID),
-		msgs: map[string]*Message{}, senders: map[string]string{}, reactions: map[string]reactionRef{}}
+		msgs: map[string]*Message{}, senders: map[string]string{}, reactions: map[string]reactionRef{}, polls: map[string]*pollState{}}
 }
 
 func localpart(mxid string) string {
@@ -122,8 +126,12 @@ func fill(m *Message, c *msgContent, evType string) {
 // Add folds one event in and returns the messages it created or changed.
 func (a *Aggregator) Add(ev matrix.Event) []Change {
 	switch ev.Type {
-	case "m.room.message", "m.sticker":
+	case "m.room.message", "m.sticker", pollStartUnstable, pollStartStable:
 		return a.addMessage(ev)
+	case pollResponseUnstable, pollResponseStable:
+		return a.pollResponse(ev)
+	case pollEndUnstable, pollEndStable:
+		return a.pollEnd(ev)
 	case "m.reaction":
 		return a.addReaction(ev)
 	case "m.room.redaction":
@@ -144,11 +152,18 @@ func (a *Aggregator) addMessage(ev matrix.Event) []Change {
 		return nil
 	}
 	m := &Message{ID: ev.EventID, ChatID: a.ChatID, Sender: a.sender(ev.Sender), TS: ev.OriginServerTS, TxnID: ev.Unsigned.TransactionID}
+	var raw map[string]json.RawMessage
+	_ = json.Unmarshal(ev.Content, &raw)
 	if c.MsgType == "" && ev.Type == "m.room.message" {
 		// A pruned (redacted) event keeps no content at all.
 		m.Kind, m.Redacted = "text", true
 	} else {
 		fill(m, &c, ev.Type)
+		m.Native = nativeOf(raw)
+		if c.Format == "org.matrix.custom.html" {
+			m.Html = c.FormattedBody
+		}
+		a.startPoll(m, raw, ev.Sender)
 	}
 	if r := c.Relates; r != nil {
 		switch r.RelType {
@@ -176,6 +191,10 @@ func (a *Aggregator) edit(ev matrix.Event, c *msgContent) []Change {
 		next = c
 	}
 	fill(target, next, "m.room.message")
+	target.Html = ""
+	if next.Format == "org.matrix.custom.html" {
+		target.Html = next.FormattedBody
+	}
 	target.Edited = true
 	return []Change{{Message: target}}
 }
@@ -258,9 +277,18 @@ func (a *Aggregator) recount(m *Message) {
 			mine[r.key] = true
 		}
 	}
+	by := map[string][]string{}
+	for _, r := range a.reactions {
+		if r.target == m.ID && len(by[r.key]) < 20 {
+			by[r.key] = append(by[r.key], a.sender(r.sender).Name)
+		}
+	}
+	for _, names := range by {
+		sort.Strings(names)
+	}
 	m.Reactions = nil
 	for key, n := range counts {
-		m.Reactions = append(m.Reactions, Reaction{Key: key, Count: n, Mine: mine[key]})
+		m.Reactions = append(m.Reactions, Reaction{Key: key, Count: n, Mine: mine[key], By: by[key]})
 	}
 	sort.Slice(m.Reactions, func(i, j int) bool {
 		if m.Reactions[i].Count != m.Reactions[j].Count {
@@ -276,6 +304,7 @@ func (a *Aggregator) trim() {
 		a.order = a.order[1:]
 		delete(a.msgs, old)
 		delete(a.senders, old)
+		delete(a.polls, old)
 		for id, r := range a.reactions {
 			if r.target == old {
 				delete(a.reactions, id)

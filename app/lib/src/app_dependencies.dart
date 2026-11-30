@@ -8,6 +8,7 @@ import 'data/repositories/market_repository.dart';
 import 'data/repositories/messenger_repository.dart';
 import 'data/repositories/room_repository.dart';
 import 'data/services/aseman_service.dart';
+import 'features/bridges/plugins/plugin_host.dart';
 import 'shared/widgets/avatar.dart';
 
 /// Base URL of the Aseman gateway. Override at build time with
@@ -38,6 +39,7 @@ class AppDependencies {
     this.messengerApi,
     this.messengers,
     this.agentApi,
+    this.messengerPlugins,
   }) {
     // Avatars anywhere in the app show their pictures through this service.
     Avatars.resolve = service.avatarImage;
@@ -61,6 +63,7 @@ class AppDependencies {
       messengerApi: gateway,
       messengers: MessengerRepository(gateway),
       agentApi: DecillionAgentApi(service),
+      messengerPlugins: MessengerPluginHost(gateway),
     );
   }
 
@@ -85,4 +88,7 @@ class AppDependencies {
   final MessengerApi? messengerApi;
   final MessengerRepository? messengers;
   final AgentApi? agentApi;
+
+  /// The messenger plugins the server offers (they draw messages and add composer entries).
+  final MessengerPluginHost? messengerPlugins;
 }

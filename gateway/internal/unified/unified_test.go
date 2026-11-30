@@ -2,6 +2,7 @@ package unified
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -74,7 +75,7 @@ func TestKindsAndWorkspace(t *testing.T) {
 
 func TestCapsAreOnlyWhatTheBridgeClaims(t *testing.T) {
 	r := NewRoomInfo(room)
-	if (r.Caps() != Caps{}) {
+	if !reflect.DeepEqual(r.Caps(), Caps{}) {
 		t.Fatal("no features event means text only")
 	}
 	r.ApplyState([]matrix.Event{state("com.beeper.room_features", "", `{"reply":2,"edit":1,"edit_max_age":900,"delete":0,"reaction":2,"thread":-1,"max_text_length":4096,"read_receipts":true,"typing_notifications":false,
@@ -258,5 +259,37 @@ func TestTheBridgeBotIsNeverTheOtherPerson(t *testing.T) {
 	// The ghost has no avatar here, so the only candidate with one is the bot: it must not be chosen.
 	if got := r.PeerAvatar(me); got != "" {
 		t.Fatalf("the bot's avatar must not stand for the other person: %q", got)
+	}
+}
+
+// The declaration of mautrix-whatsapp (pkg/connector/capabilities.go), as the room
+// event carries it: what a chat page must honour for a WhatsApp chat.
+func TestWhatsAppsDeclaredFeaturesReachTheClient(t *testing.T) {
+	r := NewRoomInfo(room)
+	r.ApplyState([]matrix.Event{state("com.beeper.room_features", "", `{"id":"fi.mau.whatsapp.capabilities.2026_10_01",
+	 "formatting":{"bold":2,"italic":2,"strikethrough":2,"inline_code":2,"inline_link":1,"underline":0},
+	 "file":{"m.image":{"mime_types":{"image/jpeg":2,"image/png":1},"caption":2,"max_caption_length":65536,"max_size":2097152000},
+	         "org.matrix.msc3245.voice":{"mime_types":{"audio/ogg; codecs=opus":2},"caption":-1,"max_size":2097152000},
+	         "m.sticker":{"mime_types":{"image/webp":2},"max_size":2097152000}},
+	 "max_text_length":65536,"location_message":2,"poll":2,"poll_end":0,"poll_hidden_votes":0,"poll_max_options":12,"poll_option_max_length":100,
+	 "reply":2,"edit":2,"edit_max_age":900,"delete":2,"delete_max_age":172800,"reaction":2,"reaction_count":1,
+	 "read_receipts":true,"typing_notifications":true,
+	 "disappearing_timer":{"types":["after_send"],"timers":[86400000,604800000,7776000000]}}`)})
+	c := r.Caps()
+	if !c.Poll || c.PollEnd || c.PollHiddenVotes || c.PollMaxOptions != 12 || c.PollOptionMaxLength != 100 || !c.Location {
+		t.Fatalf("polls and locations: %+v", c)
+	}
+	if c.ReactionLimit != 1 || !c.Reaction || c.EditMaxAge != 900 || c.DeleteMaxAge != 172800 || c.DeleteForMe {
+		t.Fatalf("reactions, edit and delete windows: %+v", c)
+	}
+	if len(c.Disappearing) != 3 || c.Disappearing[0] != 86400000 {
+		t.Fatalf("disappearing: %v", c.Disappearing)
+	}
+	if !c.Image || !c.Voice || !c.Sticker || c.Video || c.Gif || !c.Caption {
+		t.Fatalf("file kinds: %+v", c)
+	}
+	want := []string{"bold", "inline_code", "inline_link", "italic", "strikethrough"}
+	if !reflect.DeepEqual(c.Formatting, want) {
+		t.Fatalf("formatting %v, want %v (underline is level 0: not supported)", c.Formatting, want)
 	}
 }

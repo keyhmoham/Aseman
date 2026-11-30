@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:aseman/src/core/network/messenger_gateway.dart';
 import 'package:aseman/src/data/models/messenger.dart';
@@ -110,11 +111,42 @@ class FakeMessengerApi implements MessengerApi {
     return updated;
   }
 
+  final votes = <String>[];
+  final polls = <String>[];
+  final mediaSent = <({String chat, String name, String mime, int size, String caption, bool voice})>[];
+  List<PluginInfo> pluginList = [];
+  final Map<String, String> pluginSources = {};
+
+  @override
+  Future<String> sendMedia(String chatId, Uint8List bytes,
+      {required String name, required String mime, String caption = '', String replyTo = '', bool voice = false, int width = 0, int height = 0, int durationMs = 0}) async {
+    mediaSent.add((chat: chatId, name: name, mime: mime, size: bytes.length, caption: caption, voice: voice));
+    return '\$media${mediaSent.length}';
+  }
+
+  @override
+  Future<String> startPoll(String chatId, {required String question, required List<String> answers, int maxSelections = 1, bool hidden = false}) async {
+    polls.add('$chatId|$question|${answers.join(',')}|$maxSelections|$hidden');
+    return '\$poll${polls.length}';
+  }
+
+  @override
+  Future<void> vote(String chatId, String pollId, List<String> answers) async => votes.add('$chatId|$pollId|${answers.join(',')}');
+
+  @override
+  Future<List<PluginInfo>> plugins() async => pluginList;
+
+  @override
+  Future<String> pluginCode(String id) async => pluginSources[id] ?? (throw const GatewayException('plugin', 'no such plugin', status: 404));
+
   @override
   Future<String> startDm(String platform, String login, String identifier) async => 'chat1';
 
   @override
   Future<String> mediaUrl(String relative) async => 'http://example.test/$relative';
+
+  @override
+  String? mediaUrlNow(String relative) => relative.isEmpty ? null : 'http://example.test/$relative';
 
   @override
   Stream<GatewayEvent> events() {

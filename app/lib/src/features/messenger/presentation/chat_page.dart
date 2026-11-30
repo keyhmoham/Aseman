@@ -26,6 +26,7 @@ import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/segmented_tab_bar.dart';
 import '../../../shared/widgets/sky_ui.dart';
 import '../../brain/brain_avatar.dart';
+import '../../bridges/bridged_chat_view.dart';
 import '../../calls/call_page.dart' deferred as call_page;
 import '../../desk/data/desk_api.dart';
 import '../../desk/presentation/desk_controller.dart';
@@ -61,6 +62,15 @@ Future<void> showChat(
   AppDependencies dependencies,
   ChatSummary chat,
 ) {
+  // A chat on another messenger has its own page, opened the same way.
+  if (chat.isBridged) {
+    final wide = MediaQuery.sizeOf(context).width >= Breakpoints.expanded;
+    final page = BridgedChatView(dependencies: dependencies, chat: chat);
+    if (wide) {
+      return showFloatingPanel(context, page, maxWidth: 720, maxHeight: 860, barrierLabel: 'Close chat');
+    }
+    return Navigator.of(context, rootNavigator: true).push<void>(MaterialPageRoute<void>(builder: (_) => page));
+  }
   final wide = MediaQuery.sizeOf(context).width >= Breakpoints.expanded;
   if (wide && chat.direct) {
     return showFloatingPanel(
@@ -1802,6 +1812,27 @@ class ChatAvatar extends StatelessWidget {
           backgroundColor: scheme.primary,
           child: Icon(Icons.auto_awesome_rounded,
               size: radius, color: scheme.onPrimary),
+        ),
+      );
+    }
+    if (chat.isBridged) {
+      // A chat on another messenger: its own picture, or its initial on a tint.
+      final picture = chat.imageUrl.isEmpty ? null : NetworkImage(chat.imageUrl);
+      final tone = _kashiTone(context, chat.roomId);
+      return HaloRing(
+        identity: HaloRingCache.person(chat.roomId),
+        accent: scheme.secondary,
+        borderRadius: corners,
+        child: AvatarFace(
+          size: size,
+          borderRadius: corners,
+          foregroundImage: picture,
+          onImageError: picture == null ? null : (_, __) {},
+          backgroundColor: Color.alphaBlend(tone.withValues(alpha: .16), scheme.surface),
+          child: Text(
+            _avatarInitial(chat.title),
+            style: TextStyle(fontSize: radius * .8, fontWeight: FontWeight.w800, color: tone),
+          ),
         ),
       );
     }

@@ -26,6 +26,7 @@ import (
 	"github.com/keyhmoham/aseman/gateway/internal/identity"
 	"github.com/keyhmoham/aseman/gateway/internal/matrix"
 	"github.com/keyhmoham/aseman/gateway/internal/platform"
+	"github.com/keyhmoham/aseman/gateway/internal/plugins"
 )
 
 // Prefix is where nginx mounts the gateway.
@@ -47,6 +48,8 @@ type Server struct {
 	Allowed map[string]bool
 	// DMWait is how long a new chat is waited for after a bridge made it.
 	DMWait time.Duration
+	// Plugins are the messenger plugins served to the app (nil: none).
+	Plugins *plugins.Registry
 	// StepWait is the longest one request waits for a login step. A step that takes
 	// longer (a person typing a code on their phone) is answered "pending" and asked
 	// again, so no single request has to outlive a proxy or a backgrounded browser tab.
@@ -86,6 +89,8 @@ var ChatWriters = []string{
 	"DELETE /chats/{chat}/messages/{event}",
 	"PUT /chats/{chat}/messages/{event}/reactions/{key}",
 	"DELETE /chats/{chat}/messages/{event}/reactions/{key}",
+	"POST /chats/{chat}/polls",
+	"PUT /chats/{chat}/polls/{event}/vote",
 }
 
 type routeDef struct {
@@ -101,6 +106,8 @@ func (s *Server) routes() []routeDef {
 		{"POST /session", s.session},
 
 		{"GET /platforms", authed(s.platforms)},
+		{"GET /plugins", authed(s.pluginList)},
+		{"GET /plugins/{id}/main.js", authed(s.pluginCode)},
 		{"GET /logins", authed(s.logins)},
 		{"POST /logins/start", authed(s.loginStart)},
 		{"POST /logins/{process}/step", authed(s.loginStep)},
@@ -118,6 +125,8 @@ func (s *Server) routes() []routeDef {
 		{"DELETE /chats/{chat}/messages/{event}", authed(s.deleteMessage)},
 		{"PUT /chats/{chat}/messages/{event}/reactions/{key}", authed(s.react(true))},
 		{"DELETE /chats/{chat}/messages/{event}/reactions/{key}", authed(s.react(false))},
+		{"POST /chats/{chat}/polls", authed(s.startPoll)},
+		{"PUT /chats/{chat}/polls/{event}/vote", authed(s.vote)},
 		{"PUT /chats/{chat}/read", authed(s.read)},
 		{"PUT /chats/{chat}/typing", authed(s.typing)},
 		{"PUT /chats/{chat}/agent-access", authed(s.agentAccess)},

@@ -185,7 +185,18 @@ and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers
   passkey). `cookies` steps are done by pasting a cURL command or cookies, which needs a computer's developer
   tools; an embedded web view that reads cookies itself (native apps) is not built.
 * The client was not run on a device or in a browser, so layout is unreviewed. Web uses polling, not SSE.
-* Sending media from the client is not implemented (receiving and viewing is).
-* The Chats tab is unchanged; the bridged inbox is reached from Settings → Messengers.
+* Voice-note recording and sending is not built (receiving and playing voice notes is). Photos and files are sent, and polls are created, through the attach menu.
 * The web console (`src/api/developer.ts`, `Keys.tsx`) does not offer the new `agents` key permission yet;
   the Flutter console does.
+
+**Since then (see `docs/messenger-plugins.md`)**
+
+* Bridged chats are rows of the Chats tab, mixed with Decillion's own chats (not a separate screen).
+* The chat page draws grouped bubbles with the theme pack's own chat bubble, day separators, an unread divider,
+  reply quotes, formatted text (strict allow-list parser; no HTML is rendered), reactions with who reacted and the
+  network's reaction limit, edit/delete only inside the window the bridge states, files and polls within the
+  bridge's limits, search, multi-select, drafts, typing, swipe-to-reply, and the agent cards in the same scroll.
+* Per-network features are drawn by plugins (QuickJS, headless) into the chat kit; see the plugin doc for limits.
+* Tests: 207 client tests in `test/features/bridges` (every theme pack, light and dark, builds the chat page with every
+  kind of message; two mutations on the reaction limit and the edit window were caught). The Go suite is unchanged.
+* Not run: the UI on a device or in a browser; any real WhatsApp, Telegram, Discord or Google account.

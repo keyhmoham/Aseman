@@ -152,6 +152,50 @@ func (s *Server) react(on bool) http.HandlerFunc {
 	}
 }
 
+// POST /chats/{chat}/polls {"question": "...", "answers": ["..."], "max_selections": 1, "hidden": false}
+func (s *Server) startPoll(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Question      string   `json:"question"`
+		Answers       []string `json:"answers"`
+		MaxSelections int      `json:"max_selections"`
+		Hidden        bool     `json:"hidden"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	u, err := s.user(r)
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	id, err := u.StartPoll(r.Context(), r.PathValue("chat"), hub.PollReq{Question: in.Question, Answers: in.Answers, MaxSelections: in.MaxSelections, Hidden: in.Hidden})
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	write(w, http.StatusOK, map[string]any{"id": id})
+}
+
+// PUT /chats/{chat}/polls/{event}/vote {"answers": ["id", ...]}
+func (s *Server) vote(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Answers []string `json:"answers"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	u, err := s.user(r)
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	if err := u.Vote(r.Context(), r.PathValue("chat"), r.PathValue("event"), in.Answers); err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	write(w, http.StatusOK, map[string]any{"ok": true})
+}
+
 // PUT /chats/{chat}/read {"event_id": "..."} (empty: the newest message)
 func (s *Server) read(w http.ResponseWriter, r *http.Request) {
 	var in struct {

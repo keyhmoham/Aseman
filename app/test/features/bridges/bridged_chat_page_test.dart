@@ -52,18 +52,19 @@ void main() {
     await open(tester);
     expect(find.text('Send me the invoice today'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('composer')), 'On it');
+    await tester.pump(); // Send turns on once there is something to send
     await tester.tap(find.byKey(const ValueKey('send')));
     await tester.pump();
     expect(api.sent.map((s) => s.text), ['On it']);
     await close(tester);
   });
 
-  testWidgets('asking an agent first asks permission, and "Not now" reads and sends nothing', (tester) async {
+  testWidgets('asking an agent first asks permission, and "Cancel" reads and sends nothing', (tester) async {
     await open(tester);
     await askSummary(tester);
     expect(find.text('Let your agents read this chat?'), findsOneWidget);
     expect(find.textContaining('never sent to Telegram'), findsOneWidget);
-    await tester.tap(find.text('Not now'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(api.accessCalls, isEmpty);
     expect(agents.started, isEmpty);

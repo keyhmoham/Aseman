@@ -5,6 +5,7 @@ import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
 import '../../../data/models/space.dart';
+import '../../bridges/bridged_chat_view.dart';
 import '../../home/presentation/workspace_entry.dart' as workspace_entry;
 import 'chat_page.dart';
 import 'messenger_panel.dart';
@@ -106,6 +107,13 @@ class _ChatsPageState extends State<ChatsPage> {
           )
         : _selected == null
         ? const _ChatPlaceholder()
+        : _selected!.isBridged
+        ? BridgedChatView(
+            key: ValueKey('${_selected!.spaceId}/${_selected!.roomId}'),
+            dependencies: widget.dependencies,
+            chat: _selected!,
+            embedded: true,
+          )
         : ChatPage(
             key: ValueKey('${_selected!.spaceId}/${_selected!.roomId}'),
             dependencies: widget.dependencies,

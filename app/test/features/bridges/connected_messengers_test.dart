@@ -15,7 +15,7 @@ void main() {
     final repo = MessengerRepository(api);
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: MessengersPanel(repo: repo, api: api)))));
     await tester.pumpAndSettle();
-    expect(find.text('The messenger gateway on this server did not answer.'), findsOneWidget);
+    expect(find.text('The messenger gateway did not answer'), findsOneWidget);
     expect(find.textContaining('ASEMAN_BRIDGES'), findsOneWidget);
 
     api.isAvailable = true;
@@ -23,7 +23,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('retry-gateway')));
     await tester.pumpAndSettle();
     expect(repo.available, isTrue);
-    expect(find.text('The messenger gateway on this server did not answer.'), findsNothing);
+    expect(find.text('The messenger gateway did not answer'), findsNothing);
     expect(find.text('WhatsApp'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox());

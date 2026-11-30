@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -32,8 +33,26 @@ abstract class MessengerApi {
   Future<BridgedChat> setAgentAccess(String chatId, bool allow);
   Future<String> startDm(String platform, String login, String identifier);
 
+  /// Sends a file (a photo, a clip, a voice note) as a message. Returns the event id.
+  Future<String> sendMedia(String chatId, Uint8List bytes,
+      {required String name, required String mime, String caption = '', String replyTo = '', bool voice = false, int width = 0, int height = 0, int durationMs = 0});
+
+  /// Starts a poll where the room's bridge takes them. Returns the event id.
+  Future<String> startPoll(String chatId, {required String question, required List<String> answers, int maxSelections = 1, bool hidden = false});
+
+  /// Sets the person's vote on a poll (no answers takes it back).
+  Future<void> vote(String chatId, String pollId, List<String> answers);
+
+  /// The messenger plugins the server offers, and one plugin's code.
+  Future<List<PluginInfo>> plugins();
+  Future<String> pluginCode(String id);
+
   /// A URL a picture or file can be shown from (it carries the session).
   Future<String> mediaUrl(String relative);
+
+  /// The same without waiting: null while there is no session to put in it (the
+  /// caller shows initials and asks again once the chats have loaded).
+  String? mediaUrlNow(String relative);
 
   /// Live changes. Throws [UnsupportedError] where streaming is not possible.
   Stream<GatewayEvent> events();
@@ -262,6 +281,48 @@ class MessengerGateway implements MessengerApi {
   }
 
   @override
+  Future<String> sendMedia(String chatId, Uint8List bytes,
+      {required String name, required String mime, String caption = '', String replyTo = '', bool voice = false, int width = 0, int height = 0, int durationMs = 0}) async {
+    final j = await _call('POST', '/chats/$chatId/media', bytes: bytes, headers: {'Content-Type': mime}, query: {
+      'name': name,
+      if (caption.isNotEmpty) 'caption': caption,
+      if (replyTo.isNotEmpty) 'reply_to': replyTo,
+      if (voice) 'voice': '1',
+      if (width > 0) 'w': '$width',
+      if (height > 0) 'h': '$height',
+      if (durationMs > 0) 'duration_ms': '$durationMs',
+    });
+    return '${j['event_id'] ?? ''}';
+  }
+
+  @override
+  Future<String> startPoll(String chatId, {required String question, required List<String> answers, int maxSelections = 1, bool hidden = false}) async {
+    final j = await _call('POST', '/chats/$chatId/polls', body: {'question': question, 'answers': answers, 'max_selections': maxSelections, 'hidden': hidden});
+    return '${j['id'] ?? ''}';
+  }
+
+  @override
+  Future<void> vote(String chatId, String pollId, List<String> answers) async {
+    await _call('PUT', '/chats/$chatId/polls/${Uri.encodeComponent(pollId)}/vote', body: {'answers': answers});
+  }
+
+  @override
+  Future<List<PluginInfo>> plugins() async {
+    final j = await _call('GET', '/plugins');
+    return [for (final p in (j['plugins'] as List? ?? const [])) if (p is Map) PluginInfo.fromJson(p.cast())];
+  }
+
+  @override
+  Future<String> pluginCode(String id) async {
+    final token = await _ensureToken();
+    final resp = await _http.get(_uri('/plugins/${Uri.encodeComponent(id)}/main.js'), headers: {'Authorization': 'Bearer $token'}).timeout(const Duration(seconds: 30));
+    if (resp.statusCode != 200) {
+      throw GatewayException('plugin', 'The plugin $id could not be loaded.', status: resp.statusCode);
+    }
+    return resp.body;
+  }
+
+  @override
   Future<void> markRead(String chatId) async {
     await _call('PUT', '/chats/$chatId/read', body: const {});
   }
@@ -282,6 +343,14 @@ class MessengerGateway implements MessengerApi {
   Future<String> mediaUrl(String relative) async {
     if (relative.isEmpty) return '';
     final token = await _ensureToken();
+    return _uri('/$relative', {'token': token}).toString();
+  }
+
+  @override
+  String? mediaUrlNow(String relative) {
+    if (relative.isEmpty) return null;
+    final token = _token;
+    if (token == null || !_expires.isAfter(DateTime.now())) return null;
     return _uri('/$relative', {'token': token}).toString();
   }
 

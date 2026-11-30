@@ -25,6 +25,7 @@ import '../../../shared/widgets/workspace_header.dart'
 import '../../bridges/bridged_chat_view.dart';
 import '../../bridges/bridged_summary.dart';
 import '../../bridges/network_mark.dart';
+import '../../bridges/groups/new_group_page.dart';
 import '../../bridges/new_messenger_chat.dart';
 import '../../search_feed/presentation/rich_post_parser.dart'
     show markupPreview;
@@ -529,6 +530,15 @@ class _ChatListState extends State<_ChatList> {
               title: Text('New messenger chat'),
             ),
           ),
+        if (_hasMessengers)
+          const PopupMenuItem(
+            value: 'group',
+            child: ListTile(
+              dense: true,
+              leading: Icon(Icons.group_add_rounded),
+              title: Text('New messenger group'),
+            ),
+          ),
         const PopupMenuItem(
           value: 'space',
           child: ListTile(
@@ -550,6 +560,9 @@ class _ChatListState extends State<_ChatList> {
     if (!mounted || picked == null) return;
     if (picked == 'messenger') {
       final chat = await promptNewMessengerChat(context, widget.dependencies);
+      if (chat != null && mounted) await _open(chat);
+    } else if (picked == 'group') {
+      final chat = await promptNewGroup(context, widget.dependencies);
       if (chat != null && mounted) await _open(chat);
     } else if (picked == 'space') {
       await _newSpace();

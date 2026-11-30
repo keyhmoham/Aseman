@@ -26,7 +26,6 @@ var GroupWriters = []string{
 	"POST /chats/{chat}/leave",
 }
 
-
 // groupTypeCache keeps what a bridge says it can create: it is fixed for as long as the bridge runs.
 type groupTypeCache struct {
 	mu sync.Mutex

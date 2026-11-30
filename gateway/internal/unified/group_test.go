@@ -2,7 +2,6 @@ package unified
 
 import "testing"
 
-
 func TestPowerLevelsUseTheSpecsDefaults(t *testing.T) {
 	pl := ParsePowerLevels(nil)
 	if pl.Kick != 50 || pl.StateDefault != 50 || pl.Invite != 0 || pl.UsersDefault != 0 {
@@ -48,7 +47,9 @@ func TestWhatAPersonMayDoFollowsTheirLevelAgainstTheRoom(t *testing.T) {
 	}
 }
 
-func member(id, ms, name string) MemberEvent { return MemberEvent{UserID: id, Membership: ms, Name: name} }
+func member(id, ms, name string) MemberEvent {
+	return MemberEvent{UserID: id, Membership: ms, Name: name}
+}
 
 func TestTheMemberListShowsAdminsFirstThenByName_AndHidesTheBridgeBot(t *testing.T) {
 	pl := ParsePowerLevels([]byte(`{"users":{"` + me + `":50,"@whatsapp_1:srv":50,"@bot:srv":100}}`))

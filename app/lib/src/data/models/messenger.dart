@@ -99,6 +99,7 @@ class MessengerPlatform {
     this.requires = const [],
     this.startChat = const StartChatInfo(),
     this.webview = false,
+    this.groups = const GroupSupport(),
     this.flows = const [],
     this.logins = const [],
     this.error = '',
@@ -115,6 +116,9 @@ class MessengerPlatform {
   final List<String> requires;
   final StartChatInfo startChat;
   final bool webview;
+
+  /// What a person can change about a group of this network (what its bridge takes).
+  final GroupSupport groups;
   final List<LoginFlow> flows;
   final List<MessengerLogin> logins;
   final String error;
@@ -133,6 +137,7 @@ class MessengerPlatform {
       requires: [for (final r in (j['requires'] as List? ?? const [])) '$r'],
       startChat: StartChatInfo.fromJson(j['start_chat']),
       webview: _bool(j['webview']),
+      groups: GroupSupport.fromJson(j['groups']),
       flows: _list(j['flows'], LoginFlow.fromJson),
       logins: _list(j['logins'], (m) => MessengerLogin.fromJson(m, platform: id)),
       error: _str(j['error']),
@@ -665,4 +670,210 @@ class PluginInfo {
         capabilities: [for (final n in (j['capabilities'] as List? ?? const [])) '$n'],
         size: _int(j['size']),
       );
+}
+
+
+// ── groups ───────────────────────────────────────────────────────────────────
+
+/// Which changes to a group a network's bridge takes from this app.
+class GroupSupport {
+  const GroupSupport({this.rename = false, this.topic = false, this.avatar = false, this.invite = false, this.kick = false, this.leave = false, this.roles = false});
+  final bool rename, topic, avatar, invite, kick, leave, roles;
+
+  bool get any => rename || topic || avatar || invite || kick || leave || roles;
+
+  factory GroupSupport.fromJson(Object? v) {
+    final j = v is Map ? v.cast<String, dynamic>() : const <String, dynamic>{};
+    return GroupSupport(
+      rename: _bool(j['rename']),
+      topic: _bool(j['topic']),
+      avatar: _bool(j['avatar']),
+      invite: _bool(j['invite']),
+      kick: _bool(j['kick']),
+      leave: _bool(j['leave']),
+      roles: _bool(j['roles']),
+    );
+  }
+}
+
+/// How a bridge limits one field of a new group.
+class GroupFieldRule {
+  const GroupFieldRule({this.allowed = false, this.required = false, this.minLength = 0, this.maxLength = 0, this.timers = const []});
+  final bool allowed;
+  final bool required;
+  final int minLength;
+  final int maxLength;
+
+  /// For disappearing messages: the timers the network allows, in milliseconds.
+  final List<int> timers;
+
+  factory GroupFieldRule.fromJson(Object? v) {
+    final j = v is Map ? v.cast<String, dynamic>() : const <String, dynamic>{};
+    final settings = j['settings'] is Map ? (j['settings'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
+    return GroupFieldRule(
+      allowed: _bool(j['allowed']),
+      required: _bool(j['required']),
+      minLength: _int(j['min_length']),
+      maxLength: _int(j['max_length']),
+      timers: [for (final t in (settings['timers'] as List? ?? const [])) _int(t)],
+    );
+  }
+}
+
+/// One kind of group a network can create ("group", "public-channel"...), with the bridge's limits.
+class GroupType {
+  const GroupType({
+    required this.id,
+    this.description = '',
+    this.name = const GroupFieldRule(),
+    this.username = const GroupFieldRule(),
+    this.avatar = const GroupFieldRule(),
+    this.topic = const GroupFieldRule(),
+    this.disappear = const GroupFieldRule(),
+    this.participants = const GroupFieldRule(),
+  });
+  final String id;
+  final String description;
+  final GroupFieldRule name, username, avatar, topic, disappear, participants;
+
+  factory GroupType.fromJson(Map<String, dynamic> j) => GroupType(
+        id: _str(j['id']),
+        description: _str(j['description']),
+        name: GroupFieldRule.fromJson(j['name']),
+        username: GroupFieldRule.fromJson(j['username']),
+        avatar: GroupFieldRule.fromJson(j['avatar']),
+        topic: GroupFieldRule.fromJson(j['topic']),
+        disappear: GroupFieldRule.fromJson(j['disappear']),
+        participants: GroupFieldRule.fromJson(j['participants']),
+      );
+}
+
+/// What groups a network can create, and what it lets be changed afterwards.
+class GroupTypes {
+  const GroupTypes({this.types = const [], this.manage = const GroupSupport()});
+  final List<GroupType> types;
+  final GroupSupport manage;
+  bool get canCreate => types.isNotEmpty;
+
+  factory GroupTypes.fromJson(Map<String, dynamic> j) =>
+      GroupTypes(types: _list(j['types'], GroupType.fromJson), manage: GroupSupport.fromJson(j['manage']));
+}
+
+/// A person of a network: someone to add to a group.
+class PersonRef {
+  const PersonRef({required this.id, this.name = '', this.avatar = '', this.mxid = '', this.identifiers = const []});
+  final String id;
+  final String name;
+  final String avatar;
+
+  /// The person's Matrix user (what the gateway invites to an existing group).
+  final String mxid;
+  final List<String> identifiers;
+
+  String get label => name.isNotEmpty ? name : (identifiers.isNotEmpty ? identifiers.first : id);
+
+  factory PersonRef.fromJson(Map<String, dynamic> j) => PersonRef(
+        id: _str(j['id']),
+        name: _str(j['name']),
+        avatar: _str(j['avatar']),
+        mxid: _str(j['mxid']),
+        identifiers: [for (final i in (j['identifiers'] as List? ?? const [])) '$i'],
+      );
+}
+
+/// One member of a group.
+class GroupMember {
+  const GroupMember({required this.id, required this.name, this.avatar = '', this.me = false, this.admin = false, this.pending = false, this.canRemove = false, this.canSetRole = false});
+  final String id;
+  final String name;
+  final String avatar;
+  final bool me;
+  final bool admin;
+
+  /// Invited, not joined yet.
+  final bool pending;
+  final bool canRemove;
+  final bool canSetRole;
+
+  factory GroupMember.fromJson(Map<String, dynamic> j) => GroupMember(
+        id: _str(j['id']),
+        name: _str(j['name']),
+        avatar: _str(j['avatar']),
+        me: _bool(j['me']),
+        admin: _str(j['role']) == 'admin',
+        pending: _bool(j['pending']),
+        canRemove: _bool(j['can_remove']),
+        canSetRole: _bool(j['can_set_role']),
+      );
+}
+
+/// What the person may do to a group right now: their power in the room, narrowed by what the
+/// network's bridge takes.
+class GroupCan {
+  const GroupCan({this.rename = false, this.topic = false, this.avatar = false, this.invite = false, this.kick = false, this.roles = false, this.leave = false});
+  final bool rename, topic, avatar, invite, kick, roles, leave;
+
+  bool get edit => rename || topic || avatar;
+
+  factory GroupCan.fromJson(Object? v) {
+    final j = v is Map ? v.cast<String, dynamic>() : const <String, dynamic>{};
+    return GroupCan(
+      rename: _bool(j['rename']),
+      topic: _bool(j['topic']),
+      avatar: _bool(j['avatar']),
+      invite: _bool(j['invite']),
+      kick: _bool(j['kick']),
+      roles: _bool(j['roles']),
+      leave: _bool(j['leave']),
+    );
+  }
+}
+
+/// A group's page: details, members and what the person may do.
+class GroupDetails {
+  const GroupDetails({required this.chatId, required this.name, this.topic = '', this.avatar = '', this.members = const [], this.can = const GroupCan()});
+  final String chatId;
+  final String name;
+  final String topic;
+  final String avatar;
+  final List<GroupMember> members;
+  final GroupCan can;
+
+  factory GroupDetails.fromJson(Map<String, dynamic> j) {
+    final g = j['group'] is Map ? (j['group'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
+    return GroupDetails(
+      chatId: _str(g['chat_id']),
+      name: _str(g['name']),
+      topic: _str(g['topic']),
+      avatar: _str(g['avatar']),
+      members: _list(g['members'], GroupMember.fromJson),
+      can: GroupCan.fromJson(j['can']),
+    );
+  }
+}
+
+/// What became of a change after the network's bridge handled it. [pending]: it was sent and
+/// the network had not said yet.
+class GroupOutcome {
+  const GroupOutcome({this.ok = false, this.pending = false});
+  final bool ok;
+  final bool pending;
+  factory GroupOutcome.fromJson(Map<String, dynamic> j) => GroupOutcome(ok: _bool(j['ok']), pending: _bool(j['pending']));
+}
+
+/// A group that was created. [failed] says who the network would not add, with why.
+class NewGroup {
+  const NewGroup({required this.chatId, this.pending = false, this.failed = const {}});
+  final String chatId;
+  final bool pending;
+  final Map<String, String> failed;
+
+  factory NewGroup.fromJson(Map<String, dynamic> j) {
+    final f = j['failed'] is Map ? (j['failed'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
+    return NewGroup(
+      chatId: _str(j['chat_id']),
+      pending: _bool(j['pending']),
+      failed: {for (final e in f.entries) e.key: e.value is Map ? _str((e.value as Map)['reason']) : _str(e.value)},
+    );
+  }
 }

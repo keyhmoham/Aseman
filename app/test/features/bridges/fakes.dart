@@ -142,6 +142,107 @@ class FakeMessengerApi implements MessengerApi {
   @override
   Future<String> startDm(String platform, String login, String identifier) async => 'chat1';
 
+  // ── groups ──
+  GroupTypes groupTypesFor = const GroupTypes();
+  GroupDetails? groupDetails;
+  final groupCalls = <String>[];
+  Object? groupFailure;
+  GroupOutcome groupOutcome = const GroupOutcome(ok: true);
+  final Map<String, PersonRef> people = {};
+  List<PersonRef> contactList = const [];
+  NewGroup created = const NewGroup(chatId: 'group1');
+
+  void _groupCall(String what) {
+    groupCalls.add(what);
+    final f = groupFailure;
+    if (f != null) {
+      groupFailure = null;
+      throw f;
+    }
+  }
+
+  @override
+  Future<GroupTypes> groupTypes(String platform) async {
+    _groupCall('types:$platform');
+    return groupTypesFor;
+  }
+
+  @override
+  Future<PersonRef> resolvePerson(String platform, String login, String identifier) async {
+    _groupCall('resolve:$platform:$login:$identifier');
+    return people[identifier] ?? (throw const GatewayException('M_NOT_FOUND', 'Identifier not found', status: 404, source: 'bridge'));
+  }
+
+  @override
+  Future<List<PersonRef>> contacts(String platform, String login) async {
+    _groupCall('contacts:$platform:$login');
+    return contactList;
+  }
+
+  @override
+  Future<List<PersonRef>> searchPeople(String platform, String login, String query) async {
+    _groupCall('search:$platform:$login:$query');
+    return [for (final p in contactList) if (p.label.toLowerCase().contains(query.toLowerCase())) p];
+  }
+
+  @override
+  Future<String> uploadAvatar(Uint8List bytes, String mime) async {
+    _groupCall('avatar:$mime:${bytes.length}');
+    return 'mxc://s.test/pic';
+  }
+
+  @override
+  Future<NewGroup> createGroup({
+    required String platform,
+    required String login,
+    required String type,
+    required String name,
+    String topic = '',
+    String username = '',
+    String avatarMxc = '',
+    List<String> participants = const [],
+    int disappearMs = 0,
+  }) async {
+    _groupCall('create:$platform:$login:$type:$name:$topic:$username:$avatarMxc:${participants.join(',')}:$disappearMs');
+    return created;
+  }
+
+  @override
+  Future<GroupDetails> group(String chatId) async {
+    _groupCall('group:$chatId');
+    return groupDetails ?? (throw const GatewayException('bad_request', 'this chat is not a group', status: 400));
+  }
+
+  @override
+  Future<GroupOutcome> editGroup(String chatId, {String? name, String? topic, String avatarMxc = ''}) async {
+    _groupCall('edit:$chatId:${name ?? '-'}:${topic ?? '-'}:$avatarMxc');
+    return groupOutcome;
+  }
+
+  @override
+  Future<GroupOutcome> addMember(String chatId, String user) async {
+    _groupCall('add:$chatId:$user');
+    return groupOutcome;
+  }
+
+  @override
+  Future<GroupOutcome> removeMember(String chatId, String user) async {
+    _groupCall('remove:$chatId:$user');
+    return groupOutcome;
+  }
+
+  @override
+  Future<GroupOutcome> setRole(String chatId, String user, {required bool admin}) async {
+    _groupCall('role:$chatId:$user:${admin ? 'admin' : 'member'}');
+    return groupOutcome;
+  }
+
+  @override
+  Future<GroupOutcome> leaveGroup(String chatId) async {
+    _groupCall('leave:$chatId');
+    return groupOutcome;
+  }
+
   @override
   Future<String> mediaUrl(String relative) async => 'http://example.test/$relative';
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/theme_chrome.dart';
 import '../../data/repositories/agent_overlay_repository.dart';
 import '../../shared/widgets/app_form.dart';
 import '../../shared/widgets/app_inputs.dart';
@@ -200,54 +202,57 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
     final e = widget.exchange;
     final scheme = Theme.of(context).colorScheme;
     final muted = TextStyle(color: scheme.onSurfaceVariant, fontSize: 12);
-    return Container(
-      key: ValueKey('agent-${e.runId}'),
-      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: scheme.tertiaryContainer.withValues(alpha: .35),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: scheme.tertiary.withValues(alpha: .5)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(Icons.lock_outline_rounded, size: 14, color: scheme.tertiary),
-          const SizedBox(width: 6),
-          Expanded(child: Text(onlyYouNotice(widget.platformName), style: muted.copyWith(fontWeight: FontWeight.w600))),
-          if (e.working) IconButton(tooltip: 'Stop', visualDensity: VisualDensity.compact, onPressed: widget.onCancel, icon: const Icon(Icons.stop_circle_outlined, size: 20)),
-        ]),
-        const SizedBox(height: 6),
-        Text('You asked${e.agentName.isEmpty ? '' : ' ${e.agentName}'}${e.about.isEmpty ? '' : ' · ${e.about}'}', style: muted),
-        Text(e.instruction, style: const TextStyle(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 8),
-        if (e.working) Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text('Working…', style: muted)]),
-        if (e.waitingForPerson) _question(context, e),
-        if (e.status == 'failed' || e.status == 'blocked') Text(e.error.isEmpty ? 'This did not finish.' : e.error, style: TextStyle(color: scheme.error)),
-        if (e.status == 'cancelled') Text('Stopped.', style: muted),
-        if (e.reply.isNotEmpty) ...[
-          SelectableText(e.reply),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, children: [
-            OutlinedButton.icon(
-              onPressed: () => Clipboard.setData(ClipboardData(text: e.reply)),
-              icon: const Icon(Icons.copy_rounded, size: 16),
-              label: const Text('Copy'),
-            ),
-            OutlinedButton.icon(
-              key: const ValueKey('use-as-draft'),
-              onPressed: () => widget.onUseAsDraft(e.reply),
-              icon: const Icon(Icons.edit_note_rounded, size: 18),
-              label: const Text('Use as draft'),
-            ),
-            FilledButton.tonalIcon(
-              key: const ValueKey('send-as-me'),
-              onPressed: () => _confirmSend(e.reply),
-              icon: const Icon(Icons.send_rounded, size: 16),
-              label: const Text('Send as me…'),
-            ),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: (MediaQuery.sizeOf(context).width * .92).clamp(260.0, 620.0)),
+        child: Container(
+          key: ValueKey('agent-${e.runId}'),
+          margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs, horizontal: AppSpacing.sm),
+          padding: ThemeChrome.chatBubblePadding(context),
+          // The pack's own bubble, in its agent tint: never mistaken for a message that was sent.
+          decoration: ThemeChrome.chatBubble(context, mine: false, agent: true),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.auto_awesome_rounded, size: 15, color: scheme.primary),
+              const SizedBox(width: 6),
+              Expanded(child: Text(onlyYouNotice(widget.platformName), style: muted.copyWith(fontWeight: FontWeight.w600))),
+              if (e.working) IconButton(tooltip: 'Stop', visualDensity: VisualDensity.compact, onPressed: widget.onCancel, icon: const Icon(Icons.stop_circle_outlined, size: 20)),
+            ]),
+            const SizedBox(height: AppSpacing.xs),
+            Text('You asked${e.agentName.isEmpty ? '' : ' ${e.agentName}'}${e.about.isEmpty ? '' : ' · ${e.about}'}', style: muted),
+            Text(e.instruction, style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: AppSpacing.xs),
+            if (e.working) Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text('Working…', style: muted)]),
+            if (e.waitingForPerson) _question(context, e),
+            if (e.status == 'failed' || e.status == 'blocked') Text(e.error.isEmpty ? 'This did not finish.' : e.error, style: TextStyle(color: scheme.error)),
+            if (e.status == 'cancelled') Text('Stopped.', style: muted),
+            if (e.reply.isNotEmpty) ...[
+              SelectableText(e.reply),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xxs, children: [
+                OutlinedButton.icon(
+                  onPressed: () => Clipboard.setData(ClipboardData(text: e.reply)),
+                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  label: const Text('Copy'),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('use-as-draft'),
+                  onPressed: () => widget.onUseAsDraft(e.reply),
+                  icon: const Icon(Icons.edit_note_rounded, size: 18),
+                  label: const Text('Use as draft'),
+                ),
+                FilledButton.tonalIcon(
+                  key: const ValueKey('send-as-me'),
+                  onPressed: () => _confirmSend(e.reply),
+                  icon: const Icon(Icons.send_rounded, size: 16),
+                  label: const Text('Send as me…'),
+                ),
+              ]),
+            ],
           ]),
-        ],
-      ]),
+        ),
+      ),
     );
   }
 

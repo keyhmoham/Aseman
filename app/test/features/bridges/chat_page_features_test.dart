@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:aseman/src/data/models/messenger.dart';
+import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
 import 'package:aseman/src/data/repositories/messenger_repository.dart';
+import 'package:aseman/src/features/bridges/agent_widgets.dart';
 import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
 import 'package:aseman/src/features/bridges/chat/attachments.dart';
 import 'package:aseman/src/features/bridges/plugins/plugin_host.dart';
@@ -82,6 +84,7 @@ class _PollRuntime implements PluginRuntime {
 }
 
 void main() {
+  agentCardTests();
   late FakeMessengerApi api;
   late MessengerRepository repo;
   MessengerPluginHost? host;
@@ -448,6 +451,31 @@ void main() {
         repo.dispose();
       });
     }
+  }
+}
+
+
+void agentCardTests() {
+  for (final pack in themePacks) {
+    testWidgets('the agent card is the "${pack.id}" pack\'s agent bubble in every state, and fits a phone', (tester) async {
+      tester.view.physicalSize = const Size(380, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      final states = [
+        AgentExchange(runId: 'a', instruction: 'Summarise this very long conversation with a long instruction that wraps', startedAt: now, status: 'running', agentName: 'Decillion', about: 'the latest 40 messages'),
+        AgentExchange(runId: 'b', instruction: 'Pick', startedAt: now, status: 'needs_input', questionId: 'q', question: 'Which invoice do you mean, the March one or the April one?', options: const ['March', 'April']),
+        AgentExchange(runId: 'c', instruction: 'Reply', startedAt: now, status: 'done', reply: 'Dana wants the invoice today. ' * 6),
+        AgentExchange(runId: 'd', instruction: 'Fail', startedAt: now, status: 'failed', error: 'The agent could not finish.'),
+      ];
+      await tester.pumpWidget(themedHost(pack, false, Scaffold(
+        body: ListView(children: [for (final e in states) AgentExchangeCard(exchange: e, platformName: 'WhatsApp', onCancel: () {}, onAnswer: (_) {}, onUseAsDraft: (_) {}, onSendAsMe: (_) async {})]),
+      )));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(find.text(onlyYouNotice('WhatsApp')), findsWidgets);
+      expect(find.byKey(const ValueKey('send-as-me')), findsOneWidget);
+    });
   }
 }
 

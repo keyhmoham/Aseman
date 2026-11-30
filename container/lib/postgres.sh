@@ -65,7 +65,8 @@ pg_admin() {
 # server is started for this and stopped again; supervisord runs it for good.
 postgres_databases() {
   if [ "$PG_BUNDLED" = 1 ]; then
-    su-exec postgres pg_ctl -D "$PGDATA" -o "-c listen_addresses=''" -w -l /dev/null start >/dev/null
+    su-exec postgres pg_ctl -D "$PGDATA" -o "-c listen_addresses=''" -w -l /tmp/pg-setup.log start >/dev/null 2>&1 \
+      || { cat /tmp/pg-setup.log >&2; die "the bundled database did not start (its log is above)"; }
   fi
   if [ "$PG_BUNDLED" = 1 ]; then
     pg_admin -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname='$PG_USER') THEN CREATE ROLE $PG_USER LOGIN PASSWORD '$PG_PASS'; END IF; END \$\$;" >/dev/null

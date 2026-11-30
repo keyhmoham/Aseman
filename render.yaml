@@ -6,6 +6,13 @@
 # the client and proxies /v1, /fed and /healthz to DECILLION_API_URL; the
 # messenger gateway is on the same origin under /_aseman/.
 #
+# A service made by hand in the Render dashboard does NOT read this file. Its own
+# settings must say: Root Directory empty, Dockerfile Path ./Dockerfile,
+# Docker Build Context Directory . (the repository root). If they still say
+# app/Dockerfile or app, it builds the app alone and Messengers will say the
+# gateway did not answer. Check with: curl https://<host>/_aseman/v1/health
+# (JSON {"status":"ok"} is right; an HTML page is the app-only image.)
+#
 # It needs a persistent disk (the homeserver, the bridges' logins, the secrets)
 # and more memory than the starter plan has: Synapse, Postgres and each bridge
 # are separate processes.

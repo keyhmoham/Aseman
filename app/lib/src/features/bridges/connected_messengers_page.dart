@@ -88,7 +88,7 @@ class _MessengersPanelState extends State<MessengersPanel> {
           const Text('The messenger gateway on this server did not answer.'),
           const SizedBox(height: 8),
           const Text(
-              'Messengers need the Aseman container (with its /_aseman/ route). If you run it yourself, check that it is running and open /_aseman/v1/health on this address: it should answer {"status":"ok"}. Which networks are on is set with ASEMAN_BRIDGES.'),
+              'Messengers need the Aseman container (with its /_aseman/ route). Open /_aseman/v1/health on this address: it should answer {"status":"ok"}. If it shows the app\'s own page instead, this was deployed from app/Dockerfile (the app alone): build the Dockerfile in the repository root. Which networks are on is set with ASEMAN_BRIDGES.'),
           const SizedBox(height: 12),
           FilledButton.tonal(key: const ValueKey('retry-gateway'), onPressed: _load, child: const Text('Try again')),
         ]),

@@ -1,0 +1,37 @@
+{
+ "bridge_bot": "@facebookbot:aseman.local",
+ "command_prefix": "!fb",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Login using cookies from facebook.com",
+   "id": "facebook",
+   "name": "facebook.com"
+  },
+  {
+   "description": "Login using cookies from messenger.com",
+   "id": "messenger",
+   "name": "messenger.com"
+  },
+  {
+   "description": "Login with username/password using Messenger iOS API",
+   "id": "messenger-lite",
+   "name": "Messenger iOS"
+  },
+  {
+   "description": "Login with username/password using Messenger Android API",
+   "id": "messenger-lite-android",
+   "name": "Messenger Android"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "facebookgo",
+  "default_command_prefix": "!fb",
+  "default_port": 29319,
+  "displayname": "Facebook Messenger",
+  "network_icon": "mxc://maunium.net/ygtkteZsXnGJLJHRchUwYWak",
+  "network_id": "facebook",
+  "network_url": "https://www.facebook.com/messenger"
+ }
+}

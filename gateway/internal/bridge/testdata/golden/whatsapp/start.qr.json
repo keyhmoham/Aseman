@@ -1,0 +1,11 @@
+{
+ "display_and_wait": {
+  "data": "2@SCRUBBED,SCRUBBED,SCRUBBED,SCRUBBED",
+  "type": "qr"
+ },
+ "instructions": "Scan the QR code with the WhatsApp mobile app to log in",
+ "login_id": "dc6o41arpqcfv5736l50",
+ "step_id": "fi.mau.whatsapp.login.qr",
+ "txn_id": "bls_dc6o41irpqcfv5736l5g",
+ "type": "display_and_wait"
+}

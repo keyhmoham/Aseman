@@ -67,7 +67,7 @@ func newFake(t *testing.T, v4 bool) *fakeBridge {
 		case strings.HasPrefix(p, "/login/start/phone"):
 			_, _ = w.Write([]byte(`{"login_id":"P2","type":"user_input","step_id":"fi.mau.fake.phone","instructions":"","user_input":{"fields":[{"type":"phone_number","id":"fi.mau.fake.phone","name":"Phone","description":"Include +","options":[{"id":"a","name":"A"}]}],"attachments":null}}`))
 		case strings.HasPrefix(p, "/login/start/web"):
-			_, _ = w.Write([]byte(`{"login_id":"P3","type":"cookies","step_id":"fi.mau.fake.cookies","cookies":{"url":"https://example.com/login","wait_for_url_pattern":"^https://example.com/home","fields":[{"type":"cookie","name":"sessionid","cookie_domain":"example.com"}]}}`))
+			_, _ = w.Write([]byte(`{"login_id":"P3","type":"cookies","step_id":"fi.mau.fake.cookies","cookies":{"url":"https://example.com/login","wait_for_url_pattern":"^https://example.com/home","fields":[{"id":"sessionid","required":true,"sources":[{"type":"cookie","name":"sessionid","cookie_domain":"example.com"}]}]}}`))
 		case strings.HasPrefix(p, "/login/step/P2/"):
 			w.WriteHeader(400)
 			_, _ = w.Write([]byte(`{"errcode":"FI.MAU.FAKE.PHONE_NUMBER_NOT_PROVIDED","error":"Phone number not provided"}`))
@@ -147,7 +147,7 @@ func TestEveryStepTypeIsConverted(t *testing.T) {
 		t.Fatalf("%+v %v", in, err)
 	}
 	ck, err := m.StartLogin(ctx, alice, "web")
-	if err != nil || ck.Type != "cookies" || ck.Cookies == nil || ck.Cookies.URL != "https://example.com/login" || ck.Cookies.Fields[0].CookieDomain != "example.com" {
+	if err != nil || ck.Type != "cookies" || ck.Cookies == nil || ck.Cookies.URL != "https://example.com/login" || ck.Cookies.Fields[0].ID != "sessionid" || !ck.Cookies.Fields[0].Required || ck.Cookies.Fields[0].Sources[0].CookieDomain != "example.com" {
 		t.Fatalf("%+v %v", ck, err)
 	}
 	done, err := m.SubmitStep(ctx, alice, "P1", "fi.mau.fake.qr", "display_and_wait", nil)

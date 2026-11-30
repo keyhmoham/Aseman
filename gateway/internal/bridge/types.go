@@ -59,10 +59,32 @@ type Flow struct {
 	Description Text   `json:"description"`
 }
 
-// Option is one choice of a select field.
+// Option is one choice of a select field. bridgev2 sends a select's options as
+// plain strings; the gateway offers every client {id, name}, so a string is both.
 type Option struct {
 	ID   string `json:"id"`
 	Name Text   `json:"name"`
+}
+
+// UnmarshalJSON accepts a plain string or an {id, name} object.
+func (o *Option) UnmarshalJSON(b []byte) error {
+	var s string
+	if json.Unmarshal(b, &s) == nil {
+		*o = Option{ID: s, Name: Text(s)}
+		return nil
+	}
+	var v struct {
+		ID   string `json:"id"`
+		Name Text   `json:"name"`
+	}
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	*o = Option{ID: v.ID, Name: v.Name}
+	if o.Name == "" {
+		o.Name = Text(v.ID)
+	}
+	return nil
 }
 
 // Field is something a person is asked to fill in.
@@ -80,6 +102,22 @@ type Field struct {
 	Options     []Option `json:"options,omitempty"`
 }
 
+// UnmarshalJSON reads a bridge's field: it calls the default "default_value".
+func (f *Field) UnmarshalJSON(b []byte) error {
+	type plain Field
+	aux := struct {
+		*plain
+		DefaultValue string `json:"default_value"`
+	}{plain: (*plain)(f)}
+	if err := json.Unmarshal(b, &aux); err != nil {
+		return err
+	}
+	if aux.DefaultValue != "" {
+		f.Default = aux.DefaultValue
+	}
+	return nil
+}
+
 // Display is something shown while the bridge waits (a QR code to scan, an
 // emoji or a code to compare).
 type Display struct {
@@ -89,22 +127,44 @@ type Display struct {
 	CanCancel bool   `json:"can_cancel,omitempty"`
 }
 
-// CookieItem is one thing a webview must extract.
-type CookieItem struct {
-	Type            string `json:"type"`
+// CookieSource is one way to get a value: a cookie, a local-storage key, a
+// request header or body field, or something a client implements specially.
+type CookieSource struct {
+	Type            string `json:"type"` // cookie, local_storage, request_header, request_body, special
 	Name            string `json:"name"`
 	RequestURLRegex string `json:"request_url_regex,omitempty"`
 	CookieDomain    string `json:"cookie_domain,omitempty"`
 }
 
-// Cookies asks the client to open a web page and hand back what it stored.
+// CookieField is one value the bridge needs. Its ID is the key it is submitted under.
+type CookieField struct {
+	ID       string         `json:"id"`
+	Required bool           `json:"required"`
+	Sources  []CookieSource `json:"sources"`
+	Pattern  string         `json:"pattern,omitempty"`
+}
+
+// InitialCookie is one to set in a web view before it loads the URL.
+type InitialCookie struct {
+	Name     string `json:"name"`
+	Value    string `json:"value"`
+	Domain   string `json:"domain"`
+	Path     string `json:"path,omitempty"`
+	Secure   bool   `json:"secure,omitempty"`
+	HTTPOnly bool   `json:"http_only,omitempty"`
+}
+
+// Cookies asks the client to have the person sign in on a web page and hand back
+// what the page stored (or, where that cannot be done, the same values pasted).
 type Cookies struct {
-	URL               string       `json:"url"`
-	UserAgent         string       `json:"user_agent,omitempty"`
-	WaitForURLPattern string       `json:"wait_for_url_pattern,omitempty"`
-	ExtractJS         string       `json:"extract_js,omitempty"`
-	Hidden            bool         `json:"hidden,omitempty"`
-	Fields            []CookieItem `json:"fields"`
+	URL               string          `json:"url"`
+	UserAgent         string          `json:"user_agent,omitempty"`
+	InitialCookies    []InitialCookie `json:"initial_cookies,omitempty"`
+	Fields            []CookieField   `json:"fields"`
+	ExtractJS         string          `json:"extract_js,omitempty"`
+	WaitForURLPattern string          `json:"wait_for_url_pattern,omitempty"`
+	Hidden            bool            `json:"hidden,omitempty"`
+	JSRequired        bool            `json:"js_required,omitempty"`
 }
 
 // Step is one step of a login, in the one shape every network uses.

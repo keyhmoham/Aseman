@@ -51,7 +51,7 @@ void main() {
       client: MockClient((req) async {
         seen.add('${req.method} ${req.url.path} ${req.headers['Authorization'] ?? '-'}');
         if (req.url.path == '/_aseman/v1/session') {
-          final body = jsonDecode(req.body) as Map;
+          final body = (jsonDecode(req.body) as Map).cast<String, dynamic>();
           expect((body['proof'] as Map).keys, containsAll(['authorization', 'nonce', 'timestamp', 'signature']));
           return json(200, {'token': 'gw-token', 'expires_at': DateTime.now().add(const Duration(minutes: 30)).toUtc().toIso8601String()});
         }
@@ -183,5 +183,84 @@ void main() {
     expect(ev.message?.sender.me, isTrue);
     expect(BridgedChat.fromJson({'id': 'c', 'platform': 'x', 'kind': 'dm'}).title, 'Chat');
     expect(MessengerLogin.fromJson({'id': 'L', 'state': 'BAD_CREDENTIALS'}).needsAttention, isTrue);
+  });
+
+  group('a login step that takes a person\'s time', () {
+    const stepJson = {
+      'platform': 'whatsapp',
+      'step': {'process_id': 'whatsapp.p1', 'step_id': 'code', 'type': 'complete'},
+    };
+
+    Future<MessengerGateway> gateway(Future<http.Response> Function(http.Request) onStep) async {
+      final session = await makeSession();
+      return MessengerGateway(
+        baseUrl: 'http://x',
+        session: () => session,
+        client: MockClient((req) async {
+          if (req.url.path.endsWith('/session')) {
+            return json(200, {'token': 't', 'expires_at': DateTime.now().add(const Duration(hours: 1)).toUtc().toIso8601String()});
+          }
+          return onStep(req);
+        }),
+      );
+    }
+
+    test('"pending" answers are asked again until the step is done', () async {
+      var asked = 0;
+      final gw = await gateway((req) async {
+        asked++;
+        return asked < 4 ? json(202, {'pending': true}) : json(200, stepJson);
+      });
+      final step = await gw.loginStep('whatsapp.p1', 'code', 'display_and_wait', const {});
+      expect(step.type, 'complete');
+      expect(asked, 4);
+    });
+
+    test('a call lost on the way (a browser in the background) is made again, not shown as a failure', () async {
+      var asked = 0;
+      final gw = await gateway((req) async {
+        asked++;
+        if (asked <= 2) throw http.ClientException('Failed to fetch');
+        return json(200, stepJson);
+      });
+      final step = await gw.loginStep('whatsapp.p1', 'code', 'display_and_wait', const {});
+      expect(step.type, 'complete');
+      expect(asked, 3);
+    });
+
+    test('a refusal from the bridge is not repeated: it is the answer', () async {
+      var asked = 0;
+      final gw = await gateway((req) async {
+        asked++;
+        return json(400, {'error': {'code': 'FI.MAU.WHATSAPP.LOGIN_TIMEOUT', 'message': 'Entering code or scanning QR timed out.', 'source': 'bridge'}});
+      });
+      await expectLater(gw.loginStep('whatsapp.p1', 'code', 'display_and_wait', const {}),
+          throwsA(isA<GatewayException>().having((e) => e.source, 'source', 'bridge').having((e) => e.message, 'message', contains('timed out'))));
+      expect(asked, 1);
+    });
+
+    test('leaving the login stops the waiting calls', () async {
+      var asked = 0;
+      late MessengerGateway gw;
+      gw = await gateway((req) async {
+        if (req.url.path.endsWith('/cancel')) return json(200, {'ok': true});
+        asked++;
+        if (asked == 2) await gw.cancelLogin('whatsapp.p1');
+        return json(202, {'pending': true});
+      });
+      await expectLater(gw.loginStep('whatsapp.p1', 'code', 'display_and_wait', const {}), throwsA(isA<GatewayException>().having((e) => e.code, 'code', 'cancelled')));
+      expect(asked, 2);
+    });
+
+    test('pasted cookies are sent as paste, with no values of their own', () async {
+      late Map<String, dynamic> body;
+      final gw = await gateway((req) async {
+        body = (jsonDecode(req.body) as Map).cast<String, dynamic>();
+        return json(200, stepJson);
+      });
+      await gw.loginStep('gmessages.p', 'google', 'cookies', const {}, paste: "curl 'https://x'");
+      expect(body['paste'], "curl 'https://x'");
+      expect(body['type'], 'cookies');
+    });
   });
 }

@@ -13,6 +13,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -60,10 +61,16 @@ type fakeTelegram struct {
 	srv  *httptest.Server
 	mu   sync.Mutex
 	seen []string
+
+	// A step that takes as long as a person does: it answers when release is closed.
+	release   chan struct{}
+	slowCalls atomic.Int32
+	slowGone  chan struct{} // closed when a slow call's request is cancelled
+	gotCookie atomic.Value  // the body the cookies step was submitted with
 }
 
 func newFakeTelegram(t *testing.T) *fakeTelegram {
-	f := &fakeTelegram{}
+	f := &fakeTelegram{release: make(chan struct{}), slowGone: make(chan struct{}, 4)}
 	f.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.URL.Path == "/_matrix/mau/ready" {
@@ -89,7 +96,7 @@ func newFakeTelegram(t *testing.T) *fakeTelegram {
 		switch {
 		case p == "/whoami":
 			_, _ = w.Write([]byte(`{"network":{"displayname":"Telegram","network_id":"telegram"},"login_flows":[
-			 {"id":"phone","name":"Phone Number"},{"id":"qr","name":"QR Code"},{"id":"manual","name":"Manual","description":"advanced, do not use"}],
+			 {"id":"phone","name":"Phone Number"},{"id":"qr","name":"QR Code"},{"id":"manual","name":"Manual","description":"advanced, do not use"},{"id":"slow","name":"Slow"},{"id":"cookies","name":"Web page"}],
 			 "logins":[{"id":"L1","name":"Ann","state":{"state_event":"CONNECTED"},"profile":{}}]}`))
 		case strings.HasPrefix(p, "/login/start/phone"):
 			_, _ = w.Write([]byte(`{"login_id":"PROC1","type":"user_input","step_id":"fi.mau.telegram.login.phone_number","user_input":{"fields":[{"type":"phone_number","id":"fi.mau.telegram.login.phone_number","name":"Phone number"}]}}`))
@@ -102,6 +109,23 @@ func newFakeTelegram(t *testing.T) *fakeTelegram {
 			_, _ = w.Write([]byte(`{"login_id":"PROC1","type":"user_input","step_id":"fi.mau.telegram.login.code","user_input":{"fields":[{"type":"2fa_code","id":"code","name":"Code"}]}}`))
 		case strings.HasPrefix(p, "/login/step/PROC1/fi.mau.telegram.login.code/"):
 			_, _ = w.Write([]byte(`{"login_id":"PROC1","type":"complete","step_id":"done","complete":{"user_login_id":"L2"}}`))
+		case strings.HasPrefix(p, "/login/start/slow"):
+			_, _ = w.Write([]byte(`{"login_id":"PROCS","type":"display_and_wait","step_id":"fi.mau.fake.code","display_and_wait":{"type":"code","data":"ABCD-1234"}}`))
+		case strings.HasPrefix(p, "/login/step/PROCS/fi.mau.fake.code/display_and_wait"):
+			f.slowCalls.Add(1)
+			select {
+			case <-f.release:
+				_, _ = w.Write([]byte(`{"login_id":"PROCS","type":"complete","step_id":"done","complete":{"user_login_id":"L3"}}`))
+			case <-r.Context().Done():
+				f.slowGone <- struct{}{}
+			}
+		case strings.HasPrefix(p, "/login/start/cookies"):
+			_, _ = w.Write([]byte(`{"login_id":"PROCC","type":"cookies","step_id":"fi.mau.fake.cookies","cookies":{"url":"https://accounts.example/login","fields":[
+			 {"id":"SID","required":true,"sources":[{"type":"cookie","name":"SID","cookie_domain":".example"}]},
+			 {"id":"HSID","required":true,"sources":[{"type":"cookie","name":"HSID","cookie_domain":".example"}]}]}}`))
+		case strings.HasPrefix(p, "/login/step/PROCC/fi.mau.fake.cookies/cookies"):
+			f.gotCookie.Store(string(b))
+			_, _ = w.Write([]byte(`{"login_id":"PROCC","type":"complete","step_id":"done","complete":{"user_login_id":"L4"}}`))
 		case strings.HasPrefix(p, "/login/cancel/"):
 			_, _ = w.Write([]byte(`{}`))
 		case strings.HasPrefix(p, "/logout/"):
@@ -357,8 +381,13 @@ func TestPlatformsListsEverythingAndOnlyOffersWhatCanBeUsed(t *testing.T) {
 		t.Fatalf("%v", tg)
 	}
 	flows := tg["flows"].([]any)
-	if len(flows) != 2 {
-		t.Fatalf("Telegram's 'manual, do not use' flow must be hidden: %v", flows)
+	for _, f := range flows {
+		if f.(map[string]any)["id"] == "manual" {
+			t.Fatalf("Telegram's 'manual, do not use' flow must be hidden: %v", flows)
+		}
+	}
+	if len(flows) != 4 { // phone, qr and the two test flows
+		t.Fatalf("flows: %v", flows)
 	}
 	if logins := tg["logins"].([]any); len(logins) != 1 || logins[0].(map[string]any)["name"] != "Ann" {
 		t.Fatalf("%v", tg["logins"])
@@ -528,5 +557,126 @@ func TestErrorsAreNeverTheRawInternalError(t *testing.T) {
 	raw, _ := json.Marshal(out)
 	if strings.Contains(string(raw), "matrix") || strings.Contains(string(raw), "panic") {
 		t.Fatalf("%s", raw)
+	}
+}
+
+// ---- login steps that take a person's time, and web-page steps ---------------
+
+func (r *rig) startFlow(t *testing.T, tok, flow string) string {
+	t.Helper()
+	code, out := r.do(t, "POST", "/logins/start", tok, map[string]string{"platform": "telegram", "flow": flow})
+	if code != 200 {
+		t.Fatalf("start %s: %d %v", flow, code, out)
+	}
+	return out["step"].(map[string]any)["process_id"].(string)
+}
+
+func waitFor(t *testing.T, what string, cond func() bool) {
+	t.Helper()
+	for i := 0; i < 200; i++ {
+		if cond() {
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("timed out waiting for %s", what)
+}
+
+// A step that is not done within the wait is answered "pending" and asked again;
+// the bridge is called once, however many times it is asked.
+func TestALongStepIsAnsweredPendingAndJoinedNotRepeated(t *testing.T) {
+	r := newRig(t, func(s *Server) { s.StepWait = 80 * time.Millisecond })
+	tok := r.login(t, acctA)
+	proc := r.startFlow(t, tok, "slow")
+	body := map[string]any{"step_id": "fi.mau.fake.code", "type": "display_and_wait"}
+
+	for i := 0; i < 3; i++ {
+		code, out := r.do(t, "POST", "/logins/"+proc+"/step", tok, body)
+		if code != 202 || out["pending"] != true {
+			t.Fatalf("ask %d: %d %v", i, code, out)
+		}
+	}
+	close(r.tg.release)
+	code, out := r.do(t, "POST", "/logins/"+proc+"/step", tok, body)
+	if code != 200 || out["step"].(map[string]any)["type"] != "complete" {
+		t.Fatalf("%d %v", code, out)
+	}
+	if n := r.tg.slowCalls.Load(); n != 1 {
+		t.Fatalf("the bridge was called %d times for one step", n)
+	}
+}
+
+// The request that asked may end (a proxy's timeout, a phone's browser in the
+// background): the step goes on, and the person gets its answer when they ask again.
+func TestAClientThatGoesAwayDoesNotEndTheStep(t *testing.T) {
+	r := newRig(t, func(s *Server) { s.StepWait = 5 * time.Second })
+	tok := r.login(t, acctA)
+	proc := r.startFlow(t, tok, "slow")
+
+	ctx, cancel := context.WithCancel(context.Background())
+	req, _ := http.NewRequestWithContext(ctx, "POST", r.srv.URL+Prefix+"/logins/"+proc+"/step", strings.NewReader(`{"step_id":"fi.mau.fake.code","type":"display_and_wait"}`))
+	req.Header.Set("Authorization", "Bearer "+tok)
+	done := make(chan struct{})
+	go func() { _, _ = http.DefaultClient.Do(req); close(done) }()
+	waitFor(t, "the bridge to be asked", func() bool { return r.tg.slowCalls.Load() == 1 })
+	cancel() // the browser went away
+	<-done
+	select {
+	case <-r.tg.slowGone:
+		t.Fatal("the bridge's call was cancelled with the browser's request")
+	case <-time.After(150 * time.Millisecond):
+	}
+
+	close(r.tg.release) // the code was entered on the phone
+	code, out := r.do(t, "POST", "/logins/"+proc+"/step", tok, map[string]any{"step_id": "fi.mau.fake.code", "type": "display_and_wait"})
+	if code != 200 || out["step"].(map[string]any)["type"] != "complete" {
+		t.Fatalf("%d %v", code, out)
+	}
+	if n := r.tg.slowCalls.Load(); n != 1 {
+		t.Fatalf("the step was asked of the bridge %d times", n)
+	}
+}
+
+func TestCancellingALoginStopsTheStepThatIsWaiting(t *testing.T) {
+	r := newRig(t, func(s *Server) { s.StepWait = 60 * time.Millisecond })
+	tok := r.login(t, acctA)
+	proc := r.startFlow(t, tok, "slow")
+	if code, _ := r.do(t, "POST", "/logins/"+proc+"/step", tok, map[string]any{"step_id": "fi.mau.fake.code", "type": "display_and_wait"}); code != 202 {
+		t.Fatalf("%d", code)
+	}
+	if code, _ := r.do(t, "POST", "/logins/"+proc+"/cancel", tok, nil); code != 200 {
+		t.Fatalf("%d", code)
+	}
+	select {
+	case <-r.tg.slowGone:
+	case <-time.After(2 * time.Second):
+		t.Fatal("the bridge was still waiting after the login was cancelled")
+	}
+}
+
+func TestPastedCookiesAreReadByTheGatewayAndAWrongPasteKeepsTheLoginAlive(t *testing.T) {
+	r := newRig(t, nil)
+	tok := r.login(t, acctA)
+	proc := r.startFlow(t, tok, "cookies")
+	step := func(paste string) (int, map[string]any) {
+		return r.do(t, "POST", "/logins/"+proc+"/step", tok, map[string]any{"step_id": "fi.mau.fake.cookies", "type": "cookies", "paste": paste})
+	}
+
+	for _, bad := range []string{"hello", `{"SID":"only-one"}`, "curl 'https://x.example' -H 'cookie: SID=a'"} {
+		code, out := step(bad)
+		if code != 400 || errCode(out) != "bad_input" {
+			t.Fatalf("%q: %d %v", bad, code, out)
+		}
+	}
+	if r.tg.gotCookie.Load() != nil {
+		t.Fatalf("a wrong paste reached the bridge: %v", r.tg.gotCookie.Load())
+	}
+	code, out := step("curl 'https://x.example/web/config' -H 'cookie: SID=s%2F1; HSID=h; OTHER=ignored'")
+	if code != 200 || out["step"].(map[string]any)["type"] != "complete" {
+		t.Fatalf("the login must still be going after wrong pastes: %d %v", code, out)
+	}
+	var sent map[string]string
+	if err := json.Unmarshal([]byte(r.tg.gotCookie.Load().(string)), &sent); err != nil || sent["SID"] != "s/1" || sent["HSID"] != "h" || len(sent) != 2 {
+		t.Fatalf("what the bridge got: %v (%v)", r.tg.gotCookie.Load(), err)
 	}
 }

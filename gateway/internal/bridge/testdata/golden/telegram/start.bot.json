@@ -1,0 +1,19 @@
+{
+ "instructions": "Please enter the bot token you want to log in as",
+ "login_id": "dc6o41arpqcfv6k4htag",
+ "step_id": "fi.mau.telegram.login.bot_token",
+ "txn_id": "bls_dc6o41arpqcfv6k4htb0",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "",
+    "id": "fi.mau.telegram.login.bot_token",
+    "name": "Bot token",
+    "pattern": "^\\d+:[A-Za-z0-9_-]{35}$",
+    "type": "token"
+   }
+  ]
+ }
+}

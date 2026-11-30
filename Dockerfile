@@ -66,6 +66,7 @@ RUN apk add --no-cache synapse nginx postgresql16 postgresql16-client supervisor
  && rm -f /etc/nginx/http.d/default.conf
 
 COPY --from=bridges /out/bin/ /opt/bridges/bin/
+COPY --from=bridges /out/share/ /opt/bridges/share/
 COPY --from=gateway /out/aseman-gateway /usr/local/bin/aseman-gateway
 COPY --from=gateway /out/platforms.json /opt/aseman/platforms.json
 COPY container/lib /opt/aseman/lib

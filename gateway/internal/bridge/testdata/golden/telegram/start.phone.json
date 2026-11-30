@@ -1,0 +1,18 @@
+{
+ "instructions": "",
+ "login_id": "dc6o3iarpqcfv6k4ht7g",
+ "step_id": "fi.mau.telegram.login.phone_number",
+ "txn_id": "bls_dc6o3iarpqcfv6k4ht80",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "Include the country code with +",
+    "id": "fi.mau.telegram.login.phone_number",
+    "name": "Phone number",
+    "type": "phone_number"
+   }
+  ]
+ }
+}

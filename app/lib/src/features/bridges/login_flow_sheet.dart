@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/network/messenger_gateway.dart';
 import '../../data/models/messenger.dart';
@@ -39,6 +41,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
   bool _busy = false;
   int _generation = 0; // a step the person has left must not draw itself later
   bool _cancelSent = false;
+  String? _inputProblem;
   final _form = GlobalKey<FormState>();
   final Map<String, TextEditingController> _text = {};
   final Map<String, String> _choice = {};
@@ -70,6 +73,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
     setState(() {
       _busy = true;
       _error = null;
+      _inputProblem = null;
     });
     try {
       final step = await call();
@@ -77,6 +81,14 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
       _enter(step);
     } on GatewayException catch (e) {
       if (!mounted || g != _generation) return;
+      if (e.code == 'bad_input' && _step != null) {
+        // Nothing reached the network: the person fixes what they pasted and sends it again.
+        setState(() {
+          _busy = false;
+          _inputProblem = e.message;
+        });
+        return;
+      }
       setState(() {
         _busy = false;
         _error = e;
@@ -232,7 +244,14 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
       case 'cookies':
         return [
           ...intro,
-          const _Unsupported('This network signs in through its own web page. Signing in that way is not supported in this version of the app yet.'),
+          _CookiesStep(
+            key: ValueKey('cookies-${step.stepId}'),
+            platformName: widget.platform.name,
+            cookies: step.cookies,
+            problem: _inputProblem,
+            busy: _busy,
+            onSubmit: (pasted) => _run(() => widget.api.loginStep(step.processId, step.stepId, 'cookies', const {}, paste: pasted)),
+          ),
         ];
       default:
         return [...intro, _Unsupported('This kind of sign-in step (${step.type}) is not supported in this version of the app.')];
@@ -308,4 +327,110 @@ class _Unsupported extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(child: Text(message)),
       ])));
+}
+
+
+/// A network that signs in on its own web page. A web page cannot read another
+/// site's cookies, so the person signs in on that site and pastes what the
+/// browser shows for the request (the same thing mautrix's own login accepts).
+class _CookiesStep extends StatefulWidget {
+  const _CookiesStep({super.key, required this.platformName, required this.cookies, required this.problem, required this.busy, required this.onSubmit});
+  final String platformName;
+  final LoginCookies? cookies;
+  final String? problem;
+  final bool busy;
+  final void Function(String pasted) onSubmit;
+
+  @override
+  State<_CookiesStep> createState() => _CookiesStepState();
+}
+
+class _CookiesStepState extends State<_CookiesStep> {
+  final _paste = TextEditingController();
+
+  @override
+  void dispose() {
+    _paste.dispose();
+    super.dispose();
+  }
+
+  Future<void> _open(String url) async {
+    final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      await Clipboard.setData(ClipboardData(text: url));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The address was copied: open it in a private window.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.cookies;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    if (c == null) return const _Unsupported('This sign-in step did not say what it needs. Try again later.');
+    final needed = [for (final f in c.fields) if (f.required) f.id];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('${widget.platformName} signs in on its own web page, and a web page cannot read another site\'s cookies. So do this on a computer, then paste the result here:', style: text.bodyMedium),
+      const SizedBox(height: 10),
+      _num('1', 'Open this page in a private (incognito) window and sign in.'),
+      Row(children: [
+        FilledButton.tonalIcon(
+          key: const ValueKey('open-signin-page'),
+          onPressed: () => _open(c.url),
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: const Text('Open the sign-in page'),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          tooltip: 'Copy the address',
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: c.url));
+            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Address copied.')));
+          },
+          icon: const Icon(Icons.copy_rounded),
+        ),
+      ]),
+      const SizedBox(height: 8),
+      _num('2', 'Open the browser\'s developer tools (F12), go to Network and reload the page. Right-click the request for the page you signed in to, then Copy → Copy as cURL (bash).'),
+      _num('3', 'Paste it below. A JSON object with ${needed.isEmpty ? 'the values' : needed.join(', ')} works too.'),
+      if (c.jsRequired)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text('This network also needs a script to run on its page, which pasting cannot do: it may not work from here.', style: TextStyle(color: scheme.error)),
+        ),
+      const SizedBox(height: 10),
+      TextField(
+        key: const ValueKey('cookie-paste'),
+        controller: _paste,
+        minLines: 3,
+        maxLines: 6,
+        autocorrect: false,
+        enableSuggestions: false,
+        style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+        decoration: InputDecoration(
+          border: const OutlineInputBorder(),
+          hintText: "curl 'https://…' -H 'cookie: …'",
+          errorText: widget.problem,
+          errorMaxLines: 4,
+        ),
+      ),
+      const SizedBox(height: 6),
+      Text('What you paste is sent to your own server only, to sign you in. It is not stored by this app.', style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+      const SizedBox(height: 10),
+      FilledButton(
+        key: const ValueKey('cookie-submit'),
+        onPressed: widget.busy ? null : () => widget.onSubmit(_paste.text),
+        child: widget.busy ? const _Spinner() : const Text('Continue'),
+      ),
+    ]);
+  }
+
+  Widget _num(String n, String t) => Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          CircleAvatar(radius: 10, child: Text(n, style: const TextStyle(fontSize: 11))),
+          const SizedBox(width: 8),
+          Expanded(child: Text(t)),
+        ]),
+      );
 }

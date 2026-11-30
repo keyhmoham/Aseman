@@ -1,0 +1,26 @@
+{
+ "bridge_bot": "@linkedinbot:aseman.local",
+ "command_prefix": "!linkedin",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Log in using cookies from linkedin.com",
+   "id": "cookies",
+   "name": "Cookies"
+  },
+  {
+   "description": "Log in using your email/phone and password",
+   "id": "password",
+   "name": "Email and password"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "linkedin",
+  "default_port": 29341,
+  "displayname": "LinkedIn",
+  "network_icon": "mxc://maunium.net/CqzBEHjrLsfdqixWZgNHMlRT",
+  "network_id": "linkedin",
+  "network_url": "https://linkedin.com"
+ }
+}

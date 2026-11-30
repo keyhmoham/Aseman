@@ -1,0 +1,9 @@
+{
+ "Discord": {
+  "conn": {},
+  "connected": false,
+  "logged_in": false
+ },
+ "management_room": "",
+ "mxid": "@user:example.org"
+}

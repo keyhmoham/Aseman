@@ -1,0 +1,31 @@
+{
+ "bridge_bot": "@slackbot:aseman.local",
+ "command_prefix": "!slack",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Sign in with your Slack email address",
+   "id": "email",
+   "name": "Email"
+  },
+  {
+   "description": "Log in with an auth token (and a cookie, if the token is from a browser)",
+   "id": "token",
+   "name": "Auth token & cookie"
+  },
+  {
+   "description": "Log in with a Slack app",
+   "id": "app",
+   "name": "Slack app"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "slackgo",
+  "default_port": 29335,
+  "displayname": "Slack",
+  "network_icon": "mxc://maunium.net/pVtzLmChZejGxLqmXtQjFxem",
+  "network_id": "slack",
+  "network_url": "https://slack.com"
+ }
+}

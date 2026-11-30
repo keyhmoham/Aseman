@@ -1,0 +1,47 @@
+{
+ "cookies": {
+  "fields": [
+   {
+    "id": "xs",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": "facebook.com",
+      "name": "xs",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "c_user",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": "facebook.com",
+      "name": "c_user",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "datr",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": "facebook.com",
+      "name": "datr",
+      "type": "cookie"
+     }
+    ]
+   }
+  ],
+  "url": "https://www.facebook.com/",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+  "wait_for_url_pattern": "^https://www\\.facebook\\.com/(?:messages/(?:e2ee/)?(?:t/[0-9]+/?)?)?(?:\\?.*)?$"
+ },
+ "instructions": "Enter a JSON object with your cookies, or a cURL command copied from browser devtools.",
+ "login_id": "dc6o3hirpqcfv12qcpgg",
+ "step_id": "fi.mau.meta.cookies",
+ "txn_id": "bls_dc6o3hirpqcfv12qcph0",
+ "type": "cookies"
+}

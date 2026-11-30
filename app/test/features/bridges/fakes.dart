@@ -57,8 +57,8 @@ class FakeMessengerApi implements MessengerApi {
   }
 
   @override
-  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data) async {
-    loginCalls.add('step:$stepId:$type:${data.entries.map((e) => '${e.key}=${e.value}').join(',')}');
+  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data, {String paste = ''}) async {
+    loginCalls.add('step:$stepId:$type:${data.entries.map((e) => '${e.key}=${e.value}').join(',')}${paste.isEmpty ? '' : 'paste=$paste'}');
     return _next();
   }
 

@@ -1,0 +1,27 @@
+{
+ "bridge_bot": "@whatsappbot:aseman.local",
+ "command_prefix": "!wa",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Scan a QR code to pair the bridge to your WhatsApp account",
+   "id": "qr",
+   "name": "QR"
+  },
+  {
+   "description": "Input your phone number to get a pairing code, to pair the bridge to your WhatsApp account",
+   "id": "phone",
+   "name": "Pairing code"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "whatsapp",
+  "default_command_prefix": "!wa",
+  "default_port": 29318,
+  "displayname": "WhatsApp",
+  "network_icon": "mxc://maunium.net/NeXNQarUbrlYBiPCpprYsRqr",
+  "network_id": "whatsapp",
+  "network_url": "https://whatsapp.com"
+ }
+}

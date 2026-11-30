@@ -198,17 +198,64 @@ class LoginDisplay {
       LoginDisplay(kind: _str(j['kind']), data: _str(j['data']), imageUrl: _str(j['image_url']));
 }
 
+/// One way a value of a cookie step can be had (a cookie, a header, ...).
+class CookieSource {
+  const CookieSource({required this.type, required this.name, this.cookieDomain = '', this.requestUrlRegex = ''});
+  final String type;
+  final String name;
+  final String cookieDomain;
+  final String requestUrlRegex;
+  factory CookieSource.fromJson(Map<String, dynamic> j) => CookieSource(
+        type: _str(j['type']),
+        name: _str(j['name']),
+        cookieDomain: _str(j['cookie_domain']),
+        requestUrlRegex: _str(j['request_url_regex']),
+      );
+}
+
+/// One value the bridge needs from the page, submitted under [id].
+class CookieField {
+  const CookieField({required this.id, this.required = false, this.sources = const [], this.pattern = ''});
+  final String id;
+  final bool required;
+  final List<CookieSource> sources;
+  final String pattern;
+  factory CookieField.fromJson(Map<String, dynamic> j) => CookieField(
+        id: _str(j['id']),
+        required: _bool(j['required']),
+        sources: _list(j['sources'], CookieSource.fromJson),
+        pattern: _str(j['pattern']),
+      );
+}
+
+/// A step that has the person sign in on a web page and hand back what it stored.
 class LoginCookies {
-  const LoginCookies({required this.url, this.fields = const [], this.userAgent = '', this.waitForUrlPattern = ''});
+  const LoginCookies({
+    required this.url,
+    this.fields = const [],
+    this.userAgent = '',
+    this.waitForUrlPattern = '',
+    this.extractJs = '',
+    this.hidden = false,
+    this.jsRequired = false,
+  });
   final String url;
   final String userAgent;
   final String waitForUrlPattern;
-  final List<String> fields;
+  final String extractJs;
+  final bool hidden;
+
+  /// The bridge says the page's script must run to get a value: pasting cannot do that.
+  final bool jsRequired;
+  final List<CookieField> fields;
   factory LoginCookies.fromJson(Map<String, dynamic> j) => LoginCookies(
         url: _str(j['url']),
         userAgent: _str(j['user_agent']),
         waitForUrlPattern: _str(j['wait_for_url_pattern']),
-        fields: [for (final f in (j['fields'] as List? ?? const [])) if (f is Map) _str(f['name'])],
+        extractJs: _str(j['extract_js']),
+        hidden: _bool(j['hidden']),
+        jsRequired: _bool(j['js_required']),
+        fields: _list(j['fields'], CookieField.fromJson),
       );
 }
 

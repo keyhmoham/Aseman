@@ -1,0 +1,26 @@
+{
+ "instructions": "",
+ "login_id": "dc6o3iarpqcfv0c8fi40",
+ "step_id": "fi.mau.slack.login.enter_app_tokens",
+ "txn_id": "bls_dc6o3iarpqcfv0c8fi4g",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "Slack bot token for the workspace (starts with `xoxb-`)",
+    "id": "bot_token",
+    "name": "Bot token",
+    "pattern": "^xoxb-.+$",
+    "type": "token"
+   },
+   {
+    "description": "Slack app-level token (starts with `xapp-`)",
+    "id": "app_token",
+    "name": "App token",
+    "pattern": "^xapp-.+$",
+    "type": "token"
+   }
+  ]
+ }
+}

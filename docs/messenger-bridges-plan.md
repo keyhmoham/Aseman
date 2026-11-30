@@ -1,0 +1,152 @@
+# Aseman messenger bridges + Decillion agent service — plan
+
+Status: plan (phase 0). Every external fact below was read from a primary source
+(mautrix docs/source, Synapse docs, the two repos) and is cited; nothing is from memory.
+
+## 1. What we are building
+
+```
+ Flutter client (Aseman)                        Decillion node (DecillionAIOS)
+   │  per-platform presenters (hardcoded)         ▲  signed actions + Developer API
+   │  chosen at runtime from /platforms           │  agent service: runs on the person's
+   ▼                                              │  personal computer / brain, no spaces
+ ┌───────────────── ONE Aseman container ─────────┼───────────────────────────┐
+ │ nginx :80 ─┬─ /            Flutter web build    │                           │
+ │            ├─ /v1 /fed     → Decillion node ────┘                           │
+ │            └─ /_aseman/v1  → gateway (Go)  ← unified API, per-platform adapters
+ │                                │ Matrix CS API as appservice (masquerades users)
+ │   Synapse (127.0.0.1 only, federation off) ◄─► mautrix bridges (one process each)
+ │   Postgres (bundled, or external)               each exposes /_matrix/provision
+ └──────────────────────────────────────────────────────────────────────────────┘
+```
+
+* **Browser never talks Matrix.** Synapse and the bridges listen on loopback. The
+  gateway is the only door; it authenticates the *Decillion* identity, then acts as
+  that person's Matrix user. No Matrix tokens, no bridge secrets reach the client.
+* **Per-messenger logic lives server-side** (one adapter per platform in the gateway);
+  the client sees one unified API. **Per-platform UI lives in Flutter** (hardcoded
+  presenters: login screen, chat affordances, icons) and is selected *dynamically*
+  from the gateway's `/platforms` list, so a platform that is disabled or not installed
+  simply does not appear.
+* **Agent output never enters Matrix.** It is stored in Decillion and merged into the
+  timeline client-side (see §5).
+
+## 2. Verified facts the design rests on
+
+| Fact | Source |
+|---|---|
+| Bridges: telegram, whatsapp, discord, slack, gmessages, gvoice, signal, meta, twitter, bluesky, linkedin, zulip, irc (Go); googlechat (Python, legacy); imessage (legacy, needs macOS/SIP-off Mac/jailbroken iOS/Android-SMS app) | docs.mau.fi `SUMMARY.md`, `go/imessage/index.md` |
+| Instagram was split out of mautrix-meta after v26.07; image tag `ig-<version>` | docs `initial-config.md`, `docker-setup.md` |
+| Every bridge image is Alpine (musl) + dynamic `olm` + `ffmpeg`; entry script `/docker-run.sh` | each repo's `Dockerfile` |
+| Releases are calver on the 16th; **only the latest release is supported** (latest: `v0.2611.0` for most; discord `v0.7.7`; irc has no release → pin a commit; googlechat `v0.5.2`) | docs `releases.md`, `git ls-remote` |
+| Go bridges need Go ≥ 1.26 | each `go.mod` |
+| One registration file per bridge, listed in Synapse `app_service_config_files`; Synapse restart needed after any change | docs `registering-appservices.md`, Synapse `application_services.md` |
+| Only **one instance** of a bridge may run; one DB per bridge (never share Synapse's DB); SQLite OK for small, Postgres recommended | docs `docker-setup.md`, `initial-config.md` |
+| **Provisioning API** (`/_matrix/provision/v3|v4`): `whoami`, `login/flows`, `login/start/{flow}`, `login/step/{id}/{step}/{user_input|cookies|display_and_wait|webauthn}`, `logins`, `logout`, `contacts`, `search_users`, `resolve_identifier`, `create_dm`, `create_group`, `backfill`, … Auth = shared secret (≥16 chars) as Bearer **plus** `?user_id=@mxid` | `mautrix/go bridgev2/matrix/provisioning.go`, `provisioning.yaml` |
+| Login steps are server-driven (`user_input`, `cookies`, `display_and_wait` e.g. QR, `webauthn`, `complete`) | `provisioning.yaml` |
+| Double puppeting: an extra non-exclusive appservice registration (`@.*:domain`, `url: null`), its `as_token` set in each bridge's `double_puppet.secrets` | docs `double-puppeting.md` |
+| Relay mode exists on all bridges | docs `relay-mode.md` |
+| Synapse 1.166 installs here; it ships a musllinux wheel; only `signedjson`/`zope.interface` lack musl wheels (built from sdist on Alpine) | `pip download` run in this session |
+| Licence of the bridges: **AGPL-3.0** | `LICENSE` of whatsapp/telegram/discord |
+| Decillion auth: Ed25519-signed requests; `auth.whoami` returns `{id, kind}` | `signing.dart`, `auth.go` |
+| Decillion already has: `PersonalComputer` (hidden BrainSpace per person), `AskDirect` on it, per-agent billing, a `channels` plugin (Telegram/Slack/Teams/SMS), a Developer API with a `/v1/platform/{ns}/{action}` door | `spaces/sandbox.go`, `agents.go`, `channels/`, `developer/` |
+
+## 3. Where this deviates from the brief, and why
+
+1. **"All of them" cannot all run in one Linux container.** iMessage needs Apple hardware
+   (or the Android-SMS app, which upstream says to replace with gmessages). Google Voice
+   *sending* with non-Workspace accounts needs Electron, which upstream's Docker image
+   lacks. I register them in the platform list with `status: unsupported` and the exact
+   reason, rather than pretending. gmessages covers SMS/RCS; googlechat is Python (adds a
+   runtime) and is included but off by default.
+2. **One container ≠ cheap container.** Synapse + Postgres + up to 15 bridges + nginx is
+   hundreds of MB resident, and Render's *starter* plan will not hold it. Bridges are
+   therefore **opt-in by env** (`ASEMAN_BRIDGES=whatsapp,telegram,…`, default none) and the
+   supervisor only starts what is enabled. A persistent volume is mandatory.
+3. **AGPL-3.0.** The repo is public, so shipping unmodified upstream binaries built from
+   pinned tags plus a `NOTICE`/source-offer is manageable; any patch to a bridge triggers
+   the network-use clause. I ship **unmodified** bridges and do all customisation through
+   config + the provisioning API. This is an engineering note, not legal advice.
+4. **Agent isolation is an architecture rule, not a UI flag.** A bridged Matrix room
+   forwards what is written in it to WhatsApp/Telegram/…. So agent output **must never be
+   an event in the room**, not even a "hidden" one. It is stored in Decillion and merged
+   client-side. The only write path to a remote network is the gateway's `send`, which an
+   agent flow cannot call; a person may explicitly "send this draft", which is an ordinary
+   user send.
+5. **Privacy gate for agents.** Chat contents are third parties' messages and would leave
+   the container for the Decillion node. So agent access is **per chat, opt-in**, shown in
+   the UI, mirroring Decillion's existing per-room `brain_room_set` pattern.
+6. **No E2EE in the first cut.** The gateway acts as the client server-side, so bridged rooms
+   stay unencrypted inside the container (bridge `encryption.allow=false`). Remote
+   end-to-end encryption (WhatsApp/Signal) terminates at the bridge as designed upstream.
+
+## 4. Unified gateway API (`/_aseman/v1`, Decillion-authenticated)
+
+* `POST /session` `{proof}` → `{token, expires_at}`. `proof` is a client-signed
+  `POST /v1/auth/whoami {}` header set; the gateway replays it once to the Decillion node
+  (nonce guard prevents reuse), then issues its own short-lived HMAC session. Works against
+  any unmodified node.
+* `GET /platforms` — registry: id, name, enabled/up/down/unsupported(+reason), login flows,
+  capability flags (reactions, edits, threads, read receipts, …).
+* Logins: `GET /logins`, `POST /logins/start`, `POST /logins/{id}/step`, `POST /logins/{id}/cancel`,
+  `DELETE /logins/{platform}/{login}` — a thin pass-through of the bridge's step model.
+* Chats: `GET /chats`, `GET /chats/{id}/messages`, `POST /chats/{id}/messages`
+  (text/media/reply/edit), `…/read`, `…/typing`, reactions, redact, `POST /chats/dm`,
+  `GET /contacts`, `POST /search`, media proxy.
+* `GET /events` — one SSE stream of normalised events (message, edit, redact, reaction,
+  chat_update, read, typing, login_state, bridge_state), built from per-user `/sync`.
+* Agent access: `PUT /chats/{id}/agent_access` (consent flag only; no agent code in the gateway).
+
+Matrix identity: `@aseman_<decillion account id>:server`, owned by an exclusive gateway
+appservice that masquerades (`?user_id=`) — no passwords, no token minting. To be proven
+against a real Synapse in the first spike (including `/sync` under masquerade) before more is built.
+
+## 5. Decillion agent-as-a-service (no spaces)
+
+* New namespace `agentservice` (signed actions for the app) **and** Developer API routes
+  (bearer key, new `agents` permission) over one service:
+  `agents` (list: built-in Decillion brain + the person's agents),
+  `runs` (run one turn: `{agent|brain, instruction, context{source, messages[]}, computer?, thread_key}`
+  → reply, tool/action trace, usage; SSE variant), `threads` (read/clear by `thread_key`).
+* A run executes on the person's existing hidden **personal computer** (BrainSpace), in a
+  per-`thread_key` thread room, so callers never create/choose a space, work is billed to the
+  person, and the exchange is stored and visible on the Decillion side too.
+* `thread_key` = `messenger:<platform>:<chat id>`: the same chat reopens the same agent thread.
+* No Matrix/bridge credentials ever exist on the Decillion side. Actions an agent proposes
+  ("reply with …") come back as drafts the person may send through the normal gateway path.
+
+## 6. UX (Flutter)
+
+* **Settings → Connected messengers**: list from `/platforms`; each card shows state,
+  accounts, "Connect" → a per-platform login presenter (QR for WhatsApp/Signal, phone+code for
+  Telegram, cookies/webview for Meta/Discord/Slack/LinkedIn/Twitter, token for Bluesky/Zulip/IRC),
+  all driven by the bridge's step model so a bridge-side change does not break the client.
+* **Unified inbox**: bridged chats appear in the existing Chats list with a platform badge and
+  account chip; filter by platform; DM/group/channel kinds.
+* **Chat view**: normal bubbles from the remote; a distinct "agent lane" (different surface, a
+  persistent *"Only visible to you — not sent to <Platform>"* label) holding agent exchanges.
+  Composer has two clearly different actions: **Send** (to the platform) and **Ask agent**.
+  Selecting messages → "Ask agent about these", quick actions (summarise, draft reply, extract
+  tasks, run in my computer). Drafts show **Send as me** which is an explicit, confirmed send.
+* First use per chat shows a one-time consent sheet for agent access; revocable per chat.
+* Degrades cleanly: gateway absent (e.g. plain Aseman against a remote node) → feature hidden.
+
+## 7. Phases and how each is validated
+
+| # | Deliverable | Validation (what can run in this sandbox) |
+|---|---|---|
+| 2a | **Spike**: real Synapse + appservice masquerade incl. `/sync`; a real mautrix bridge built from a pinned tag, registered, provisioning `whoami`/`login/flows` answered | run it, record results; abandon/adjust design if masquerade `/sync` fails |
+| 2b | Gateway (Go): session/auth, registry, logins, chats, events, agent-consent, send-guard | `go test` with fake Synapse/bridge servers + integration test against the real ones from 2a |
+| 3 | Unified container: Dockerfile, supervisor, config/registration templating, env-driven bridge enablement, healthchecks, NOTICE | no Docker daemon here → build steps replayed in an Alpine rootfs chroot; Synapse+gateway started for real; config linted; honest gap list |
+| 4 | Flutter: registry, login presenters, inbox/chat, agent lane + consent | `flutter analyze`, widget tests with a fake gateway |
+| 1 | Decillion agent service + Developer API | `go build ./... && go test` for the touched packages, incl. a test that a run never calls any send path |
+| 5 | End-to-end wiring Flutter ↔ gateway ↔ Decillion; docs | scripted e2e against real Synapse + fake bridge; limits listed |
+
+Anything I cannot execute here (building the full image, real WhatsApp/Telegram logins which
+need real accounts, iOS/Android runs) is reported as **not validated**, never as done.
+
+## 8. Defaults I am choosing (change if wrong)
+
+Alpine base · bundled Postgres on `/data` (external via `ASEMAN_DATABASE_URL`) · Synapse
+federation disabled, loopback only · bridges unmodified, pinned, opt-in · agent access off by
+default per chat · gateway in Go (matches Decillion, static binary, testable here).

@@ -42,7 +42,8 @@ class _MessengersPanelState extends State<MessengersPanel> {
   }
 
   Future<void> _load() async {
-    if (widget.repo.available == null) await widget.repo.init();
+    // A gateway that was down a moment ago may be up now: ask again whenever this opens.
+    if (widget.repo.available != true) await widget.repo.init();
     if (widget.repo.available == true) await widget.repo.refreshPlatforms();
   }
 
@@ -81,9 +82,16 @@ class _MessengersPanelState extends State<MessengersPanel> {
     final repo = widget.repo;
     if (repo.available == null) return const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()));
     if (repo.available == false) {
-      return const Padding(
-        padding: EdgeInsets.all(24),
-        child: Text('This server does not have messengers set up. Run the Aseman container with ASEMAN_BRIDGES to turn some on.'),
+      return Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('The messenger gateway on this server did not answer.'),
+          const SizedBox(height: 8),
+          const Text(
+              'Messengers need the Aseman container (with its /_aseman/ route). If you run it yourself, check that it is running and open /_aseman/v1/health on this address: it should answer {"status":"ok"}. Which networks are on is set with ASEMAN_BRIDGES.'),
+          const SizedBox(height: 12),
+          FilledButton.tonal(key: const ValueKey('retry-gateway'), onPressed: _load, child: const Text('Try again')),
+        ]),
       );
     }
     final connected = [for (final p in repo.platforms) if (p.logins.isNotEmpty) p];

@@ -1,7 +1,8 @@
 # Aseman messenger bridges + Decillion agent service — plan
 
-Status: plan (phase 0). Every external fact below was read from a primary source
-(mautrix docs/source, Synapse docs, the two repos) and is cited; nothing is from memory.
+Status: implemented through phase 5; see **§9 Status and what is validated** at the end.
+Every external fact below was read from a primary source (mautrix docs/source, Synapse
+docs, the two repos) and is cited; nothing is from memory.
 
 ## 1. What we are building
 
@@ -150,3 +151,39 @@ need real accounts, iOS/Android runs) is reported as **not validated**, never as
 Alpine base · bundled Postgres on `/data` (external via `ASEMAN_DATABASE_URL`) · Synapse
 federation disabled, loopback only · bridges unmodified, pinned, opt-in · agent access off by
 default per chat · gateway in Go (matches Decillion, static binary, testable here).
+
+## 9. Status and what is validated
+
+Implemented: Decillion agent service + Developer API (`DecillionAIOS` `docs/agent-service.md`),
+the Go gateway (`gateway/`), the single container (`Dockerfile`, `container/`, `docs/messenger-container.md`)
+and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers).
+
+**Run and passing**
+
+* Gateway: unit tests with `-race`, plus integration tests against a real Synapse (Alpine package, Postgres)
+  and a real mautrix-telegram bridge (provisioning, login flows, masquerade `/sync`, restart).
+* Agent service: unit tests for the run/thread/answer/cancel paths, the key permission, the Gate refusing
+  send/pay/sign inside a service thread, and the agent deny-list. The outbound refusal test was mutation-checked.
+* Container: the Dockerfile's steps replayed in an Alpine chroot (no Docker daemon here); the real
+  entrypoint started Postgres, Synapse, the Telegram bridge, the gateway and nginx; loopback-only listeners
+  and secret file modes checked.
+* Client: 46 tests (gateway signing verified cryptographically, repository, polling fallback, agent
+  controller, login sheet incl. QR/validation/bridge error/cancel-once, chat page consent / "agent never
+  sends" / Use-as-draft / confirmed Send-as-me; the confirmation test was mutation-checked).
+* Whole path, nothing faked: the app's own request signing -> real Decillion node -> real gateway ->
+  real Synapse + Telegram bridge (`test/features/bridges/real_stack_test.dart`, env-gated).
+
+**Not validated (do not read these as done)**
+
+* The full image was never built with Docker. Only the Telegram bridge was compiled; the other bridges'
+  builds (Signal's Rust toolchain in particular) were not run.
+* No real network login (WhatsApp, Telegram, ...) was performed: those need real accounts.
+* Agent *output* was not seen: the test node had no model provider or sandbox, so runs are accepted,
+  billed and stored but did not produce an answer. The Gate/policy paths are covered by unit tests only.
+* Login steps `cookies`, `client_http` and `webauthn` are not drawn by the client (it says so);
+  platforms that need them (Meta, Slack, LinkedIn, Twitter, Discord web login) are not connectable from the app yet.
+* The client was not run on a device or in a browser, so layout is unreviewed. Web uses polling, not SSE.
+* Sending media from the client is not implemented (receiving and viewing is).
+* The Chats tab is unchanged; the bridged inbox is reached from Settings → Messengers.
+* The web console (`src/api/developer.ts`, `Keys.tsx`) does not offer the new `agents` key permission yet;
+  the Flutter console does.

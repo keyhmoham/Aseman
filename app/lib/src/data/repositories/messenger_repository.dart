@@ -1,0 +1,285 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../core/network/messenger_gateway.dart';
+import '../models/messenger.dart';
+
+/// The person's messengers: which networks are connected, their chats and the
+/// messages of the chats they open. Everything comes from the gateway, in the
+/// one shape every network shares.
+class MessengerRepository extends ChangeNotifier {
+  MessengerRepository(this.api, {this.pollEvery = const Duration(seconds: 4), this.messagePollEvery = const Duration(milliseconds: 2500)});
+
+  final MessengerApi api;
+  final Duration pollEvery;
+  final Duration messagePollEvery;
+
+  /// null until the server has been asked; false when it has no gateway (the
+  /// messenger features then do not appear at all).
+  bool? available;
+  List<MessengerPlatform> platforms = const [];
+  List<BridgedChat> chats = const [];
+  String? error;
+  bool loadingChats = false;
+
+  final Map<String, List<BridgedMessage>> _messages = {};
+  final Map<String, String> _older = {};
+  final Map<String, List<String>> _typing = {};
+  final Set<String> _atStart = {};
+  String? _watching;
+
+  StreamSubscription<GatewayEvent>? _live;
+  Timer? _chatPoll;
+  Timer? _messagePoll;
+  Timer? _retry;
+  int _failures = 0;
+  bool _liveOn = false;
+  bool _disposed = false;
+
+  /// Asks whether there is a gateway and, if so, loads the chats.
+  Future<void> init() async {
+    available = await api.available();
+    notifyListeners();
+    if (available == true) await refreshChats();
+  }
+
+  List<MessengerPlatform> get connectedPlatforms => [for (final p in platforms) if (p.logins.isNotEmpty) p];
+
+  /// Whether at least one network has an account (so there is something to read).
+  bool get hasAccounts => connectedPlatforms.isNotEmpty;
+
+  Future<void> refreshPlatforms() async {
+    try {
+      platforms = await api.platforms();
+      error = null;
+    } on GatewayException catch (e) {
+      error = e.message;
+    }
+    _notify();
+  }
+
+  Future<void> refreshChats() async {
+    loadingChats = true;
+    _notify();
+    try {
+      chats = _sorted(await api.chats());
+      error = null;
+    } on GatewayException catch (e) {
+      error = e.message;
+    } finally {
+      loadingChats = false;
+      _notify();
+    }
+  }
+
+  BridgedChat? chat(String id) {
+    for (final c in chats) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  List<BridgedMessage> messagesOf(String chatId) => _messages[chatId] ?? const [];
+  List<String> typingIn(String chatId) => _typing[chatId] ?? const [];
+  bool hasOlder(String chatId) => !(_atStart.contains(chatId)) && (_older[chatId] ?? '').isNotEmpty;
+
+  /// Loads the newest messages of a chat and marks it read.
+  Future<void> openChat(String chatId) async {
+    try {
+      final page = await api.history(chatId, limit: 40);
+      _messages[chatId] = _merge(const [], page.messages);
+      _older[chatId] = page.next;
+      if (page.next.isEmpty) _atStart.add(chatId);
+      error = null;
+    } on GatewayException catch (e) {
+      error = e.message;
+    }
+    _notify();
+    unawaited(markRead(chatId));
+  }
+
+  Future<void> loadOlder(String chatId) async {
+    final token = _older[chatId] ?? '';
+    if (token.isEmpty || _atStart.contains(chatId)) return;
+    try {
+      final page = await api.history(chatId, before: token, limit: 40);
+      _messages[chatId] = _merge(messagesOf(chatId), page.messages);
+      _older[chatId] = page.next;
+      if (page.next.isEmpty || page.messages.isEmpty) _atStart.add(chatId);
+    } on GatewayException catch (e) {
+      error = e.message;
+    }
+    _notify();
+  }
+
+  Future<void> markRead(String chatId) async {
+    try {
+      await api.markRead(chatId);
+    } on GatewayException {
+      // Not being able to mark it read is not worth interrupting anyone for.
+    }
+  }
+
+  /// Sends a message to the network. Returns the new message's id.
+  Future<String> send(String chatId, String text, {String replyTo = '', String editOf = ''}) async {
+    final id = await api.send(chatId, text, replyTo: replyTo, editOf: editOf);
+    // The stream will bring the message; the poll does when there is no stream.
+    if (_liveSubscribed == false) unawaited(_syncMessages(chatId));
+    return id;
+  }
+
+  Future<void> deleteMessage(String chatId, String eventId) async {
+    await api.deleteMessage(chatId, eventId);
+    if (_liveSubscribed == false) unawaited(_syncMessages(chatId));
+  }
+
+  Future<void> react(String chatId, String eventId, String key, {required bool on}) async {
+    await api.react(chatId, eventId, key, on: on);
+    if (_liveSubscribed == false) unawaited(_syncMessages(chatId));
+  }
+
+  Future<void> setAgentAccess(String chatId, bool allow) async {
+    final updated = await api.setAgentAccess(chatId, allow);
+    chats = _sorted([for (final c in chats) c.id == chatId ? updated : c]);
+    _notify();
+  }
+
+  // ── live ────────────────────────────────────────────────────────────────────
+
+  bool? _liveSubscribed;
+
+  /// Starts following changes: the gateway's event stream where the platform
+  /// can read one, otherwise a gentle poll.
+  void startLive() {
+    if (_liveOn || available != true) return;
+    _liveOn = true;
+    _connect();
+  }
+
+  void stopLive() {
+    _liveOn = false;
+    _live?.cancel();
+    _live = null;
+    _chatPoll?.cancel();
+    _messagePoll?.cancel();
+    _retry?.cancel();
+    _liveSubscribed = null;
+  }
+
+  /// Follows one chat closely (the one on screen).
+  void watch(String? chatId) {
+    _watching = chatId;
+    _messagePoll?.cancel();
+    if (chatId != null && _liveSubscribed == false) {
+      _messagePoll = Timer.periodic(messagePollEvery, (_) => _syncMessages(chatId));
+    }
+  }
+
+  void _connect() {
+    if (!_liveOn || _disposed) return;
+    final Stream<GatewayEvent> stream;
+    try {
+      stream = api.events();
+    } on UnsupportedError {
+      _startPolling();
+      return;
+    }
+    _liveSubscribed = true;
+    _live = stream.listen(
+      (e) {
+        _failures = 0;
+        _apply(e);
+      },
+      onError: (Object e, StackTrace _) {
+        if (e is UnsupportedError) {
+          _startPolling();
+        } else {
+          _reconnectLater();
+        }
+      },
+      onDone: _reconnectLater,
+      cancelOnError: true,
+    );
+  }
+
+  void _reconnectLater() {
+    _live = null;
+    if (!_liveOn || _disposed) return;
+    _failures++;
+    final wait = Duration(seconds: _failures > 5 ? 30 : 1 << _failures);
+    _retry?.cancel();
+    _retry = Timer(wait, _connect);
+  }
+
+  void _startPolling() {
+    _liveSubscribed = false;
+    _live = null;
+    _chatPoll?.cancel();
+    _chatPoll = Timer.periodic(pollEvery, (_) => refreshChats());
+    watch(_watching);
+  }
+
+  Future<void> _syncMessages(String chatId) async {
+    try {
+      final page = await api.history(chatId, limit: 30);
+      _messages[chatId] = _merge(messagesOf(chatId), page.messages);
+      _notify();
+    } on GatewayException {
+      // The next poll tries again.
+    }
+  }
+
+  /// Applies one event of the stream. Public so tests can feed events.
+  @visibleForTesting
+  void applyEvent(GatewayEvent e) => _apply(e);
+
+  void _apply(GatewayEvent e) {
+    switch (e.type) {
+      case 'snapshot':
+        chats = _sorted(e.snapshot ?? const []);
+      case 'chat':
+        final c = e.chat;
+        if (c != null) chats = _sorted([for (final x in chats) if (x.id != c.id) x, c]);
+      case 'chat_remove':
+        chats = [for (final c in chats) if (c.id != e.chatId) c];
+        _messages.remove(e.chatId);
+      case 'message' || 'message_update':
+        final m = e.message;
+        if (m != null && _messages.containsKey(m.chatId)) {
+          _messages[m.chatId] = _merge(_messages[m.chatId]!, [m]);
+        }
+      case 'typing':
+        if (e.typing.isEmpty) {
+          _typing.remove(e.chatId);
+        } else {
+          _typing[e.chatId] = e.typing;
+        }
+    }
+    _notify();
+  }
+
+  static List<BridgedChat> _sorted(List<BridgedChat> list) =>
+      [...list]..sort((a, b) => b.activityAt != a.activityAt ? b.activityAt.compareTo(a.activityAt) : a.title.compareTo(b.title));
+
+  /// Folds [incoming] into [current]: a message with a known id replaces the
+  /// old one (an edit, a reaction), a new one is placed by time.
+  static List<BridgedMessage> _merge(List<BridgedMessage> current, List<BridgedMessage> incoming) {
+    final byId = {for (final m in current) m.id: m};
+    for (final m in incoming) {
+      byId[m.id] = m;
+    }
+    return byId.values.toList()..sort((a, b) => a.ts != b.ts ? a.ts.compareTo(b.ts) : a.id.compareTo(b.id));
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    stopLive();
+    super.dispose();
+  }
+}

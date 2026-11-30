@@ -1,0 +1,32 @@
+{
+ "cookies": {
+  "fields": [
+   {
+    "id": "ct0",
+    "required": true,
+    "sources": [
+     {
+      "name": "ct0",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "auth_token",
+    "required": true,
+    "sources": [
+     {
+      "name": "auth_token",
+      "type": "cookie"
+     }
+    ]
+   }
+  ],
+  "url": "https://x.com/i/flow/login"
+ },
+ "instructions": "Open the Login URL in an Incognito/Private browsing mode. Then, extract the cookies as a JSON object/cURL command copied from the Network tab of your browser's DevTools. After that, close the browser **before** pasting the cookies.\n\nFor example: `{\"ct0\":\"123466-...\",\"auth_token\":\"abcde-...\"}`",
+ "login_id": "dc6o41arpqcfv6qmqob0",
+ "step_id": "fi.mau.twitter.login.enter_cookies",
+ "txn_id": "bls_dc6o41arpqcfv6qmqobg",
+ "type": "cookies"
+}

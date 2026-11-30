@@ -73,6 +73,11 @@ func TestDiscordLegacyErrorsAndLimits(t *testing.T) {
 	if _, err := d.SubmitStep(ctx, alice, "p", "s", "user_input", []byte(`{"token":"badtoken"}`)); !errors.As(err, &be) || be.Code != "FI.MAU.DISCORD.POST_LOGIN_CONNECTION_FAILED" {
 		t.Fatalf("the bridge's own error code must survive: %v", err)
 	}
+	// Discord refusing a token is the person's to fix (400), not the gateway's secret being refused (401, which
+	// the API reports as a fault in the setup).
+	if be.Status != 400 || !strings.Contains(be.Message, "did not accept that token") {
+		t.Fatalf("a refused token must read as the person's, not as a setup fault: %+v", be)
+	}
 	if _, err := d.SubmitStep(ctx, alice, "p", "s", "user_input", []byte(`{}`)); !errors.As(err, &be) || be.Code != "M_MISSING_PARAM" {
 		t.Fatalf("an empty token must be refused before it reaches Discord: %v", err)
 	}

@@ -99,7 +99,9 @@ func TestIdentifierNormalisation(t *testing.T) {
 		{"facebook", "100000", "100000", false},
 		{"facebook", "alice", "", true},
 		{"instagram", "1784", "1784", false},
-		{"irc", "libera/alice", "libera/alice", false},
+		{"irc", "libera/alice", "alice", false}, // the network comes from the account, and a nick has no slash
+		{"irc", "alice", "alice", false},
+		{"irc", "libera/", "", true},
 		{"irc", "bad nick", "", true},
 		{"linkedin", "anyone", "", true},
 		{"discord", "x", "", true},

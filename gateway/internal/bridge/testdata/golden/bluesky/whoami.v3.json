@@ -1,0 +1,22 @@
+{
+ "bridge_bot": "@blueskybot:aseman.local",
+ "command_prefix": "!bsky",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Log in by entering your Bluesky username and password",
+   "id": "password",
+   "name": "Username & password"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "bluesky",
+  "default_command_prefix": "!bsky",
+  "default_port": 29340,
+  "displayname": "Bluesky",
+  "network_icon": "mxc://maunium.net/ezAjjDxhiJWGEohmhkpfeHYf",
+  "network_id": "bluesky",
+  "network_url": "https://bsky.app"
+ }
+}

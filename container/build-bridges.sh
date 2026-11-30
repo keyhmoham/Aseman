@@ -9,7 +9,7 @@
 set -eu
 
 table=/platforms.json
-mkdir -p /out/bin /src
+mkdir -p /out/bin /out/share /src
 [ "$#" -gt 0 ] || { echo "no bridges to build"; exit 0; }
 
 for id in "$@"; do
@@ -40,12 +40,20 @@ for id in "$@"; do
     export LIBRARY_PATH="$dir"
   fi
 
+  # A bridge pinned to a commit has no release: its tag must say "unknown" (a commit hash
+  # where a version belongs makes the bridge panic when it starts).
+  tag="$ref"; case "$ref" in v*) ;; *) tag=unknown ;; esac
   echo "== building $bin"
   target="./$cmd"; [ -n "$cmd" ] || target="."
   ( cd "$dir" && go build -trimpath \
-      -ldflags "-s -w -X main.Tag=$ref -X main.Commit=$commit -X main.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      -ldflags "-s -w -X main.Tag=$tag -X main.Commit=$commit -X main.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
       -o "/out/bin/$bin" "$target" )
   unset LIBRARY_PATH
+  # A legacy bridge cannot print its own example config (-e is a megabridge flag): keep
+  # the one in its repository, which the entrypoint starts from.
+  if [ "$(echo "$row" | jq -r .protocol)" = discord-legacy ]; then
+    mkdir -p "/out/share/$id" && cp "$dir/example-config.yaml" "/out/share/$id/example-config.yaml"
+  fi
   # It must start (this catches a missing shared library) and say what it is.
   "/out/bin/$bin" --version
 done

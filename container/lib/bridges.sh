@@ -30,7 +30,13 @@ configure_bridge() {
 
   if [ ! -s "$cfg" ]; then
     log "$id: making its config"
-    su-exec mautrix "/opt/bridges/bin/$bin" -c "$cfg" -e >/dev/null 2>&1 || { log "$id: it could not make a config"; return 1; }
+    if [ "$protocol" = discord-legacy ]; then
+      # A legacy bridge has no -e: it starts from the example config shipped with it.
+      install -o mautrix -g mautrix -m 600 "/opt/bridges/share/$id/example-config.yaml" "$cfg" 2>/dev/null \
+        || { log "$id: its example config is missing from this image"; return 1; }
+    else
+      su-exec mautrix "/opt/bridges/bin/$bin" -c "$cfg" -e >/dev/null 2>&1 || { log "$id: it could not make a config"; return 1; }
+    fi
   fi
 
   export SERVER_NAME PORT_B="$port" DB_URI="$(pg_uri "$db")" PROV="$prov" DP_TOKEN="$DOUBLEPUPPET_AS_TOKEN"

@@ -1,0 +1,89 @@
+{
+ "cookies": {
+  "fields": [
+   {
+    "id": "__Secure-1PSIDTS",
+    "required": false,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "__Secure-1PSIDTS",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "OSID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": "messages.google.com",
+      "name": "OSID",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "SID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "SID",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "HSID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "HSID",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "SSID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "SSID",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "APISID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "APISID",
+      "type": "cookie"
+     }
+    ]
+   },
+   {
+    "id": "SAPISID",
+    "required": true,
+    "sources": [
+     {
+      "cookie_domain": ".google.com",
+      "name": "SAPISID",
+      "type": "cookie"
+     }
+    ]
+   }
+  ],
+  "url": "https://accounts.google.com/AccountChooser?continue=https://messages.google.com/web/config"
+ },
+ "instructions": "Enter a JSON object with your cookies, or a cURL command copied from browser devtools.",
+ "login_id": "dc6o3hirpqcfv1bnvfj0",
+ "step_id": "fi.mau.gmessages.google_account",
+ "txn_id": "bls_dc6o3hirpqcfv1bnvfjg",
+ "type": "cookies"
+}

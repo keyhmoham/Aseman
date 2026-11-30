@@ -1,0 +1,24 @@
+{
+ "instructions": "Enter your Facebook credentials. The Messenger network will only work with Facebook accounts.",
+ "login_id": "dc6o3hirpqcfv12qcpkg",
+ "step_id": "fi.mau.meta.messengerlite.email_password",
+ "txn_id": "bls_dc6o3hqrpqcfv12qcpl0",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "",
+    "id": "username",
+    "name": "Username or email address",
+    "type": "username"
+   },
+   {
+    "description": "",
+    "id": "password",
+    "name": "Password",
+    "type": "password"
+   }
+  ]
+ }
+}

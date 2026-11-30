@@ -1,0 +1,19 @@
+{
+ "instructions": "Enter the email address associated with your Slack account.",
+ "login_id": "dc6o3iarpqcfv0c8fi00",
+ "step_id": "fi.mau.slack.login.enter_email",
+ "txn_id": "bls_dc6o3iarpqcfv0c8fi0g",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "",
+    "id": "email",
+    "name": "Email",
+    "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+    "type": "email"
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "instructions": "",
+ "login_id": "dc6o41irpqcfv5736l70",
+ "step_id": "fi.mau.whatsapp.login.phone",
+ "txn_id": "bls_dc6o41irpqcfv5736l7g",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "Your WhatsApp phone number in international format",
+    "id": "phone_number",
+    "name": "Phone number",
+    "type": "phone_number"
+   }
+  ]
+ }
+}

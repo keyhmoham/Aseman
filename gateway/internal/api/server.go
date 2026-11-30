@@ -8,8 +8,11 @@ package api
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net"
@@ -44,6 +47,10 @@ type Server struct {
 	Allowed map[string]bool
 	// DMWait is how long a new chat is waited for after a bridge made it.
 	DMWait time.Duration
+	// StepWait is the longest one request waits for a login step. A step that takes
+	// longer (a person typing a code on their phone) is answered "pending" and asked
+	// again, so no single request has to outlive a proxy or a backgrounded browser tab.
+	StepWait time.Duration
 
 	limiter *limiter
 	procs   *procs
@@ -57,8 +64,11 @@ func New(s *Server) *Server {
 	if s.DMWait <= 0 {
 		s.DMWait = 15 * time.Second
 	}
+	if s.StepWait <= 0 {
+		s.StepWait = 25 * time.Second
+	}
 	s.limiter = newLimiter(30, time.Minute)
-	s.procs = &procs{m: map[string]procEntry{}}
+	s.procs = &procs{m: map[string]*procEntry{}}
 	return s
 }
 
@@ -138,8 +148,7 @@ func (s *Server) wrap(next http.Handler) http.Handler {
 		h.Set("Cache-Control", "no-store")
 		defer func() {
 			if v := recover(); v != nil {
-				s.Log.Error("panic in a handler", "path", r.URL.Path, "panic", v)
-				fail(w, errors.New("internal error"), s.Log)
+				fail(w, fmt.Errorf("panic in %s %s: %v", r.Method, r.URL.Path, v), s.Log)
 			}
 		}()
 		next.ServeHTTP(w, r)
@@ -215,6 +224,27 @@ func failCode(w http.ResponseWriter, status int, code, msg string) {
 
 var errForbidden = errors.New("forbidden")
 
+// newRef makes a short reference for one unexpected error.
+func newRef() string {
+	b := make([]byte, 4)
+	if _, err := rand.Read(b); err != nil {
+		return "unknown"
+	}
+	return hex.EncodeToString(b)
+}
+
+// isCredentialFault says whether a bridge's refusal is about the gateway's own
+// secret or permissions (its authentication codes) and so is a fault in the setup.
+// Any other 401/403 (a login the network refused, "too many logins") is about
+// what the person did, and is passed on in the bridge's words.
+func isCredentialFault(code string) bool {
+	switch code {
+	case "M_UNKNOWN_TOKEN", "M_MISSING_TOKEN", "M_FORBIDDEN", "M_UNAUTHORIZED":
+		return true
+	}
+	return false
+}
+
 // fail turns any error into an answer. A bridge's own error is passed on
 // with its code, because that is what tells a person why a login failed.
 func fail(w http.ResponseWriter, err error, log *slog.Logger) {
@@ -252,7 +282,7 @@ func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 	case errors.As(err, &be):
 		// A bridge that refuses our own credentials is a setup fault, not the
 		// person's: do not show them as theirs.
-		if be.Status == http.StatusUnauthorized || be.Status == http.StatusForbidden {
+		if (be.Status == http.StatusUnauthorized || be.Status == http.StatusForbidden) && isCredentialFault(be.Code) {
 			log.Error("a bridge refused the gateway's credentials", "code", be.Code)
 			failCode(w, http.StatusBadGateway, "bridge_misconfigured", "the bridge is not set up correctly")
 			return
@@ -277,8 +307,11 @@ func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 	case errors.Is(err, context.DeadlineExceeded), errors.Is(err, context.Canceled):
 		failCode(w, http.StatusGatewayTimeout, "timeout", "that took too long")
 	default:
-		log.Error("unexpected error", "error", err)
-		failCode(w, http.StatusInternalServerError, "internal", "something went wrong")
+		// The person gets a short reference, the log gets the same reference and the real
+		// cause, so a report of "something went wrong" can be matched to what happened.
+		ref := newRef()
+		log.Error("unexpected error", "ref", ref, "error", err)
+		failCode(w, http.StatusInternalServerError, "internal", "something went wrong on the server (reference "+ref+")")
 	}
 }
 
@@ -335,18 +368,34 @@ func (l *limiter) allow(key string) bool {
 	return true
 }
 
-// procs remembers which person started which login process.
+// procs remembers which person started which login process, the last step it
+// showed, and the step calls that are under way. A step runs on its own context,
+// not the request's: the request that asked for it may end (a proxy's timeout, a
+// phone's browser put in the background) and the person asks again for the answer.
 type procs struct {
 	mu sync.Mutex
-	m  map[string]procEntry
+	m  map[string]*procEntry
 }
 
 type procEntry struct {
 	account string
 	expires time.Time
+	last    *bridge.Step
+	calls   map[string]*stepCall
+}
+
+// stepCall is one call to a bridge for a login step.
+type stepCall struct {
+	done   chan struct{}
+	step   *bridge.Step
+	err    error
+	cancel context.CancelFunc
 }
 
 const procTTL = 40 * time.Minute
+
+// stepCallLimit is how long a bridge is given for one step.
+const stepCallLimit = 30 * time.Minute
 
 func (p *procs) add(id, account string) {
 	p.mu.Lock()
@@ -354,10 +403,17 @@ func (p *procs) add(id, account string) {
 	now := time.Now()
 	for k, v := range p.m {
 		if now.After(v.expires) {
+			v.cancelAll()
 			delete(p.m, k)
 		}
 	}
-	p.m[id] = procEntry{account: account, expires: now.Add(procTTL)}
+	p.m[id] = &procEntry{account: account, expires: now.Add(procTTL), calls: map[string]*stepCall{}}
+}
+
+func (e *procEntry) cancelAll() {
+	for _, c := range e.calls {
+		c.cancel()
+	}
 }
 
 func (p *procs) owns(id, account string) bool {
@@ -367,8 +423,63 @@ func (p *procs) owns(id, account string) bool {
 	return ok && e.account == account && time.Now().Before(e.expires)
 }
 
+// drop forgets a login and stops anything still waiting for it.
 func (p *procs) drop(id string) {
 	p.mu.Lock()
-	delete(p.m, id)
-	p.mu.Unlock()
+	defer p.mu.Unlock()
+	if e, ok := p.m[id]; ok {
+		e.cancelAll()
+		delete(p.m, id)
+	}
+}
+
+// setLast remembers the step the person is looking at.
+func (p *procs) setLast(id string, st *bridge.Step) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if e, ok := p.m[id]; ok {
+		e.last = st
+	}
+}
+
+func (p *procs) last(id string) *bridge.Step {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if e, ok := p.m[id]; ok {
+		return e.last
+	}
+	return nil
+}
+
+// call returns the call under way for key, or starts run for it. Asking again
+// for the same key joins the same call, so a request that ended and is repeated
+// does not do the step twice.
+func (p *procs) call(id, key string, run func(ctx context.Context) (*bridge.Step, error)) *stepCall {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	e, ok := p.m[id]
+	if !ok {
+		return nil
+	}
+	if c, ok := e.calls[key]; ok {
+		return c
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), stepCallLimit)
+	c := &stepCall{done: make(chan struct{}), cancel: cancel}
+	e.calls[key] = c
+	go func() {
+		defer close(c.done)
+		defer cancel()
+		c.step, c.err = run(ctx)
+	}()
+	return c
+}
+
+// forget removes a call whose answer was handed over.
+func (p *procs) forget(id, key string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if e, ok := p.m[id]; ok {
+		delete(e.calls, key)
+	}
 }

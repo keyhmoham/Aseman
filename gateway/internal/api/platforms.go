@@ -170,10 +170,17 @@ func (s *Server) loginStart(w http.ResponseWriter, r *http.Request) {
 	}
 	step.ProcessID = combine(in.Platform, step.ProcessID)
 	s.procs.add(step.ProcessID, accountOf(r))
+	s.procs.setLast(step.ProcessID, step)
 	write(w, http.StatusOK, stepOut{Platform: in.Platform, Step: step})
 }
 
-// POST /logins/{process}/step {"step_id": "...", "type": "user_input", "data": {...}}
+// POST /logins/{process}/step
+//
+//	{"step_id": "...", "type": "user_input", "data": {...}}
+//	{"step_id": "...", "type": "cookies", "paste": "curl ... | {json} | name=value; ..."}
+//
+// The answer is the next step, or 202 {"pending": true} when the bridge is still
+// busy (ask again with the same body): see Server.StepWait.
 func (s *Server) loginStep(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("process")
 	platformID, process, ok := split(id)
@@ -185,6 +192,7 @@ func (s *Server) loginStep(w http.ResponseWriter, r *http.Request) {
 		StepID string          `json:"step_id"`
 		Type   string          `json:"type"`
 		Data   json.RawMessage `json:"data"`
+		Paste  string          `json:"paste"`
 	}
 	if !decode(w, r, &in) {
 		return
@@ -198,16 +206,56 @@ func (s *Server) loginStep(w http.ResponseWriter, r *http.Request) {
 		fail(w, err, s.Log)
 		return
 	}
-	step, err := p.SubmitStep(r.Context(), s.mxid(r), process, in.StepID, in.Type, in.Data)
-	if err != nil {
-		// A failed step ends the login (the bridge says so too): forget it.
-		s.procs.drop(id)
-		fail(w, err, s.Log)
+	data := in.Data
+	if in.Type == "cookies" && strings.TrimSpace(in.Paste) != "" {
+		last := s.procs.last(id)
+		if last == nil || last.Cookies == nil {
+			failCode(w, http.StatusBadRequest, "bad_request", "this login is not waiting for cookies")
+			return
+		}
+		values, err := bridge.CookieInput(last.Cookies.Fields, in.Paste)
+		if err != nil {
+			var ie *bridge.InputError
+			if errors.As(err, &ie) {
+				// Nothing was sent to the bridge: the person fixes what they pasted and sends it again.
+				failCode(w, http.StatusBadRequest, "bad_input", ie.Message)
+				return
+			}
+			fail(w, err, s.Log)
+			return
+		}
+		data, _ = json.Marshal(values)
+	}
+	mxid := s.mxid(r)
+	key := in.StepID + "/" + in.Type
+	call := s.procs.call(id, key, func(ctx context.Context) (*bridge.Step, error) {
+		return p.SubmitStep(ctx, mxid, process, in.StepID, in.Type, data)
+	})
+	if call == nil {
+		failCode(w, http.StatusNotFound, "no_such_login", "that login is not in progress")
 		return
 	}
+	select {
+	case <-call.done:
+	case <-time.After(s.StepWait):
+		write(w, http.StatusAccepted, map[string]any{"pending": true})
+		return
+	case <-r.Context().Done():
+		return
+	}
+	s.procs.forget(id, key)
+	if call.err != nil {
+		// A failed step ends the login (the bridge says so too): forget it.
+		s.procs.drop(id)
+		fail(w, call.err, s.Log)
+		return
+	}
+	step := call.step
 	step.ProcessID = id
 	if step.Type == "complete" {
 		s.procs.drop(id)
+	} else {
+		s.procs.setLast(id, step)
 	}
 	write(w, http.StatusOK, stepOut{Platform: platformID, Step: step})
 }
@@ -227,8 +275,10 @@ func (s *Server) loginCancel(w http.ResponseWriter, r *http.Request) {
 	}
 	s.procs.drop(id)
 	if err := p.CancelLogin(r.Context(), s.mxid(r), process); err != nil {
+		// A bridge that does not know the login any more, or (an older one) has no way to
+		// cancel, has nothing left to cancel: the person asked for it gone, and it is.
 		var be *bridge.Error
-		if !errors.As(err, &be) || be.Status != http.StatusNotFound {
+		if !errors.Is(err, bridge.ErrUnsupported) && (!errors.As(err, &be) || be.Status != http.StatusNotFound) {
 			fail(w, err, s.Log)
 			return
 		}

@@ -133,8 +133,8 @@ class _MessengersPanelState extends State<MessengersPanel> {
           key: ValueKey('connect-${p.id}'),
           leading: PlatformBadge(platform: p.id),
           title: Text(p.name),
-          subtitle: Text(p.webview ? 'Signs in through a web page — not supported in this version of the app yet.' : (p.support == 'experimental' && p.reason.isNotEmpty ? p.reason : PlatformTraits.of(p.id).connectHint), maxLines: 3, overflow: TextOverflow.ellipsis),
-          trailing: FilledButton.tonal(onPressed: p.webview ? null : () => _connect(p), child: Text(p.logins.isEmpty ? 'Connect' : 'Add another')),
+          subtitle: Text(p.support == 'experimental' && p.reason.isNotEmpty ? p.reason : PlatformTraits.of(p.id).connectHint, maxLines: 3, overflow: TextOverflow.ellipsis),
+          trailing: FilledButton.tonal(onPressed: () => _connect(p), child: Text(p.logins.isEmpty ? 'Connect' : 'Add another')),
         ),
       if (unavailable.isNotEmpty) const _Heading('Not available here'),
       for (final p in unavailable)

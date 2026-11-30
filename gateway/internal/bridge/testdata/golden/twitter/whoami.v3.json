@@ -1,0 +1,26 @@
+{
+ "bridge_bot": "@twitterbot:aseman.local",
+ "command_prefix": "!twitter",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Log in with your X account using your cookies",
+   "id": "cookies",
+   "name": "Cookies"
+  },
+  {
+   "description": "Log in with your X username, email, or phone number and password",
+   "id": "password",
+   "name": "Username/password"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "twitter",
+  "default_port": 29327,
+  "displayname": "Twitter",
+  "network_icon": "mxc://maunium.net/HVHcnusJkQcpVcsVGZRELLCn",
+  "network_id": "twitter",
+  "network_url": "https://x.com"
+ }
+}

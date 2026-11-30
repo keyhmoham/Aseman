@@ -1,0 +1,22 @@
+{
+ "bridge_bot": "@zulipbot:aseman.local",
+ "command_prefix": "!zulip",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Login with your Zulip email and API token.",
+   "id": "apitoken",
+   "name": "API token"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "zulip",
+  "default_command_prefix": "!zulip",
+  "default_port": 29342,
+  "displayname": "Zulip",
+  "network_icon": "mxc://maunium.net/pKfjZaIjOREmSJoyYgnmonJZ",
+  "network_id": "zulip",
+  "network_url": "https://zulip.org/"
+ }
+}

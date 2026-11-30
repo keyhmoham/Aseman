@@ -1,0 +1,37 @@
+{
+ "bridge_bot": "@telegrambot:aseman.local",
+ "command_prefix": "!tg",
+ "homeserver": "aseman.local",
+ "login_flows": [
+  {
+   "description": "Login using your Telegram phone number",
+   "id": "phone",
+   "name": "Phone Number"
+  },
+  {
+   "description": "Login by scanning a QR code from your phone",
+   "id": "qr",
+   "name": "QR Code"
+  },
+  {
+   "description": "Log in as a bot using the bot token provided by BotFather",
+   "id": "bot",
+   "name": "Bot token"
+  },
+  {
+   "description": "Log in using existing session credentials (advanced, do not use)",
+   "id": "manual",
+   "name": "Manual"
+  }
+ ],
+ "logins": [],
+ "network": {
+  "beeper_bridge_type": "telegram",
+  "default_command_prefix": "!tg",
+  "default_port": 29317,
+  "displayname": "Telegram",
+  "network_icon": "mxc://maunium.net/tJCRmUyJDsgRNgqhOgoiHWbX",
+  "network_id": "telegram",
+  "network_url": "https://telegram.org/"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "instructions": "",
+ "login_id": "dc6o41qrpqcfvb68g3o0",
+ "step_id": "fi.mau.zulip.apitoken",
+ "type": "user_input",
+ "user_input": {
+  "fields": [
+   {
+    "description": "",
+    "id": "url",
+    "name": "Zulip server URL",
+    "type": "url"
+   },
+   {
+    "description": "",
+    "id": "email",
+    "name": "Email",
+    "type": "email"
+   },
+   {
+    "description": "",
+    "id": "token",
+    "name": "API key",
+    "pattern": "^[A-Za-z0-9]{32}$",
+    "type": "token"
+   }
+  ]
+ }
+}

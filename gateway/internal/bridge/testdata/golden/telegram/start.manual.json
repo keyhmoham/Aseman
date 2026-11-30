@@ -1,0 +1,19 @@
+{
+ "instructions": "",
+ "login_id": "dc6o41arpqcfv6k4htcg",
+ "step_id": "fi.mau.telegram.login.manual_session",
+ "txn_id": "bls_dc6o41arpqcfv6k4htd0",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "description": "",
+    "id": "fi.mau.telegram.login.manual_session",
+    "name": "Session data JSON",
+    "pattern": "^\\{[a-zA-Z0-9/+=\":,._ ]+\\}$",
+    "type": "token"
+   }
+  ]
+ }
+}

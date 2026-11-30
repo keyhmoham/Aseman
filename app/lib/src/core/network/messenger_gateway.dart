@@ -16,7 +16,10 @@ abstract class MessengerApi {
 
   Future<List<MessengerPlatform>> platforms();
   Future<LoginStep> startLogin(String platform, String flow);
-  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data);
+
+  /// Answers a step. [paste] is for a cookies step: what the person pasted (a cURL
+  /// command, a JSON object or a Cookie header); the gateway reads it.
+  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data, {String paste = ''});
   Future<void> cancelLogin(String process);
   Future<void> logout(String platform, String loginId);
 
@@ -176,14 +179,43 @@ class MessengerGateway implements MessengerApi {
     return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
   }
 
+  /// Logins the person left: their waiting calls stop at the next turn.
+  final Set<String> _left = {};
+
   @override
-  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data) async {
-    final j = await _call('POST', '/logins/${Uri.encodeComponent(process)}/step', body: {'step_id': stepId, 'type': type, 'data': data});
-    return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
+  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data, {String paste = ''}) async {
+    // A step can take as long as a person takes (typing a code into another app), so it is
+    // asked for in short calls: the gateway answers "pending" and the same call is made again.
+    // A call lost on the way (a phone's browser in the background, a proxy) is made again too:
+    // the gateway keeps the step going and joins it.
+    final deadline = DateTime.now().add(const Duration(minutes: 30));
+    var lost = 0;
+    while (true) {
+      if (_left.contains(process)) throw const GatewayException('cancelled', 'The login was stopped.');
+      try {
+        final j = await _call('POST', '/logins/${Uri.encodeComponent(process)}/step',
+            body: {'step_id': stepId, 'type': type, 'data': data, if (paste.isNotEmpty) 'paste': paste});
+        lost = 0;
+        if (j['pending'] == true) {
+          if (DateTime.now().isAfter(deadline)) throw const GatewayException('timeout', 'This took too long. Start again.', status: 504);
+          continue;
+        }
+        return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
+      } on GatewayException catch (e) {
+        final lostCall = e.code == 'network' || (e.code == 'timeout' && e.status == 504 && e.message.startsWith('The server did not'));
+        if (lostCall && lost < 8 && DateTime.now().isBefore(deadline)) {
+          lost++;
+          await Future<void>.delayed(Duration(milliseconds: 500 * lost));
+          continue;
+        }
+        rethrow;
+      }
+    }
   }
 
   @override
   Future<void> cancelLogin(String process) async {
+    _left.add(process);
     await _call('POST', '/logins/${Uri.encodeComponent(process)}/cancel', body: const {});
   }
 

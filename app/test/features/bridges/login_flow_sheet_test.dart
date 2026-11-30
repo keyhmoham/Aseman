@@ -6,8 +6,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
 
-LoginStep step(String type, {String id = 's1', String process = 'p1', List<LoginField> fields = const [], LoginDisplay? display, String instructions = ''}) =>
-    LoginStep(processId: process, stepId: id, type: type, fields: fields, display: display, instructions: instructions);
+LoginStep step(String type, {String id = 's1', String process = 'p1', List<LoginField> fields = const [], LoginDisplay? display, String instructions = '', LoginCookies? cookies}) =>
+    LoginStep(processId: process, stepId: id, type: type, fields: fields, display: display, instructions: instructions, cookies: cookies);
+
+// What the real mautrix-gmessages bridge asks for (see the gateway's golden files).
+const googleCookies = LoginCookies(
+  url: 'https://accounts.google.com/AccountChooser?continue=https://messages.google.com/web/config',
+  fields: [
+    CookieField(id: 'SID', required: true, sources: [CookieSource(type: 'cookie', name: 'SID', cookieDomain: '.google.com')]),
+    CookieField(id: 'HSID', required: true, sources: [CookieSource(type: 'cookie', name: 'HSID', cookieDomain: '.google.com')]),
+  ],
+);
 
 const phone = LoginField(id: 'phone', type: 'phone_number', name: 'Phone number', pattern: r'^\+\d{6,15}$');
 const code = LoginField(id: 'code', type: '2fa_code', name: 'Code');
@@ -149,16 +158,54 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('web-page and unknown steps say they are not supported instead of failing', (tester) async {
-    api.steps.add(step('cookies'));
-    await show(tester, platform('instagram'));
-    expect(find.textContaining('not supported in this version'), findsOneWidget);
-    await tester.tap(find.byTooltip('Cancel'));
-    await tester.pumpAndSettle();
-    expect(api.cancelled, ['p1']);
+  testWidgets('a web-page sign-in step (Google Messages) is a working step: instructions, the page, a place to paste', (tester) async {
+    api.steps.addAll([
+      step('cookies', id: 'fi.mau.gmessages.google_account', cookies: googleCookies),
+      step('display_and_wait', id: 'fi.mau.gmessages.emoji', display: const LoginDisplay(kind: 'emoji', data: '😀')),
+      step('complete', id: 'fi.mau.gmessages.complete'),
+    ]);
+    await show(tester, platform('gmessages', flows: const [LoginFlow(id: 'google', name: 'Google Account')]));
+    expect(find.textContaining('signs in on its own web page'), findsOneWidget);
+    expect(find.byKey(const ValueKey('open-signin-page')), findsOneWidget);
+    expect(find.textContaining('SID, HSID'), findsOneWidget, reason: 'the values it needs are named');
+    expect(find.textContaining('not supported'), findsNothing);
 
+    await tester.enterText(find.byKey(const ValueKey('cookie-paste')), "curl 'https://messages.google.com/web/config' -H 'cookie: SID=a; HSID=b'");
+    await tester.tap(find.byKey(const ValueKey('cookie-submit')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(api.loginCalls[1], startsWith('step:fi.mau.gmessages.google_account:cookies:'));
+    expect(api.loginCalls[1], contains("paste=curl 'https://messages.google.com/web/config'"));
+    // The next step (tap the emoji on the phone) is drawn and then the login finishes.
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(result, isTrue);
+  });
+
+  testWidgets('what was pasted is wrong: the reason is shown in place, and the person tries again on the same step', (tester) async {
+    api.steps.addAll([
+      step('cookies', id: 'fi.mau.gmessages.google_account', cookies: googleCookies),
+      const GatewayException('bad_input', 'Some values are missing: HSID, SID.', status: 400),
+      step('complete', id: 'fi.mau.gmessages.complete'),
+    ]);
+    await show(tester, platform('gmessages', flows: const [LoginFlow(id: 'google', name: 'Google Account')]));
+    await tester.enterText(find.byKey(const ValueKey('cookie-paste')), '{"nope": 1}');
+    await tester.tap(find.byKey(const ValueKey('cookie-submit')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Some values are missing: HSID, SID.'), findsOneWidget);
+    expect(api.cancelled, isEmpty, reason: 'the login is still going: nothing to start over');
+    expect(find.byKey(const ValueKey('cookie-paste')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('cookie-paste')), '{"SID":"a","HSID":"b"}');
+    await tester.tap(find.byKey(const ValueKey('cookie-submit')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(result, isTrue);
+  });
+
+  testWidgets('a step kind the app cannot draw says so instead of failing', (tester) async {
     api.steps.add(step('webauthn', id: 's9', process: 'p2'));
-    await show(tester, platform('slack'));
+    await show(tester, platform('whatsapp'));
     expect(find.textContaining('(webauthn) is not supported'), findsOneWidget);
     await tester.tap(find.byTooltip('Cancel'));
     await tester.pumpAndSettle();

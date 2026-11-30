@@ -177,11 +177,13 @@ and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers
 
 * The full image was never built with Docker. Only the Telegram bridge was compiled; the other bridges'
   builds (Signal's Rust toolchain in particular) were not run.
-* No real network login (WhatsApp, Telegram, ...) was performed: those need real accounts.
+* No real WhatsApp, Google, Discord or Telegram login was completed: those need real accounts. Only IRC was
+  taken to a completed login. See the table in docs/messenger-container.md.
 * Agent *output* was not seen: the test node had no model provider or sandbox, so runs are accepted,
   billed and stored but did not produce an answer. The Gate/policy paths are covered by unit tests only.
-* Login steps `cookies`, `client_http` and `webauthn` are not drawn by the client (it says so);
-  platforms that need them (Meta, Slack, LinkedIn, Twitter, Discord web login) are not connectable from the app yet.
+* Login steps `client_http` and `webauthn` are not drawn by the client (it says so; WhatsApp can ask for a
+  passkey). `cookies` steps are done by pasting a cURL command or cookies, which needs a computer's developer
+  tools; an embedded web view that reads cookies itself (native apps) is not built.
 * The client was not run on a device or in a browser, so layout is unreviewed. Web uses polling, not SSE.
 * Sending media from the client is not implemented (receiving and viewing is).
 * The Chats tab is unchanged; the bridged inbox is reached from Settings → Messengers.

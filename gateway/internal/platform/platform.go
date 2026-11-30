@@ -48,6 +48,27 @@ type StartChat struct {
 	Example   string `json:"example,omitempty"`
 }
 
+// GroupSupport says which changes to a group the network's bridge takes from the Matrix side.
+//
+// A bridge only acts on a Matrix membership or room-metadata event when its connector implements
+// the handler for it; the bridge's capabilities do not list that, so this table is read from each
+// connector's source (HandleMatrixMembership, HandleMatrixRoomName/Topic/Avatar,
+// HandleMatrixPowerLevels) at the pinned release. Creating a group is not here: the bridge states
+// that itself at runtime (GET /v3/capabilities).
+type GroupSupport struct {
+	Rename bool `json:"rename,omitempty"`
+	Topic  bool `json:"topic,omitempty"`
+	Avatar bool `json:"avatar,omitempty"`
+	Invite bool `json:"invite,omitempty"`
+	Kick   bool `json:"kick,omitempty"`
+	Leave  bool `json:"leave,omitempty"`
+	// Roles: making a member an admin (a Matrix power level the bridge turns into the network's role).
+	Roles bool `json:"roles,omitempty"`
+}
+
+// Any reports whether any change is supported.
+func (g GroupSupport) Any() bool { return g != GroupSupport{} }
+
 // Spec is the static description of a platform.
 type Spec struct {
 	ID       string  `json:"id"` // the bridge's network id: what m.bridge's protocol.id says
@@ -62,6 +83,8 @@ type Spec struct {
 	StartChat StartChat `json:"start_chat"`
 	// Webview: logging in needs a web view (cookie extraction).
 	Webview bool `json:"webview,omitempty"`
+	// Groups is what a person can change about a group of this network.
+	Groups GroupSupport `json:"groups"`
 }
 
 // Adapter is one messenger.

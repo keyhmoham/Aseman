@@ -46,6 +46,8 @@ type Server struct {
 	Log      *slog.Logger
 	// Allowed restricts sign-in to these accounts when set.
 	Allowed map[string]bool
+	gt      groupTypeCache
+
 	// DMWait is how long a new chat is waited for after a bridge made it.
 	DMWait time.Duration
 	// Plugins are the messenger plugins served to the app (nil: none).
@@ -130,6 +132,17 @@ func (s *Server) routes() []routeDef {
 		{"PUT /chats/{chat}/read", authed(s.read)},
 		{"PUT /chats/{chat}/typing", authed(s.typing)},
 		{"PUT /chats/{chat}/agent-access", authed(s.agentAccess)},
+
+		{"GET /groups/types", authed(s.groupTypes)},
+		{"POST /groups/resolve", authed(s.groupResolve)},
+		{"POST /groups", authed(s.createGroup)},
+		{"POST /uploads/avatar", authed(s.uploadAvatar)},
+		{"GET /chats/{chat}/group", authed(s.group)},
+		{"PATCH /chats/{chat}/group", authed(s.editGroup)},
+		{"POST /chats/{chat}/members", authed(s.addMember)},
+		{"DELETE /chats/{chat}/members/{user}", authed(s.removeMember)},
+		{"PUT /chats/{chat}/members/{user}/role", authed(s.setRole)},
+		{"POST /chats/{chat}/leave", authed(s.leaveGroup)},
 
 		// Media may be asked for by an <img> that cannot send headers, so it
 		// also accepts the session in the query.
@@ -259,6 +272,7 @@ func isCredentialFault(code string) bool {
 func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 	var be *bridge.Error
 	var me *matrix.Error
+	var refused *hub.RefusedError
 	switch {
 	case errors.Is(err, identity.ErrExpired):
 		failCode(w, http.StatusUnauthorized, "session_expired", "your session has expired")
@@ -282,6 +296,12 @@ func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 		failCode(w, http.StatusRequestEntityTooLarge, "too_large", err.Error())
 	case errors.Is(err, hub.ErrNotAllowed):
 		failCode(w, http.StatusUnprocessableEntity, "not_supported_here", err.Error())
+	case errors.Is(err, hub.ErrNotGroup), errors.Is(err, hub.ErrNoSuchMember), errors.Is(err, hub.ErrEmptyName), errors.Is(err, hub.ErrBadTarget):
+		failCode(w, http.StatusBadRequest, "bad_request", err.Error())
+	case errors.Is(err, hub.ErrNoPower):
+		failCode(w, http.StatusForbidden, "not_allowed_in_group", err.Error())
+	case errors.As(err, &refused):
+		failCode(w, http.StatusUnprocessableEntity, "network_refused", refused.Error())
 	case errors.Is(err, hub.ErrNotYours):
 		failCode(w, http.StatusForbidden, "not_yours", err.Error())
 	case errors.Is(err, bridge.ErrUnsupported):

@@ -11,6 +11,7 @@ func init() {
 		ID: "gmessages", Name: "Google Messages (SMS/RCS)", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/gmessages", Ref: "v0.2611.0", Cmd: "cmd/mautrix-gmessages", Port: 29336},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true},
 		StartChat: StartChat{Supported: true, Kind: "phone", Hint: "Phone number", Example: "+15551234567"},
 	}}})
 }

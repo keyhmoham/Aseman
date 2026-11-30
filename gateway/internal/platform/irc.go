@@ -12,6 +12,7 @@ func init() {
 		// Upstream has made no release: the build is pinned to a commit.
 		Build:     Build{Repo: "mautrix/irc", Ref: "ab4f6676e429b79930a16529be3f6ee741faf4ca", Cmd: "cmd/mautrix-irc", Port: 29343},
 		Support:   Experimental,
+		Groups:    GroupSupport{Topic: true, Leave: true},
 		Reason:    "Upstream has no release yet; built from a pinned commit.",
 		StartChat: StartChat{Supported: true, Kind: "nick", Hint: "Nickname", Example: "alice"},
 	}}})

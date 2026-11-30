@@ -13,6 +13,7 @@ func init() {
 		ID: "facebook", Name: "Facebook Messenger", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/meta", Ref: "v0.2611.0", Cmd: "cmd/mautrix-meta", Port: 29319},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Avatar: true, Invite: true, Kick: true, Leave: true},
 		Webview:   true,
 		StartChat: StartChat{Supported: true, Kind: "id", Hint: "Facebook user id", Example: "100000000000000"},
 	}}})
@@ -20,6 +21,7 @@ func init() {
 		ID: "instagram", Name: "Instagram", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/meta", Ref: "v0.2611.0", Cmd: "cmd/mautrix-instagram", Port: 29330},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Avatar: true, Invite: true, Kick: true, Leave: true},
 		Webview:   true,
 		StartChat: StartChat{Supported: true, Kind: "id", Hint: "Instagram user id", Example: "17841400000000000"},
 	}}})

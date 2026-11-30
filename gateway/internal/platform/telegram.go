@@ -13,6 +13,7 @@ func init() {
 		ID: "telegram", Name: "Telegram", Protocol: "megabridge",
 		Build:   Build{Repo: "mautrix/telegram", Ref: "v0.2611.0", Cmd: "cmd/mautrix-telegram", Port: 29317},
 		Support: Supported,
+		Groups:  GroupSupport{Rename: true, Avatar: true, Invite: true, Kick: true, Leave: true},
 		// Telegram's bridge needs the node's own app credentials from
 		// https://my.telegram.org/apps; without them it cannot start.
 		Requires:  []string{"ASEMAN_TELEGRAM_API_ID", "ASEMAN_TELEGRAM_API_HASH"},

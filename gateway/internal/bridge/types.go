@@ -245,4 +245,10 @@ type Provisioner interface {
 	Search(ctx context.Context, mxid, loginID, query string) ([]Contact, error)
 	// CreateDM opens (or finds) a direct chat and returns its Matrix room id.
 	CreateDM(ctx context.Context, mxid, loginID, identifier string) (*Contact, error)
+	// GroupTypes lists the kinds of group the bridge can create (empty: none).
+	GroupTypes(ctx context.Context, mxid string) ([]GroupType, error)
+	// CreateGroup creates a group on the network.
+	CreateGroup(ctx context.Context, mxid, loginID string, req GroupRequest) (*GroupCreated, error)
+	// Resolve says who an identifier is, without opening a chat.
+	Resolve(ctx context.Context, mxid, loginID, identifier string) (*Contact, error)
 }

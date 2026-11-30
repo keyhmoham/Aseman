@@ -12,6 +12,7 @@ func init() {
 		// Built with Rust (libsignal) as well as Go: the slowest image step.
 		Build:     Build{Repo: "mautrix/signal", Ref: "v0.2611.0", Cmd: "cmd/mautrix-signal", Port: 29328},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Topic: true, Avatar: true, Invite: true, Kick: true, Leave: true, Roles: true},
 		StartChat: StartChat{Supported: true, Kind: "phone", Hint: "Phone number with country code, or username", Example: "+15551234567"},
 	}}})
 }

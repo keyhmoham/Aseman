@@ -275,8 +275,10 @@ func (s *Server) loginCancel(w http.ResponseWriter, r *http.Request) {
 	}
 	s.procs.drop(id)
 	if err := p.CancelLogin(r.Context(), s.mxid(r), process); err != nil {
+		// A bridge that does not know the login any more, or (an older one) has no way to
+		// cancel, has nothing left to cancel: the person asked for it gone, and it is.
 		var be *bridge.Error
-		if !errors.As(err, &be) || be.Status != http.StatusNotFound {
+		if !errors.Is(err, bridge.ErrUnsupported) && (!errors.As(err, &be) || be.Status != http.StatusNotFound) {
 			fail(w, err, s.Log)
 			return
 		}

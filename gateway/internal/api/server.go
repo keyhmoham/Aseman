@@ -8,8 +8,11 @@ package api
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net"
@@ -145,8 +148,7 @@ func (s *Server) wrap(next http.Handler) http.Handler {
 		h.Set("Cache-Control", "no-store")
 		defer func() {
 			if v := recover(); v != nil {
-				s.Log.Error("panic in a handler", "path", r.URL.Path, "panic", v)
-				fail(w, errors.New("internal error"), s.Log)
+				fail(w, fmt.Errorf("panic in %s %s: %v", r.Method, r.URL.Path, v), s.Log)
 			}
 		}()
 		next.ServeHTTP(w, r)
@@ -222,6 +224,27 @@ func failCode(w http.ResponseWriter, status int, code, msg string) {
 
 var errForbidden = errors.New("forbidden")
 
+// newRef makes a short reference for one unexpected error.
+func newRef() string {
+	b := make([]byte, 4)
+	if _, err := rand.Read(b); err != nil {
+		return "unknown"
+	}
+	return hex.EncodeToString(b)
+}
+
+// isCredentialFault says whether a bridge's refusal is about the gateway's own
+// secret or permissions (its authentication codes) and so is a fault in the setup.
+// Any other 401/403 (a login the network refused, "too many logins") is about
+// what the person did, and is passed on in the bridge's words.
+func isCredentialFault(code string) bool {
+	switch code {
+	case "M_UNKNOWN_TOKEN", "M_MISSING_TOKEN", "M_FORBIDDEN", "M_UNAUTHORIZED":
+		return true
+	}
+	return false
+}
+
 // fail turns any error into an answer. A bridge's own error is passed on
 // with its code, because that is what tells a person why a login failed.
 func fail(w http.ResponseWriter, err error, log *slog.Logger) {
@@ -259,7 +282,7 @@ func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 	case errors.As(err, &be):
 		// A bridge that refuses our own credentials is a setup fault, not the
 		// person's: do not show them as theirs.
-		if be.Status == http.StatusUnauthorized || be.Status == http.StatusForbidden {
+		if (be.Status == http.StatusUnauthorized || be.Status == http.StatusForbidden) && isCredentialFault(be.Code) {
 			log.Error("a bridge refused the gateway's credentials", "code", be.Code)
 			failCode(w, http.StatusBadGateway, "bridge_misconfigured", "the bridge is not set up correctly")
 			return
@@ -284,8 +307,11 @@ func fail(w http.ResponseWriter, err error, log *slog.Logger) {
 	case errors.Is(err, context.DeadlineExceeded), errors.Is(err, context.Canceled):
 		failCode(w, http.StatusGatewayTimeout, "timeout", "that took too long")
 	default:
-		log.Error("unexpected error", "error", err)
-		failCode(w, http.StatusInternalServerError, "internal", "something went wrong")
+		// The person gets a short reference, the log gets the same reference and the real
+		// cause, so a report of "something went wrong" can be matched to what happened.
+		ref := newRef()
+		log.Error("unexpected error", "ref", ref, "error", err)
+		failCode(w, http.StatusInternalServerError, "internal", "something went wrong on the server (reference "+ref+")")
 	}
 }
 

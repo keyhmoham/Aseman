@@ -1,0 +1,79 @@
+{
+ "instructions": {
+  "text": ""
+ },
+ "login_id": "SCRUBBED",
+ "step_id": "fi.mau.irc.credentials",
+ "txn_id": "bls_dc6pa4arpqccfjiq3cv0",
+ "type": "user_input",
+ "user_input": {
+  "attachments": null,
+  "fields": [
+   {
+    "id": "network",
+    "name": {
+     "key": "mautrix-irc:login.field.network.name",
+     "text": "IRC network"
+    },
+    "options": [
+     {
+      "label": {
+       "text": "libera"
+      },
+      "value": "libera"
+     },
+     {
+      "label": {
+       "text": "oftc"
+      },
+      "value": "oftc"
+     },
+     {
+      "label": {
+       "text": "ircnet"
+      },
+      "value": "ircnet"
+     },
+     {
+      "label": {
+       "text": "ergo"
+      },
+      "value": "ergo"
+     },
+     {
+      "label": {
+       "text": "local"
+      },
+      "value": "local"
+     }
+    ],
+    "type": "select"
+   },
+   {
+    "id": "nick",
+    "name": {
+     "key": "mautrix-irc:login.field.nick.name",
+     "text": "IRC nick"
+    },
+    "type": "username"
+   },
+   {
+    "description": {
+     "key": "mautrix-irc:login.field.credentials.description",
+     "text": "SASL username and password separated by a colon. To disable authentication, enter just a single colon (`:`)"
+    },
+    "id": "credentials",
+    "name": {
+     "key": "mautrix-irc:login.field.credentials.name",
+     "text": "Auth credentials"
+    },
+    "pattern": "^.*:.*$",
+    "placeholder": {
+     "key": "mautrix-irc:login.field.credentials.placeholder",
+     "text": "username:password"
+    },
+    "type": "password"
+   }
+  ]
+ }
+}

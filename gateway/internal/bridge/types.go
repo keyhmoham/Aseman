@@ -66,7 +66,8 @@ type Option struct {
 	Name Text   `json:"name"`
 }
 
-// UnmarshalJSON accepts a plain string or an {id, name} object.
+// UnmarshalJSON accepts the three shapes bridges send: a plain string, {id, name}
+// (older) and {value, label} where label is a string or {text} (newer).
 func (o *Option) UnmarshalJSON(b []byte) error {
 	var s string
 	if json.Unmarshal(b, &s) == nil {
@@ -74,15 +75,23 @@ func (o *Option) UnmarshalJSON(b []byte) error {
 		return nil
 	}
 	var v struct {
-		ID   string `json:"id"`
-		Name Text   `json:"name"`
+		ID    string `json:"id"`
+		Name  Text   `json:"name"`
+		Value string `json:"value"`
+		Label Text   `json:"label"`
 	}
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	*o = Option{ID: v.ID, Name: v.Name}
+	o.ID, o.Name = v.ID, v.Name
+	if o.ID == "" {
+		o.ID = v.Value
+	}
 	if o.Name == "" {
-		o.Name = Text(v.ID)
+		o.Name = v.Label
+	}
+	if o.Name == "" {
+		o.Name = Text(o.ID)
 	}
 	return nil
 }

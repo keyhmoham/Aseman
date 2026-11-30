@@ -96,7 +96,7 @@ func newFakeTelegram(t *testing.T) *fakeTelegram {
 		switch {
 		case p == "/whoami":
 			_, _ = w.Write([]byte(`{"network":{"displayname":"Telegram","network_id":"telegram"},"login_flows":[
-			 {"id":"phone","name":"Phone Number"},{"id":"qr","name":"QR Code"},{"id":"manual","name":"Manual","description":"advanced, do not use"},{"id":"slow","name":"Slow"},{"id":"cookies","name":"Web page"}],
+			 {"id":"phone","name":"Phone Number"},{"id":"qr","name":"QR Code"},{"id":"manual","name":"Manual","description":"advanced, do not use"},{"id":"slow","name":"Slow"},{"id":"old","name":"Old"},{"id":"cookies","name":"Web page"}],
 			 "logins":[{"id":"L1","name":"Ann","state":{"state_event":"CONNECTED"},"profile":{}}]}`))
 		case strings.HasPrefix(p, "/login/start/phone"):
 			_, _ = w.Write([]byte(`{"login_id":"PROC1","type":"user_input","step_id":"fi.mau.telegram.login.phone_number","user_input":{"fields":[{"type":"phone_number","id":"fi.mau.telegram.login.phone_number","name":"Phone number"}]}}`))
@@ -126,6 +126,11 @@ func newFakeTelegram(t *testing.T) *fakeTelegram {
 		case strings.HasPrefix(p, "/login/step/PROCC/fi.mau.fake.cookies/cookies"):
 			f.gotCookie.Store(string(b))
 			_, _ = w.Write([]byte(`{"login_id":"PROCC","type":"complete","step_id":"done","complete":{"user_login_id":"L4"}}`))
+		case strings.HasPrefix(p, "/login/start/old"):
+			_, _ = w.Write([]byte(`{"login_id":"PROCOLD","type":"user_input","step_id":"fi.mau.fake.old","user_input":{"fields":[{"type":"username","id":"u","name":"User"}]}}`))
+		case strings.HasPrefix(p, "/login/cancel/PROCOLD"): // an older bridge: no such endpoint
+			w.WriteHeader(404)
+			_, _ = w.Write([]byte(`{"errcode":"M_UNRECOGNIZED","error":"Unrecognized endpoint"}`))
 		case strings.HasPrefix(p, "/login/cancel/"):
 			_, _ = w.Write([]byte(`{}`))
 		case strings.HasPrefix(p, "/logout/"):
@@ -386,7 +391,7 @@ func TestPlatformsListsEverythingAndOnlyOffersWhatCanBeUsed(t *testing.T) {
 			t.Fatalf("Telegram's 'manual, do not use' flow must be hidden: %v", flows)
 		}
 	}
-	if len(flows) != 4 { // phone, qr and the two test flows
+	if len(flows) != 5 { // phone, qr and the three test flows
 		t.Fatalf("flows: %v", flows)
 	}
 	if logins := tg["logins"].([]any); len(logins) != 1 || logins[0].(map[string]any)["name"] != "Ann" {
@@ -678,5 +683,23 @@ func TestPastedCookiesAreReadByTheGatewayAndAWrongPasteKeepsTheLoginAlive(t *tes
 	var sent map[string]string
 	if err := json.Unmarshal([]byte(r.tg.gotCookie.Load().(string)), &sent); err != nil || sent["SID"] != "s/1" || sent["HSID"] != "h" || len(sent) != 2 {
 		t.Fatalf("what the bridge got: %v (%v)", r.tg.gotCookie.Load(), err)
+	}
+}
+
+func TestCancellingOnABridgeWithoutACancelEndpointIsDoneNotAnError(t *testing.T) {
+	r := newRig(t, nil)
+	tok := r.login(t, acctA)
+	proc := r.startFlow(t, tok, "old")
+	if code, out := r.do(t, "POST", "/logins/"+proc+"/cancel", tok, nil); code != 200 {
+		t.Fatalf("%d %v", code, out)
+	}
+}
+
+func TestOnlyAnAuthenticationRefusalIsASetupFault(t *testing.T) {
+	for code, want := range map[string]bool{"M_UNKNOWN_TOKEN": true, "M_MISSING_TOKEN": true, "M_FORBIDDEN": true,
+		"FI.MAU.BRIDGE.TOO_MANY_LOGINS": false, "FI.MAU.DISCORD.POST_LOGIN_CONNECTION_FAILED": false, "": false} {
+		if isCredentialFault(code) != want {
+			t.Errorf("%q: want %v", code, want)
+		}
 	}
 }

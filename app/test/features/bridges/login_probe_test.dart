@@ -40,6 +40,10 @@ void main() {
         step = await gw.loginStep(step.processId, step.stepId, 'user_input', {step.fields.first.id: input});
         show(step);
       }
+      if (step.type == 'cookies') {
+        step = await gw.loginStep(step.processId, step.stepId, 'cookies', const {}, paste: input);
+        show(step);
+      }
       final loops = int.tryParse(Platform.environment['PROBE_WAIT_LOOPS'] ?? '0') ?? 0;
       final t0 = DateTime.now();
       for (var i = 0; i < loops && step.type == 'display_and_wait'; i++) {

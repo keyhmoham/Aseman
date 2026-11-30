@@ -74,6 +74,11 @@ func TestEveryBridgesFirstLoginStepIsUnderstood(t *testing.T) {
 				if fl.Type == "select" && len(fl.Options) == 0 {
 					t.Errorf("%s: a select with no options: %+v", name, fl)
 				}
+				for _, o := range fl.Options {
+					if o.ID == "" || o.Name == "" {
+						t.Errorf("%s: an option without an id or a name: %+v", name, o)
+					}
+				}
 			}
 		case "display_and_wait":
 			if s.Display == nil || s.Display.Kind == "" {
@@ -100,6 +105,29 @@ func TestEveryBridgesFirstLoginStepIsUnderstood(t *testing.T) {
 		if seen[kind] == 0 {
 			t.Errorf("no real %s step was read", kind)
 		}
+	}
+}
+
+// IRC (a newer bridge, on the v4 API) sends options as {value, label:{text}} and names as {key, text}.
+func TestSelectOptionsOfANewerBridgeAreRead(t *testing.T) {
+	raw, err := os.ReadFile("testdata/golden/irc/start.nick.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var r rawStep
+	if err := json.Unmarshal(raw, &r); err != nil {
+		t.Fatal(err)
+	}
+	f := stepOf(&r).Fields[0]
+	ids := map[string]bool{}
+	for _, o := range f.Options {
+		ids[o.ID] = true
+		if o.Name != Text(o.ID) {
+			t.Errorf("option %+v", o)
+		}
+	}
+	if f.Name != "IRC network" || !ids["local"] || !ids["libera"] || len(f.Options) != 5 {
+		t.Fatalf("%+v", f)
 	}
 }
 

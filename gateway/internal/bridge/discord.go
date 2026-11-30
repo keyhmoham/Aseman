@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -134,6 +135,12 @@ func (d *DiscordLegacy) SubmitStep(ctx context.Context, mxid, _, stepID, stepTyp
 		ID string `json:"id"`
 	}
 	if err := d.call(ctx, http.MethodPost, "/v1/login/token", mxid, map[string]string{"token": strings.TrimSpace(in["token"])}, &out); err != nil {
+		// The legacy bridge answers a token Discord refused with 401, the status the gateway
+		// reads as "the bridge refused our secret". They are told apart by the error code.
+		var be *Error
+		if errors.As(err, &be) && be.Status == http.StatusUnauthorized && be.Code == "FI.MAU.DISCORD.POST_LOGIN_CONNECTION_FAILED" {
+			return nil, &Error{Status: http.StatusBadRequest, Code: be.Code, Message: "Discord did not accept that token. Copy it again, and check it is your own account's token."}
+		}
 		return nil, err
 	}
 	return &Step{ProcessID: "discord-token", StepID: "fi.mau.discord.login.complete", Type: "complete", LoginID: out.ID}, nil

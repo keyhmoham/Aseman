@@ -138,3 +138,46 @@ A service made in the dashboard does not read `render.yaml`; edit its settings
 `{"bridges":[…],"status":"ok"}`. An HTML page means the app-only image is running.
 The first start log line, `[aseman] server name: …; bridges: …`, shows what was read from
 `ASEMAN_BRIDGES`. A name that is not built into the image is logged and skipped.
+
+## Signing in to each network
+
+What each bridge asks for is read from the bridge itself (pinned tags, see
+`gateway/internal/bridge/testdata/golden`), and every flow below was started through the
+app's client, the gateway, nginx and the real bridge (`app/test/features/bridges/login_matrix_test.dart`).
+"Proven" says how far a real run went; no real account or phone number was used.
+
+| Network | Ways to sign in | First step | Proven here |
+|---|---|---|---|
+| WhatsApp | QR; pairing code | QR code (a live one from WhatsApp, refreshed ~every 20 s); phone-number form, then a code to type into the WhatsApp app | both start; QR refreshes through the gateway; the number form is validated by the bridge. Not run: a real pairing |
+| Google Messages | Google account only (upstream's QR login is dead) | **web-page step: paste a cURL command or cookies** | starts; wrong pastes explained; fake cookies reach Google and are refused in the bridge's words. Not run: a real Google account |
+| Discord | user token | token form | starts; a refused token reads as the person's error. Not run: a real token |
+| Telegram | phone, QR, bot token, session | forms / QR | forms start. QR needs a real Telegram API id |
+| Messenger / Facebook | cookies, or email+password (Messenger Lite) | **web-page step**, or a form | both start |
+| Instagram | same bridge as Messenger | not run here (not built in the test image) | – |
+| Slack | email link, token (cookies), app tokens | form / **web-page step** / form | all start |
+| X (Twitter), LinkedIn | cookies, or password | **web-page step** or form | all start |
+| Bluesky, Zulip, IRC | form | form | start; IRC runs through to a completed login, a message each way (below) |
+| Signal, Google Voice | – | – | not built or run here |
+
+**Web-page (cookie) steps.** A web page cannot read another site's cookies, so the app asks
+the person to sign in on the network's own page and paste what the browser shows
+(a cURL command copied from the Network tab, a JSON object, or a `Cookie:` header), the same
+input mautrix's own login command accepts. The gateway reads it with mautrix's own cURL
+parser and explains what is missing; nothing reaches the bridge until it is complete.
+Copying a request needs a computer's developer tools: a phone browser has none. A native
+app could read the cookies from an embedded web view; that is not built.
+
+**Long steps.** A step that waits for a person (typing a pairing code into another app) is
+run by the gateway independently of the browser's request and answered in short calls
+(`pending`, then asked again), so a phone that switches to another app and back, or a
+proxy's timeout, does not end the login.
+
+**Completed logins.** Only IRC (a local Ergo server) could be taken to the end without a
+third party's account: login, CONNECTED, chat opened, a message sent from the app arrived
+on the IRC network and one from the network arrived in the app
+(`irc_end_to_end_test.dart`). The same code paths serve every network, but a real
+WhatsApp, Google or Discord account was not available, so none of those has been completed.
+
+When something fails, the gateway's message ends with a reference
+(`something went wrong on the server (reference 1a2b3c4d)`); the same reference is in the
+gateway's log line with the real cause.

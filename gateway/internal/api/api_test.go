@@ -154,10 +154,11 @@ func newRig(t *testing.T, mut func(*Server)) *rig {
 	tg := newFakeTelegram(t)
 	st, _ := store.Open(filepath.Join(t.TempDir(), "s.json"))
 	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
 	h := hub.New(ctx, matrix.New(hs.URL, strings.Repeat("a", 32)), server, st, quiet)
 	h.SyncTimeout = 200 * time.Millisecond
+	// Stop the hub and wait for it before the temporary directory is removed.
+	t.Cleanup(func() { cancel(); h.Wait() })
 	live, err := platform.Connect([]bridge.Entry{{Platform: "telegram", URL: tg.srv.URL, Secret: secret}})
 	if err != nil {
 		t.Fatal(err)

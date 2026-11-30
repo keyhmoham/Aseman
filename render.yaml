@@ -1,23 +1,44 @@
-# Flutter web client as the Decillion frontend.
+# Aseman as one container: the Flutter web client plus the messenger stack
+# (Synapse, mautrix bridges, a database, the gateway).
 # Render Dashboard → New → Blueprint, and point it at this repository.
-# Docker context is app/ (the Flutter project). The image builds `flutter build
-# web` and nginx serves it. API calls stay on this origin; nginx forwards
-# /v1, /fed and /healthz to DECILLION_API_URL.
+#
+# The build context is the repository root (./Dockerfile). The container serves
+# the client and proxies /v1, /fed and /healthz to DECILLION_API_URL; the
+# messenger gateway is on the same origin under /_aseman/.
+#
+# It needs a persistent disk (the homeserver, the bridges' logins, the secrets)
+# and more memory than the starter plan has: Synapse, Postgres and each bridge
+# are separate processes.
 services:
   - type: web
     name: decillion-web
     runtime: docker
-    plan: starter
-    dockerfilePath: ./app/Dockerfile
-    dockerContext: ./app
-    healthCheckPath: /
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_aseman/v1/health
+    disk:
+      name: aseman-data
+      mountPath: /data
+      sizeGB: 10
     envVars:
       - key: DECILLION_API_URL
         value: https://preview.decillionai.com
       # Optional. Hostname is derived from DECILLION_API_URL when unset.
       # - key: DECILLION_API_HOST
       #   value: preview.decillionai.com
-      # Build-time only (Docker build args of app/Dockerfile). Empty means the
+      # The homeserver's name is part of every Matrix id: choose it once, never change it.
+      - key: ASEMAN_SERVER_NAME
+        value: chat.example.com
+      # Which messengers run, e.g. "telegram,whatsapp". Empty: none.
+      - key: ASEMAN_BRIDGES
+        value: ""
+      # Telegram only: https://my.telegram.org/apps
+      # - key: ASEMAN_TELEGRAM_API_ID
+      #   sync: false
+      # - key: ASEMAN_TELEGRAM_API_HASH
+      #   sync: false
+      # Build-time only (Docker build args of ./Dockerfile). Empty means the
       # full Aseman client, not one platform's published frontend.
       # Set these in the dashboard under Docker Build Args if you need them:
-      #   DEVELOPER_API_BASE, DECILLION_PLATFORM, WEB_RENDERER
+      #   DEVELOPER_API_BASE, DECILLION_PLATFORM, WEB_RENDERER, BRIDGES

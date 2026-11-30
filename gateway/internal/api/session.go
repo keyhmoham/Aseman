@@ -43,6 +43,6 @@ func (s *Server) session(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Warm the person's chats while the client moves on to its first call.
-	go func() { _, _ = s.Hub.User(s.Hub.Context(), account) }()
+	s.Hub.Go(func() { _, _ = s.Hub.User(s.Hub.Context(), account) })
 	write(w, http.StatusOK, map[string]any{"token": token, "expires_at": expires.UTC().Format(time.RFC3339)})
 }

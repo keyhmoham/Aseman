@@ -1,0 +1,13 @@
+.git
+design
+datasets
+workflows
+docs
+**/build
+**/.dart_tool
+app/ios/Pods
+app/android/.gradle
+app/.flutter-plugins*
+gateway/aseman-gateway
+*.md
+!container/NOTICE.md

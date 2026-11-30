@@ -45,7 +45,23 @@ type Hub struct {
 	mu    sync.Mutex
 	users map[string]*User
 	ctx   context.Context
+	// work tracks every goroutine the hub starts, so shutdown can wait for them
+	// (one may be in the middle of writing the state file).
+	work sync.WaitGroup
 }
+
+// Go runs f on a goroutine that Wait waits for.
+func (h *Hub) Go(f func()) {
+	h.work.Add(1)
+	go func() {
+		defer h.work.Done()
+		f()
+	}()
+}
+
+// Wait returns once every goroutine the hub started has finished. Cancel the
+// context the hub was made with first.
+func (h *Hub) Wait() { h.work.Wait() }
 
 // New makes a hub whose loops stop when ctx is cancelled.
 func New(ctx context.Context, m *matrix.Client, server string, st *store.Store, log *slog.Logger) *Hub {
@@ -54,7 +70,7 @@ func New(ctx context.Context, m *matrix.Client, server string, st *store.Store, 
 	}
 	h := &Hub{M: m, Server: server, Store: st, Log: log, SyncTimeout: 30 * time.Second, IdleAfter: 20 * time.Minute,
 		users: map[string]*User{}, ctx: ctx}
-	go h.janitor()
+	h.Go(h.janitor)
 	return h
 }
 
@@ -111,7 +127,7 @@ func (h *Hub) User(ctx context.Context, account string) (*User, error) {
 	}
 	u = newUser(h, account)
 	h.users[account] = u
-	go u.run()
+	h.Go(u.run)
 	return u, nil
 }
 

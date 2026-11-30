@@ -2,18 +2,22 @@
 //
 //	aseman-gateway              run the gateway
 //	aseman-gateway healthcheck  exit 0 when a running gateway answers
+//	aseman-gateway platforms    print the bridges the container can run, as JSON
 //
 // It is configured only through the environment (see internal/config).
 package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
+	"path"
 	"path/filepath"
 	"syscall"
 	"time"
@@ -28,14 +32,61 @@ import (
 )
 
 func main() {
-	if len(os.Args) > 1 && os.Args[1] == "healthcheck" {
-		os.Exit(healthcheck())
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "healthcheck":
+			os.Exit(healthcheck())
+		case "platforms":
+			if err := printPlatforms(os.Stdout); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			return
+		}
 	}
 	log := slog.New(slog.NewJSONHandler(os.Stderr, nil))
 	if err := run(log); err != nil {
 		log.Error("the gateway stopped", "error", err)
 		os.Exit(1)
 	}
+}
+
+// printPlatforms writes the platforms a container can run: the one table the
+// image build and the container's entrypoint both read, so the pinned versions,
+// build commands and ports live only in internal/platform.
+func printPlatforms(w io.Writer) error {
+	type row struct {
+		ID       string   `json:"id"`
+		Name     string   `json:"name"`
+		Protocol string   `json:"protocol"`
+		Support  string   `json:"support"`
+		Repo     string   `json:"repo"`
+		Ref      string   `json:"ref"`
+		Cmd      string   `json:"cmd"`
+		Bin      string   `json:"bin"`
+		Port     int      `json:"port"`
+		Requires []string `json:"requires"`
+	}
+	rows := []row{}
+	for _, a := range platform.All() {
+		s := a.Spec()
+		if s.Support == platform.Unsupported {
+			continue
+		}
+		bin := "mautrix-" + s.ID
+		if s.Build.Cmd != "" {
+			bin = path.Base(s.Build.Cmd)
+		}
+		req := s.Requires
+		if req == nil {
+			req = []string{}
+		}
+		rows = append(rows, row{ID: s.ID, Name: s.Name, Protocol: s.Protocol, Support: string(s.Support), Repo: s.Build.Repo,
+			Ref: s.Build.Ref, Cmd: s.Build.Cmd, Bin: bin, Port: s.Build.Port, Requires: req})
+	}
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	return enc.Encode(rows)
 }
 
 func healthcheck() int {
@@ -105,7 +156,9 @@ func run(log *slog.Logger) error {
 	case <-ctx.Done():
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		return httpSrv.Shutdown(shutdown)
+		err := httpSrv.Shutdown(shutdown)
+		h.Wait() // the sync loops stop with ctx; let any state write finish
+		return err
 	}
 	return nil
 }

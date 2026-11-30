@@ -350,6 +350,8 @@ class _KeyDialogState extends State<_KeyDialog> {
     'files': 'none',
     'usage': 'read',
     'platform': 'write',
+    // Asking the person's agents: off unless someone turns it on.
+    'agents': 'none',
   };
   static const levels = {
     'models': ['none', 'read'],
@@ -358,6 +360,7 @@ class _KeyDialogState extends State<_KeyDialog> {
     'files': ['none', 'read', 'write'],
     'usage': ['none', 'read'],
     'platform': ['none', 'read', 'write'],
+    'agents': ['none', 'read', 'write'],
   };
   static const labels = {
     'models': 'Models',
@@ -366,6 +369,7 @@ class _KeyDialogState extends State<_KeyDialog> {
     'files': 'Files',
     'usage': 'Usage',
     'platform': 'Platform API',
+    'agents': 'Agents',
   };
 
   @override

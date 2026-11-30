@@ -1,0 +1,301 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
+
+import '../../data/models/messenger.dart';
+import 'session_store.dart';
+import 'signing.dart';
+
+/// What the app asks of the messenger gateway. A fake stands in for it in tests.
+abstract class MessengerApi {
+  /// Whether this server has a messenger gateway at all. Never throws: a
+  /// server without one (or an unreachable one) simply has no messengers.
+  Future<bool> available();
+
+  Future<List<MessengerPlatform>> platforms();
+  Future<LoginStep> startLogin(String platform, String flow);
+  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data);
+  Future<void> cancelLogin(String process);
+  Future<void> logout(String platform, String loginId);
+
+  Future<List<BridgedChat>> chats();
+  Future<({List<BridgedMessage> messages, String next})> history(String chatId, {String before = '', int limit = 40});
+  Future<String> send(String chatId, String text, {String replyTo = '', String editOf = '', String txn = ''});
+  Future<void> deleteMessage(String chatId, String eventId);
+  Future<void> react(String chatId, String eventId, String key, {required bool on});
+  Future<void> markRead(String chatId);
+  Future<BridgedChat> setAgentAccess(String chatId, bool allow);
+  Future<String> startDm(String platform, String login, String identifier);
+
+  /// A URL a picture or file can be shown from (it carries the session).
+  Future<String> mediaUrl(String relative);
+
+  /// Live changes. Throws [UnsupportedError] where streaming is not possible.
+  Stream<GatewayEvent> events();
+}
+
+/// The messenger gateway of the server this app is served from
+/// (`/_aseman/v1`). A person proves their Decillion identity once with a
+/// signed `whoami` (see the gateway's identity package) and gets a short-lived
+/// gateway session; nothing about the homeserver or the bridges reaches the app.
+class MessengerGateway implements MessengerApi {
+  MessengerGateway({required this.baseUrl, required Session? Function() session, http.Client? client})
+      : _session = session,
+        _http = client ?? http.Client();
+
+  static const prefix = '/_aseman/v1';
+
+  final String baseUrl;
+  final Session? Function() _session;
+  final http.Client _http;
+
+  String? _token;
+  DateTime _expires = DateTime.fromMillisecondsSinceEpoch(0);
+  Future<String>? _opening;
+
+  Uri _uri(String path, [Map<String, String>? query]) =>
+      Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}$prefix$path').replace(queryParameters: query?.isEmpty ?? true ? null : query);
+
+  /// The proof of identity: the headers of a signed `POST /v1/auth/whoami {}`.
+  /// The gateway replays it once to the node, which checks the signature, the
+  /// bearer token and that the nonce is fresh.
+  Future<Map<String, String>> buildProof() async {
+    final s = _session();
+    if (s == null || !s.isLoggedIn) {
+      throw const GatewayException('unauthenticated', 'Sign in first.', status: 401);
+    }
+    final signed = await RequestSigner(s.privateKey).signRequest(method: 'POST', path: '/v1/auth/whoami', body: '{}');
+    return {
+      'authorization': 'Bearer ${s.token}',
+      'nonce': signed[RequestSigner.headerNonce] ?? '',
+      'timestamp': signed[RequestSigner.headerTimestamp] ?? '',
+      'signature': signed[RequestSigner.headerSignature] ?? '',
+    };
+  }
+
+  Future<String> _ensureToken({bool force = false}) {
+    if (!force && _token != null && _expires.isAfter(DateTime.now().add(const Duration(minutes: 1)))) {
+      return Future.value(_token!);
+    }
+    // One sign-in at a time: a proof is single-use, so two at once would waste one.
+    return _opening ??= _signIn().whenComplete(() => _opening = null);
+  }
+
+  Future<String> _signIn() async {
+    final resp = await _raw('POST', '/session', body: {'proof': await buildProof()}, auth: false);
+    final j = resp as Map<String, dynamic>;
+    _token = j['token'] as String?;
+    _expires = DateTime.tryParse('${j['expires_at']}') ?? DateTime.now().add(const Duration(minutes: 20));
+    if (_token == null || _token!.isEmpty) {
+      throw const GatewayException('invalid_proof', 'The server gave no session.', status: 502);
+    }
+    return _token!;
+  }
+
+  /// Forgets the session (on sign-out).
+  void reset() {
+    _token = null;
+    _expires = DateTime.fromMillisecondsSinceEpoch(0);
+  }
+
+  Future<Object?> _raw(String method, String path,
+      {Map<String, String>? query, Object? body, bool auth = true, String? token, Map<String, String>? headers, List<int>? bytes}) async {
+    final req = http.Request(method, _uri(path, query));
+    req.headers['Accept'] = 'application/json';
+    if (bytes != null) {
+      req.bodyBytes = bytes;
+    } else if (body != null) {
+      req.headers['Content-Type'] = 'application/json';
+      req.body = jsonEncode(body);
+    }
+    if (headers != null) req.headers.addAll(headers);
+    if (auth) req.headers['Authorization'] = 'Bearer ${token ?? await _ensureToken()}';
+    final http.Response resp;
+    try {
+      resp = await http.Response.fromStream(await _http.send(req).timeout(const Duration(seconds: 70)));
+    } on TimeoutException {
+      throw const GatewayException('timeout', 'The server did not answer in time.', status: 504);
+    } on http.ClientException catch (e) {
+      throw GatewayException('network', 'Network error: ${e.message}');
+    }
+    Object? decoded;
+    if (resp.body.isNotEmpty) {
+      try {
+        decoded = jsonDecode(resp.body);
+      } catch (_) {
+        decoded = null;
+      }
+    }
+    if (resp.statusCode >= 400) {
+      final e = decoded is Map ? decoded['error'] : null;
+      if (e is Map) {
+        throw GatewayException('${e['code'] ?? 'error'}', '${e['message'] ?? resp.reasonPhrase ?? 'Error'}',
+            status: resp.statusCode, source: '${e['source'] ?? ''}');
+      }
+      throw GatewayException('error', resp.reasonPhrase ?? 'Error', status: resp.statusCode);
+    }
+    return decoded;
+  }
+
+  /// A call with the session; one expired session is renewed and the call repeated.
+  Future<Map<String, dynamic>> _call(String method, String path,
+      {Map<String, String>? query, Object? body, Map<String, String>? headers, List<int>? bytes}) async {
+    Future<Object?> once(bool force) async => _raw(method, path,
+        query: query, body: body, headers: headers, bytes: bytes, token: await _ensureToken(force: force));
+    Object? out;
+    try {
+      out = await once(false);
+    } on GatewayException catch (e) {
+      if (!e.isExpiredSession) rethrow;
+      out = await once(true);
+    }
+    return out is Map ? out.cast<String, dynamic>() : <String, dynamic>{};
+  }
+
+  @override
+  Future<bool> available() async {
+    try {
+      final r = await _raw('GET', '/health', auth: false);
+      return r is Map && r['status'] == 'ok';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<List<MessengerPlatform>> platforms() async {
+    final j = await _call('GET', '/platforms');
+    return [for (final p in (j['platforms'] as List? ?? const [])) if (p is Map) MessengerPlatform.fromJson(p.cast())];
+  }
+
+  @override
+  Future<LoginStep> startLogin(String platform, String flow) async {
+    final j = await _call('POST', '/logins/start', body: {'platform': platform, 'flow': flow});
+    return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
+  }
+
+  @override
+  Future<LoginStep> loginStep(String process, String stepId, String type, Map<String, dynamic> data) async {
+    final j = await _call('POST', '/logins/${Uri.encodeComponent(process)}/step', body: {'step_id': stepId, 'type': type, 'data': data});
+    return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
+  }
+
+  @override
+  Future<void> cancelLogin(String process) async {
+    await _call('POST', '/logins/${Uri.encodeComponent(process)}/cancel', body: const {});
+  }
+
+  @override
+  Future<void> logout(String platform, String loginId) async {
+    await _call('DELETE', '/logins/${Uri.encodeComponent(platform)}/${Uri.encodeComponent(loginId)}');
+  }
+
+  @override
+  Future<List<BridgedChat>> chats() async {
+    final j = await _call('GET', '/chats');
+    return [for (final c in (j['chats'] as List? ?? const [])) if (c is Map) BridgedChat.fromJson(c.cast())];
+  }
+
+  @override
+  Future<({List<BridgedMessage> messages, String next})> history(String chatId, {String before = '', int limit = 40}) async {
+    final j = await _call('GET', '/chats/$chatId/messages', query: {'limit': '$limit', if (before.isNotEmpty) 'before': before});
+    return (
+      messages: [for (final m in (j['messages'] as List? ?? const [])) if (m is Map) BridgedMessage.fromJson(m.cast())],
+      next: '${j['next'] ?? ''}',
+    );
+  }
+
+  @override
+  Future<String> send(String chatId, String text, {String replyTo = '', String editOf = '', String txn = ''}) async {
+    final j = await _call('POST', '/chats/$chatId/messages', body: {
+      'text': text,
+      if (replyTo.isNotEmpty) 'reply_to': replyTo,
+      if (editOf.isNotEmpty) 'edit_of': editOf,
+      if (txn.isNotEmpty) 'txn': txn,
+    });
+    return '${j['event_id']}';
+  }
+
+  @override
+  Future<void> deleteMessage(String chatId, String eventId) async {
+    await _call('DELETE', '/chats/$chatId/messages/${Uri.encodeComponent(eventId)}');
+  }
+
+  @override
+  Future<void> react(String chatId, String eventId, String key, {required bool on}) async {
+    final path = '/chats/$chatId/messages/${Uri.encodeComponent(eventId)}/reactions/${Uri.encodeComponent(key)}';
+    await _call(on ? 'PUT' : 'DELETE', path, body: on ? const {} : null);
+  }
+
+  @override
+  Future<void> markRead(String chatId) async {
+    await _call('PUT', '/chats/$chatId/read', body: const {});
+  }
+
+  @override
+  Future<BridgedChat> setAgentAccess(String chatId, bool allow) async {
+    final j = await _call('PUT', '/chats/$chatId/agent-access', body: {'allow': allow});
+    return BridgedChat.fromJson((j['chat'] as Map).cast());
+  }
+
+  @override
+  Future<String> startDm(String platform, String login, String identifier) async {
+    final j = await _call('POST', '/chats/dm', body: {'platform': platform, 'login': login, 'identifier': identifier});
+    return '${j['chat_id']}';
+  }
+
+  @override
+  Future<String> mediaUrl(String relative) async {
+    if (relative.isEmpty) return '';
+    final token = await _ensureToken();
+    return _uri('/$relative', {'token': token}).toString();
+  }
+
+  @override
+  Stream<GatewayEvent> events() async* {
+    if (kIsWeb) {
+      // The browser's HTTP client buffers a response until it ends, so a
+      // server-sent stream never arrives: the repository polls instead.
+      throw UnsupportedError('event streams need a native client');
+    }
+    final req = http.Request('GET', _uri('/events'))
+      ..headers['Accept'] = 'text/event-stream'
+      ..headers['Authorization'] = 'Bearer ${await _ensureToken()}';
+    final resp = await _http.send(req);
+    if (resp.statusCode != 200) {
+      final body = await resp.stream.bytesToString();
+      Object? j;
+      try {
+        j = jsonDecode(body);
+      } catch (_) {}
+      final e = j is Map ? j['error'] : null;
+      throw GatewayException(e is Map ? '${e['code']}' : 'error', e is Map ? '${e['message']}' : 'The stream was refused.', status: resp.statusCode);
+    }
+    var name = '';
+    final data = StringBuffer();
+    await for (final line in resp.stream.transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.isEmpty) {
+        if (data.isNotEmpty) {
+          try {
+            final j = jsonDecode(data.toString());
+            if (j is Map) yield GatewayEvent.parse(name, j.cast());
+          } catch (_) {
+            // A frame that is not JSON is skipped; the stream goes on.
+          }
+        }
+        name = '';
+        data.clear();
+      } else if (line.startsWith('event:')) {
+        name = line.substring(6).trim();
+      } else if (line.startsWith('data:')) {
+        if (data.isNotEmpty) data.write('\n');
+        data.write(line.substring(5).trimLeft());
+      }
+      // Lines starting with ':' are keep-alives.
+    }
+  }
+
+  void close() => _http.close();
+}

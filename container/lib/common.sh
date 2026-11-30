@@ -1,0 +1,59 @@
+# Shared helpers for the container's entrypoint. Sourced, never run.
+
+DATA="${ASEMAN_DATA:-/data}"
+RUN="$DATA/runtime"
+OPT=/opt/aseman
+
+log() { printf '[aseman] %s\n' "$*" >&2; }
+die() { log "ERROR: $*"; exit 1; }
+
+# rand prints 64 hex characters (256 bits).
+rand() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+
+# secret NAME prints a secret that is made once and then kept in the volume,
+# so tokens survive restarts (the bridges' registrations name them).
+secret() {
+  local f="$DATA/secrets/$1"
+  if [ ! -s "$f" ]; then
+    ( umask 077; rand > "$f" )
+  fi
+  cat "$f"
+}
+
+# yaml_regex_escape escapes a host name for a YAML regex ("a.b" -> "a\.b").
+yaml_regex_escape() { printf '%s' "${1//./\\.}"; }
+
+# wait_for NAME CMD... retries CMD until it succeeds. A first start can take
+# minutes (the homeserver builds its whole database schema), so the default is
+# generous; supervisord restarts whatever finally gives up.
+wait_for() {
+  local name="$1"; shift
+  local i max=$(( ${WAIT_SECONDS:-600} * 2 ))
+  for i in $(seq 1 "$max"); do
+    if "$@" >/dev/null 2>&1; then return 0; fi
+    sleep 0.5
+  done
+  log "gave up waiting for $name"
+  return 1
+}
+
+# platforms prints the platform table the gateway publishes.
+platforms() { cat "$OPT/platforms.json"; }
+
+# platform_field ID FIELD prints one field of a platform's row.
+platform_field() { platforms | jq -r --arg id "$1" '.[] | select(.id==$id) | .'"$2"; }
+
+# is_enabled ID says whether the person running the container asked for it.
+# ASEMAN_BRIDGES is a comma or space separated list, or "all"; empty means none.
+is_enabled() {
+  local want="${ASEMAN_BRIDGES:-}" id
+  want="${want//,/ }"
+  for id in $want; do
+    [ "$id" = all ] && return 0
+    [ "$id" = "$1" ] && return 0
+  done
+  return 1
+}
+
+# built_in ID says whether this image contains the bridge's binary.
+built_in() { [ -x "/opt/bridges/bin/$(platform_field "$1" bin)" ]; }

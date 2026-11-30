@@ -1,8 +1,11 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'core/network/api_client.dart';
+import 'core/network/messenger_gateway.dart';
 import 'core/network/session_controller.dart';
+import 'data/repositories/agent_overlay_repository.dart';
 import 'data/repositories/market_repository.dart';
+import 'data/repositories/messenger_repository.dart';
 import 'data/repositories/room_repository.dart';
 import 'data/services/aseman_service.dart';
 import 'shared/widgets/avatar.dart';
@@ -32,6 +35,9 @@ class AppDependencies {
     required this.service,
     required this.marketRepository,
     required this.roomRepository,
+    this.messengerApi,
+    this.messengers,
+    this.agentApi,
   }) {
     // Avatars anywhere in the app show their pictures through this service.
     Avatars.resolve = service.avatarImage;
@@ -41,11 +47,20 @@ class AppDependencies {
     final client = AsemanApiClient(baseUrl: baseUrl ?? resolveApiBaseUrl());
     final service = AsemanService(client);
     final sessionController = SessionController(service);
+    // The messenger gateway lives beside the API on the same origin. A server
+    // without one answers 404 and the messenger features simply do not appear.
+    final gateway = MessengerGateway(baseUrl: client.baseUrl, session: () => client.session);
+    sessionController.addListener(() {
+      if (!sessionController.isLoggedIn) gateway.reset();
+    });
     return AppDependencies(
       sessionController: sessionController,
       service: service,
       marketRepository: MarketRepository(service),
       roomRepository: RoomRepository(service),
+      messengerApi: gateway,
+      messengers: MessengerRepository(gateway),
+      agentApi: DecillionAgentApi(service),
     );
   }
 
@@ -64,4 +79,10 @@ class AppDependencies {
   final AsemanService service;
   final MarketRepository marketRepository;
   final RoomRepository roomRepository;
+
+  /// The messenger gateway and what is built on it; null where there is none
+  /// (tests, or a build that does not include messengers).
+  final MessengerApi? messengerApi;
+  final MessengerRepository? messengers;
+  final AgentApi? agentApi;
 }

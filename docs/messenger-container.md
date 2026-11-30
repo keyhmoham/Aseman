@@ -1,0 +1,117 @@
+# The Aseman container
+
+One container serves the Flutter client **and** hosts the messenger stack behind
+it. People never talk to Matrix: they talk to Aseman's own unified API.
+
+```
+              ┌──────────────────────── one container ───────────────────────┐
+ browser ───▶ │ nginx :80                                                     │
+              │   /            Flutter web client                             │
+              │   /v1 /fed     ─────────────▶ Decillion node (DECILLION_API_URL)
+              │   /_aseman/v1  ─▶ gateway :8480 (loopback)                    │
+              │                    │  Matrix client API as an appservice      │
+              │                    ▼                                          │
+              │               Synapse :8008 (loopback, no federation)         │
+              │                    ▲   appservice API                         │
+              │   mautrix-telegram :29317, -whatsapp :29318, … (loopback)     │
+              │   PostgreSQL :5432 (loopback), one database per service       │
+              └───────────────────────────────────────────────────────────────┘
+```
+
+Processes run under `supervisord`, each as its own unprivileged user. The only
+published port is nginx's. `/_matrix` and `/_synapse` return 404 there.
+
+## Run it
+
+```bash
+docker build -t aseman .                      # context: the repository root
+docker run -d --name aseman -p 3000:80 -v aseman-data:/data \
+  -e ASEMAN_SERVER_NAME=chat.example.com \
+  -e ASEMAN_BRIDGES=telegram,whatsapp \
+  -e ASEMAN_TELEGRAM_API_ID=… -e ASEMAN_TELEGRAM_API_HASH=… \
+  aseman
+```
+
+or `docker compose up -d --build` (same variables, see `docker-compose.yml`).
+
+| variable | meaning |
+|---|---|
+| `ASEMAN_SERVER_NAME` | The homeserver's name, part of every Matrix id it makes. **Choose once**: a volume refuses to start under another name. Default `aseman.local` |
+| `ASEMAN_BRIDGES` | Which bridges run: names separated by commas or spaces (`telegram,whatsapp`), or `all`. **Default: none.** Each is a process (tens of MB) with a database |
+| `ASEMAN_TELEGRAM_API_ID`, `ASEMAN_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
+| `DECILLION_API_URL` | The Decillion node people sign in to. Default `https://preview.decillionai.com` |
+| `ASEMAN_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |
+| `ASEMAN_DATABASE_URL` | `postgres://user:password@host:port` of an external PostgreSQL (a role that may create databases; no percent-encoding). Default: a bundled one in `/data/postgres` |
+| `PORT` | nginx's port (Render sets it). Default 80 |
+
+**Everything that matters is in `/data`**: the homeserver and its signing key,
+every bridge's logins to the outside networks, the database, and the generated
+secrets. Losing it logs everyone out of every messenger; copying it copies their
+sessions. Back it up like a password store.
+
+## Which bridges are in the image
+
+`--build-arg BRIDGES="…"` chooses what is compiled in; `ASEMAN_BRIDGES` chooses
+what runs. The default build has WhatsApp, Telegram, Signal, Messenger,
+Instagram, Google Messages, Discord, Slack, X and LinkedIn. The experimental
+ones (Google Voice, Bluesky, Zulip, IRC) are left out unless named. The versions
+come from one table, `aseman-gateway platforms`, which the image build and the
+entrypoint both read, so there is nowhere else to update.
+
+Two upstream bridges cannot run here and are listed as such by the app, with the
+reason: **iMessage** (needs a Mac) and **Google Chat** (a legacy Python bridge
+with a different API the gateway does not speak yet). Google Voice sending from a
+personal account needs Electron, which a container cannot run.
+
+## Size
+
+Rough, not measured: Synapse ~300 MB and PostgreSQL ~100 MB resident before any
+bridge; each Go bridge tens of MB. The image is large (Synapse's Python,
+ffmpeg, PostgreSQL, nginx, the bridges). A 512 MB host will not hold it.
+
+## What the container does at start
+
+`entrypoint.sh` is safe to run again and changes nothing a person's accounts
+depend on: it checks the server name against the volume's; makes secrets once;
+creates the database cluster and one database each for Synapse and every bridge
+that will start; makes Synapse's signing key and `homeserver.yaml`; for each
+enabled bridge makes its config **once** and re-applies the settings it manages
+(homeserver, database, `permissions`, provisioning secret, double puppeting, no
+encryption); regenerates its registration and lets Synapse load it; writes
+`bridges.json` for the gateway; renders nginx; and starts `supervisord`.
+
+Choices made for safety: Synapse and the bridges listen on `127.0.0.1` only;
+federation, registration, presence and URL previews are off; nobody is a bridge
+admin and only this server's people may use a bridge; a bridge's provisioning API
+answers only to its own secret, which only the gateway knows (never to a Matrix
+token); end-to-bridge encryption is off, since the gateway reads and writes plain
+rooms; the sync-response cache is off.
+
+## Licences
+
+The bridges and Synapse are AGPL-3.0, shipped unmodified. See
+`container/NOTICE.md` (it is in the image at `/usr/share/doc/aseman/NOTICE.md`).
+
+## What was and was not validated
+
+Validated, by running it (there is no Docker daemon in the development
+sandbox, so the Dockerfile's steps were replayed by hand inside a real Alpine
+3.24 root):
+
+* the gateway stage: its tests pass on musl, and it prints the platform table;
+* the bridges stage for **Telegram**, from its pinned tag with cgo against
+  libolm, using `container/build-bridges.sh` itself;
+* the final stage and the **real `entrypoint.sh`**: cluster and databases
+  created, Synapse (Alpine's 1.163.1, on PostgreSQL) and the Telegram bridge
+  registered and running under supervisord, nginx serving the page and the
+  gateway, Matrix paths returning 404, sign-in through nginx, `/platforms`
+  showing Telegram up, a Telegram login step started through the gateway;
+* a restart over the same volume; the refusals (a changed server name, an invalid
+  name, Telegram without credentials, a bridge not in the image);
+* the gateway's integration tests against that Synapse.
+
+Not validated: `docker build` itself (BuildKit, the multi-stage copy, the
+Flutter stage) and the HEALTHCHECK; the build of **Signal** (its Rust step is
+upstream's own `build-rust.sh`, but was not run) and of every bridge other than
+Telegram; logging in to any real network (no accounts, and the sandbox cannot
+reach them); the Flutter client.

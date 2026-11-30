@@ -25,6 +25,7 @@ import '../../../shared/widgets/user_profile_sheet.dart';
 import '../../account/presentation/account_panel.dart';
 import '../../admin/presentation/admin_screen.dart';
 import '../../assistant/assistant.dart';
+import '../../bridges/connected_messengers_page.dart';
 import '../../market/presentation/bots_store_screen.dart';
 import '../../marketing/marketing_links.dart';
 import 'widgets/devices_panel.dart';
@@ -39,6 +40,7 @@ enum _SettingsPane {
   assistant,
   approvals,
   connections,
+  messengers,
   agents,
   notifications,
   privacy,
@@ -478,6 +480,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Icons.hub_outlined,
                       subtitle: 'Services, apps and wallets',
                     ),
+                  if (signedIn && widget.dependencies?.messengers != null)
+                    row(
+                      _SettingsPane.messengers,
+                      'Messengers',
+                      Icons.forum_outlined,
+                      subtitle: 'WhatsApp, Telegram, Signal and more',
+                    ),
                   if (signedIn)
                     row(
                       _SettingsPane.assistant,
@@ -848,6 +857,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ];
 
+      case _SettingsPane.messengers:
+        final repo = deps?.messengers, api = deps?.messengerApi;
+        if (repo == null || api == null) return const [];
+        return [MessengersPanel(repo: repo, api: api, agents: deps?.agentApi)];
+
       case _SettingsPane.agents:
         return [
           SettingsGroup(
@@ -1148,6 +1162,12 @@ class _SettingsNav extends StatelessWidget {
           pane: _SettingsPane.connections,
           label: 'Connections',
           icon: Icons.hub_outlined,
+          signedIn: true,
+        ),
+        (
+          pane: _SettingsPane.messengers,
+          label: 'Messengers',
+          icon: Icons.forum_outlined,
           signedIn: true,
         ),
         (

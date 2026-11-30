@@ -207,7 +207,7 @@ void main() {
   test('a bridge\'s "could not convert" notices are shown by the generic plugin on every network', () async {
     final h = await host(realApi());
     if (h == null) return;
-    final s = (await h.render(message({'native': {'fi.mau.whatsapp.undecryptable': {}}}), chat('whatsapp')))!;
+    final s = (await h.render(message({'native': {'fi.mau.whatsapp.undecryptable': <String, dynamic>{}}}), chat('whatsapp')))!;
     expect(s.above.single['props']['text'], startsWith('Could not be decrypted'));
   });
 

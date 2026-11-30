@@ -52,6 +52,7 @@ void main() {
     await open(tester);
     expect(find.text('Send me the invoice today'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('composer')), 'On it');
+    await tester.pump(); // Send turns on once there is something to send
     await tester.tap(find.byKey(const ValueKey('send')));
     await tester.pump();
     expect(api.sent.map((s) => s.text), ['On it']);

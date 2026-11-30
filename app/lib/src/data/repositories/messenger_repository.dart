@@ -139,6 +139,27 @@ class MessengerRepository extends ChangeNotifier {
     if (_liveSubscribed == false) unawaited(_syncMessages(chatId));
   }
 
+  /// Sends a file, a photo or a voice note. The message is read back at once, so it is on the
+  /// screen without waiting for the stream.
+  Future<String> sendMedia(String chatId, Uint8List bytes,
+      {required String name, required String mime, String caption = '', String replyTo = '', bool voice = false, int width = 0, int height = 0, int durationMs = 0}) async {
+    final id = await api.sendMedia(chatId, bytes,
+        name: name, mime: mime, caption: caption, replyTo: replyTo, voice: voice, width: width, height: height, durationMs: durationMs);
+    unawaited(_syncMessages(chatId));
+    return id;
+  }
+
+  Future<String> startPoll(String chatId, {required String question, required List<String> answers, int maxSelections = 1, bool hidden = false}) async {
+    final id = await api.startPoll(chatId, question: question, answers: answers, maxSelections: maxSelections, hidden: hidden);
+    unawaited(_syncMessages(chatId));
+    return id;
+  }
+
+  Future<void> vote(String chatId, String pollId, List<String> answers) async {
+    await api.vote(chatId, pollId, answers);
+    unawaited(_syncMessages(chatId));
+  }
+
   Future<void> setAgentAccess(String chatId, bool allow) async {
     final updated = await api.setAgentAccess(chatId, allow);
     chats = _sorted([for (final c in chats) c.id == chatId ? updated : c]);

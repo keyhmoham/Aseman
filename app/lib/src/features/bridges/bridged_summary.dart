@@ -1,5 +1,6 @@
 import '../../data/models/messenger.dart';
 import '../../data/models/space.dart';
+import 'chat/timeline.dart';
 
 /// A bridged chat as a row of the Chats list: the same [ChatSummary] Decillion's
 /// own chats are, so the list's search, ordering, unread counts and open-beside
@@ -35,25 +36,4 @@ ChatSummary summaryOfBridged(
     network: c.platform,
     imageUrl: imageUrl,
   );
-}
-
-/// What a message is called in a list that has one line for it.
-String previewOf(BridgedMessage m) {
-  if (m.redacted) return 'Message deleted';
-  switch (m.kind) {
-    case 'image':
-      return m.body.isEmpty || m.body.startsWith('image') ? '📷 Photo' : '📷 ${m.body}';
-    case 'video':
-      return '🎞 Video';
-    case 'audio':
-      return '🎤 Voice message';
-    case 'sticker':
-      return 'Sticker';
-    case 'location':
-      return '📍 Location';
-    case 'file':
-      return m.body.isEmpty ? '📎 File' : '📎 ${m.body}';
-    default:
-      return m.body;
-  }
 }

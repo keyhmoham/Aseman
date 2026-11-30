@@ -4,11 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('what a plugin returns is checked before the app uses it', () {
     test('a well-formed answer is read, in its three places', () {
-      final s = PluginSlots.parse({
-        'above': [{'type': 'ChatTag', 'props': {'text': 'Forwarded'}}],
-        'body': {'type': 'ChatPoll', 'props': {}},
-        'below': [{'type': 'ChatLinkPreview', 'props': {}}],
-        'media': {'spoiler': true, 'shape': 'circle'},
+      final s = PluginSlots.parse(<String, dynamic>{
+        'above': <Map<String, dynamic>>[{'type': 'ChatTag', 'props': <String, dynamic>{'text': 'Forwarded'}}],
+        'body': <String, dynamic>{'type': 'ChatPoll', 'props': <String, dynamic>{}},
+        'below': <Map<String, dynamic>>[{'type': 'ChatLinkPreview', 'props': <String, dynamic>{}}],
+        'media': <String, dynamic>{'spoiler': true, 'shape': 'circle'},
       })!;
       expect(s.above, hasLength(1));
       expect(s.body!['type'], 'ChatPoll');
@@ -18,7 +18,7 @@ void main() {
     });
 
     test('nothing, or nonsense, draws nothing and throws nothing', () {
-      for (final bad in <Object?>[null, 'text', 42, [], {'above': 'x'}, {'body': 'x'}, {'above': [{'props': {}}]}, {'body': {'type': 7}}, <String, dynamic>{}]) {
+      for (final bad in <Object?>[null, 'text', 42, <Object?>[], <String, dynamic>{'above': 'x'}, <String, dynamic>{'body': 'x'}, <String, dynamic>{'above': <Object?>[<String, dynamic>{'props': <String, dynamic>{}}]}, <String, dynamic>{'body': <String, dynamic>{'type': 7}}, <String, dynamic>{}]) {
         expect(PluginSlots.parse(bad), isNull, reason: '$bad');
       }
     });
@@ -103,7 +103,7 @@ void main() {
     expect(decodePluginAnswer('SyntaxError: unexpected token\n    at <input>:1'), isNull);
     expect(decodePluginAnswer(''), isNull);
     expect(decodePluginAnswer('null'), isNull);
-    expect(decodePluginAnswer('{"above":[]}'), isA<Map>());
+    expect(decodePluginAnswer('{"above":[]}'), isA<Map<String, dynamic>>());
     expect(decodePluginAnswer('x' * (maxPluginBytes + 1)), isNull);
   });
 }

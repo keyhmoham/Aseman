@@ -1,24 +1,50 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/network/messenger_gateway.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../data/models/messenger.dart';
 import '../../data/repositories/agent_overlay_repository.dart';
 import '../../data/repositories/messenger_repository.dart';
+import '../../shared/widgets/app_form.dart';
+import '../../shared/widgets/overlay_panels.dart';
+import '../messenger/presentation/chat_page.dart' show ChatAvatar;
 import 'agent_widgets.dart';
-import 'platform_traits.dart';
+import 'bridged_summary.dart';
+import 'chat/attachments.dart';
+import 'chat/composer.dart';
+import 'chat/message_actions.dart';
+import 'chat/message_bubble.dart';
+import 'chat/timeline.dart';
+import 'plugins/plugin_contract.dart';
+import 'plugins/plugin_host.dart';
 
 /// One chat of a connected messenger.
 ///
-/// Two things sit in the same scroll and are told apart at a glance: the chat's
-/// own bubbles (what the network has, and what the person sends there), and the
-/// agent cards (what the person asked their agents, kept by Decillion and never
-/// sent). Two buttons, never one: **Send** goes to the network, **Ask agent**
-/// goes to the person's agents.
+/// Two things sit in the same scroll and are told apart at a glance: the chat's own
+/// bubbles (what the network has, and what the person sends there), and the agent cards
+/// (what the person asked their agents, kept by Decillion and never sent). Two buttons,
+/// never one: **Send** goes to the network, **Ask an agent** goes to the person's agents.
+///
+/// What each network can do comes from the chat's own capabilities (the bridge states them),
+/// so a button the network cannot honour is not there. What a network adds on top (polls,
+/// previews, labels) is drawn by that network's plugin.
 class BridgedChatPage extends StatefulWidget {
-  const BridgedChatPage({super.key, required this.repo, required this.api, required this.chatId, this.agents, this.platformName});
+  const BridgedChatPage({
+    super.key,
+    required this.repo,
+    required this.api,
+    required this.chatId,
+    this.agents,
+    this.platformName,
+    this.plugins,
+    this.pickFile,
+    this.openUrl,
+  });
   final MessengerRepository repo;
   final MessengerApi api;
   final String chatId;
@@ -27,36 +53,45 @@ class BridgedChatPage extends StatefulWidget {
   final AgentApi? agents;
   final String? platformName;
 
+  /// What draws each network's own message features; without it every message is drawn by the app.
+  final MessengerPluginHost? plugins;
+
+  /// How a file is chosen (the system dialog); a test gives its own.
+  final AttachmentPicker? pickFile;
+
+  /// How a link is opened (the system browser); a test gives its own.
+  final Future<void> Function(Uri url)? openUrl;
+
   @override
   State<BridgedChatPage> createState() => _BridgedChatPageState();
 }
 
-sealed class _Item {
-  int get time;
-}
-
-class _Msg extends _Item {
-  _Msg(this.m);
-  final BridgedMessage m;
-  @override
-  int get time => m.ts;
-}
-
-class _Ask extends _Item {
-  _Ask(this.e);
-  final AgentExchange e;
-  @override
-  int get time => e.startedAt.millisecondsSinceEpoch;
-}
-
 class _BridgedChatPageState extends State<BridgedChatPage> {
-  final _composer = TextEditingController();
-  final _scroll = ScrollController();
-  AgentChatController? _agent;
-  BridgedMessage? _replyTo;
-  BridgedMessage? _editing;
-  bool _sending = false;
+  /// What was typed and not sent, per chat, until the app closes.
+  static final Map<String, String> _drafts = {};
 
+  final _composer = TextEditingController();
+  final _focus = FocusNode();
+  final _scroll = ScrollController();
+  final _query = TextEditingController();
+  final Map<String, GlobalKey> _keys = {};
+  AgentChatController? _agent;
+  ComposerContext? _ctx;
+  String _stash = '';
+  bool _sending = false;
+  bool _showJump = false;
+
+  final Set<String> _selected = {};
+  bool _searching = false;
+  List<BridgedMessage> _hits = const [];
+  int _hit = 0;
+  String? _highlight;
+  Timer? _highlightTimer;
+  late final int _unreadAtOpen;
+  String _lastSeen = '';
+  bool _prefetching = false;
+
+  bool get _selecting => _selected.isNotEmpty;
   BridgedChat? get _chat => widget.repo.chat(widget.chatId);
 
   String get _platformName {
@@ -71,56 +106,361 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
   @override
   void initState() {
     super.initState();
+    _unreadAtOpen = _chat?.unread ?? 0;
+    _composer.text = _drafts[widget.chatId] ?? '';
+    _composer.addListener(_saveDraft);
     widget.repo.addListener(_changed);
+    widget.plugins?.addListener(_changed);
     widget.repo.watch(widget.chatId);
     unawaited(widget.repo.openChat(widget.chatId));
+    unawaited(widget.plugins?.ensureLoaded());
     final chat = _chat;
     final agents = widget.agents;
     if (agents != null && chat != null) {
       _agent = AgentChatController(agents, platform: chat.platform, chatId: chat.id)..addListener(_changed);
       unawaited(_agent!.load());
     }
-    _scroll.addListener(() {
-      if (_scroll.hasClients && _scroll.position.pixels > _scroll.position.maxScrollExtent - 200) {
-        unawaited(widget.repo.loadOlder(widget.chatId));
-      }
-    });
+    _scroll.addListener(_onScroll);
   }
 
   @override
   void dispose() {
     widget.repo.removeListener(_changed);
+    widget.plugins?.removeListener(_changed);
     widget.repo.watch(null);
+    _highlightTimer?.cancel();
     _agent?.dispose();
+    _composer.removeListener(_saveDraft);
     _composer.dispose();
+    _focus.dispose();
     _scroll.dispose();
+    _query.dispose();
     super.dispose();
   }
 
-  void _changed() {
-    if (mounted) setState(() {});
+  void _saveDraft() {
+    if (_ctx?.editing == true) return;
+    if (_composer.text.trim().isEmpty) {
+      _drafts.remove(widget.chatId);
+    } else {
+      _drafts[widget.chatId] = _composer.text;
+    }
   }
 
-  void _snack(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    final p = _scroll.position;
+    if (p.pixels > p.maxScrollExtent - 300) unawaited(widget.repo.loadOlder(widget.chatId));
+    final away = p.pixels > 400;
+    if (away != _showJump) setState(() => _showJump = away);
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    final msgs = widget.repo.messagesOf(widget.chatId);
+    if (msgs.isNotEmpty && msgs.last.id != _lastSeen) {
+      final newest = msgs.last;
+      final first = _lastSeen.isEmpty;
+      _lastSeen = newest.id;
+      // A message that arrives while the chat is open is read.
+      if (!first && !newest.sender.me) unawaited(widget.repo.markRead(widget.chatId));
+    }
+  }
+
+  void _snack(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  String _errorText(Object e) => e is GatewayException ? e.message : '$e';
+
+  Future<void> _openUrl(Uri u) async {
+    try {
+      if (widget.openUrl != null) {
+        await widget.openUrl!(u);
+      } else {
+        await launchUrl(u, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {
+      _snack('Could not open that link.');
+    }
+  }
+
+  // ── sending ────────────────────────────────────────────────────────────────
 
   Future<void> _send() async {
     final text = _composer.text.trim();
     final chat = _chat;
     if (text.isEmpty || chat == null || _sending) return;
+    final ctx = _ctx;
     setState(() => _sending = true);
     try {
-      await widget.repo.send(chat.id, text, replyTo: _replyTo?.id ?? '', editOf: _editing?.id ?? '');
+      if (ctx?.editing == true && text == ctx!.message.body.trim()) {
+        _clearContext();
+        return;
+      }
+      await widget.repo.send(chat.id, text,
+          replyTo: ctx != null && !ctx.editing ? ctx.message.id : '', editOf: ctx?.editing == true ? ctx!.message.id : '');
       _composer.clear();
-      setState(() {
-        _replyTo = null;
-        _editing = null;
-      });
+      if (ctx?.editing == true) {
+        _composer.text = _stash;
+        _stash = '';
+      }
+      _drafts.remove(widget.chatId);
+      if (mounted) setState(() => _ctx = null);
+      _toBottom();
     } on GatewayException catch (e) {
       _snack(e.message);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
   }
+
+  void _clearContext() {
+    if (_ctx?.editing == true) {
+      _composer.text = _stash;
+      _stash = '';
+    }
+    setState(() => _ctx = null);
+  }
+
+  void _startReply(BridgedMessage m) {
+    if (_ctx?.editing == true) _composer.text = _stash;
+    setState(() => _ctx = ComposerContext.reply(m));
+    _focus.requestFocus();
+  }
+
+  void _startEdit(BridgedMessage m) {
+    if (_ctx?.editing != true) _stash = _composer.text;
+    setState(() => _ctx = ComposerContext.edit(m));
+    _composer.value = TextEditingValue(text: m.body, selection: TextSelection.collapsed(offset: m.body.length));
+    _focus.requestFocus();
+  }
+
+  void _toBottom() {
+    if (_scroll.hasClients) unawaited(_scroll.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut));
+  }
+
+  Future<void> _attach() async {
+    final chat = _chat;
+    if (chat == null) return;
+    final caps = chat.caps;
+    final extra = await (widget.plugins?.composerEntries(chat) ?? Future.value(const <ComposerEntry>[]));
+    if (!mounted) return;
+    final choice = await showAppSheet<String>(
+      context,
+      _AttachSheet(photos: caps.files, files: caps.files, poll: caps.poll, extra: extra, platformName: _platformName),
+    );
+    if (choice == null || !mounted) return;
+    switch (choice) {
+      case 'media':
+        await _sendFile(AttachmentKind.media);
+      case 'file':
+        await _sendFile(AttachmentKind.file);
+      case 'poll':
+        await _newPoll();
+      default:
+        final e = extra.where((x) => 'plugin:${x.id}' == choice).firstOrNull;
+        if (e != null) await _run(e.action, null);
+    }
+  }
+
+  Future<void> _sendFile(AttachmentKind kind) async {
+    final chat = _chat;
+    if (chat == null) return;
+    final PickedAttachment? f;
+    try {
+      f = await (widget.pickFile ?? pickAttachment)(kind);
+    } catch (e) {
+      _snack('Could not read that file.');
+      return;
+    }
+    if (f == null || !mounted) return;
+    final problem = attachmentProblem(f, chat.caps, _platformName);
+    if (problem != null) {
+      _snack(problem);
+      return;
+    }
+    setState(() => _sending = true);
+    try {
+      var w = 0, h = 0;
+      if (f.mime.startsWith('image/')) (w, h) = await _imageSize(f.bytes);
+      final ctx = _ctx;
+      await widget.repo.sendMedia(chat.id, f.bytes,
+          name: f.name, mime: f.mime, replyTo: ctx != null && !ctx.editing ? ctx.message.id : '', width: w, height: h);
+      if (mounted && ctx != null && !ctx.editing) setState(() => _ctx = null);
+      _toBottom();
+    } on GatewayException catch (e) {
+      _snack(e.message);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  static Future<(int, int)> _imageSize(Uint8List bytes) async {
+    try {
+      final codec = await ui.instantiateImageCodec(bytes);
+      final frame = await codec.getNextFrame();
+      final size = (frame.image.width, frame.image.height);
+      frame.image.dispose();
+      codec.dispose();
+      return size;
+    } catch (_) {
+      return (0, 0);
+    }
+  }
+
+  Future<void> _newPoll() async {
+    final chat = _chat;
+    if (chat == null) return;
+    final draft = await showPollForm(context, chat.caps);
+    if (draft == null || !mounted) return;
+    try {
+      await widget.repo.startPoll(chat.id, question: draft.question, answers: draft.answers, maxSelections: draft.multiple ? draft.answers.length : 1, hidden: draft.hidden);
+      _toBottom();
+    } on GatewayException catch (e) {
+      _snack(e.message);
+    }
+  }
+
+  // ── what a message can have done to it ────────────────────────────────────
+
+  Future<void> _react(BridgedMessage m, String key) async {
+    final chat = _chat;
+    if (chat == null || !chat.caps.reaction) return;
+    final mine = [for (final r in m.reactions) if (r.mine) r.key];
+    try {
+      if (mine.contains(key)) {
+        await widget.repo.react(chat.id, m.id, key, on: false);
+        return;
+      }
+      // A network that allows one reaction per message (WhatsApp) replaces it.
+      final limit = chat.caps.reactionLimit;
+      if (limit > 0) {
+        for (var i = 0; i <= mine.length - limit; i++) {
+          await widget.repo.react(chat.id, m.id, mine[i], on: false);
+        }
+      }
+      await widget.repo.react(chat.id, m.id, key, on: true);
+    } catch (e) {
+      _snack(_errorText(e));
+    }
+  }
+
+  Future<void> _delete(List<BridgedMessage> list) async {
+    final chat = _chat;
+    if (chat == null || list.isEmpty) return;
+    final ok = await confirmAppAction(
+      context,
+      icon: Icons.delete_outline_rounded,
+      title: list.length == 1 ? 'Delete this message?' : 'Delete ${list.length} messages?',
+      message: 'It is removed for everyone in the chat on $_platformName.',
+      action: 'Delete',
+      // One message is one tap to confirm; several ask for the tick.
+      destructive: list.length > 1,
+    );
+    if (!ok || !mounted) return;
+    for (final m in list) {
+      try {
+        await widget.repo.deleteMessage(chat.id, m.id);
+      } catch (e) {
+        _snack(_errorText(e));
+        break;
+      }
+    }
+  }
+
+  String _textOf(BridgedMessage m) {
+    if (m.poll != null) return '${m.poll!.question}\n${[for (final a in m.poll!.answers) '• ${a.text}'].join('\n')}';
+    return m.body;
+  }
+
+  Future<void> _copy(List<BridgedMessage> list) async {
+    final text = list.length == 1 ? _textOf(list.single) : list.map((m) => '${m.sender.me ? 'You' : m.sender.name}: ${_textOf(m)}').join('\n');
+    await Clipboard.setData(ClipboardData(text: text));
+    _snack('Copied');
+  }
+
+  Future<void> _actions(BridgedMessage m) async {
+    final chat = _chat;
+    if (chat == null) return;
+    unawaited(HapticFeedback.selectionClick());
+    final choice = await showMessageActions(context, message: m, chat: chat, canAskAgent: _agent != null);
+    if (choice == null || !mounted) return;
+    switch (choice.kind) {
+      case MessageActionKind.react:
+        await _react(m, choice.emoji);
+      case MessageActionKind.reply:
+        _startReply(m);
+      case MessageActionKind.copy:
+        await _copy([m]);
+      case MessageActionKind.edit:
+        _startEdit(m);
+      case MessageActionKind.delete:
+        await _delete([m]);
+      case MessageActionKind.select:
+        setState(() => _selected.add(m.id));
+      case MessageActionKind.askAgent:
+        await _ask(only: {m.id});
+      case MessageActionKind.details:
+        await showMessageDetails(context, m, _platformName);
+    }
+  }
+
+  void _toggle(BridgedMessage m) => setState(() => _selected.contains(m.id) ? _selected.remove(m.id) : _selected.add(m.id));
+
+  List<BridgedMessage> get _selectedMessages => [for (final m in widget.repo.messagesOf(widget.chatId)) if (_selected.contains(m.id)) m];
+
+  // ── what a plugin asked for ───────────────────────────────────────────────
+
+  Future<void> _onPlugin(BridgedMessage m, String handler, Map<String, dynamic> data) async {
+    final chat = _chat;
+    final host = widget.plugins;
+    if (chat == null || host == null) return;
+    final actions = await host.act(handler, data, m, chat);
+    for (final a in actions) {
+      if (!mounted) return;
+      await _run(a, m);
+    }
+  }
+
+  Future<void> _run(PluginAction a, BridgedMessage? m) async {
+    final chat = _chat;
+    if (chat == null) return;
+    try {
+      switch (a) {
+        case PluginVote(:final poll, :final answers):
+          await widget.repo.vote(chat.id, poll, answers);
+        case PluginOpenUrl(:final url):
+          await _openUrl(url);
+        case PluginCopy(:final text, :final toast):
+          await Clipboard.setData(ClipboardData(text: text));
+          _snack(toast.isEmpty ? 'Copied' : toast);
+        case PluginDialog():
+          if (chat.caps.poll) await _newPoll();
+        case PluginReact(:final message, :final key):
+          final target = widget.repo.messagesOf(chat.id).where((x) => x.id == message).firstOrNull ?? m;
+          if (target != null) await _react(target, key);
+      }
+    } catch (e) {
+      _snack(_errorText(e));
+    }
+  }
+
+  void _prefetch(List<BridgedMessage> msgs, BridgedChat chat) {
+    final host = widget.plugins;
+    if (host == null || _prefetching) return;
+    final todo = [for (final m in msgs.reversed) if (!host.known(m, chat)) m].take(60).toList();
+    if (todo.isEmpty) return;
+    _prefetching = true;
+    unawaited(host.prefetch(todo, chat).catchError((Object _) {}).whenComplete(() {
+      _prefetching = false;
+      if (mounted) setState(() {});
+    }));
+  }
+
+  // ── agents ─────────────────────────────────────────────────────────────────
 
   Future<void> _ask({Set<String>? only, String? initial}) async {
     final chat = _chat;
@@ -137,15 +477,14 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       }
     }
     if (!mounted) return;
-    final choice = await showAskAgentSheet(context,
-        platformName: _platformName, agents: agent.choices, initial: initial, selectedCount: only?.length);
+    final choice = await showAskAgentSheet(context, platformName: _platformName, agents: agent.choices, initial: initial, selectedCount: only?.length);
     if (choice == null) return;
     final messages = widget.repo.messagesOf(chat.id);
     final context0 = agentContextFor(chat, _platformName, messages, only: choice.onlySelected ? only : null);
     final n = (context0['messages'] as List).length;
-    await agent.ask(choice.instruction, context0,
-        agent: choice.agent, computer: choice.computer, about: choice.onlySelected ? '$n selected' : 'the latest $n messages');
+    await agent.ask(choice.instruction, context0, agent: choice.agent, computer: choice.computer, about: choice.onlySelected ? '$n selected' : 'the latest $n messages');
     if (agent.error != null && mounted) _snack(agent.error!);
+    if (_selecting && mounted) setState(_selected.clear);
   }
 
   Future<void> _revoke() async {
@@ -165,13 +504,52 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     }
   }
 
-  List<_Item> _items() {
-    final out = <_Item>[
-      for (final m in widget.repo.messagesOf(widget.chatId)) _Msg(m),
-      if (_agent != null) for (final e in _agent!.exchanges) _Ask(e),
-    ]..sort((a, b) => a.time.compareTo(b.time));
-    return out;
+  // ── search ─────────────────────────────────────────────────────────────────
+
+  void _search(String q) {
+    final hits = searchMessages(widget.repo.messagesOf(widget.chatId), q);
+    setState(() {
+      _hits = hits;
+      _hit = 0;
+    });
+    if (hits.isNotEmpty) unawaited(_jumpTo(hits.first.id));
   }
+
+  void _step(int by) {
+    if (_hits.isEmpty) return;
+    setState(() => _hit = (_hit + by + _hits.length) % _hits.length);
+    unawaited(_jumpTo(_hits[_hit].id));
+  }
+
+  /// Scrolls to a message and lights it up for a moment. The list builds only what is on
+  /// screen, so it first goes near the message, then lets the message place itself.
+  Future<void> _jumpTo(String id) async {
+    if (!_scroll.hasClients) return;
+    setState(() => _highlight = id);
+    _highlightTimer?.cancel();
+    _highlightTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _highlight = null);
+    });
+    final chat = _chat;
+    if (chat == null) return;
+    final entries = _entries(chat).reversed.toList();
+    final at = entries.indexWhere((e) => e is MessageEntry && e.message.id == id);
+    if (at < 0) return;
+    for (var i = 0; i < 8; i++) {
+      final ctx = _keys[id]?.currentContext;
+      if (ctx != null) {
+        await Scrollable.ensureVisible(ctx, alignment: .5, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+        return;
+      }
+      if (!_scroll.hasClients) return;
+      _scroll.jumpTo((at * 84.0).clamp(0.0, _scroll.position.maxScrollExtent));
+      await WidgetsBinding.instance.endOfFrame;
+    }
+  }
+
+  List<TimelineEntry> _entries(BridgedChat chat) => buildTimeline(widget.repo.messagesOf(chat.id), exchanges: _agent?.exchanges ?? const [], unread: _unreadAtOpen);
+
+  // ── drawing ────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -179,319 +557,330 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     if (chat == null) {
       return Scaffold(appBar: AppBar(), body: const Center(child: Text('This chat is not available.')));
     }
-    final items = _items();
-    final typing = widget.repo.typingIn(chat.id);
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 0,
-        title: Row(children: [
-          PlatformBadge(platform: chat.platform, size: 32),
-          const SizedBox(width: 10),
+    final msgs = widget.repo.messagesOf(chat.id);
+    _prefetch(msgs, chat);
+    final entries = _entries(chat);
+    final scheme = Theme.of(context).colorScheme;
+    return PopScope(
+      canPop: !_selecting && !_searching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() {
+          _selected.clear();
+          _searching = false;
+          _hits = const [];
+          _query.clear();
+        });
+      },
+      child: Scaffold(
+        appBar: _appBar(chat),
+        body: Column(children: [
+          if (chat.request) const _Notice(icon: Icons.mark_email_unread_outlined, text: 'This is a message request. Nothing is sent until you reply.'),
+          if (chat.blocked) const _Notice(icon: Icons.block_rounded, text: 'You blocked this chat.'),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-              Text(typing.isNotEmpty ? '${typing.join(', ')} typing…' : _platformName, style: Theme.of(context).textTheme.bodySmall),
+            child: Stack(children: [
+              _list(chat, entries, scheme),
+              Positioned(
+                right: AppSpacing.md,
+                bottom: AppSpacing.md,
+                child: AnimatedScale(
+                  scale: _showJump ? 1 : 0,
+                  duration: const Duration(milliseconds: 160),
+                  child: FloatingActionButton.small(key: const ValueKey('jump-bottom'), tooltip: 'Latest messages', onPressed: _toBottom, child: const Icon(Icons.keyboard_arrow_down_rounded)),
+                ),
+              ),
             ]),
           ),
+          if (_searching) _searchBar(scheme) else if (!chat.blocked) _composerBar(chat),
         ]),
-        actions: [
-          if (_agent != null)
-            PopupMenuButton<String>(
-              tooltip: 'Agents',
-              icon: Icon(chat.agentAccess ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined),
-              onSelected: (v) {
-                if (v == 'revoke') unawaited(_revoke());
-                if (v == 'clear') unawaited(_agent!.clear());
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(enabled: false, child: Text(chat.agentAccess ? 'Your agents may read this chat' : 'Agents have no access to this chat')),
-                if (chat.agentAccess) const PopupMenuItem(value: 'revoke', child: Text('Stop agents reading this chat')),
-                if ((_agent?.exchanges.isNotEmpty ?? false)) const PopupMenuItem(value: 'clear', child: Text('Clear what I asked agents here')),
-              ],
-            ),
-        ],
       ),
-      body: Column(children: [
-        if (chat.request) const _Banner('This is a message request. Nothing is sent until you reply.'),
-        Expanded(
-          child: items.isEmpty
-              ? Center(child: Text(widget.repo.error ?? 'No messages yet.'))
-              : ListView.builder(
-                  controller: _scroll,
-                  reverse: true,
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  itemCount: items.length,
-                  itemBuilder: (context, i) {
-                    final item = items[items.length - 1 - i];
-                    switch (item) {
-                      case _Ask(:final e):
-                        return AgentExchangeCard(
-                          exchange: e,
-                          platformName: _platformName,
-                          onCancel: () => unawaited(_agent!.cancel(e)),
-                          onAnswer: (a) => unawaited(_agent!.answer(e, a)),
-                          onUseAsDraft: (t) => setState(() => _composer.text = t),
-                          onSendAsMe: _sendAsMe,
-                        );
-                      case _Msg(:final m):
-                        return _Bubble(
-                          key: ValueKey('msg-${m.id}'),
-                          message: m,
-                          chat: chat,
-                          api: widget.api,
-                          replied: widget.repo.messagesOf(chat.id).where((x) => x.id == m.replyTo).firstOrNull,
-                          onActions: () => _messageActions(m, chat),
-                        );
-                    }
-                  },
-                ),
-        ),
-        _composerBar(chat),
-      ]),
     );
   }
 
-  Widget _composerBar(BridgedChat chat) {
+  PreferredSizeWidget _appBar(BridgedChat chat) {
     final scheme = Theme.of(context).colorScheme;
-    final max = chat.caps.maxText;
-    return SafeArea(
-      top: false,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        if (_replyTo != null || _editing != null)
-          Container(
-            color: scheme.surfaceContainerHighest,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Row(children: [
-              Icon(_editing != null ? Icons.edit_rounded : Icons.reply_rounded, size: 16),
-              const SizedBox(width: 8),
-              Expanded(child: Text(_editing != null ? 'Editing: ${_editing!.body}' : 'Replying to ${_replyTo!.sender.name}: ${_replyTo!.body}', maxLines: 1, overflow: TextOverflow.ellipsis)),
-              IconButton(
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() {
-                        _replyTo = null;
-                        _editing = null;
-                      }),
-                  icon: const Icon(Icons.close_rounded, size: 18)),
-            ]),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            if (_agent != null)
-              IconButton.filledTonal(
-                key: const ValueKey('ask-agent'),
-                tooltip: 'Ask an agent (only you see this)',
-                onPressed: _ask,
-                icon: const Icon(Icons.auto_awesome_rounded),
-                style: IconButton.styleFrom(backgroundColor: scheme.tertiaryContainer, foregroundColor: scheme.onTertiaryContainer),
-              ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: TextField(
-                key: const ValueKey('composer'),
-                controller: _composer,
-                minLines: 1,
-                maxLines: 5,
-                maxLength: max > 0 ? max : null,
-                buildCounter: max > 0 ? null : (_, {required currentLength, required isFocused, maxLength}) => null,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  isDense: true,
-                  border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(22))),
-                  hintText: 'Message $_platformName',
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            IconButton.filled(
-              key: const ValueKey('send'),
-              tooltip: 'Send to $_platformName',
-              onPressed: _sending ? null : _send,
-              icon: _sending ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.send_rounded),
-            ),
+    if (_selecting) {
+      final picked = _selectedMessages;
+      final canDelete = picked.isNotEmpty && picked.every((m) => canDeleteNow(m, chat.caps));
+      return AppBar(
+        leading: IconButton(tooltip: 'Clear selection', icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
+        title: Text('${_selected.length} selected'),
+        actions: [
+          IconButton(key: const ValueKey('select-copy'), tooltip: 'Copy', icon: const Icon(Icons.copy_rounded), onPressed: () async {
+            await _copy(picked);
+            if (mounted) setState(_selected.clear);
+          }),
+          if (_agent != null) IconButton(key: const ValueKey('select-ask'), tooltip: 'Ask an agent about these', icon: const Icon(Icons.auto_awesome_rounded), onPressed: () => unawaited(_ask(only: {..._selected}))),
+          if (canDelete) IconButton(key: const ValueKey('select-delete'), tooltip: 'Delete', icon: Icon(Icons.delete_outline_rounded, color: scheme.error), onPressed: () async {
+            await _delete(picked);
+            if (mounted) setState(_selected.clear);
+          }),
+        ],
+      );
+    }
+    if (_searching) {
+      return AppBar(
+        leading: IconButton(tooltip: 'Close search', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => setState(() {
+              _searching = false;
+              _hits = const [];
+              _query.clear();
+            })),
+        title: TextField(key: const ValueKey('search-field'), controller: _query, autofocus: true, onChanged: _search, textInputAction: TextInputAction.search, decoration: const InputDecoration(hintText: 'Search this chat', border: InputBorder.none, filled: false)),
+      );
+    }
+    final typing = widget.repo.typingIn(chat.id);
+    final subtitle = typing.isNotEmpty
+        ? '${typing.join(', ')} ${typing.length == 1 ? 'is' : 'are'} typing…'
+        : (chat.kind != 'dm' && chat.members > 0 ? '${chat.members} members · $_platformName' : _platformName);
+    final api = widget.api;
+    return AppBar(
+      titleSpacing: 0,
+      title: Row(children: [
+        ChatAvatar(chat: summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? ''), radius: 18),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
+            Text(subtitle, key: const ValueKey('chat-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: typing.isNotEmpty ? scheme.primary : scheme.onSurfaceVariant)),
           ]),
         ),
       ]),
+      actions: [
+        IconButton(key: const ValueKey('search'), tooltip: 'Search', icon: const Icon(Icons.search_rounded), onPressed: () => setState(() => _searching = true)),
+        if (_agent != null)
+          PopupMenuButton<String>(
+            tooltip: 'Agents',
+            icon: Icon(chat.agentAccess ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined),
+            onSelected: (v) {
+              if (v == 'revoke') unawaited(_revoke());
+              if (v == 'clear') unawaited(_agent!.clear());
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(enabled: false, child: Text(chat.agentAccess ? 'Your agents may read this chat' : 'Agents have no access to this chat')),
+              if (chat.agentAccess) const PopupMenuItem(value: 'revoke', child: Text('Stop agents reading this chat')),
+              if (_agent?.exchanges.isNotEmpty ?? false) const PopupMenuItem(value: 'clear', child: Text('Clear what I asked agents here')),
+            ],
+          ),
+      ],
     );
   }
 
-  void _messageActions(BridgedMessage m, BridgedChat chat) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          if (chat.caps.reaction)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Wrap(spacing: 4, children: [
-                for (final e in const ['👍', '❤️', '😂', '😮', '😢', '🙏'])
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(ctx);
-                      final mine = m.reactions.any((r) => r.key == e && r.mine);
-                      unawaited(widget.repo.react(chat.id, m.id, e, on: !mine).catchError((Object err) => _snack(err is GatewayException ? err.message : '$err')));
-                    },
-                    child: Text(e, style: const TextStyle(fontSize: 24)),
-                  ),
-              ]),
-            ),
-          if (chat.caps.reply)
-            ListTile(leading: const Icon(Icons.reply_rounded), title: const Text('Reply'), onTap: () {
-              Navigator.pop(ctx);
-              setState(() => _replyTo = m);
-            }),
-          if (m.body.isNotEmpty) ListTile(leading: const Icon(Icons.copy_rounded), title: const Text('Copy'), onTap: () {
-            Navigator.pop(ctx);
-            Clipboard.setData(ClipboardData(text: m.body));
-          }),
-          if (m.sender.me && chat.caps.edit && m.kind == 'text' && !m.redacted)
-            ListTile(leading: const Icon(Icons.edit_rounded), title: const Text('Edit'), onTap: () {
-              Navigator.pop(ctx);
-              setState(() {
-                _editing = m;
-                _composer.text = m.body;
-              });
-            }),
-          if (m.sender.me && chat.caps.delete && !m.redacted)
-            ListTile(leading: const Icon(Icons.delete_outline_rounded), title: const Text('Delete'), onTap: () {
-              Navigator.pop(ctx);
-              unawaited(widget.repo.deleteMessage(chat.id, m.id).catchError((Object err) => _snack(err is GatewayException ? err.message : '$err')));
-            }),
-          if (_agent != null && !m.redacted)
-            ListTile(
-              key: const ValueKey('ask-about-this'),
-              leading: const Icon(Icons.auto_awesome_rounded),
-              title: const Text('Ask an agent about this'),
-              subtitle: const Text('Only you see the answer'),
-              onTap: () {
-                Navigator.pop(ctx);
-                unawaited(_ask(only: {m.id}));
-              },
-            ),
-        ]),
-      ),
+  Widget _list(BridgedChat chat, List<TimelineEntry> entries, ColorScheme scheme) {
+    if (entries.isEmpty) {
+      final err = widget.repo.error;
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(err == null ? Icons.chat_bubble_outline_rounded : Icons.cloud_off_rounded, size: 44, color: scheme.outline),
+            const SizedBox(height: AppSpacing.sm),
+            Text(err ?? 'No messages yet', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            if (err == null) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Say hello on $_platformName.', style: TextStyle(color: scheme.onSurfaceVariant))),
+            if (err != null) TextButton(onPressed: () => unawaited(widget.repo.openChat(chat.id)), child: const Text('Try again')),
+          ]),
+        ),
+      );
+    }
+    final reversed = entries.reversed.toList();
+    final older = widget.repo.hasOlder(chat.id);
+    return ListView.builder(
+      key: const ValueKey('timeline'),
+      controller: _scroll,
+      reverse: true,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      itemCount: reversed.length + (older ? 1 : 0),
+      itemBuilder: (context, i) {
+        if (i == reversed.length) {
+          return const Padding(padding: EdgeInsets.all(AppSpacing.md), child: Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))));
+        }
+        final e = reversed[i];
+        switch (e) {
+          case DayEntry():
+            return _DayChip(label: dayLabel(e.day));
+          case UnreadEntry():
+            return _UnreadDivider(count: e.count);
+          case AgentEntry():
+            return AgentExchangeCard(
+              exchange: e.exchange,
+              platformName: _platformName,
+              onCancel: () => unawaited(_agent!.cancel(e.exchange)),
+              onAnswer: (a) => unawaited(_agent!.answer(e.exchange, a)),
+              onUseAsDraft: (t) => setState(() => _composer.text = t),
+              onSendAsMe: _sendAsMe,
+            );
+          case MessageEntry():
+            final m = e.message;
+            return KeyedSubtree(
+              key: _keys.putIfAbsent(m.id, () => GlobalKey(debugLabel: 'msg-${m.id}')),
+              child: BridgedBubble(
+                key: ValueKey('msg-${m.id}'),
+                entry: e,
+                chat: chat,
+                api: widget.api,
+                slots: widget.plugins?.peek(m, chat),
+                selected: _selected.contains(m.id),
+                selecting: _selecting,
+                highlighted: _highlight == m.id,
+                onTap: _selecting ? () => _toggle(m) : null,
+                onLongPress: _selecting ? () => _toggle(m) : () => unawaited(_actions(m)),
+                onReply: () => _startReply(m),
+                onReact: (k) => unawaited(_react(m, k)),
+                onOpenQuote: (t) => unawaited(_jumpTo(t.id)),
+                onOpenLink: (u) => unawaited(_openUrl(u)),
+                onPluginEvent: (h, d) => unawaited(_onPlugin(m, h, d)),
+                onWho: (r) => unawaited(showReactionPeople(context, r)),
+              ),
+            );
+        }
+      },
     );
   }
-}
 
-class _Banner extends StatelessWidget {
-  const _Banner(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        color: Theme.of(context).colorScheme.secondaryContainer,
-        padding: const EdgeInsets.all(8),
-        child: Text(text, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSecondaryContainer)),
+  Widget _searchBar(ColorScheme scheme) => Material(
+        color: scheme.surfaceContainer,
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 4),
+            child: Row(children: [
+              Expanded(child: Text(_query.text.trim().isEmpty ? 'Type to search' : (_hits.isEmpty ? 'No matches in the loaded messages' : '${_hit + 1} of ${_hits.length}'), key: const ValueKey('search-count'), style: TextStyle(color: scheme.onSurfaceVariant))),
+              IconButton(tooltip: 'Older match', icon: const Icon(Icons.keyboard_arrow_up_rounded), onPressed: _hits.length > 1 ? () => _step(1) : null),
+              IconButton(tooltip: 'Newer match', icon: const Icon(Icons.keyboard_arrow_down_rounded), onPressed: _hits.length > 1 ? () => _step(-1) : null),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _composerBar(BridgedChat chat) => ChatComposer(
+        controller: _composer,
+        focus: _focus,
+        chat: chat,
+        platformName: _platformName,
+        sending: _sending,
+        onSend: _send,
+        onAttach: _attach,
+        replyContext: _ctx,
+        onClearContext: _clearContext,
+        onAsk: _agent == null ? null : _ask,
+        canAttach: chat.caps.files || chat.caps.poll || widget.plugins != null,
       );
 }
 
-class _Bubble extends StatelessWidget {
-  const _Bubble({super.key, required this.message, required this.chat, required this.api, required this.onActions, this.replied});
-  final BridgedMessage message;
-  final BridgedChat chat;
-  final MessengerApi api;
-  final BridgedMessage? replied;
-  final VoidCallback onActions;
-
+class _Notice extends StatelessWidget {
+  const _Notice({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
   @override
   Widget build(BuildContext context) {
-    final m = message;
-    final scheme = Theme.of(context).colorScheme;
-    final mine = m.sender.me;
-    final bg = mine ? scheme.primaryContainer : scheme.surfaceContainerHighest;
-    final fg = mine ? scheme.onPrimaryContainer : scheme.onSurface;
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: GestureDetector(
-        onLongPress: onActions,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .78),
-          child: Container(
-            margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              if (!mine && chat.kind != 'dm') Text(m.sender.name, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),
-              if (replied != null)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 4),
-                  padding: const EdgeInsets.only(left: 8),
-                  decoration: BoxDecoration(border: Border(left: BorderSide(color: scheme.primary, width: 3))),
-                  child: Text('${replied!.sender.name}: ${replied!.body}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12)),
-                ),
-              if (m.redacted)
-                Text('This message was deleted', style: TextStyle(color: fg.withValues(alpha: .6), fontStyle: FontStyle.italic))
-              else ...[
-                if (m.media != null) _MediaView(media: m.media!, kind: m.kind, api: api),
-                if (m.location.isNotEmpty) Text('📍 ${m.location}', style: TextStyle(color: fg)),
-                if (m.body.isNotEmpty && !(m.media != null && m.body == m.media!.name)) Text(m.body, style: TextStyle(color: fg)),
-              ],
-              const SizedBox(height: 2),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Text(_time(m.at), style: TextStyle(color: fg.withValues(alpha: .55), fontSize: 10)),
-                if (m.edited) Text(' · edited', style: TextStyle(color: fg.withValues(alpha: .55), fontSize: 10)),
-              ]),
-              if (m.reactions.isNotEmpty)
-                Wrap(spacing: 4, children: [
-                  for (final r in m.reactions)
-                    Chip(
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      backgroundColor: r.mine ? scheme.primary.withValues(alpha: .2) : null,
-                      label: Text('${r.key}${r.count > 1 ? ' ${r.count}' : ''}', style: const TextStyle(fontSize: 12)),
-                    ),
-                ]),
-            ]),
-          ),
+    final s = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      color: s.secondaryContainer,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+      child: Row(children: [
+        Icon(icon, size: 18, color: s.onSecondaryContainer),
+        const SizedBox(width: AppSpacing.xs),
+        Expanded(child: Text(text, style: TextStyle(color: s.onSecondaryContainer, fontSize: 13))),
+      ]),
+    );
+  }
+}
+
+class _DayChip extends StatelessWidget {
+  const _DayChip({required this.label});
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final s = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          decoration: BoxDecoration(color: s.surfaceContainerHighest.withValues(alpha: .8), borderRadius: BorderRadius.circular(999)),
+          child: Text(label, style: TextStyle(color: s.onSurfaceVariant, fontSize: 12, fontWeight: FontWeight.w600)),
         ),
       ),
     );
   }
-
-  static String _time(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 }
 
-class _MediaView extends StatefulWidget {
-  const _MediaView({required this.media, required this.kind, required this.api});
-  final BridgedMedia media;
-  final String kind;
-  final MessengerApi api;
-  @override
-  State<_MediaView> createState() => _MediaViewState();
-}
-
-class _MediaViewState extends State<_MediaView> {
-  late final Future<String> _url = widget.api.mediaUrl(widget.media.url);
-
+class _UnreadDivider extends StatelessWidget {
+  const _UnreadDivider({required this.count});
+  final int count;
   @override
   Widget build(BuildContext context) {
-    final m = widget.media;
-    final isImage = (m.mime.startsWith('image/') && m.mime != 'image/svg+xml') || widget.kind == 'sticker' || widget.kind == 'image';
-    if (isImage) {
-      return FutureBuilder<String>(
-        future: _url,
-        builder: (context, snap) {
-          if (!snap.hasData) return SizedBox(width: 160, height: m.height > 0 && m.width > 0 ? 160 * m.height / m.width : 120, child: const Center(child: CircularProgressIndicator(strokeWidth: 2)));
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.network(snap.data!, width: 220, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.broken_image_outlined))),
-          );
-        },
-      );
-    }
-    final icon = switch (widget.kind) { 'audio' => m.voice ? Icons.mic_rounded : Icons.audiotrack_rounded, 'video' => Icons.videocam_rounded, _ => Icons.insert_drive_file_rounded };
+    final s = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon),
-        const SizedBox(width: 8),
-        Flexible(child: Text(m.name.isEmpty ? widget.kind : m.name, overflow: TextOverflow.ellipsis)),
-        if (m.size > 0) Text('  ${_size(m.size)}', style: const TextStyle(fontSize: 11)),
+      key: const ValueKey('unread-divider'),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs, horizontal: AppSpacing.md),
+      child: Row(children: [
+        Expanded(child: Divider(color: s.primary.withValues(alpha: .5))),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm), child: Text(count == 1 ? '1 unread message' : '$count unread messages', style: TextStyle(color: s.primary, fontSize: 12, fontWeight: FontWeight.w700))),
+        Expanded(child: Divider(color: s.primary.withValues(alpha: .5))),
       ]),
     );
   }
+}
 
-  static String _size(int b) => b >= 1 << 20 ? '${(b / (1 << 20)).toStringAsFixed(1)} MB' : '${(b / 1024).ceil()} KB';
+class _AttachSheet extends StatelessWidget {
+  const _AttachSheet({required this.photos, required this.files, required this.poll, required this.extra, required this.platformName});
+  final bool photos, files, poll;
+  final List<ComposerEntry> extra;
+  final String platformName;
+
+  static IconData _icon(String name) => switch (name) {
+        'poll' => Icons.poll_rounded,
+        'location' => Icons.place_rounded,
+        'link' => Icons.link_rounded,
+        'star' => Icons.star_rounded,
+        'bolt' => Icons.bolt_rounded,
+        'gift' => Icons.card_giftcard_rounded,
+        _ => Icons.extension_rounded,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = <(String, IconData, String)>[
+      if (photos) ('media', Icons.photo_library_rounded, 'Photo or video'),
+      if (files) ('file', Icons.insert_drive_file_rounded, 'File'),
+      if (poll) ('poll', Icons.poll_rounded, 'Poll'),
+      for (final e in extra) ('plugin:${e.id}', _icon(e.icon), e.label),
+    ];
+    final scheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.md),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Send to $platformName', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: AppSpacing.sm),
+          if (tiles.isEmpty) Text('This chat takes text only.', style: TextStyle(color: scheme.onSurfaceVariant)),
+          Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
+            for (final t in tiles)
+              SizedBox(
+                width: 96,
+                child: InkWell(
+                  key: ValueKey('attach-${t.$1}'),
+                  borderRadius: BorderRadius.circular(AppSpacing.sm),
+                  onTap: () => Navigator.pop(context, t.$1),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                    child: Column(children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(18)),
+                        child: Icon(t.$2, color: scheme.onPrimaryContainer),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(t.$3, textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(fontSize: 12.5)),
+                    ]),
+                  ),
+                ),
+              ),
+          ]),
+        ]),
+      ),
+    );
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aseman/src/data/models/messenger.dart';
 import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
 import 'package:aseman/src/features/bridges/agent_widgets.dart';
@@ -45,7 +47,7 @@ void main() {
             ctx = c;
             return const SizedBox.expand();
           })));
-          e.value.$2(ctx, api);
+          unawaited(e.value.$2(ctx, api));
           await tester.pump(const Duration(milliseconds: 400));
           await tester.pump(const Duration(milliseconds: 400));
           final text = find.textContaining(e.value.$1, findRichText: true);
@@ -70,7 +72,7 @@ void main() {
         ctxHolder = c;
         return const SizedBox.expand();
       })));
-      showNewMessengerChatForm(ctxHolder, const [platform]);
+      unawaited(showNewMessengerChatForm(ctxHolder, const [platform]));
       await tester.pump(const Duration(milliseconds: 500));
       final text = find.text('New messenger chat');
       expect(text, findsWidgets);

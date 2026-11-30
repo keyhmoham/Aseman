@@ -50,7 +50,10 @@ class MessengerPluginHost extends ChangeNotifier {
     try {
       offered = await api.plugins();
     } catch (_) {
-      return; // no gateway, or an old one: every message is drawn by the app
+      // No gateway yet (not signed in), or an old one: every message is drawn by the app, and
+      // the next screen to ask tries again.
+      _loading = null;
+      return;
     }
     for (final info in offered) {
       if (!info.hooks.contains('renderMessage') && !info.hooks.contains('composerActions') && !info.hooks.contains('onAction')) continue;
@@ -72,6 +75,16 @@ class MessengerPluginHost extends ChangeNotifier {
       }
     }
     if (!_disposed) notifyListeners();
+  }
+
+  /// A plugin that throws (or whose runtime dies) draws nothing; it never takes a screen down.
+  Future<Object?> _safeCall(_Loaded p, String fn, Map<String, dynamic> input) async {
+    try {
+      return await p.runtime.call(fn, input);
+    } catch (e) {
+      failures[p.info.id] = '$fn: $e';
+      return null;
+    }
   }
 
   /// The plugins that draw a message of [network]: the generic one first, the network's after.
@@ -115,7 +128,7 @@ class MessengerPluginHost extends ChangeNotifier {
     final input = {'message': messageForPlugin(m), 'chat': chatForPlugin(chat)};
     for (final p in _forNetwork(chat.platform)) {
       if (!p.info.hooks.contains('renderMessage') || !p.info.capabilities.contains('messenger.render')) continue;
-      final slots = PluginSlots.parse(await p.runtime.call('renderMessage', input));
+      final slots = PluginSlots.parse(await _safeCall(p, 'renderMessage', input));
       if (slots == null) continue;
       merged = merged == null ? slots : merged.over(slots);
     }
@@ -140,7 +153,7 @@ class MessengerPluginHost extends ChangeNotifier {
     for (final p in _forNetwork(chat.platform).reversed) {
       // The network's plugin answers before the generic one; the first with something to do wins.
       if (!p.info.hooks.contains('onAction')) continue;
-      final actions = parseActions(await p.runtime.call('onAction', input)).where((a) => p.info.capabilities.contains(a.capability)).toList();
+      final actions = parseActions(await _safeCall(p, 'onAction', input)).where((a) => p.info.capabilities.contains(a.capability)).toList();
       if (actions.isNotEmpty) {
         out.addAll(actions);
         break;
@@ -155,7 +168,7 @@ class MessengerPluginHost extends ChangeNotifier {
     final out = <ComposerEntry>[];
     for (final p in _forNetwork(chat.platform)) {
       if (!p.info.hooks.contains('composerActions') || !p.info.capabilities.contains('messenger.composer')) continue;
-      final entries = parseComposerEntries(await p.runtime.call('composerActions', {'chat': chatForPlugin(chat)}));
+      final entries = parseComposerEntries(await _safeCall(p, 'composerActions', {'chat': chatForPlugin(chat)}));
       out.addAll(entries.where((e) => p.info.capabilities.contains(e.action.capability)));
     }
     return out;

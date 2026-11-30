@@ -34,6 +34,7 @@ class BridgedChatView extends StatelessWidget {
       chatId: chat.roomId,
       agents: dependencies.agentApi,
       platformName: networkName(chat.network),
+      plugins: dependencies.messengerPlugins,
     );
   }
 }

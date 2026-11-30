@@ -200,3 +200,7 @@ and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers
 * Tests: 207 client tests in `test/features/bridges` (every theme pack, light and dark, builds the chat page with every
   kind of message; two mutations on the reaction limit and the edit window were caught). The Go suite is unchanged.
 * Not run: the UI on a device or in a browser; any real WhatsApp, Telegram, Discord or Google account.
+
+**Groups** (see `docs/messenger-groups.md`): create, rename, topic, picture, add, remove, leave and admin
+roles, offered per network from what each bridge handles; verified against a real IRC bridge, not against
+WhatsApp, Signal or Telegram accounts.

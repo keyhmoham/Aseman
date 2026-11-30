@@ -181,6 +181,8 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
         setState(() => _busy = false);
         return;
       }
+      // $_network is told by its bridge; it does not report back to a group the person has left.
+      _snack('You left ${g.name}.');
       Navigator.of(context).pop(leftGroup);
     } on GatewayException catch (e) {
       _snack(e.message);

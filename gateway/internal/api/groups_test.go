@@ -663,7 +663,7 @@ func TestRemovingAndLeaving(t *testing.T) {
 		}
 	}
 	code, out = g.do(t, "POST", base+"/leave", g.tok, nil)
-	if code != 200 || out["ok"] != true {
+	if code != 200 || out["ok"] != true || out["unconfirmed"] != true || out["pending"] == true {
 		t.Fatalf("%d %v", code, out)
 	}
 	puts := g.hs.putsList()

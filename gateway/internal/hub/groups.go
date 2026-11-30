@@ -39,6 +39,9 @@ type Outcome struct {
 	OK bool `json:"ok"`
 	// Pending: the bridge did not say in time. The change was sent; it may still go through.
 	Pending bool `json:"pending,omitempty"`
+	// Unconfirmed: done in Matrix, and the network's answer cannot be seen. That is what leaving a
+	// group is: the bridge's answer is sent to a room the person has just left.
+	Unconfirmed bool `json:"unconfirmed,omitempty"`
 }
 
 // mssType is the event a bridge sends to say what it did with an event a person sent.
@@ -267,6 +270,10 @@ func (u *User) member(ctx context.Context, chatID, target string, content map[st
 	id, err := u.mx.SetState(ctx, roomID, "m.room.member", target, content)
 	if err != nil {
 		return Outcome{}, mapForbidden(err)
+	}
+	if target == u.MXID && content["membership"] == "leave" {
+		// The bridge tells the room what it did, and the person is no longer in the room to hear it.
+		return Outcome{OK: true, Unconfirmed: true}, nil
 	}
 	return u.outcome(ctx, id)
 }

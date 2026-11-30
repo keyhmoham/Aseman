@@ -394,6 +394,7 @@ void main() {
       expect(api.groupCalls.where((c) => c.startsWith('leave:')), isEmpty);
       await tester.tap(find.byKey(const ValueKey('leave-group')));
       await tester.pumpAndSettle();
+      api.groupOutcome = const GroupOutcome(ok: true, unconfirmed: true);
       await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
       await tester.pumpAndSettle();
       expect(api.groupCalls, contains('leave:g1'));

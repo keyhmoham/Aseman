@@ -855,10 +855,13 @@ class GroupDetails {
 /// What became of a change after the network's bridge handled it. [pending]: it was sent and
 /// the network had not said yet.
 class GroupOutcome {
-  const GroupOutcome({this.ok = false, this.pending = false});
+  const GroupOutcome({this.ok = false, this.pending = false, this.unconfirmed = false});
   final bool ok;
   final bool pending;
-  factory GroupOutcome.fromJson(Map<String, dynamic> j) => GroupOutcome(ok: _bool(j['ok']), pending: _bool(j['pending']));
+
+  /// Done on this server; the network's own answer cannot be seen (leaving a group).
+  final bool unconfirmed;
+  factory GroupOutcome.fromJson(Map<String, dynamic> j) => GroupOutcome(ok: _bool(j['ok']), pending: _bool(j['pending']), unconfirmed: _bool(j['unconfirmed']));
 }
 
 /// A group that was created. [failed] says who the network would not add, with why.

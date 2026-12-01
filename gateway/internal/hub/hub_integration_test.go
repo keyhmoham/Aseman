@@ -8,7 +8,6 @@ import (
 	"io"
 	"log/slog"
 	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -41,10 +40,7 @@ func realEnv(t *testing.T) *env {
 
 func newHub(t *testing.T, e *env) *Hub {
 	t.Helper()
-	st, err := store.Open(filepath.Join(t.TempDir(), "state.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	st := store.NewMemory()
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	h := New(ctx, e.gw, e.server, st, slog.New(slog.NewTextHandler(io.Discard, nil)))

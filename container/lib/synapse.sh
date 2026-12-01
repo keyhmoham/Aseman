@@ -1,16 +1,34 @@
 # The homeserver. It is the conversations' store and nothing else: it listens
 # on loopback only, has no federation, no registration, no presence and no URL
 # previews, and nobody but the gateway (an appservice) ever talks to it.
+#
+# Everything it stores is in the database (its own role and schema, "synapse"),
+# except uploaded media, which are files in $SYN/media.
 
 SYN="$DATA/synapse"
 APPSERVICES="$SYN/appservices"
 
 synapse_setup() {
   install -d -o synapse -g synapse -m 750 "$SYN" "$APPSERVICES" "$SYN/media"
-  if [ ! -s "$SYN/signing.key" ]; then
-    log "making the homeserver's signing key"
-    su-exec synapse generate_signing_key -o "$SYN/signing.key"
+  # The signing key is the homeserver's identity. It is kept in the database, so
+  # that a redeploy does not make a new one (a volume from before the database
+  # moved is read once).
+  local key rc=0
+  key="$(kv_get synapse_signing_key)" || rc=$?
+  if [ "$rc" = 3 ]; then
+    if [ -s "$SYN/signing.key" ]; then
+      key="$(kv_set synapse_signing_key < "$SYN/signing.key")" || die "could not keep the signing key in the database"
+    else
+      log "making the homeserver's signing key"
+      local tmp; tmp="$(mktemp -u)"
+      su-exec synapse generate_signing_key -o "$tmp" || die "could not make the signing key"
+      key="$(kv_set synapse_signing_key < "$tmp")" || { rm -f "$tmp"; die "could not keep the signing key in the database"; }
+      rm -f "$tmp"
+    fi
+  elif [ "$rc" != 0 ]; then
+    die "could not read the signing key from the database"
   fi
+  ( umask 077; printf '%s\n' "$key" > "$SYN/signing.key" )
   chown synapse:synapse "$SYN/signing.key"; chmod 600 "$SYN/signing.key"
   cat > "$SYN/log.config" <<LOG
 version: 1
@@ -66,6 +84,9 @@ REG
 # write_homeserver renders homeserver.yaml. It lists every registration found in
 # the appservices directory, so call it after the bridges have been configured.
 write_homeserver() {
+  local macaroon form; macaroon="$(secret macaroon_secret_key)"; form="$(secret form_secret)"
+  # The database. Supabase's collation is not C, which Synapse refuses unless it is told it may.
+  local unsafe=false; [ "$(db_global unsafe_locale)" = true ] && unsafe=true
   local list="" f
   for f in "$APPSERVICES"/*.yaml; do
     [ -e "$f" ] && list="$list  - $f"$'\n'
@@ -77,8 +98,8 @@ report_stats: false
 suppress_key_server_warning: true
 signing_key_path: "$SYN/signing.key"
 log_config: "$SYN/log.config"
-macaroon_secret_key: "$(secret macaroon_secret_key)"
-form_secret: "$(secret form_secret)"
+macaroon_secret_key: "$macaroon"
+form_secret: "$form"
 
 # Loopback only, client API only: the gateway is the one door, and it is a
 # local process. There is no federation listener at all.
@@ -91,16 +112,25 @@ listeners:
       - names: [client]
         compress: false
 
+# Its role's search_path is its own schema (see postgres.sh). The pool is small
+# on purpose: a shared database (Supabase) allows few connections in all.
 database:
   name: psycopg2
+  allow_unsafe_locale: $unsafe
   args:
-    user: "$PG_USER"
-    password: "$PG_PASS"
-    database: synapse
-    host: "$PG_HOST"
-    port: $PG_PORT
+    user: "$(db_field synapse user)"
+    password: "$(db_field synapse password)"
+    database: "$(db_global database)"
+    host: "$(db_global host)"
+    port: $(db_global port)
+    sslmode: "$(db_global sslmode)"
     cp_min: 2
     cp_max: 6
+    # A pooler or a firewall drops a quiet connection; notice it rather than wait for a query to fail.
+    keepalives: 1
+    keepalives_idle: 30
+    keepalives_interval: 10
+    keepalives_count: 5
 
 media_store_path: "$SYN/media"
 max_upload_size: 64M

@@ -1,10 +1,12 @@
 #
 # Aseman: ONE container that serves the Flutter client and hosts the messenger
-# stack behind it (Synapse, the mautrix bridges, a database and the gateway
-# that gives the client one unified API over all of them).
+# stack behind it (Synapse, the mautrix bridges and the gateway that gives the
+# client one unified API over all of them). It holds no database: everything the
+# stack stores is in the PostgreSQL named by ASEMAN_DATABASE_URL (Supabase).
 #
 #   docker build -t aseman .                       # context: the repository root
 #   docker run -p 3000:80 -v aseman-data:/data \
+#     -e ASEMAN_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
 #     -e ASEMAN_SERVER_NAME=chat.example.com \
 #     -e ASEMAN_BRIDGES=telegram,whatsapp aseman
 #
@@ -60,8 +62,9 @@ RUN /build-bridges.sh ${BRIDGES}
 # ── 4. the container ──────────────────────────────────────────────────────────
 FROM docker.arvancloud.ir/alpine:${ALPINE}
 # synapse is Alpine's own build of the homeserver (musl, the distribution's
-# Python), so there is nothing to compile for it.
-RUN apk add --no-cache synapse nginx postgresql16 postgresql16-client supervisor \
+# Python; it brings psycopg2), so there is nothing to compile for it. There is
+# no PostgreSQL server here: the database is external (container/lib/postgres.sh).
+RUN apk add --no-cache synapse nginx supervisor \
       ffmpeg olm su-exec yq-go jq bash curl openssl ca-certificates tzdata gettext-envsubst \
  && addgroup -S mautrix && adduser -S -D -G mautrix -h /data/bridges -s /sbin/nologin mautrix \
  && addgroup -S aseman  && adduser -S -D -G aseman  -h /data/gateway -s /sbin/nologin aseman \

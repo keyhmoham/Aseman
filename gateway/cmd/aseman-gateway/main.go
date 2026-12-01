@@ -3,6 +3,8 @@
 //	aseman-gateway              run the gateway
 //	aseman-gateway healthcheck  exit 0 when a running gateway answers
 //	aseman-gateway platforms    print the bridges the container can run, as JSON
+//	aseman-gateway dbsetup NAME…   make a role and a schema in the database for each service; print how to connect, as JSON
+//	aseman-gateway kv get|set|random NAME   a secret kept in the database (set reads the value from stdin)
 //
 // It is configured only through the environment (see internal/config).
 package main
@@ -19,11 +21,13 @@ import (
 	"os/signal"
 	"path"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
 	"github.com/keyhmoham/aseman/gateway/internal/api"
 	"github.com/keyhmoham/aseman/gateway/internal/config"
+	"github.com/keyhmoham/aseman/gateway/internal/dbsetup"
 	"github.com/keyhmoham/aseman/gateway/internal/hub"
 	"github.com/keyhmoham/aseman/gateway/internal/identity"
 	"github.com/keyhmoham/aseman/gateway/internal/matrix"
@@ -44,6 +48,10 @@ func main() {
 				os.Exit(1)
 			}
 			return
+		case "dbsetup":
+			os.Exit(dbSetupCmd(os.Args[2:]))
+		case "kv":
+			os.Exit(kvCmd(os.Args[2:]))
 		}
 	}
 	log := slog.New(slog.NewJSONHandler(os.Stderr, nil))
@@ -118,10 +126,11 @@ func run(log *slog.Logger) error {
 	if err := cfg.EnsureSessionSecret(); err != nil {
 		return fmt.Errorf("session secret: %w", err)
 	}
-	st, err := store.Open(filepath.Join(cfg.DataDir, "state.json"))
+	st, err := store.Open(context.Background(), cfg.DatabaseURL, filepath.Join(cfg.DataDir, "state.json"))
 	if err != nil {
 		return fmt.Errorf("state: %w", err)
 	}
+	defer st.Close()
 	entries, err := platform.LoadEntries(cfg.BridgesFile)
 	if err != nil {
 		return fmt.Errorf("bridges: %w", err)
@@ -168,4 +177,82 @@ func run(log *slog.Logger) error {
 		return err
 	}
 	return nil
+}
+
+// dbSetupCmd makes the roles and schemas and prints, for the entrypoint, how each
+// service connects. The administrator's URL comes from the environment.
+func dbSetupCmd(names []string) int {
+	c, err := dbsetup.FromEnv(os.Getenv)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		return 1
+	}
+	logf := func(f string, a ...any) { fmt.Fprintf(os.Stderr, "[aseman] "+f+"\n", a...) }
+	res, err := dbsetup.Setup(context.Background(), c, names, logf)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		return 1
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(res); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	return 0
+}
+
+// kvCmd reads and writes the secrets kept in the database. Exit status 3 means
+// "get" found nothing.
+func kvCmd(args []string) int {
+	if len(args) != 2 {
+		fmt.Fprintln(os.Stderr, "usage: aseman-gateway kv get|set|random NAME")
+		return 2
+	}
+	c, err := dbsetup.FromEnv(os.Getenv)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		return 1
+	}
+	ctx := context.Background()
+	db, err := c.Dial(ctx)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		return 1
+	}
+	defer db.Close(ctx)
+	name := args[1]
+	var out string
+	switch args[0] {
+	case "get":
+		v, ok, err := dbsetup.KVGet(ctx, db, name)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			return 1
+		}
+		if !ok {
+			return 3
+		}
+		out = v
+	case "set":
+		in, err := io.ReadAll(io.LimitReader(os.Stdin, 1<<20))
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
+		if out, err = dbsetup.KVSet(ctx, db, name, strings.TrimRight(string(in), "\n")); err != nil {
+			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			return 1
+		}
+	case "random":
+		if out, err = dbsetup.KVRandom(ctx, db, name); err != nil {
+			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			return 1
+		}
+	default:
+		fmt.Fprintln(os.Stderr, "usage: aseman-gateway kv get|set|random NAME")
+		return 2
+	}
+	fmt.Println(out)
+	return 0
 }

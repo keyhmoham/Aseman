@@ -17,7 +17,7 @@ docs, the two repos) and is cited; nothing is from memory.
  │            └─ /_aseman/v1  → gateway (Go)  ← unified API, per-platform adapters
  │                                │ Matrix CS API as appservice (masquerades users)
  │   Synapse (127.0.0.1 only, federation off) ◄─► mautrix bridges (one process each)
- │   Postgres (bundled, or external)               each exposes /_matrix/provision
+ │   Postgres (external: Supabase)                 each exposes /_matrix/provision
  └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -148,7 +148,7 @@ need real accounts, iOS/Android runs) is reported as **not validated**, never as
 
 ## 8. Defaults I am choosing (change if wrong)
 
-Alpine base · bundled Postgres on `/data` (external via `ASEMAN_DATABASE_URL`) · Synapse
+Alpine base · external Postgres (`ASEMAN_DATABASE_URL`, Supabase), `/data` for media only · Synapse
 federation disabled, loopback only · bridges unmodified, pinned, opt-in · agent access off by
 default per chat · gateway in Go (matches Decillion, static binary, testable here).
 

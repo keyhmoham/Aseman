@@ -12,8 +12,9 @@ func env(m map[string]string) Getenv { return func(k string) string { return m[k
 
 func good() map[string]string {
 	return map[string]string{
-		"ASEMAN_SERVER_NAME": "aseman.test",
-		"ASEMAN_AS_TOKEN":    strings.Repeat("a", 32),
+		"ASEMAN_SERVER_NAME":          "aseman.test",
+		"ASEMAN_AS_TOKEN":             strings.Repeat("a", 32),
+		"ASEMAN_GATEWAY_DATABASE_URL": "postgres://aseman_gateway:x@127.0.0.1:5432/postgres",
 	}
 }
 
@@ -41,8 +42,9 @@ func TestLoadReportsEveryProblemAtOnce(t *testing.T) {
 	m["DECILLION_API_URL"] = "ftp://x"
 	m["ASEMAN_SESSION_SECRET"] = "short"
 	delete(m, "ASEMAN_AS_TOKEN")
+	delete(m, "ASEMAN_GATEWAY_DATABASE_URL")
 	_, err = Load(env(m))
-	for _, want := range []string{"ASEMAN_AS_TOKEN", "DECILLION_API_URL", "ASEMAN_SESSION_SECRET"} {
+	for _, want := range []string{"ASEMAN_AS_TOKEN", "DECILLION_API_URL", "ASEMAN_SESSION_SECRET", "ASEMAN_GATEWAY_DATABASE_URL"} {
 		if err == nil || !strings.Contains(err.Error(), want) {
 			t.Fatalf("missing %q in %v", want, err)
 		}

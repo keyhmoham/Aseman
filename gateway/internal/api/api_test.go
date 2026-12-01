@@ -10,7 +10,6 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
-	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
@@ -183,7 +182,7 @@ func newRig(t *testing.T, mut func(*Server)) *rig {
 	t.Helper()
 	hs := stubHomeserver(t)
 	tg := newFakeTelegram(t)
-	st, _ := store.Open(filepath.Join(t.TempDir(), "s.json"))
+	st := store.NewMemory()
 	ctx, cancel := context.WithCancel(context.Background())
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
 	h := hub.New(ctx, matrix.New(hs.URL, strings.Repeat("a", 32)), server, st, quiet)

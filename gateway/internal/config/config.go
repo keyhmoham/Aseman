@@ -32,7 +32,11 @@ type Config struct {
 	// SessionTTL is how long a gateway session lasts before the client proves
 	// its Decillion identity again.
 	SessionTTL time.Duration
-	// DataDir holds the gateway's own state.
+	// DatabaseURL is the gateway's own PostgreSQL login (its role and schema),
+	// made by the container's entrypoint.
+	DatabaseURL string
+	// DataDir holds only what the gateway keeps on disk: the session secret
+	// when none was configured, and an old state.json to import once.
 	DataDir string
 	// BridgesFile lists the bridges the container runs (see bridge.LoadFile).
 	BridgesFile string
@@ -61,6 +65,7 @@ func Load(get Getenv) (*Config, error) {
 		ServerName:   def("ASEMAN_SERVER_NAME", ""),
 		ASToken:      def("ASEMAN_AS_TOKEN", ""),
 		DecillionURL: strings.TrimRight(def("DECILLION_API_URL", "https://preview.decillionai.com"), "/"),
+		DatabaseURL:  def("ASEMAN_GATEWAY_DATABASE_URL", ""),
 		DataDir:      def("ASEMAN_DATA_DIR", "/data/gateway"),
 		SessionTTL:   30 * time.Minute,
 	}
@@ -84,6 +89,9 @@ func Load(get Getenv) (*Config, error) {
 	var problems []error
 	if c.ServerName == "" {
 		problems = append(problems, errors.New("ASEMAN_SERVER_NAME is required"))
+	}
+	if c.DatabaseURL == "" {
+		problems = append(problems, errors.New("ASEMAN_GATEWAY_DATABASE_URL is required (the container's entrypoint makes it)"))
 	}
 	if len(c.ASToken) < 32 {
 		problems = append(problems, errors.New("ASEMAN_AS_TOKEN is required and must be at least 32 characters"))

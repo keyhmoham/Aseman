@@ -8,12 +8,7 @@ svc="$1"; shift || true
 synapse_up() { curl -sf --max-time 2 http://127.0.0.1:8008/_matrix/client/versions; }
 
 case "$svc" in
-  postgres)
-    install -d -o postgres -g postgres /run/postgresql
-    exec su-exec postgres postgres -D "$DATA/postgres"
-    ;;
   synapse)
-    if [ -f "$RUN/pg-external" ]; then :; else wait_for postgres pg_isready -h 127.0.0.1 -q; fi
     exec su-exec synapse synapse_homeserver -c "$DATA/synapse/homeserver.yaml"
     ;;
   bridge)

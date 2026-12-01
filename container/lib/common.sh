@@ -7,15 +7,21 @@ OPT=/opt/aseman
 log() { printf '[aseman] %s\n' "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
-# rand prints 64 hex characters (256 bits).
-rand() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
-
-# secret NAME prints a secret that is made once and then kept in the volume,
-# so tokens survive restarts (the bridges' registrations name them).
+# secret NAME prints a secret that is made once and then kept in the database
+# (see postgres.sh), so tokens survive restarts and redeploys: the bridges'
+# registrations name them. A copy is kept for this run only, outside the
+# persistent volume. A volume from before the database moved is read once, so
+# that a person's sessions stay valid.
+SECRETS="${ASEMAN_SECRETS_DIR:-/run/aseman/secrets}"
 secret() {
-  local f="$DATA/secrets/$1"
+  local f="$SECRETS/$1" v
   if [ ! -s "$f" ]; then
-    ( umask 077; rand > "$f" )
+    if [ -s "$DATA/secrets/$1" ]; then
+      v="$(kv_set "$1" < "$DATA/secrets/$1")" || die "could not keep the secret $1 in the database"
+    else
+      v="$("$GWBIN" kv random "$1")" || die "could not read or make the secret $1 in the database"
+    fi
+    ( umask 077; printf '%s' "$v" > "$f" )
   fi
   cat "$f"
 }

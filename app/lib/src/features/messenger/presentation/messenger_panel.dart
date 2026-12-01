@@ -356,8 +356,16 @@ class _ChatListState extends State<_ChatList> {
   }
 
   Future<void> _open(ChatSummary chat) async {
-    if (chat.isBridged && widget.onSelect == null) {
-      await showBridgedChat(context, widget.dependencies, chat);
+    // A messenger chat opens the way a direct chat does: in the pane beside the list where there
+    // is one, else as its own full page above the tabs (never inside the Chats tab) or, in the
+    // floating messenger on a wide screen, as the panel. It is never a project room.
+    if (chat.isBridged) {
+      final pick = widget.onSelect;
+      if (pick != null) {
+        pick(chat);
+      } else {
+        await showChat(context, widget.dependencies, chat);
+      }
       return;
     }
     final select = widget.onSelect;

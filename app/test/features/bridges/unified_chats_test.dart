@@ -1,6 +1,7 @@
 import 'package:aseman/src/data/models/messenger.dart';
 import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
 import 'package:aseman/src/features/bridges/network_mark.dart';
+import 'package:aseman/src/features/messenger/presentation/chats_page.dart';
 import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,6 +87,66 @@ void main() {
     final order = ['Newest messenger chat', 'Maya Chen', 'Between the two', 'AlphaBot', 'Oldest messenger chat'];
     final ys = [for (final t in order) top(t)];
     expect(ys, orderedEquals([...ys]..sort()), reason: 'one list, newest first: $order at $ys');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('on a phone a messenger chat opens as its own page above the tabs, like a direct chat, not inside the Chats tab', (tester) async {
+    final api = withChats()..messages['dana'] = [msg(r'$1', 'lunch at 1?', chat: 'dana', name: 'Dana')];
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = fakeDeps(messenger: api);
+    // The Chats tab has a navigator of its own (the home shell's tabs do); the app's root is outside it.
+    await tester.pumpWidget(themedHost(
+      themePacks.first,
+      false,
+      Scaffold(body: Navigator(onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => MessengerPanel(dependencies: d, embedded: true)))),
+    ));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Dana Whitfield'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    final page = tester.element(find.byType(BridgedChatPage));
+    expect(Navigator.of(page), same(Navigator.of(page, rootNavigator: true)), reason: 'on the root navigator: the whole screen, no tab bar');
+    // A Discord server's channel is a messenger chat too, not a project room of a workspace.
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('on a wide screen a messenger chat opens in the pane beside the chats list, a server\'s channel too', (tester) async {
+    final api = withChats()
+      ..messages['dana'] = [msg(r'$1', 'lunch at 1?', chat: 'dana', name: 'Dana')]
+      ..messages['gen'] = [msg(r'$2', 'welcome', chat: 'gen', name: 'Mod')];
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = fakeDeps(messenger: api);
+    final workspaces = <String>[];
+    await tester.pumpWidget(themedHost(
+      themePacks.first,
+      false,
+      ChatsPage(dependencies: d, onOpenSpaceRoom: (id, name, room, roomId) => workspaces.add(id), onOpenWorkspace: workspaces.add),
+    ));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Select a chat'), findsOneWidget);
+    await tester.tap(find.text('Dana Whitfield'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(BridgedChatPage), findsOneWidget);
+    expect(find.text('Dana Whitfield'), findsWidgets, reason: 'the list is still beside it');
+    expect(tester.widget<AppBar>(find.descendant(of: find.byType(BridgedChatPage), matching: find.byType(AppBar))).automaticallyImplyLeading, isFalse, reason: 'no back button in the pane');
+
+    // The Discord server folds into a space row; its channel opens in the pane as well.
+    await tester.tap(find.text('Pixel Guild'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('general'), findsWidgets);
+    await tester.tap(find.text('general').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(workspaces, isEmpty, reason: 'a messenger server is not a Decillion workspace');
+    expect(find.descendant(of: find.byType(BridgedChatPage), matching: find.text('general')), findsWidgets, reason: 'the channel is what the pane shows now');
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -45,6 +45,7 @@ class BridgedChatPage extends StatefulWidget {
     this.plugins,
     this.pickFile,
     this.openUrl,
+    this.embedded = false,
   });
   final MessengerRepository repo;
   final MessengerApi api;
@@ -62,6 +63,9 @@ class BridgedChatPage extends StatefulWidget {
 
   /// How a link is opened (the system browser); a test gives its own.
   final Future<void> Function(Uri url)? openUrl;
+
+  /// In the pane beside the chats list: no back button of its own, like a direct chat there.
+  final bool embedded;
 
   @override
   State<BridgedChatPage> createState() => _BridgedChatPageState();
@@ -644,6 +648,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
         : (chat.kind != 'dm' && chat.members > 0 ? '${chat.members} members · $_platformName' : _platformName);
     final api = widget.api;
     return AppBar(
+      automaticallyImplyLeading: !widget.embedded,
       titleSpacing: 0,
       title: Row(children: [
         Expanded(

@@ -61,6 +61,7 @@ class MessengerPanel extends StatefulWidget {
     this.embedded = false,
     this.dense = false,
     this.topContentInset = 0,
+    this.ownNavigator = true,
     this.onOpenSpaceRoom,
     this.onOpenWorkspace,
     this.onSelect,
@@ -70,6 +71,15 @@ class MessengerPanel extends StatefulWidget {
 
   /// Home-shell tab: no close button.
   final bool embedded;
+
+  /// Whether the panel hosts a navigator of its own, so the pages it opens (new
+  /// chat, new group) slide in over the list *inside* the panel. That is right
+  /// for the floating messenger and for the desktop list pane, which must not
+  /// cover what is around them. It is wrong for the phone Chats tab: the home
+  /// screen draws its app bar and tab pill over the tab bodies, so a page
+  /// hosted inside the tab sits below them and they float over it. With `false`
+  /// the panel opens everything on the app's navigator, above the whole home.
+  final bool ownNavigator;
 
   /// Narrow desktop rail sizing; leave false on the mobile chats tab.
   final bool dense;
@@ -108,6 +118,21 @@ class _MessengerPanelState extends State<MessengerPanel> {
 
   @override
   Widget build(BuildContext context) {
+    if (!widget.ownNavigator) {
+      // No navigator here: whatever the list opens goes to the app's own, over
+      // the whole screen. The messenger still keeps its snack bars to itself.
+      return ScaffoldMessenger(
+        child: _ChatList(
+          dependencies: widget.dependencies,
+          embedded: widget.embedded,
+          dense: widget.dense,
+          topContentInset: widget.topContentInset,
+          onOpenSpaceRoom: widget.onOpenSpaceRoom,
+          onOpenWorkspace: widget.onOpenWorkspace,
+          onSelect: widget.onSelect,
+        ),
+      );
+    }
     // The list and the chats share the panel: a chat slides in over the list
     // and back (or the system back gesture) returns to it. On the list, back
     // closes the panel as usual (unless this is an embedded home tab).
@@ -472,12 +497,7 @@ class _ChatListState extends State<_ChatList> {
   Future<void> _newChat() async {
     final peer = await Navigator.of(context).push<String>(
       MaterialPageRoute<String>(
-        builder: (_) => _NewChatPage(
-          dependencies: widget.dependencies,
-          // Same floating-app-bar clearance as the chats list — without it
-          // the back control sits under the home glass pill.
-          topContentInset: widget.topContentInset,
-        ),
+        builder: (_) => _NewChatPage(dependencies: widget.dependencies),
       ),
     );
     if (peer == null || !mounted) return;
@@ -1852,15 +1872,8 @@ class _Empty extends StatelessWidget {
 /// Picks who to start a direct chat with: a person or agent found by @handle,
 /// or one of the account's own agents. Pops with the chosen account id.
 class _NewChatPage extends StatefulWidget {
-  const _NewChatPage({
-    required this.dependencies,
-    this.topContentInset = 0,
-  });
+  const _NewChatPage({required this.dependencies});
   final AppDependencies dependencies;
-
-  /// Clears the home floating app bar when this page is pushed from the
-  /// embedded chats tab (see [MessengerPanel.topContentInset]).
-  final double topContentInset;
 
   @override
   State<_NewChatPage> createState() => _NewChatPageState();
@@ -1960,13 +1973,10 @@ class _NewChatPageState extends State<_NewChatPage> {
       AppSurfaces.tint(scheme).withValues(alpha: AppSurfaces.tintAlpha(scheme)),
       theme.scaffoldBackgroundColor,
     );
-    final topPad = (compact ? 12.0 : 18.0) + widget.topContentInset;
+    final topPad = compact ? 12.0 : 18.0;
     return Scaffold(
       backgroundColor: background,
       body: SafeArea(
-        // Host SafeArea already cleared the status bar when embedded; keep
-        // bottom safe for home-indicator clearance on the sheet form.
-        top: widget.topContentInset <= 0,
         child: Padding(
           padding: EdgeInsets.fromLTRB(gutter, topPad, gutter, 0),
           child: Column(

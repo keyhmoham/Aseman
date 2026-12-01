@@ -402,6 +402,10 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                           MessengerPanel(
                             dependencies: widget.dependencies,
                             embedded: true,
+                            // The app bar and tab pill below float over this
+                            // tab: what it opens must go to the app navigator,
+                            // above them, not into a navigator inside the tab.
+                            ownNavigator: false,
                             topContentInset: appBarInset,
                             onOpenSpaceRoom: widget.onOpenSpaceRoom == null
                                 ? null

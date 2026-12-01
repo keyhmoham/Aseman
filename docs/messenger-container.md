@@ -84,7 +84,7 @@ One PostgreSQL 14+ database, reached by `ASEMAN_DATABASE_URL`. Supabase's rules 
   schema, which no service can read; only the entrypoint, with the administrator
   login, does. That login is dropped from the environment before any service starts.
 * **Connections.** A shared database allows few: Synapse holds at most 6, the gateway
-  4, each bridge 4.
+  4, each bridge 5 (upstream's default).
 * **Latency.** Synapse makes many small queries. Put the Supabase project in the region
   next to the Render service; across oceans it is slow.
 * **Size.** Synapse's database only grows. A Supabase free project (500 MB, paused after

@@ -29,4 +29,34 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     repo.dispose();
   });
+
+  testWidgets('an account that is still connecting is asked about again, and shows Connected once it is (no reopening)', (tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    MessengerPlatform whatsapp(String state) => MessengerPlatform(
+          id: 'whatsapp',
+          name: 'WhatsApp',
+          state: 'up',
+          support: 'supported',
+          flows: const [LoginFlow(id: 'qr', name: 'QR')],
+          logins: [MessengerLogin(id: '1', name: '', phone: '+10000000000', state: state, platform: 'whatsapp')],
+        );
+    final api = FakeMessengerApi()..platformList = [whatsapp('CONNECTING')];
+    final repo = MessengerRepository(api);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: MessengersPanel(repo: repo, api: api)))));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Connecting…'), findsOneWidget);
+
+    // The bridge finishes connecting; nobody touches the screen.
+    api.platformList = [whatsapp('CONNECTED')];
+    await tester.pump(MessengersPanel.settleEvery + const Duration(milliseconds: 100));
+    await tester.pump();
+    expect(find.text('Connecting…'), findsNothing);
+    expect(find.text('Connected'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    repo.dispose();
+  });
 }

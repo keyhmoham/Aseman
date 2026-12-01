@@ -33,9 +33,9 @@ bridge_ready() {
   return 0
 }
 
-# The most connections one bridge may hold. A bridge's default is 5 to 20; ten of
-# them would fill what a shared database allows.
-BRIDGE_DB_CONNS=4
+# The most connections one bridge may hold: upstream's own default (5 open, 1 idle), not less, since a
+# bridge that opens a transaction inside another can stall on a pool that is too small.
+BRIDGE_DB_CONNS=5
 
 configure_bridge() {
   local id="$1" bin port protocol dir cfg db prov
@@ -70,7 +70,7 @@ configure_bridge() {
         .database.type = "postgres" |
         .database.uri = strenv(DB_URI) |
         .database.max_open_conns = (strenv(CONNS) | tonumber) |
-        .database.max_idle_conns = 2 |
+        .database.max_idle_conns = 1 |
         .bridge.permissions = {strenv(SERVER_NAME): "user"} |
         .provisioning.shared_secret = strenv(PROV) |
         .provisioning.allow_matrix_auth = false |
@@ -93,7 +93,7 @@ configure_bridge() {
         .appservice.database.type = "postgres" |
         .appservice.database.uri = strenv(DB_URI) |
         .appservice.database.max_open_conns = (strenv(CONNS) | tonumber) |
-        .appservice.database.max_idle_conns = 2 |
+        .appservice.database.max_idle_conns = 1 |
         .bridge.permissions = {strenv(SERVER_NAME): "user"} |
         .bridge.provisioning.prefix = "/_matrix/provision" |
         .bridge.provisioning.shared_secret = strenv(PROV) |

@@ -26,22 +26,46 @@ class MessengersPanel extends StatefulWidget {
   final MessengerApi api;
   final AgentApi? agents;
 
+  /// How often an account that is still connecting is asked about again.
+  static const settleEvery = Duration(seconds: 3);
+
   @override
   State<MessengersPanel> createState() => _MessengersPanelState();
 }
 
 class _MessengersPanelState extends State<MessengersPanel> {
+  Timer? _settle;
+  bool _polling = false;
+
   @override
   void initState() {
     super.initState();
     widget.repo.addListener(_changed);
     unawaited(_load());
+    // A bridge says CONNECTING for a while after a sign-in (WhatsApp links the device and
+    // then opens its connection). That answer is a moment in time: without asking again the
+    // screen would keep it until it is closed and reopened.
+    _settle = Timer.periodic(MessengersPanel.settleEvery, (_) => unawaited(_refreshWhileSettling()));
   }
 
   @override
   void dispose() {
+    _settle?.cancel();
     widget.repo.removeListener(_changed);
     super.dispose();
+  }
+
+  /// Accounts whose state is still on its way to something final.
+  bool get _settling => widget.repo.platforms.any((p) => p.logins.any((l) => l.state == 'CONNECTING' || l.state == 'TRANSIENT_DISCONNECT'));
+
+  Future<void> _refreshWhileSettling() async {
+    if (_polling || !mounted || widget.repo.available != true || !_settling) return;
+    _polling = true; // one question at a time: a slow bridge must not collect a queue of them
+    try {
+      await widget.repo.refreshPlatforms();
+    } finally {
+      _polling = false;
+    }
   }
 
   void _changed() {

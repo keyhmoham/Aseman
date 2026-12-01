@@ -30,6 +30,8 @@ type RoomInfo struct {
 	Request   bool
 	Blocked   bool
 	Features  *features
+	// CreatedAt is when the room was made (ms): the time a chat is placed by until it has a message.
+	CreatedAt int64
 	Members   map[string]Member
 	Joined    int
 	Invited   int
@@ -109,6 +111,10 @@ func (r *RoomInfo) ApplyState(events []matrix.Event) {
 			return s
 		}
 		switch e.Type {
+		case "m.room.create":
+			if r.CreatedAt == 0 {
+				r.CreatedAt = e.OriginServerTS
+			}
 		case "m.room.name":
 			r.Name = str("name")
 		case "m.room.topic":

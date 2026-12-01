@@ -408,6 +408,10 @@ func (u *User) chatLocked(rm *room) *unified.Chat {
 	if len(info.Members) > 0 {
 		c.Members = len(info.Members)
 	}
+	// A chat is placed by its last message. A chat with none yet (a bridge makes a room for every
+	// chat of the network, most of them without history) is placed by when its room was made,
+	// so it sits among the others by time instead of falling to the end of the list.
+	c.ActivityAt = info.CreatedAt
 	if last := rm.agg.Last(); last != nil {
 		c.Last, c.ActivityAt = copyMsg(last), last.TS
 	}

@@ -58,6 +58,9 @@ func newGroupHS(t *testing.T, proto string) *groupHS {
 	return h
 }
 
+// roomMadeAt is when the fake homeserver says its rooms were made.
+const roomMadeAt = 1700000000000
+
 func member(ms, name string) map[string]any {
 	return map[string]any{"membership": ms, "displayname": name}
 }
@@ -73,6 +76,7 @@ func (h *groupHS) addGroup(id string, myLevel int, openInfo bool) {
 	}
 	h.rooms[id] = &grpRoom{state: map[string]map[string]any{
 		"m.bridge|k":                {"bridgebot": h.bot, "protocol": map[string]any{"id": h.proto, "displayname": h.proto}, "channel": map[string]any{"id": "42", "fi.mau.receiver": "L1"}},
+		"m.room.create|":            {"creator": h.bot},
 		"m.room.name|":              {"name": "Team"},
 		"m.room.topic|":             {"topic": "old topic"},
 		"m.room.power_levels|":      pl,
@@ -103,7 +107,11 @@ func (h *groupHS) stateEvents(r *grpRoom) []map[string]any {
 	for _, k := range keys {
 		typ, key, _ := strings.Cut(k, "|")
 		sender := h.bot
-		out = append(out, map[string]any{"type": typ, "state_key": key, "content": r.state[k], "sender": sender, "event_id": "$s" + k, "origin_server_ts": 1})
+		ts := int64(1)
+		if typ == "m.room.create" {
+			ts = roomMadeAt
+		}
+		out = append(out, map[string]any{"type": typ, "state_key": key, "content": r.state[k], "sender": sender, "event_id": "$s" + k, "origin_server_ts": ts})
 	}
 	return out
 }
@@ -746,5 +754,20 @@ func TestAGroupPictureIsOnlyAPictureOfASaneSize(t *testing.T) {
 	}
 	if code, _ := g.rawDo(t, "POST", "/uploads/avatar", "image/png", bytes.Repeat([]byte("a"), maxAvatar+1)); code != http.StatusRequestEntityTooLarge {
 		t.Fatalf("too large: %d", code)
+	}
+}
+
+func TestAChatWithNoMessagesIsPlacedByWhenItsRoomWasMade_NotLeftToTheEnd(t *testing.T) {
+	g := newGroupRig(t, "telegram")
+	g.hs.addGroup("!g:"+server, 50, false)
+	g.waitChat(t, "!g:"+server)
+	_, out := g.do(t, "GET", "/chats", g.tok, nil)
+	chats := out["chats"].([]any)
+	if len(chats) != 1 {
+		t.Fatalf("%v", chats)
+	}
+	c := chats[0].(map[string]any)
+	if c["activity_at"] != float64(roomMadeAt) || c["last"] != nil {
+		t.Fatalf("a chat with no message has a time, and no last message: %v", c)
 	}
 }

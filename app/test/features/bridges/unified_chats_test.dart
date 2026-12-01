@@ -69,4 +69,23 @@ void main() {
     expect(find.byType(NetworkMark), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('messenger chats are mixed with Decillion\'s by the time of their last message, not put after them', (tester) async {
+    final api = FakeMessengerApi()
+      ..streaming = false
+      ..platformList = const [MessengerPlatform(id: 'telegram', name: 'Telegram', state: 'up', support: 'supported', logins: [MessengerLogin(id: 'l', name: 'me', state: 'CONNECTED')])]
+      ..chatList = [
+        BridgedChat(id: 'a', platform: 'telegram', title: 'Newest messenger chat', kind: 'dm', activityAt: DateTime(2026, 3, 5).millisecondsSinceEpoch),
+        BridgedChat(id: 'b', platform: 'whatsapp', title: 'Between the two', kind: 'dm', activityAt: DateTime(2026, 3, 4, 9, 30).millisecondsSinceEpoch),
+        BridgedChat(id: 'c', platform: 'signal', title: 'Oldest messenger chat', kind: 'dm', activityAt: DateTime(2026, 3, 1).millisecondsSinceEpoch),
+      ];
+    await open(tester, api: api);
+    // The agents strip above the list also shows AlphaBot: the row is the last match.
+    double top(String t) => tester.getTopLeft(find.text(t).last).dy;
+    // Decillion's own chats of the fixture: Maya Chen (4 Mar 09:40) is newer than AlphaBot (09:20).
+    final order = ['Newest messenger chat', 'Maya Chen', 'Between the two', 'AlphaBot', 'Oldest messenger chat'];
+    final ys = [for (final t in order) top(t)];
+    expect(ys, orderedEquals([...ys]..sort()), reason: 'one list, newest first: $order at $ys');
+    await tester.pumpWidget(const SizedBox());
+  });
 }

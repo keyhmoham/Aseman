@@ -293,3 +293,14 @@ func TestWhatsAppsDeclaredFeaturesReachTheClient(t *testing.T) {
 		t.Fatalf("formatting %v, want %v (underline is level 0: not supported)", c.Formatting, want)
 	}
 }
+
+func TestRoomInfoRemembersWhenTheRoomWasMade(t *testing.T) {
+	r := NewRoomInfo(room)
+	r.ApplyState([]matrix.Event{{Type: "m.room.create", StateKey: ptrStr(""), Content: []byte(`{}`), OriginServerTS: 1700000000000}})
+	r.ApplyState([]matrix.Event{{Type: "m.room.create", StateKey: ptrStr(""), Content: []byte(`{}`), OriginServerTS: 5}})
+	if r.CreatedAt != 1700000000000 {
+		t.Fatalf("the first is the room's creation: %d", r.CreatedAt)
+	}
+}
+
+func ptrStr(s string) *string { return &s }

@@ -1,5 +1,5 @@
 # Aseman: ONE container that serves the Flutter client and hosts the messenger
-# stack (Synapse, the mautrix bridges, a database and the unified gateway).
+# stack (Synapse, the mautrix bridges and the unified gateway).
 #
 #   ./aseman.sh up                 # hot-reload client only (no messenger stack)
 #   docker compose up -d --build   # the whole thing, built from ./Dockerfile
@@ -9,12 +9,34 @@
 # Decillion stack on the host's own localhost:8080 instead.
 #
 # Messengers: set ASEMAN_BRIDGES to the ones to run (e.g. telegram,whatsapp).
-# They are off by default, because each one costs memory. The /data volume holds
-# the homeserver, the bridges' logins and every secret: keep it, and back it up.
-# See docs/messenger-container.md.
+# They are off by default, because each one costs memory.
+#
+# Everything the stack stores (Synapse's data, every bridge's logins, the secrets)
+# is in PostgreSQL, reached through ASEMAN_DATABASE_URL: back THAT up. In
+# production it is a Supabase project (see docs/messenger-container.md). Here it
+# defaults to the `db` service below, so a local `docker compose up` needs nothing.
+# The /data volume holds only Synapse's uploaded media.
 name: aseman
 
 services:
+  # A local stand-in for Supabase. Not used when ASEMAN_DATABASE_URL points elsewhere
+  # (then `docker compose up --no-deps web`).
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${ASEMAN_DB_PASSWORD:-aseman-dev-only}
+      POSTGRES_DB: aseman
+      # Synapse asks for a C-collated database, which Supabase cannot give but a local one can.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    volumes:
+      - aseman-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aseman"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   web:
     build:
       context: .
@@ -27,7 +49,12 @@ services:
     image: aseman/aseman:latest
     restart: unless-stopped
     init: true
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
+      # Supabase: the Session pooler string (port 5432), password percent-encoded.
+      ASEMAN_DATABASE_URL: ${ASEMAN_DATABASE_URL:-postgresql://postgres:${ASEMAN_DB_PASSWORD:-aseman-dev-only}@db:5432/aseman?sslmode=disable}
       DECILLION_API_URL: ${DECILLION_API_URL:-https://preview.decillionai.com}
       DECILLION_API_HOST: ${DECILLION_API_HOST:-}
       DECILLION_API_RESOLVER: ${DECILLION_API_RESOLVER:-1.1.1.1 8.8.8.8}
@@ -50,3 +77,4 @@ services:
 
 volumes:
   aseman-data:
+  aseman-db:

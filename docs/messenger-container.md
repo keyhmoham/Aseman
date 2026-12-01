@@ -14,9 +14,14 @@ it. People never talk to Matrix: they talk to Aseman's own unified API.
               │               Synapse :8008 (loopback, no federation)         │
               │                    ▲   appservice API                         │
               │   mautrix-telegram :29317, -whatsapp :29318, … (loopback)     │
-              │   PostgreSQL :5432 (loopback), one database per service       │
-              └───────────────────────────────────────────────────────────────┘
+              └───────────────┬───────────────────────────────────────────────┘
+                              │ TLS, one role + one schema per service
+                              ▼
+                  PostgreSQL (Supabase): synapse · gateway · mautrix_<bridge>
 ```
+
+There is no database server in the container. Everything the stack stores is in one
+external PostgreSQL, normally a **Supabase** project (see [The database](#the-database)).
 
 Processes run under `supervisord`, each as its own unprivileged user. The only
 published port is nginx's. `/_matrix` and `/_synapse` return 404 there.
@@ -26,28 +31,69 @@ published port is nginx's. `/_matrix` and `/_synapse` return 404 there.
 ```bash
 docker build -t aseman .                      # context: the repository root
 docker run -d --name aseman -p 3000:80 -v aseman-data:/data \
+  -e ASEMAN_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
   -e ASEMAN_SERVER_NAME=chat.example.com \
   -e ASEMAN_BRIDGES=telegram,whatsapp \
   -e ASEMAN_TELEGRAM_API_ID=… -e ASEMAN_TELEGRAM_API_HASH=… \
   aseman
 ```
 
-or `docker compose up -d --build` (same variables, see `docker-compose.yml`).
+or `docker compose up -d --build` (same variables, see `docker-compose.yml`; without
+`ASEMAN_DATABASE_URL` it starts a local PostgreSQL beside the container).
 
 | variable | meaning |
 |---|---|
+| `ASEMAN_DATABASE_URL` | **Required.** The PostgreSQL connection string, `postgresql://user:password@host:port/database`; `DATABASE_URL` is read too. Supabase: the **Session pooler** string. A password with special characters must be percent-encoded. There is no default: without it the container stops at start and says so |
 | `ASEMAN_SERVER_NAME` | The homeserver's name, part of every Matrix id it makes. **Choose once**: a volume refuses to start under another name. Default `aseman.local` |
 | `ASEMAN_BRIDGES` | Which bridges run: names separated by commas or spaces (`telegram,whatsapp`), or `all`. **Default: none.** Each is a process (tens of MB) with a database |
 | `ASEMAN_TELEGRAM_API_ID`, `ASEMAN_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
 | `DECILLION_API_URL` | The Decillion node people sign in to. Default `https://preview.decillionai.com` |
 | `ASEMAN_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |
-| `ASEMAN_DATABASE_URL` | `postgres://user:password@host:port` of an external PostgreSQL (a role that may create databases; no percent-encoding). Default: a bundled one in `/data/postgres` |
 | `PORT` | nginx's port (Render sets it). Default 80 |
 
-**Everything that matters is in `/data`**: the homeserver and its signing key,
-every bridge's logins to the outside networks, the database, and the generated
+**Everything that matters is in the database**: Synapse's data and signing key, every
+bridge's logins to the outside networks, the gateway's state, and the generated
 secrets. Losing it logs everyone out of every messenger; copying it copies their
-sessions. Back it up like a password store.
+sessions. Back it up like a password store. `/data` holds only Synapse's **uploaded
+media** (files people sent through the bridges; they are not in the database) and
+the bridges' config files, which are rebuilt when missing. Losing `/data` loses old
+attachments, not accounts.
+
+## The database
+
+One PostgreSQL 14+ database, reached by `ASEMAN_DATABASE_URL`. Supabase's rules shape it:
+
+* **Use the Session pooler string** (Connect → Session pooler: host
+  `aws-…pooler.supabase.com`, port **5432**, user `postgres.<project ref>`). The
+  *Direct connection* is IPv6 only, and Render has no outbound IPv6. The
+  *Transaction pooler* (port 6543) keeps no session state and is refused at start.
+* **One database, no superuser**, so nothing can `CREATE DATABASE`. At each start
+  `aseman-gateway dbsetup` makes (or updates) one **role and one schema** per service,
+  `synapse`, `gateway` and `mautrix_<bridge>` (only bridges that will run), each role
+  with a generated password and its `search_path` set on the role. A service can see
+  nothing but its own schema: that is not only tidiness, mautrix looks for its
+  `version` table by name across every table it can see. Nothing is written to `public`,
+  which Supabase exposes through its API. Through the pooler a custom role logs in as
+  `<role>.<project ref>`; this is handled.
+* **Collation.** Supabase's database is not `C`-collated, which Synapse refuses unless
+  `allow_unsafe_locale` is set. The container sets it when the database is not `C`.
+  Synapse's documentation warns that this *may* corrupt indexes if the database's
+  collation library changes under it; you cannot recreate a Supabase database with
+  `C`. A local compose database is created `C` and does not need it.
+* **Secrets** (tokens, the signing key, the server name) are kept in the `aseman`
+  schema, which no service can read; only the entrypoint, with the administrator
+  login, does. That login is dropped from the environment before any service starts.
+* **Connections.** A shared database allows few: Synapse holds at most 6, the gateway
+  4, each bridge 4.
+* **Latency.** Synapse makes many small queries. Put the Supabase project in the region
+  next to the Render service; across oceans it is slow.
+* **Size.** Synapse's database only grows. A Supabase free project (500 MB, paused after
+  a week without use) will not hold a messenger server for long.
+
+Moving from the old bundled database: its data is not copied. A start with the old
+volume still present reads its secrets, signing key and server name into the database
+once (so sessions stay valid), but Synapse's and the bridges' own data must be
+dumped from the old Postgres and restored into the schemas above, or accounts start empty.
 
 ## Which bridges are in the image
 
@@ -72,9 +118,9 @@ ffmpeg, PostgreSQL, nginx, the bridges). A 512 MB host will not hold it.
 ## What the container does at start
 
 `entrypoint.sh` is safe to run again and changes nothing a person's accounts
-depend on: it checks the server name against the volume's; makes secrets once;
-creates the database cluster and one database each for Synapse and every bridge
-that will start; makes Synapse's signing key and `homeserver.yaml`; for each
+depend on: it checks the server name against the database's; makes secrets once (in the database);
+makes a role and a schema in the database for Synapse, the gateway and every bridge
+that will start; keeps Synapse's signing key in the database and makes `homeserver.yaml`; for each
 enabled bridge makes its config **once** and re-applies the settings it manages
 (homeserver, database, `permissions`, provisioning secret, double puppeting, no
 encryption); regenerates its registration and lets Synapse load it; writes
@@ -110,6 +156,23 @@ sandbox, so the Dockerfile's steps were replayed by hand inside a real Alpine
   name, Telegram without credentials, a bridge not in the image);
 * the gateway's integration tests against that Synapse.
 
+**The external database** (PostgreSQL 16 with password authentication, an administrator
+that is *not* a superuser, a non-`C` collation, a password needing percent-encoding; on
+Ubuntu, not Alpine, with `supervisord` and `nginx` stubbed): the real `entrypoint.sh`;
+the real Synapse 1.166 and the real **mautrix-telegram** v0.2611.0 (built without
+libolm) running together on it, each in its own schema (177 and 26 tables, none in
+`public`); the gateway as its own role; a second start with nothing left of the first
+container giving the same signing key and secrets; a changed server name refused; a role
+unable to read another's schema or the secrets; a wrong password and a missing URL
+giving a clear error; no service inheriting the administrator login. The Go tests
+for it (`ASEMAN_TEST_ADMIN_DATABASE_URL`, `ASEMAN_TEST_DATABASE_URL`) skip without a database.
+
+**Not validated against the real thing: a Supabase project.** Its shared pooler (the
+`<role>.<project ref>` login, TLS, whether a role's `search_path` is applied through
+Supavisor) is taken from Supabase's documentation, not run. The start checks the last
+one itself (each role must land in its own schema) and stops with a message if not. Nor
+validated: any bridge but Telegram on this database, and the Alpine image.
+
 Not validated: `docker build` itself (BuildKit, the multi-stage copy, the
 Flutter stage) and the HEALTHCHECK; the build of **Signal** (its Rust step is
 upstream's own `build-rust.sh`, but was not run) and of every bridge other than
@@ -127,9 +190,9 @@ app alone behind a plain nginx: no gateway, Synapse or bridges).
 | Dockerfile Path | `./Dockerfile` |
 | Docker Build Context Directory | `.` |
 | Health Check Path | `/_aseman/v1/health` |
-| Plan | Standard (2 GB) or larger: Synapse, Postgres and each bridge are separate processes |
-| Disk | mounted at `/data` (the homeserver, the bridges' logins and the secrets live there) |
-| Environment | `DECILLION_API_URL`, `ASEMAN_SERVER_NAME` (choose once), `ASEMAN_BRIDGES` (e.g. `whatsapp,gmessages`) |
+| Plan | Standard (2 GB) or larger: Synapse and each bridge are separate processes |
+| Disk | mounted at `/data` (uploaded media only). Keep it: it also makes deploys one at a time, and two Synapses must never share a database |
+| Environment | `ASEMAN_DATABASE_URL` (secret: the Supabase **Session pooler** string), `DECILLION_API_URL`, `ASEMAN_SERVER_NAME` (choose once), `ASEMAN_BRIDGES` (e.g. `whatsapp,gmessages`) |
 
 A service made in the dashboard does not read `render.yaml`; edit its settings
 (Settings → Build & Deploy). A disk turns off zero-downtime deploys.

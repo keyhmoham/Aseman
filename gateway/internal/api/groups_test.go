@@ -10,7 +10,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
-	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
@@ -318,7 +317,7 @@ func newGroupRig(t *testing.T, proto string) *groupRig {
 	t.Helper()
 	hs := newGroupHS(t, proto)
 	br := newGroupBridge(t, hs)
-	st, _ := store.Open(filepath.Join(t.TempDir(), "s.json"))
+	st := store.NewMemory()
 	ctx, cancel := context.WithCancel(context.Background())
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
 	h := hub.New(ctx, matrix.New(hs.srv.URL, strings.Repeat("a", 32)), server, st, quiet)

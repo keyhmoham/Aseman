@@ -13,9 +13,13 @@
 # gateway did not answer. Check with: curl https://<host>/_aseman/v1/health
 # (JSON {"status":"ok"} is right; an HTML page is the app-only image.)
 #
-# It needs a persistent disk (the homeserver, the bridges' logins, the secrets)
-# and more memory than the starter plan has: Synapse, Postgres and each bridge
-# are separate processes.
+# The database is NOT in the container: set ASEMAN_DATABASE_URL (below) to a
+# Supabase project's Session pooler connection string. Everything the stack
+# stores is there: Synapse, the gateway, every bridge's logins, the secrets.
+#
+# The disk now holds only Synapse's uploaded media (and keeps deploys one at a
+# time: two Synapses must never run on one database). The plan needs more memory
+# than the starter plan has: Synapse and each bridge are separate processes.
 services:
   - type: web
     name: decillion-web
@@ -29,6 +33,13 @@ services:
       mountPath: /data
       sizeGB: 10
     envVars:
+      # Supabase: project → Connect → Session pooler (NOT Direct connection: it is
+      # IPv6 only and Render has no outbound IPv6; NOT Transaction pooler: port 6543).
+      #   postgresql://postgres.<project ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+      # A password with special characters must be percent-encoded.
+      # Choose the Supabase region next to this service's region: Synapse is chatty.
+      - key: ASEMAN_DATABASE_URL
+        sync: false
       - key: DECILLION_API_URL
         value: https://preview.decillionai.com
       # Optional. Hostname is derived from DECILLION_API_URL when unset.

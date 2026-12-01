@@ -1,10 +1,13 @@
 #!/bin/bash
-# The Aseman container's start: make what has to exist (secrets, databases,
-# configs, registrations), then hand over to supervisord, which runs the web
-# server, the gateway, the homeserver, the database and the enabled bridges.
+# The Aseman container's start: make what has to exist (secrets, the services'
+# database roles, configs, registrations), then hand over to supervisord, which
+# runs the web server, the gateway, the homeserver and the enabled bridges.
 #
-# Everything is derived from the environment and kept in the /data volume, so
-# starting again changes nothing that a person's accounts depend on.
+# Everything that matters is in the database (ASEMAN_DATABASE_URL: Supabase),
+# not in this container: secrets, Synapse's signing key and every service's
+# data. /data holds only Synapse's uploaded media and the bridges' configs
+# (which are rebuilt when missing). Starting again changes nothing a person's
+# accounts depend on.
 set -euo pipefail
 . /opt/aseman/lib/common.sh
 . /opt/aseman/lib/postgres.sh
@@ -12,15 +15,21 @@ set -euo pipefail
 . /opt/aseman/lib/bridges.sh
 
 [ "$(id -u)" = 0 ] || die "start the container as root: it drops privileges for each service itself"
-mkdir -p "$DATA/secrets" "$DATA/gateway" "$RUN"; chmod 700 "$DATA/secrets"
+mkdir -p "$DATA/gateway" "$RUN"; install -d -m 700 "$SECRETS"
+db_require
 
 # The homeserver's name is part of every Matrix id it makes: it can never change.
+# The database remembers it, so a different name is refused even on a new disk.
 SERVER_NAME="${ASEMAN_SERVER_NAME:-aseman.local}"
 printf '%s' "$SERVER_NAME" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' || die "ASEMAN_SERVER_NAME must be a lowercase host name (letters, digits, dots, dashes): got '$SERVER_NAME'"
-if [ -s "$DATA/server_name" ] && [ "$(cat "$DATA/server_name")" != "$SERVER_NAME" ]; then
-  die "this volume was made for the server name '$(cat "$DATA/server_name")', not '$SERVER_NAME'. A homeserver's name cannot change; use the old one, or a new volume."
+if [ -s "$DATA/server_name" ]; then   # from before the database moved
+  OLD_NAME="$(kv_set server_name < "$DATA/server_name")" || die "could not reach the database (the reason is above)"
+else
+  OLD_NAME="$(printf '%s' "$SERVER_NAME" | kv_set server_name)" || die "could not reach the database (the reason is above)"
 fi
-printf '%s' "$SERVER_NAME" > "$DATA/server_name"
+if [ "$OLD_NAME" != "$SERVER_NAME" ]; then
+  die "this database was made for the server name '$OLD_NAME', not '$SERVER_NAME'. A homeserver's name cannot change; use the old one, or a new database."
+fi
 
 PORT="${PORT:-80}"
 case "$PORT" in ''|*[!0-9]*) die "PORT must be a number: $PORT" ;; esac
@@ -37,22 +46,23 @@ for want in ${ASEMAN_BRIDGES//,/ }; do
 done
 
 # ── the database, the homeserver, and the bridges that were asked for ─────────
-postgres_setup
+# Which bridges will run is decided first, so that only they get a database role.
+READY=""
+for id in $(platforms | jq -r '.[].id'); do
+  bridge_ready "$id" && READY="$READY $id"
+done
+SERVICES="synapse gateway"
+for id in $READY; do SERVICES="$SERVICES mautrix_$id"; done
+db_setup $SERVICES
+
 synapse_setup
 write_gateway_registrations
 
 # A registration of a bridge that is no longer enabled must not stay loaded.
 rm -f "$APPSERVICES"/bridge-*.yaml
-DBS=" synapse"
-for id in $(platforms | jq -r '.[].id'); do
-  is_enabled "$id" || continue
-  if ! built_in "$id"; then
-    log "$id is enabled but this image does not contain it (build with BRIDGES including $id)"
-    continue
-  fi
+for id in $READY; do
   configure_bridge "$id" || continue
 done
-postgres_databases $DBS
 write_bridges_json
 write_homeserver
 
@@ -65,13 +75,16 @@ ASEMAN_SESSION_SECRET=$SESSION_SECRET
 ASEMAN_MATRIX_URL=http://127.0.0.1:8008
 ASEMAN_GATEWAY_ADDR=127.0.0.1:8480
 ASEMAN_DATA_DIR=$DATA/gateway
+ASEMAN_GATEWAY_DATABASE_URL=$(pg_uri gateway)
 ASEMAN_BRIDGES_FILE=$RUN/bridges.json
 DECILLION_API_URL=$DECILLION_API_URL
 ASEMAN_ALLOWED_ACCOUNTS=${ASEMAN_ALLOWED_ACCOUNTS:-}
 ENV
 chown aseman:aseman "$RUN/gateway.env" "$DATA/gateway"
 umask 022
-if [ "$PG_BUNDLED" = 1 ]; then rm -f "$RUN/pg-external"; else : > "$RUN/pg-external"; fi
+# From here the administrator's login is not needed, and supervisord's children inherit
+# this shell's environment: none of them may hold it. Each has its own role, in its own file or config.
+unset ASEMAN_DATABASE_URL DATABASE_URL DB_JSON
 
 # ── the web server ───────────────────────────────────────────────────────────
 sed -i -E "s/^([[:space:]]*)listen [0-9]+;/\1listen ${PORT};/" /etc/nginx/http.d/default.conf   # whatever port it had
@@ -107,12 +120,11 @@ redirect_stderr=true
 
 SUP
   }
-  if [ "$PG_BUNDLED" = 1 ]; then prog postgres 10 "/opt/aseman/run.sh postgres"; fi
   prog synapse 20 "/opt/aseman/run.sh synapse"
   for id in $BRIDGES_ENABLED; do prog "bridge-$id" 30 "/opt/aseman/run.sh bridge $id"; done
   prog gateway 40 "/opt/aseman/run.sh gateway"
   prog nginx 50 "/opt/aseman/run.sh nginx"
 } > "$RUN/supervisord.conf"
 
-log "server name: $SERVER_NAME; bridges:${BRIDGES_ENABLED:- none}"
+log "server name: $SERVER_NAME; bridges:${BRIDGES_ENABLED:- none}; database: ok"
 exec supervisord -c "$RUN/supervisord.conf"

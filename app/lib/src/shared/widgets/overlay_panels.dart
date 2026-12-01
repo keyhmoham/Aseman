@@ -542,6 +542,12 @@ Future<T?> showAppSheet<T>(
   bool showDragHandle = true,
 }) => showModalBottomSheet<T>(
   context: context,
+  // A sheet belongs to the whole screen, never to the pane or tab that opened
+  // it. [showModalBottomSheet] defaults to the *nearest* navigator, which for
+  // a sheet opened from inside a nested one (a panel with its own navigator)
+  // would sit inside that panel, under the floating chrome of the screen
+  // around it. Dialogs already default to the root navigator.
+  useRootNavigator: true,
   backgroundColor: Colors.transparent,
   // Handle is drawn inside [_appSheetChrome] so it sits on glass.
   showDragHandle: false,

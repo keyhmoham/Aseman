@@ -22,7 +22,6 @@ import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/sky_ui.dart';
 import '../../../shared/widgets/workspace_header.dart'
     show promptCreateWorkspace;
-import '../../bridges/bridged_chat_view.dart';
 import '../../bridges/bridged_summary.dart';
 import '../../bridges/network_mark.dart';
 import '../../bridges/groups/new_group_page.dart';

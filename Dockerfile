@@ -10,7 +10,7 @@
 #
 # See docs/messenger-container.md. The bridges are AGPL-3.0: see container/NOTICE.md.
 
-ARG FLUTTER_IMAGE=docker.arvancloud.ir/cirruslabs/flutter:3.44.0
+ARG FLUTTER_IMAGE=mirror-docker.runflare.com/cirruslabs/flutter:3.44.0
 ARG ALPINE=3.24
 
 # ── 1. the Flutter web client ─────────────────────────────────────────────────
@@ -22,6 +22,10 @@ RUN --mount=type=secret,id=extra_ca,required=false \
 WORKDIR /src
 COPY app/pubspec.yaml app/pubspec.lock* ./
 COPY app/packages ./packages
+
+ENV PUB_HOSTED_URL=https://mirror-flutter.runflare.com
+ENV FLUTTER_STORAGE_BASE_URL=https://mirror-gcs.runflare.com
+
 RUN flutter config --no-analytics >/dev/null && flutter pub get
 COPY app/ .
 ARG DEVELOPER_API_BASE=""

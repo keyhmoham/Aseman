@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 #
 # Aseman: ONE container that serves the Flutter client and hosts the messenger
 # stack behind it (Synapse, the mautrix bridges, a database and the gateway
@@ -11,7 +10,7 @@
 #
 # See docs/messenger-container.md. The bridges are AGPL-3.0: see container/NOTICE.md.
 
-ARG FLUTTER_IMAGE=ghcr.io/cirruslabs/flutter:3.44.0
+ARG FLUTTER_IMAGE=docker.arvancloud.ir/cirruslabs/flutter:3.44.0
 ARG ALPINE=3.24
 
 # ── 1. the Flutter web client ─────────────────────────────────────────────────
@@ -35,7 +34,7 @@ RUN if [ "$WEB_RENDERER" = "wasm" ]; then WASM="--wasm"; else WASM=""; fi; \
       --dart-define=DECILLION_PLATFORM=${DECILLION_PLATFORM}
 
 # ── 2. the gateway ────────────────────────────────────────────────────────────
-FROM golang:1-alpine${ALPINE} AS gateway
+FROM docker.arvancloud.ir/golang:1-alpine${ALPINE} AS gateway
 WORKDIR /src
 COPY gateway/ .
 # The tests that need a homeserver skip themselves here; the rest must pass.
@@ -44,7 +43,7 @@ RUN CGO_ENABLED=0 go test ./... \
  && /out/aseman-gateway platforms > /out/platforms.json
 
 # ── 3. the bridges ────────────────────────────────────────────────────────────
-FROM golang:1-alpine${ALPINE} AS bridges
+FROM docker.arvancloud.ir/golang:1-alpine${ALPINE} AS bridges
 RUN apk add --no-cache git ca-certificates build-base olm-dev jq
 COPY --from=gateway /out/platforms.json /platforms.json
 COPY container/build-bridges.sh /build-bridges.sh
@@ -55,7 +54,7 @@ ARG BRIDGES="whatsapp telegram signal facebook instagram gmessages discord slack
 RUN /build-bridges.sh ${BRIDGES}
 
 # ── 4. the container ──────────────────────────────────────────────────────────
-FROM alpine:${ALPINE}
+FROM docker.arvancloud.ir/alpine:${ALPINE}
 # synapse is Alpine's own build of the homeserver (musl, the distribution's
 # Python), so there is nothing to compile for it.
 RUN apk add --no-cache synapse nginx postgresql16 postgresql16-client supervisor \

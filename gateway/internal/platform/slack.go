@@ -11,6 +11,7 @@ func init() {
 		ID: "slack", Name: "Slack", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/slack", Ref: "v0.2611.0", Cmd: "cmd/mautrix-slack", Port: 29335},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Topic: true, Invite: true, Kick: true, Leave: true},
 		Webview:   true,
 		StartChat: StartChat{Supported: true, Kind: "id", Hint: "Slack member id (starts with U)", Example: "U012ABCDEF"},
 	}}})

@@ -20,6 +20,7 @@ import 'chat/composer.dart';
 import 'chat/message_actions.dart';
 import 'chat/message_bubble.dart';
 import 'chat/timeline.dart';
+import 'groups/group_info_page.dart';
 import 'plugins/plugin_contract.dart';
 import 'plugins/plugin_host.dart';
 
@@ -44,6 +45,7 @@ class BridgedChatPage extends StatefulWidget {
     this.plugins,
     this.pickFile,
     this.openUrl,
+    this.embedded = false,
   });
   final MessengerRepository repo;
   final MessengerApi api;
@@ -61,6 +63,9 @@ class BridgedChatPage extends StatefulWidget {
 
   /// How a link is opened (the system browser); a test gives its own.
   final Future<void> Function(Uri url)? openUrl;
+
+  /// In the pane beside the chats list: no back button of its own, like a direct chat there.
+  final bool embedded;
 
   @override
   State<BridgedChatPage> createState() => _BridgedChatPageState();
@@ -504,6 +509,15 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     }
   }
 
+  Future<void> _openGroup(BridgedChat chat) async {
+    final platform = widget.repo.platforms.where((p) => p.id == chat.platform).firstOrNull;
+    final r = await Navigator.of(context).push<String>(MaterialPageRoute(
+      builder: (_) => GroupInfoPage(repo: widget.repo, api: widget.api, chatId: chat.id, platform: platform),
+    ));
+    // The person left the group: the chat is gone, so leave it too.
+    if (r == leftGroup && mounted) Navigator.of(context).pop();
+  }
+
   // ── search ─────────────────────────────────────────────────────────────────
 
   void _search(String q) {
@@ -634,15 +648,26 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
         : (chat.kind != 'dm' && chat.members > 0 ? '${chat.members} members · $_platformName' : _platformName);
     final api = widget.api;
     return AppBar(
+      automaticallyImplyLeading: !widget.embedded,
       titleSpacing: 0,
       title: Row(children: [
-        ChatAvatar(chat: summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? ''), radius: 18),
-        const SizedBox(width: AppSpacing.sm),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
-            Text(subtitle, key: const ValueKey('chat-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: typing.isNotEmpty ? scheme.primary : scheme.onSurfaceVariant)),
-          ]),
+          // A group's name opens the group: who is in it, and what can be changed.
+          child: InkWell(
+            key: const ValueKey('chat-title'),
+            borderRadius: BorderRadius.circular(AppSpacing.sm),
+            onTap: chat.kind == 'dm' ? null : () => unawaited(_openGroup(chat)),
+            child: Row(children: [
+              ChatAvatar(chat: summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? ''), radius: 18),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
+                  Text(subtitle, key: const ValueKey('chat-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: typing.isNotEmpty ? scheme.primary : scheme.onSurfaceVariant)),
+                ]),
+              ),
+            ]),
+          ),
         ),
       ]),
       actions: [

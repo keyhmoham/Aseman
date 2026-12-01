@@ -7,6 +7,7 @@ func init() {
 		ID: "linkedin", Name: "LinkedIn", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/linkedin", Ref: "v0.2611.0", Cmd: "cmd/mautrix-linkedin", Port: 29341},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Invite: true, Kick: true, Leave: true},
 		Webview:   true,
 		StartChat: StartChat{Supported: true, Kind: "contact", Hint: "Pick from your connections"},
 	}}})

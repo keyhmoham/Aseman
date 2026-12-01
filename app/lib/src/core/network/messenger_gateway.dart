@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
@@ -46,6 +46,35 @@ abstract class MessengerApi {
   /// The messenger plugins the server offers, and one plugin's code.
   Future<List<PluginInfo>> plugins();
   Future<String> pluginCode(String id);
+
+  // ── groups ──
+  /// What groups [platform] can create (its bridge's own limits) and what it lets be changed.
+  Future<GroupTypes> groupTypes(String platform);
+
+  /// Who an identifier is on a network, to add them to a group.
+  Future<PersonRef> resolvePerson(String platform, String login, String identifier);
+  Future<List<PersonRef>> contacts(String platform, String login);
+  Future<List<PersonRef>> searchPeople(String platform, String login, String query);
+
+  /// Stores a picture for a group; returns its address (`mxc://`) to hand back.
+  Future<String> uploadAvatar(Uint8List bytes, String mime);
+  Future<NewGroup> createGroup({
+    required String platform,
+    required String login,
+    required String type,
+    required String name,
+    String topic = '',
+    String username = '',
+    String avatarMxc = '',
+    List<String> participants = const [],
+    int disappearMs = 0,
+  });
+  Future<GroupDetails> group(String chatId);
+  Future<GroupOutcome> editGroup(String chatId, {String? name, String? topic, String avatarMxc = ''});
+  Future<GroupOutcome> addMember(String chatId, String user);
+  Future<GroupOutcome> removeMember(String chatId, String user);
+  Future<GroupOutcome> setRole(String chatId, String user, {required bool admin});
+  Future<GroupOutcome> leaveGroup(String chatId);
 
   /// A URL a picture or file can be shown from (it carries the session).
   Future<String> mediaUrl(String relative);
@@ -338,6 +367,86 @@ class MessengerGateway implements MessengerApi {
     final j = await _call('POST', '/chats/dm', body: {'platform': platform, 'login': login, 'identifier': identifier});
     return '${j['chat_id']}';
   }
+
+  // ── groups ──
+
+  @override
+  Future<GroupTypes> groupTypes(String platform) async {
+    final j = await _call('GET', '/groups/types', query: {'platform': platform});
+    return GroupTypes.fromJson(j);
+  }
+
+  @override
+  Future<PersonRef> resolvePerson(String platform, String login, String identifier) async {
+    final j = await _call('POST', '/groups/resolve', body: {'platform': platform, 'login': login, 'identifier': identifier});
+    return PersonRef.fromJson((j['contact'] as Map).cast());
+  }
+
+  @override
+  Future<List<PersonRef>> contacts(String platform, String login) async {
+    final j = await _call('GET', '/contacts', query: {'platform': platform, if (login.isNotEmpty) 'login': login});
+    return [for (final c in (j['contacts'] as List? ?? const [])) if (c is Map) PersonRef.fromJson(c.cast())];
+  }
+
+  @override
+  Future<List<PersonRef>> searchPeople(String platform, String login, String query) async {
+    final j = await _call('POST', '/search', body: {'platform': platform, 'login': login, 'query': query});
+    return [for (final c in (j['results'] as List? ?? const [])) if (c is Map) PersonRef.fromJson(c.cast())];
+  }
+
+  @override
+  Future<String> uploadAvatar(Uint8List bytes, String mime) async {
+    final j = await _call('POST', '/uploads/avatar', bytes: bytes, headers: {'Content-Type': mime});
+    return '${j['mxc'] ?? ''}';
+  }
+
+  @override
+  Future<NewGroup> createGroup({
+    required String platform,
+    required String login,
+    required String type,
+    required String name,
+    String topic = '',
+    String username = '',
+    String avatarMxc = '',
+    List<String> participants = const [],
+    int disappearMs = 0,
+  }) async {
+    final j = await _call('POST', '/groups', body: {
+      'platform': platform,
+      'login': login,
+      'type': type,
+      'name': name,
+      if (topic.isNotEmpty) 'topic': topic,
+      if (username.isNotEmpty) 'username': username,
+      if (avatarMxc.isNotEmpty) 'avatar_mxc': avatarMxc,
+      'participants': participants,
+      if (disappearMs > 0) 'disappear_ms': disappearMs,
+    });
+    return NewGroup.fromJson(j);
+  }
+
+  @override
+  Future<GroupDetails> group(String chatId) async => GroupDetails.fromJson(await _call('GET', '/chats/$chatId/group'));
+
+  @override
+  Future<GroupOutcome> editGroup(String chatId, {String? name, String? topic, String avatarMxc = ''}) async => GroupOutcome.fromJson(
+      await _call('PATCH', '/chats/$chatId/group', body: {if (name != null) 'name': name, if (topic != null) 'topic': topic, if (avatarMxc.isNotEmpty) 'avatar_mxc': avatarMxc}));
+
+  @override
+  Future<GroupOutcome> addMember(String chatId, String user) async =>
+      GroupOutcome.fromJson(await _call('POST', '/chats/$chatId/members', body: {'user': user}));
+
+  @override
+  Future<GroupOutcome> removeMember(String chatId, String user) async =>
+      GroupOutcome.fromJson(await _call('DELETE', '/chats/$chatId/members/${Uri.encodeComponent(user)}'));
+
+  @override
+  Future<GroupOutcome> setRole(String chatId, String user, {required bool admin}) async => GroupOutcome.fromJson(
+      await _call('PUT', '/chats/$chatId/members/${Uri.encodeComponent(user)}/role', body: {'role': admin ? 'admin' : 'member'}));
+
+  @override
+  Future<GroupOutcome> leaveGroup(String chatId) async => GroupOutcome.fromJson(await _call('POST', '/chats/$chatId/leave', body: const {}));
 
   @override
   Future<String> mediaUrl(String relative) async {

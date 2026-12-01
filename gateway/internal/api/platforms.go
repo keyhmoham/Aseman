@@ -18,18 +18,19 @@ import (
 
 // platformView is one network as a client sees it.
 type platformView struct {
-	ID        string             `json:"id"`
-	Name      string             `json:"name"`
-	State     string             `json:"state"` // up, down, error, disabled, unsupported
-	Support   platform.Support   `json:"support"`
-	Reason    string             `json:"reason,omitempty"`
-	Requires  []string           `json:"requires,omitempty"`
-	StartChat platform.StartChat `json:"start_chat"`
-	Webview   bool               `json:"webview,omitempty"`
-	Flows     []bridge.Flow      `json:"flows"`
-	Logins    []bridge.Login     `json:"logins"`
-	Features  *bridge.Features   `json:"features,omitempty"`
-	Error     string             `json:"error,omitempty"`
+	ID        string                `json:"id"`
+	Name      string                `json:"name"`
+	State     string                `json:"state"` // up, down, error, disabled, unsupported
+	Support   platform.Support      `json:"support"`
+	Reason    string                `json:"reason,omitempty"`
+	Requires  []string              `json:"requires,omitempty"`
+	StartChat platform.StartChat    `json:"start_chat"`
+	Webview   bool                  `json:"webview,omitempty"`
+	Groups    platform.GroupSupport `json:"groups"`
+	Flows     []bridge.Flow         `json:"flows"`
+	Logins    []bridge.Login        `json:"logins"`
+	Features  *bridge.Features      `json:"features,omitempty"`
+	Error     string                `json:"error,omitempty"`
 }
 
 func (s *Server) mxid(r *http.Request) string { return identity.MXID(accountOf(r), s.Hub.Server) }
@@ -46,7 +47,7 @@ func (s *Server) platforms(w http.ResponseWriter, r *http.Request) {
 	for i, a := range all {
 		spec := a.Spec()
 		v := platformView{ID: spec.ID, Name: spec.Name, Support: spec.Support, Reason: spec.Reason, Requires: spec.Requires,
-			StartChat: spec.StartChat, Webview: spec.Webview, Flows: []bridge.Flow{}, Logins: []bridge.Login{}}
+			StartChat: spec.StartChat, Webview: spec.Webview, Groups: spec.Groups, Flows: []bridge.Flow{}, Logins: []bridge.Login{}}
 		switch {
 		case spec.Support == platform.Unsupported:
 			v.State = "unsupported"

@@ -5,6 +5,7 @@ func init() {
 		ID: "twitter", Name: "X (Twitter)", Protocol: "megabridge",
 		Build:     Build{Repo: "mautrix/twitter", Ref: "v0.2609.0", Cmd: "cmd/mautrix-twitter", Port: 29327},
 		Support:   Supported,
+		Groups:    GroupSupport{Rename: true, Avatar: true, Invite: true},
 		Webview:   true,
 		StartChat: StartChat{Supported: true, Kind: "handle", Hint: "@handle", Example: "@jack"},
 	}}})

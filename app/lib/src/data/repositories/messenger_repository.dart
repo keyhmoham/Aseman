@@ -160,6 +160,28 @@ class MessengerRepository extends ChangeNotifier {
     unawaited(_syncMessages(chatId));
   }
 
+  /// Leaves a group. The chat is gone from the list as soon as the network let the person go.
+  Future<GroupOutcome> leaveGroup(String chatId) async {
+    final out = await api.leaveGroup(chatId);
+    if (out.ok) {
+      chats = [for (final c in chats) if (c.id != chatId) c];
+      _messages.remove(chatId);
+      _notify();
+    }
+    return out;
+  }
+
+  /// Opens a group the person just made: the chats are read again so it is in the list.
+  Future<BridgedChat?> openCreated(NewGroup g) async {
+    for (var i = 0; i < 6; i++) {
+      await refreshChats();
+      final c = chat(g.chatId);
+      if (c != null) return c;
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return null;
+  }
+
   Future<void> setAgentAccess(String chatId, bool allow) async {
     final updated = await api.setAgentAccess(chatId, allow);
     chats = _sorted([for (final c in chats) c.id == chatId ? updated : c]);

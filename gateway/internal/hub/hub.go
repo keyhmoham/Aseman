@@ -41,6 +41,8 @@ type Hub struct {
 	SyncTimeout time.Duration
 	// IdleAfter is how long a person's sync loop outlives their last use.
 	IdleAfter time.Duration
+	// StatusWait is how long a change to a group waits for its bridge to say what it did. Default 8s.
+	StatusWait time.Duration
 
 	mu    sync.Mutex
 	users map[string]*User
@@ -148,6 +150,10 @@ type User struct {
 	subs     map[chan unified.Event]struct{}
 	lastUsed time.Time
 	failures int
+
+	// What bridges said about events the person sent (see groups.go).
+	statuses   map[string]statusRec
+	statusWait map[string][]chan statusResult
 }
 
 type room struct {
@@ -163,7 +169,8 @@ func newUser(h *Hub, account string) *User {
 	ctx, cancel := context.WithCancel(h.ctx)
 	mxid := identity.MXID(account, h.Server)
 	return &User{h: h, Account: account, MXID: mxid, mx: h.M.As(mxid), ctx: ctx, cancel: cancel,
-		ready: make(chan struct{}), rooms: map[string]*room{}, subs: map[chan unified.Event]struct{}{}, lastUsed: time.Now()}
+		ready: make(chan struct{}), rooms: map[string]*room{}, subs: map[chan unified.Event]struct{}{}, lastUsed: time.Now(),
+		statuses: map[string]statusRec{}, statusWait: map[string][]chan statusResult{}}
 }
 
 func (u *User) touch() {
@@ -285,6 +292,7 @@ func (u *User) apply(r *matrix.SyncResponse) {
 		events := append([]matrix.Event(nil), jr.Timeline.Events...)
 		sort.SliceStable(events, func(i, j int) bool { return events[i].OriginServerTS < events[j].OriginServerTS })
 		for _, e := range events {
+			u.recordStatusLocked(rm, e)
 			for _, c := range rm.agg.Add(e) {
 				typ := "message_update"
 				if c.New {
@@ -400,6 +408,10 @@ func (u *User) chatLocked(rm *room) *unified.Chat {
 	if len(info.Members) > 0 {
 		c.Members = len(info.Members)
 	}
+	// A chat is placed by its last message. A chat with none yet (a bridge makes a room for every
+	// chat of the network, most of them without history) is placed by when its room was made,
+	// so it sits among the others by time instead of falling to the end of the list.
+	c.ActivityAt = info.CreatedAt
 	if last := rm.agg.Last(); last != nil {
 		c.Last, c.ActivityAt = copyMsg(last), last.TS
 	}

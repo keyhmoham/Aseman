@@ -78,7 +78,8 @@ class _ChatsPageState extends State<ChatsPage> {
       onOpenWorkspace: widget.onOpenWorkspace,
       onSelect: split
           ? (chat) {
-              if (!chat.direct && widget.onOpenSpaceRoom != null) {
+              // A messenger chat is not a project room, whatever server it belongs to.
+              if (!chat.direct && !chat.isBridged && widget.onOpenSpaceRoom != null) {
                 _openHere(
                   chat.spaceId,
                   chat.spaceName,

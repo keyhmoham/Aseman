@@ -22,9 +22,9 @@ import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/sky_ui.dart';
 import '../../../shared/widgets/workspace_header.dart'
     show promptCreateWorkspace;
-import '../../bridges/bridged_chat_view.dart';
 import '../../bridges/bridged_summary.dart';
 import '../../bridges/network_mark.dart';
+import '../../bridges/groups/new_group_page.dart';
 import '../../bridges/new_messenger_chat.dart';
 import '../../search_feed/presentation/rich_post_parser.dart'
     show markupPreview;
@@ -355,8 +355,16 @@ class _ChatListState extends State<_ChatList> {
   }
 
   Future<void> _open(ChatSummary chat) async {
-    if (chat.isBridged && widget.onSelect == null) {
-      await showBridgedChat(context, widget.dependencies, chat);
+    // A messenger chat opens the way a direct chat does: in the pane beside the list where there
+    // is one, else as its own full page above the tabs (never inside the Chats tab) or, in the
+    // floating messenger on a wide screen, as the panel. It is never a project room.
+    if (chat.isBridged) {
+      final pick = widget.onSelect;
+      if (pick != null) {
+        pick(chat);
+      } else {
+        await showChat(context, widget.dependencies, chat);
+      }
       return;
     }
     final select = widget.onSelect;
@@ -529,6 +537,15 @@ class _ChatListState extends State<_ChatList> {
               title: Text('New messenger chat'),
             ),
           ),
+        if (_hasMessengers)
+          const PopupMenuItem(
+            value: 'group',
+            child: ListTile(
+              dense: true,
+              leading: Icon(Icons.group_add_rounded),
+              title: Text('New messenger group'),
+            ),
+          ),
         const PopupMenuItem(
           value: 'space',
           child: ListTile(
@@ -550,6 +567,9 @@ class _ChatListState extends State<_ChatList> {
     if (!mounted || picked == null) return;
     if (picked == 'messenger') {
       final chat = await promptNewMessengerChat(context, widget.dependencies);
+      if (chat != null && mounted) await _open(chat);
+    } else if (picked == 'group') {
+      final chat = await promptNewGroup(context, widget.dependencies);
       if (chat != null && mounted) await _open(chat);
     } else if (picked == 'space') {
       await _newSpace();

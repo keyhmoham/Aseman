@@ -56,6 +56,8 @@ configure_bridge() {
         .provisioning.debug_endpoints = false |
         .double_puppet.secrets = {strenv(SERVER_NAME): ("as_token:" + strenv(DP_TOKEN))} |
         .encryption.allow = false | .encryption.default = false | .encryption.require = false |
+        .matrix.message_status_events = true |
+        .bridge.bridge_matrix_leave = true |
         .logging.min_level = "info" |
         .logging.writers = [{"type": "stdout", "format": "json"}]
       ' "$cfg"

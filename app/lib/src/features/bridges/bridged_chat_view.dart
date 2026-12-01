@@ -5,14 +5,6 @@ import '../../data/models/space.dart';
 import 'bridged_chat_page.dart';
 import 'network_mark.dart';
 
-/// Opens a bridged chat on top of the current page (a phone) from a row of the
-/// Chats list.
-Future<void> showBridgedChat(BuildContext context, AppDependencies deps, ChatSummary chat) {
-  return Navigator.of(context).push(MaterialPageRoute<void>(
-    builder: (_) => BridgedChatView(dependencies: deps, chat: chat),
-  ));
-}
-
 /// A bridged chat's page, for a row of the Chats list. [embedded] puts it in the
 /// detail pane beside the list (no back button of its own).
 class BridgedChatView extends StatelessWidget {
@@ -35,6 +27,7 @@ class BridgedChatView extends StatelessWidget {
       agents: dependencies.agentApi,
       platformName: networkName(chat.network),
       plugins: dependencies.messengerPlugins,
+      embedded: embedded,
     );
   }
 }

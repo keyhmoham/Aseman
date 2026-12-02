@@ -1,0 +1,17 @@
+{
+  "id": "linkedin",
+  "name": "LinkedIn messages",
+  "version": "1.0.0",
+  "networks": [
+    "linkedin"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

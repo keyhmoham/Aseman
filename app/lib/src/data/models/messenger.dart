@@ -611,8 +611,15 @@ class BridgedChat {
 
 /// One change the gateway streams.
 class GatewayEvent {
-  const GatewayEvent(this.type, {this.chatId = '', this.chat, this.message, this.typing = const [], this.snapshot});
+  const GatewayEvent(this.type,
+      {this.chatId = '', this.chat, this.message, this.typing = const [], this.snapshot, this.platform = '', this.state = '', this.count = 0});
   final String type;
+
+  /// A `sync` event: which network's chat list it is about, whether it is `syncing` or `idle`,
+  /// and how many chats the network has.
+  final String platform;
+  final String state;
+  final int count;
   final String chatId;
   final BridgedChat? chat;
   final BridgedMessage? message;
@@ -631,8 +638,30 @@ class GatewayEvent {
       chat: j['chat'] is Map ? BridgedChat.fromJson((j['chat'] as Map).cast()) : null,
       message: j['message'] is Map ? BridgedMessage.fromJson((j['message'] as Map).cast()) : null,
       typing: [for (final t in (j['typing'] as List? ?? const [])) '$t'],
+      platform: _str(j['platform']),
+      state: _str(j['state']),
+      count: j['count'] is num ? (j['count'] as num).toInt() : 0,
     );
   }
+}
+
+/// Where a network's chat list stands: how many chats the person has there and whether more are
+/// still arriving (a bridge makes one room per chat after a login, over seconds or minutes).
+class PlatformSync {
+  const PlatformSync({required this.platform, this.chats = 0, this.syncing = false, this.joined = 0});
+  final String platform;
+  final int chats;
+  final bool syncing;
+
+  /// Rooms the gateway joined on this call that the live stream had missed.
+  final int joined;
+
+  factory PlatformSync.fromJson(Map<String, dynamic> j) => PlatformSync(
+        platform: _str(j['platform']),
+        chats: j['chats'] is num ? (j['chats'] as num).toInt() : 0,
+        syncing: j['syncing'] == true,
+        joined: j['joined'] is num ? (j['joined'] as num).toInt() : 0,
+      );
 }
 
 

@@ -1,0 +1,17 @@
+{
+  "id": "gmessages",
+  "name": "Google Messages (SMS and RCS)",
+  "version": "1.0.0",
+  "networks": [
+    "gmessages"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

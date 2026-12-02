@@ -1,10 +1,10 @@
 {
   "id": "generic",
   "name": "Messages on every network",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "networks": ["*"],
   "runtime": "quickjs",
   "entry": "main.js",
   "hooks": ["renderMessage", "onAction", "composerActions"],
-  "capabilities": ["messenger.render", "messenger.vote", "messenger.open_url", "messenger.copy", "messenger.composer"]
+  "capabilities": ["messenger.render", "messenger.vote", "messenger.open_url", "messenger.composer"]
 }

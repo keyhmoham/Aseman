@@ -1,0 +1,17 @@
+{
+  "id": "bluesky",
+  "name": "Bluesky messages",
+  "version": "1.0.0",
+  "networks": [
+    "bluesky"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

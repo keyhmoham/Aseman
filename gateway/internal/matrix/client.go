@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math/rand/v2"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -191,6 +192,21 @@ func (u *User) Sync(ctx context.Context, since string, timeout time.Duration) (*
 	if since != "" {
 		q.Set("since", since)
 	}
+	var out SyncResponse
+	if err := u.c.do(ctx, http.MethodGet, "/_matrix/client/v3/sync", u.q(q), nil, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// InviteFilter is SyncFilter with one event of timeline: a sync from scratch used only to find the
+// invitations still waiting (a room a bridge made while this person's sync was not looking).
+const InviteFilter = `{"room":{"state":{"lazy_load_members":true},"timeline":{"limit":1},"ephemeral":{"types":["m.typing"]}}}`
+
+// Pending reads the person's invitations and rooms from scratch, without waiting for news. The
+// timeout is made distinct on purpose: Synapse caches the answer of an identical sync request.
+func (u *User) Pending(ctx context.Context) (*SyncResponse, error) {
+	q := url.Values{"filter": {InviteFilter}, "timeout": {strconv.Itoa(1 + rand.IntN(900))}}
 	var out SyncResponse
 	if err := u.c.do(ctx, http.MethodGet, "/_matrix/client/v3/sync", u.q(q), nil, &out); err != nil {
 		return nil, err

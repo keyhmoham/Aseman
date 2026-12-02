@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/network/messenger_gateway.dart';
 import '../../../data/models/messenger.dart';
+import '../../../data/repositories/messenger_repository.dart';
 import 'plugin_contract.dart';
 import 'plugin_runtime.dart';
 
@@ -15,7 +16,7 @@ import 'plugin_runtime.dart';
 /// code, and runs it only if the code is what the hash says. Each plugin runs in a runtime of
 /// its own. A plugin that fails to load, throws or returns nonsense is skipped: the message is
 /// drawn by the app's own renderer, which every message has anyway.
-class MessengerPluginHost extends ChangeNotifier {
+class MessengerPluginHost extends ChangeNotifier implements ChatSyncPlugins {
   MessengerPluginHost(this.api, {PluginRuntimeFactory? factory}) : _factory = factory ?? QuickJsPluginRuntime.boot;
 
   final MessengerApi api;
@@ -23,6 +24,13 @@ class MessengerPluginHost extends ChangeNotifier {
   final Map<String, _Loaded> _loaded = {};
   Future<void>? _loading;
   bool _disposed = false;
+
+  @override
+  Listenable get changes => this;
+
+  /// Whether a loaded plugin draws messages of [network] (the generic one draws every network's).
+  @override
+  bool loadedFor(String network) => _loaded.values.any((l) => l.info.drawsFor(network));
 
   /// Plugin ids that are loaded, for tests and diagnostics.
   Iterable<String> get loadedIds => _loaded.keys;
@@ -111,7 +119,8 @@ class MessengerPluginHost extends ChangeNotifier {
         m.redacted,
         m.location,
         m.poll == null ? 0 : Object.hashAll([m.poll!.ended, m.poll!.voters, for (final a in m.poll!.answers) Object.hash(a.id, a.votes, a.mine)]),
-        m.native.length,
+        // What the bridge added, not only how many keys: an edit can change a value and keep the keys.
+        m.native.isEmpty ? 0 : jsonEncode(m.native).hashCode,
       );
 
   /// What was already drawn for [m], without waiting. Null when it is not known yet (or there is nothing).

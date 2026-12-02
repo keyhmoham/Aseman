@@ -258,3 +258,12 @@ them or are separate work. Not run: any of this on a device or in a browser (the
 desk were not started here); the widget tests build the reply card in every state, the desk entry and its ids,
 and the parser/guard rules are unit tested and were mutation-checked (external media guard, draft stripping,
 untrusted directive reading, the thread read).
+
+**Plugins for every network and chat-list sync** (see `docs/messenger-plugins.md`): each network has a plugin that
+draws every key its bridge adds (read from the bridge's source at the pinned release), the shared bridgev2 keys
+(calls, disappearing timers, view-once, per-message senders) are drawn on every network, and connecting a messenger
+reads its whole chat list into the Chats tab (bridge limits lifted, `POST /platforms/{id}/sync`, `sync` events, a
+"Syncing…" line). Run: Go tests (`-race`), 328 client tests in `test/features/bridges` with the plugins in the real
+QuickJS runtime, and the bridge setting lines applied to each bridge's real example config with `yq`. Not run: any
+real WhatsApp/Telegram/etc. login, so **how many chats a real account gets is read from the bridges' source, not seen**;
+the Syncing line was not looked at on a device or in a browser; the full image was not rebuilt.

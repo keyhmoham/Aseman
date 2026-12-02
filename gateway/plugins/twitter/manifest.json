@@ -1,0 +1,17 @@
+{
+  "id": "twitter",
+  "name": "X (Twitter) messages",
+  "version": "1.0.0",
+  "networks": [
+    "twitter"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

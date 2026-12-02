@@ -37,6 +37,53 @@ bridge_ready() {
 # them would fill what a shared database allows.
 BRIDGE_DB_CONNS=4
 
+# sync_whole_chat_list ID CFG makes a bridge create a room for every chat the person has on the
+# network when they log in, not just the newest few. The Chats tab is made of those rooms, so a
+# chat the bridge never made a room for would never be listed.
+#
+# Each bridge decides this with its own setting and its own meaning of "no limit" (read from
+# each bridge's example-config.yaml at the pinned release):
+#
+#   telegram   sync.update_limit / create_limit / login_sync_limit   -1 = no limit (defaults 100/15/15)
+#   whatsapp   history_sync.max_initial_conversations                -1 = all of the history sync (default)
+#   slack      backfill.conversation_count                           -1 = every chat of the workspace (default)
+#   gmessages  initial_chat_sync_count                               a count (default 25)
+#   gvoice     initial_thread_sync_count                             -1 = all (default 20)
+#   twitter    conversation_sync_limit                               -1 = no limit (default 20)
+#   linkedin   sync.update_limit / create_limit                      0 = no limit (default 0/10)
+#   facebook, instagram  thread_backfill.batch_count                 -1 = every page (facebook default -1, instagram default 0 = off)
+#   discord (legacy)     bridge.startup_private_channel_create_limit a count (default 5)
+#
+# Where a bridge takes no "unlimited" value (gmessages, discord) the count is ASEMAN_SYNC_CHATS
+# (default 5000), more than any real account holds. Bluesky, Zulip and IRC have no such
+# setting: they bridge every conversation they see. Settings go through yq one at a time and only
+# for the bridge's own network, so another bridge's config is never touched.
+SYNC_CHATS="${ASEMAN_SYNC_CHATS:-5000}"
+
+sync_whole_chat_list() {
+  local id="$1" cfg="$2"
+  case "$id" in
+    telegram)
+      yq -i '.network.sync.update_limit = -1 | .network.sync.create_limit = -1 | .network.sync.login_sync_limit = -1 | .network.sync.direct_chats = true' "$cfg" ;;
+    whatsapp)
+      yq -i '.network.history_sync.max_initial_conversations = -1' "$cfg" ;;
+    slack)
+      yq -i '.network.backfill.conversation_count = -1' "$cfg" ;;
+    gmessages)
+      N="$SYNC_CHATS" yq -i '.network.initial_chat_sync_count = (strenv(N) | tonumber)' "$cfg" ;;
+    gvoice)
+      yq -i '.network.initial_thread_sync_count = -1' "$cfg" ;;
+    twitter)
+      yq -i '.network.conversation_sync_limit = -1' "$cfg" ;;
+    linkedin)
+      yq -i '.network.sync.update_limit = 0 | .network.sync.create_limit = 0' "$cfg" ;;
+    facebook|instagram)
+      yq -i '.network.thread_backfill.batch_count = -1' "$cfg" ;;
+    discord)
+      N="$SYNC_CHATS" yq -i '.bridge.startup_private_channel_create_limit = (strenv(N) | tonumber)' "$cfg" ;;
+  esac
+}
+
 configure_bridge() {
   local id="$1" bin port protocol dir cfg db prov
   bin="$(platform_field "$id" bin)"; port="$(platform_field "$id" port)"; protocol="$(platform_field "$id" protocol)"
@@ -105,6 +152,7 @@ configure_bridge() {
       ;;
     *) log "$id: unknown protocol $protocol"; return 1 ;;
   esac
+  sync_whole_chat_list "$id" "$cfg"
   # Network-specific settings the person provides.
   if [ "$id" = telegram ]; then
     TG_ID="$ASEMAN_TELEGRAM_API_ID" TG_HASH="$ASEMAN_TELEGRAM_API_HASH" yq -i '.network.api_id = (strenv(TG_ID) | tonumber) | .network.api_hash = strenv(TG_HASH)' "$cfg"

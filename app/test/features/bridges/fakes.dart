@@ -76,6 +76,22 @@ class FakeMessengerApi implements MessengerApi {
   @override
   Future<void> logout(String platform, String loginId) async => loggedOut.add('$platform:$loginId');
 
+  /// What each network's sync answers, in order (the last one repeats); empty: settled with the chats it has.
+  final Map<String, List<PlatformSync>> syncScript = {};
+  final syncCalls = <String>[];
+  final syncFails = <String>{};
+
+  @override
+  Future<PlatformSync> syncPlatform(String platform) async {
+    syncCalls.add(platform);
+    if (syncFails.contains(platform)) throw const GatewayException('bridge_down', 'the bridge did not answer', status: 502);
+    final script = syncScript[platform];
+    if (script == null || script.isEmpty) {
+      return PlatformSync(platform: platform, chats: chatList.where((c) => c.platform == platform).length);
+    }
+    return script.length > 1 ? script.removeAt(0) : script.first;
+  }
+
   @override
   Future<List<BridgedChat>> chats() async => chatList;
 

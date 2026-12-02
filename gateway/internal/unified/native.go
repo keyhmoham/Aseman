@@ -17,11 +17,16 @@ var nativeSkip = map[string]bool{
 	"org.matrix.msc3245.voice":         true, // read as Media.Voice
 	"fi.mau.double_puppet_source":      true,
 	"com.beeper.exclude_from_timeline": true,
+	// mautrix-gmessages attaches each message's raw protobuf (base64, up to 8 KB) for debugging.
+	"fi.mau.gmessages.raw_debug_data": true,
 }
 
 // nativeExact are extension keys that do not use a namespace above.
 var nativeExact = map[string]bool{
 	"page.codeberg.everypizza.msc4193.spoiler": true,
+	// The address of the post or story a Facebook or Instagram message shares (mautrix-meta sets it
+	// on the message beside the preview it makes). A plugin may open it; the app checks the scheme.
+	"external_url": true,
 }
 
 const (

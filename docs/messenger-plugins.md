@@ -30,12 +30,27 @@ Three layers, each with one job:
 
 ## What ships
 
+One plugin per network, plus a generic one. Each header comment names the bridge release it was read from.
+
 | Plugin | Networks | Draws |
 |---|---|---|
-| `generic` | all | polls (any network whose bridge sends one), link previews, location cards, forwarded/important labels |
-| `whatsapp` | whatsapp | business message labels, broadcast-list note, group invite card, reply-to-business, undecryptable note |
-| `telegram` | telegram | dice, contact, venue, sponsored label, spoiler and round-video media hints |
-| `discord` | discord | per-message profile (webhook-style senders) |
+| `generic` | all | polls, link previews, locations, **calls**, **disappearing-message timers**, **view-once media**, **per-message senders**, spoilers, and the bridge's "could not convert / decrypt" notices: everything bridgev2 (the part every bridge shares) adds |
+| `whatsapp` | whatsapp | business labels and buttons note, broadcast-list note, group invite card, reply-to-business, AI-generated responses, sticker-pack card (opens `wa.me/stickerpack`), "could not be downloaded yet" |
+| `telegram` | telegram | dice, contact card (copy number), venue, sponsored, sticker/emoji-pack card (opens `t.me/addstickers`), spoiler and round-video media hints, live photo, GIF, "sent as a file", empty-message note |
+| `signal` | signal | contact card (name, numbers, emails; copy number), payment and gift-badge notes (the bridge does not convert them), sticker-pack card (`signal.art`), multi-choice poll note |
+| `discord` | discord | webhook senders, GIFs |
+| `slack` | slack | "Huddle ended", bot label, "layout could not be read" |
+| `meta` | facebook, instagram | shared post/story card (title, caption, opens the post), story reply/reaction labels, "post not loaded", unsupported-content notes |
+| `gvoice` | gvoice | voicemail label (calls come from `generic`) |
+| `twitter`, `bluesky` | twitter, bluesky | the notices their bridges send for what they could not convert |
+| `gmessages`, `linkedin`, `zulip`, `irc` | gmessages, linkedin, zulip, irc | nothing of their own: **their bridges set no network-specific key on a message** (read from source). They still get polls, previews and locations from `generic`. |
+
+The last row is a finding, not a gap in the plugin: a plugin can only draw what the bridge sends. What those
+networks can do beyond text (reactions, edits, files, typing) is the room's own declaration (`caps`).
+
+`gateway/internal/plugins` pins this with tests: every runnable network is named by a plugin, every key in
+`bridgeKeys` (what each bridge adds, read from its source) appears in its plugin's code, and a plugin asks
+only for capabilities it uses.
 
 They live in `gateway/plugins/<id>/` (`manifest.json` + `main.js`) and are compiled into the gateway
 (`embed.FS`). **The gateway serves only these.** There is no upload path.
@@ -75,11 +90,36 @@ plugin, and caches what each message drew until the message changes. A plugin th
 times out (400 ms) draws nothing for that message. A failed fetch (not signed in yet) is retried by the next
 screen.
 
+## Chat list sync
+
+A plugin draws messages; the **chat list** comes from the bridge. After a login a bridge makes one Matrix room
+per chat of the network, over seconds or minutes, and every such room is a row of the Chats tab (mixed with
+Decillion's own). Three things make that complete:
+
+1. **The bridge is told to make a room for every chat.** Bridges cap this by default (Telegram creates 15,
+   Google Messages 25, Google Voice 20, X 20, LinkedIn 10, Discord 5 private chats; Instagram's thread backfill
+   is off). `container/lib/bridges.sh` sets each one's own setting to "no limit" (`-1`/`0`, or
+   `ASEMAN_SYNC_CHATS`, default 5000, where the bridge takes only a count). WhatsApp and Slack already take
+   everything by default. Bluesky, Zulip and IRC have no such setting.
+2. **The gateway follows the list filling.** `POST /platforms/{id}/sync` asks the bridge how the person's
+   accounts stand, re-reads the person's invitations (joining any bridge room the live sync missed), and answers
+   `{chats, syncing, joined, logins}`. The event stream sends `sync` events (`syncing` on the first new chat of a
+   burst, `idle` with the count once nothing new came for 10 s).
+3. **The app syncs when a messenger comes up.** `MessengerRepository` starts the plugins when the Chats tab opens
+   and, whenever a plugin has loaded for a connected network, a login completes, or the app opens with one, it
+   calls the sync, reads the chats, and asks again every 3 s while `syncing`. The Chats tab shows
+   "Syncing WhatsApp · 34 chats" until it settles. Syncing never sends anything to a network.
+
+Limits: how many chats exist is the bridge's. Telegram's full-history export (`takeout.dialog_sync`) needs the
+person to accept a prompt on their phone and is left off. A network's chat that has no room yet (a bridge only
+makes one when it has something to say, for networks with no list call) appears when the other side writes.
+
 ## Adding a plugin
 
 1. Read what the bridge really emits (`pkg/msgconv` of the bridge, or capture it) and list the keys.
-2. Add `gateway/plugins/<id>/{manifest.json,main.js}`; make the gateway keep the keys in `native` if they
-   are new (`internal/unified/native.go`).
+2. Add `gateway/plugins/<id>/{manifest.json,main.js}` (and the id to `gateway/plugins/embed.go`); make the gateway keep
+   the keys in `native` if they are new (`internal/unified/native.go`), and add them to `bridgeKeys` in
+   `internal/plugins/plugins_test.go`.
 3. Test it against a **captured** message, not an invented one: `app/test/features/bridges/plugins_real_test.dart`
    boots the real files in the real QuickJS (`LD_LIBRARY_PATH` must point at flutter_js's `libquickjs_c_bridge_plugin.so`).
 

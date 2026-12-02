@@ -43,6 +43,8 @@ type Hub struct {
 	IdleAfter time.Duration
 	// StatusWait is how long a change to a group waits for its bridge to say what it did. Default 8s.
 	StatusWait time.Duration
+	// SyncQuiet is how long after the last new chat of a network its list is called settled. Default 10s.
+	SyncQuiet time.Duration
 
 	mu    sync.Mutex
 	users map[string]*User
@@ -154,6 +156,9 @@ type User struct {
 	// What bridges said about events the person sent (see groups.go).
 	statuses   map[string]statusRec
 	statusWait map[string][]chan statusResult
+
+	// arrivals follow how a network's chat list is filling (see chatsync.go).
+	arrivals map[string]*arrival
 }
 
 type room struct {
@@ -163,6 +168,8 @@ type room struct {
 	highlights int
 	typing     []string
 	seenAny    bool
+	// listed is set once the room has been counted as a chat of its network (see chatsync.go).
+	listed bool
 }
 
 func newUser(h *Hub, account string) *User {
@@ -170,7 +177,7 @@ func newUser(h *Hub, account string) *User {
 	mxid := identity.MXID(account, h.Server)
 	return &User{h: h, Account: account, MXID: mxid, mx: h.M.As(mxid), ctx: ctx, cancel: cancel,
 		ready: make(chan struct{}), rooms: map[string]*room{}, subs: map[chan unified.Event]struct{}{}, lastUsed: time.Now(),
-		statuses: map[string]statusRec{}, statusWait: map[string][]chan statusResult{}}
+		statuses: map[string]statusRec{}, statusWait: map[string][]chan statusResult{}, arrivals: map[string]*arrival{}}
 }
 
 func (u *User) touch() {
@@ -239,18 +246,7 @@ func (u *User) run() {
 
 // apply folds one sync answer in and tells subscribers what changed.
 func (u *User) apply(r *matrix.SyncResponse) {
-	// Invitations from a bridge are accepted: that is how a bridge shows a
-	// person a new chat. An invitation from anyone else (another person on this
-	// server) is left alone.
-	for roomID, raw := range r.Rooms.Invite {
-		if inviter := inviterOf(raw, u.MXID); inviter != "" && !strings.HasPrefix(inviter, "@aseman_") {
-			ctx, cancel := context.WithTimeout(u.ctx, 20*time.Second)
-			if err := u.mx.Join(ctx, roomID); err != nil {
-				u.h.Log.Warn("could not accept a bridge invitation", "room", roomID, "error", err)
-			}
-			cancel()
-		}
-	}
+	u.acceptInvites(r.Rooms.Invite)
 
 	u.mu.Lock()
 	defer u.mu.Unlock()
@@ -284,6 +280,10 @@ func (u *User) apply(r *matrix.SyncResponse) {
 		}
 		if !rm.info.Bridged() {
 			continue // a room no bridge made is not a messenger chat
+		}
+		if !rm.listed && rm.info.RoomType != "space" {
+			rm.listed = true
+			u.arrivedLocked(rm.info.Platform)
 		}
 		if n := jr.UnreadNotifications.NotificationCount; n != rm.unread || jr.UnreadNotifications.HighlightCount != rm.highlights {
 			rm.unread, rm.highlights = n, jr.UnreadNotifications.HighlightCount
@@ -334,6 +334,25 @@ func (u *User) apply(r *matrix.SyncResponse) {
 			u.emitLocked(unified.Event{Type: "chat", ChatID: c.ID, Chat: c})
 		}
 	}
+}
+
+// acceptInvites joins the rooms a bridge invited the person to: that is how a bridge shows a
+// person a new chat. An invitation from anyone else (another person on this server) is left
+// alone. It reports how many rooms were joined.
+func (u *User) acceptInvites(invites map[string]json.RawMessage) int {
+	joined := 0
+	for roomID, raw := range invites {
+		if inviter := inviterOf(raw, u.MXID); inviter != "" && !strings.HasPrefix(inviter, "@aseman_") {
+			ctx, cancel := context.WithTimeout(u.ctx, 20*time.Second)
+			if err := u.mx.Join(ctx, roomID); err != nil {
+				u.h.Log.Warn("could not accept a bridge invitation", "room", roomID, "error", err)
+			} else {
+				joined++
+			}
+			cancel()
+		}
+	}
+	return joined
 }
 
 func inviterOf(raw json.RawMessage, me string) string {

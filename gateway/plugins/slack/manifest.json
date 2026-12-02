@@ -1,0 +1,17 @@
+{
+  "id": "slack",
+  "name": "Slack messages",
+  "version": "1.0.0",
+  "networks": [
+    "slack"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

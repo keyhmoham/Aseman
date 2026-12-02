@@ -1,10 +1,10 @@
 {
   "id": "whatsapp",
   "name": "WhatsApp messages",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "networks": ["whatsapp"],
   "runtime": "quickjs",
   "entry": "main.js",
   "hooks": ["renderMessage", "onAction"],
-  "capabilities": ["messenger.render", "messenger.copy"]
+  "capabilities": ["messenger.render", "messenger.open_url"]
 }

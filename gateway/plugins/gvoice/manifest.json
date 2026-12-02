@@ -1,0 +1,17 @@
+{
+  "id": "gvoice",
+  "name": "Google Voice messages",
+  "version": "1.0.0",
+  "networks": [
+    "gvoice"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

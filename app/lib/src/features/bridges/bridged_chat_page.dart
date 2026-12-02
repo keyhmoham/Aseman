@@ -7,10 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/network/messenger_gateway.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/theme_chrome.dart';
 import '../../data/models/messenger.dart';
 import '../../data/repositories/agent_overlay_repository.dart';
 import '../../data/repositories/messenger_repository.dart';
 import '../../shared/widgets/app_form.dart';
+import '../../shared/widgets/floating_chat_header.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../messenger/presentation/chat_page.dart' show ChatAvatar;
 import 'agent_widgets.dart';
@@ -86,6 +88,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
   bool _sending = false;
   bool _showJump = false;
 
+  /// How far the floating header has collapsed (0 expanded → 1 collapsed), set by the scroll.
+  double _collapse = 0;
+
   final Set<String> _selected = {};
   bool _searching = false;
   List<BridgedMessage> _hits = const [];
@@ -158,6 +163,27 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     if (p.pixels > p.maxScrollExtent - 300) unawaited(widget.repo.loadOlder(widget.chatId));
     final away = p.pixels > 400;
     if (away != _showJump) setState(() => _showJump = away);
+  }
+
+  /// The header is big only at the very start of the conversation, like the Decillion chats,
+  /// and shrinks to a slim bar as the person comes back down to the latest messages.
+  void _collapseTo(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return;
+    final next = ((m.maxScrollExtent - m.pixels) / 120).clamp(0.0, 1.0);
+    if ((next - _collapse).abs() > 0.02 || (next != _collapse && (next == 0 || next == 1))) {
+      setState(() => _collapse = next);
+    }
+  }
+
+  bool _onScrollNote(ScrollNotification n) {
+    if (n.depth == 0) _collapseTo(n.metrics);
+    return false;
+  }
+
+  /// The list changed size (messages arrived, the window resized) without being scrolled.
+  bool _onMetricsNote(ScrollMetricsNotification n) {
+    if (n.depth == 0) _collapseTo(n.metrics);
+    return false;
   }
 
   void _changed() {
@@ -590,39 +616,60 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
         });
       },
       child: Scaffold(
-        appBar: _appBar(chat),
-        body: Column(children: [
-          if (chat.request) const _Notice(icon: Icons.mark_email_unread_outlined, text: 'This is a message request. Nothing is sent until you reply.'),
-          if (chat.blocked) const _Notice(icon: Icons.block_rounded, text: 'You blocked this chat.'),
-          Expanded(
-            child: Stack(children: [
-              _list(chat, entries, scheme),
-              Positioned(
-                right: AppSpacing.md,
-                bottom: AppSpacing.md,
-                child: AnimatedScale(
-                  scale: _showJump ? 1 : 0,
-                  duration: const Duration(milliseconds: 160),
-                  child: FloatingActionButton.small(key: const ValueKey('jump-bottom'), tooltip: 'Latest messages', onPressed: _toBottom, child: const Icon(Icons.keyboard_arrow_down_rounded)),
+        body: LayoutBuilder(builder: (context, box) {
+          // The bar floats over the messages, so they scroll under its glass.
+          final tight = box.maxWidth < 420;
+          final topPad = MediaQuery.paddingOf(context).top;
+          final expanded = tight ? _expandedTight : _expandedWide;
+          final barHeight = _busyBar ? _collapsedBar : expanded + (_collapsedBar - expanded) * _collapse;
+          return Stack(children: [
+            Positioned.fill(
+              child: Column(children: [
+                Expanded(
+                  child: Stack(children: [
+                    NotificationListener<ScrollMetricsNotification>(onNotification: _onMetricsNote, child: NotificationListener<ScrollNotification>(onNotification: _onScrollNote, child: _list(chat, entries, scheme, topInset: topPad + expanded))),
+                    Positioned(
+                      right: AppSpacing.md,
+                      bottom: AppSpacing.md,
+                      child: AnimatedScale(
+                        scale: _showJump ? 1 : 0,
+                        duration: const Duration(milliseconds: 160),
+                        child: FloatingActionButton.small(key: const ValueKey('jump-bottom'), tooltip: 'Latest messages', onPressed: _toBottom, child: const Icon(Icons.keyboard_arrow_down_rounded)),
+                      ),
+                    ),
+                  ]),
                 ),
-              ),
-            ]),
-          ),
-          if (_searching) _searchBar(scheme) else if (!chat.blocked) _composerBar(chat),
-        ]),
+                if (chat.request) const _Notice(icon: Icons.mark_email_unread_outlined, text: 'This is a message request. Nothing is sent until you reply.'),
+                if (chat.blocked) const _Notice(icon: Icons.block_rounded, text: 'You blocked this chat.'),
+                if (_searching) _searchBar(scheme) else if (!chat.blocked) _composerBar(chat),
+              ]),
+            ),
+            Positioned(top: topPad, left: 0, right: 0, child: _bar(chat, barHeight, tight)),
+          ]);
+        }),
       ),
     );
   }
 
-  PreferredSizeWidget _appBar(BridgedChat chat) {
+  static const _expandedWide = 132.0;
+  static const _expandedTight = 64.0;
+  static const _collapsedBar = 56.0;
+
+  /// Selecting or searching swaps the header for a plain bar of the same pill shape.
+  bool get _busyBar => _selecting || _searching;
+
+  /// The floating bar over the chat: the collapsing header, or, while selecting or searching,
+  /// a bar of the same pill shape with what that mode needs.
+  Widget _bar(BridgedChat chat, double height, bool tight) {
     final scheme = Theme.of(context).colorScheme;
     if (_selecting) {
       final picked = _selectedMessages;
       final canDelete = picked.isNotEmpty && picked.every((m) => canDeleteNow(m, chat.caps));
-      return AppBar(
-        leading: IconButton(tooltip: 'Clear selection', icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
-        title: Text('${_selected.length} selected'),
-        actions: [
+      return FloatingChatPill(
+        height: height,
+        child: Row(children: [
+          IconButton(tooltip: 'Clear selection', icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
+          Expanded(child: Text('${_selected.length} selected', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: -.2))),
           IconButton(key: const ValueKey('select-copy'), tooltip: 'Copy', icon: const Icon(Icons.copy_rounded), onPressed: () async {
             await _copy(picked);
             if (mounted) setState(_selected.clear);
@@ -632,17 +679,20 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
             await _delete(picked);
             if (mounted) setState(_selected.clear);
           }),
-        ],
+        ]),
       );
     }
     if (_searching) {
-      return AppBar(
-        leading: IconButton(tooltip: 'Close search', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => setState(() {
-              _searching = false;
-              _hits = const [];
-              _query.clear();
-            })),
-        title: TextField(key: const ValueKey('search-field'), controller: _query, autofocus: true, onChanged: _search, textInputAction: TextInputAction.search, decoration: const InputDecoration(hintText: 'Search this chat', border: InputBorder.none, filled: false)),
+      return FloatingChatPill(
+        height: height,
+        child: Row(children: [
+          IconButton(tooltip: 'Close search', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => setState(() {
+                _searching = false;
+                _hits = const [];
+                _query.clear();
+              })),
+          Expanded(child: TextField(key: const ValueKey('search-field'), controller: _query, autofocus: true, onChanged: _search, textInputAction: TextInputAction.search, decoration: const InputDecoration(hintText: 'Search this chat', border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, filled: false))),
+        ]),
       );
     }
     final typing = widget.repo.typingIn(chat.id);
@@ -650,29 +700,22 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
         ? '${typing.join(', ')} ${typing.length == 1 ? 'is' : 'are'} typing…'
         : (chat.kind != 'dm' && chat.members > 0 ? '${chat.members} members · $_platformName' : _platformName);
     final api = widget.api;
-    return AppBar(
-      automaticallyImplyLeading: !widget.embedded,
-      titleSpacing: 0,
-      title: Row(children: [
-        Expanded(
-          // A group's name opens the group: who is in it, and what can be changed.
-          child: InkWell(
-            key: const ValueKey('chat-title'),
-            borderRadius: BorderRadius.circular(AppSpacing.sm),
-            onTap: chat.kind == 'dm' ? null : () => unawaited(_openGroup(chat)),
-            child: Row(children: [
-              ChatAvatar(chat: summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? ''), radius: 18),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
-                  Text(subtitle, key: const ValueKey('chat-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: typing.isNotEmpty ? scheme.primary : scheme.onSurfaceVariant)),
-                ]),
-              ),
-            ]),
-          ),
-        ),
-      ]),
+    final summary = summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? '');
+    final canBack = !widget.embedded && (ModalRoute.of(context)?.canPop ?? false);
+    return FloatingChatHeader(
+      height: height,
+      collapse: _collapse,
+      title: chat.title,
+      subtitle: subtitle,
+      subtitleKey: const ValueKey('chat-subtitle'),
+      subtitleColor: typing.isNotEmpty ? scheme.primary : null,
+      subtitleWhenTight: true,
+      pinSubtitle: typing.isNotEmpty,
+      titleKey: const ValueKey('chat-title'),
+      // A group's name opens the group: who is in it, and what can be changed.
+      onTap: chat.kind == 'dm' ? null : () => unawaited(_openGroup(chat)),
+      avatarBuilder: (size) => ChatAvatar(chat: summary, radius: size / 2),
+      leading: canBack ? IconButton(tooltip: 'Back', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => Navigator.of(context).maybePop()) : null,
       actions: [
         IconButton(key: const ValueKey('search'), tooltip: 'Search', icon: const Icon(Icons.search_rounded), onPressed: () => setState(() => _searching = true)),
         if (_agent != null)
@@ -693,12 +736,12 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     );
   }
 
-  Widget _list(BridgedChat chat, List<TimelineEntry> entries, ColorScheme scheme) {
+  Widget _list(BridgedChat chat, List<TimelineEntry> entries, ColorScheme scheme, {required double topInset}) {
     if (entries.isEmpty) {
       final err = widget.repo.error;
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+          padding: EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl + topInset, AppSpacing.xl, AppSpacing.xl),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(err == null ? Icons.chat_bubble_outline_rounded : Icons.cloud_off_rounded, size: 44, color: scheme.outline),
             const SizedBox(height: AppSpacing.sm),
@@ -715,7 +758,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       key: const ValueKey('timeline'),
       controller: _scroll,
       reverse: true,
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      padding: EdgeInsets.only(top: topInset + AppSpacing.xs, bottom: AppSpacing.xs),
       itemCount: reversed.length + (older ? 1 : 0),
       itemBuilder: (context, i) {
         if (i == reversed.length) {
@@ -764,12 +807,20 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     );
   }
 
-  Widget _searchBar(ColorScheme scheme) => Material(
-        color: scheme.surfaceContainer,
-        child: SafeArea(
-          top: false,
+  Widget _searchBar(ColorScheme scheme) {
+    final shell = ThemeChrome.inputShell(context, elevated: true);
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
+        child: Material(
+          color: shell.color,
+          elevation: shell.elevation,
+          shadowColor: Colors.black.withValues(alpha: .25),
+          borderRadius: shell.radius,
+          clipBehavior: Clip.antiAlias,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: Row(children: [
               Expanded(child: Text(_query.text.trim().isEmpty ? 'Type to search' : (_hits.isEmpty ? 'No matches in the loaded messages' : '${_hit + 1} of ${_hits.length}'), key: const ValueKey('search-count'), style: TextStyle(color: scheme.onSurfaceVariant))),
               IconButton(tooltip: 'Older match', icon: const Icon(Icons.keyboard_arrow_up_rounded), onPressed: _hits.length > 1 ? () => _step(1) : null),
@@ -777,7 +828,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
             ]),
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Widget _composerBar(BridgedChat chat) => ChatComposer(
         controller: _composer,

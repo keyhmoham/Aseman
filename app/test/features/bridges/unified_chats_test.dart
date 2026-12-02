@@ -3,6 +3,7 @@ import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
 import 'package:aseman/src/features/bridges/network_mark.dart';
 import 'package:aseman/src/features/messenger/presentation/chats_page.dart';
 import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
+import 'package:aseman/src/shared/widgets/floating_chat_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -135,7 +136,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(BridgedChatPage), findsOneWidget);
     expect(find.text('Dana Whitfield'), findsWidgets, reason: 'the list is still beside it');
-    expect(tester.widget<AppBar>(find.descendant(of: find.byType(BridgedChatPage), matching: find.byType(AppBar))).automaticallyImplyLeading, isFalse, reason: 'no back button in the pane');
+    expect(find.descendant(of: find.byType(BridgedChatPage), matching: find.byType(FloatingChatHeader)), findsOneWidget, reason: 'the floating header is the bar');
+    expect(find.descendant(of: find.byType(BridgedChatPage), matching: find.byTooltip('Back')), findsNothing, reason: 'no back button in the pane');
 
     // The Discord server folds into a space row; its channel opens in the pane as well.
     await tester.tap(find.text('Pixel Guild'));

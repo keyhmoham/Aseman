@@ -1,5 +1,8 @@
-# Build the Flutter Android app (a release APK + an App Bundle) and attach them to the
-# run as artifacts. The app reaches the server set by API_BASE_URL, compiled in with
+# Build the Flutter Android app (one release APK per CPU architecture + an App Bundle)
+# and attach them to the run as artifacts. Splitting per ABI keeps each APK to a single
+# set of native libraries (Flutter engine, Elpian VM, Godot, PDFium) instead of all
+# three, which is most of the size of a universal APK. Install the arm64-v8a one on
+# any recent phone; armeabi-v7a is for old 32-bit devices, x86_64 for emulators. The app reaches the server set by API_BASE_URL, compiled in with
 # --dart-define (see app/lib/src/app_dependencies.dart).
 #
 # Build-time settings, each overridable without editing this file:
@@ -90,14 +93,49 @@ jobs:
           flutter config --no-analytics >/dev/null
           flutter pub get
 
+      # pdfium_dart's build hook downloads libpdfium from a GitHub release with a single
+      # un-retried request, so one flaky response fails the whole build ("Failed to
+      # download PDFium"). Keep what it already fetched between runs, and retry the
+      # build when the failure is a network one (never on a real compile error).
+      - name: Cache native-asset downloads
+        uses: actions/cache@v4
+        with:
+          path: app/.dart_tool/hooks_runner/shared
+          key: native-assets-${{ runner.os }}-${{ hashFiles('app/pubspec.lock') }}
+
       - name: Build
+        shell: bash
         run: |
+          build() {
+            local attempt log
+            for attempt in 1 2 3; do
+              log=$(mktemp)
+              if "$@" 2>&1 | tee "$log"; then rm -f "$log"; return 0; fi
+              if [ "$attempt" -eq 3 ] || ! grep -qE 'Failed to download PDFium|Could not (GET|HEAD|resolve)|Connection (reset|timed out)|Read timed out|Unexpected end of ZLIB' "$log"; then
+                return 1
+              fi
+              echo "::warning::Network failure during '$*' (attempt $attempt of 3), retrying in 30s"
+              sleep 30
+            done
+          }
           defines=(--dart-define=API_BASE_URL="$API_BASE_URL")
           [ -n "$DEVELOPER_API_BASE" ] && defines+=(--dart-define=DEVELOPER_API_BASE="$DEVELOPER_API_BASE")
           [ -n "$OAUTH_REDIRECT_URI" ] && defines+=(--dart-define=OAUTH_REDIRECT_URI="$OAUTH_REDIRECT_URI")
           echo "Building against $API_BASE_URL"
-          flutter build apk --release "${defines[@]}"
-          flutter build appbundle --release "${defines[@]}"
+          build flutter build apk --release --split-per-abi "${defines[@]}"
+          build flutter build appbundle --release "${defines[@]}"
+
+      - name: APK sizes
+        run: |
+          ls -lh build/app/outputs/flutter-apk/*.apk build/app/outputs/bundle/release/*.aab
+          {
+            echo '### Build outputs'
+            echo '| File | Size |'
+            echo '| --- | --- |'
+            for f in build/app/outputs/flutter-apk/*.apk build/app/outputs/bundle/release/*.aab; do
+              echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:

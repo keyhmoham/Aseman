@@ -108,6 +108,7 @@ func (s *Server) routes() []routeDef {
 		{"POST /session", s.session},
 
 		{"GET /platforms", authed(s.platforms)},
+		{"POST /platforms/{id}/sync", authed(s.syncPlatform)},
 		{"GET /plugins", authed(s.pluginList)},
 		{"GET /plugins/{id}/main.js", authed(s.pluginCode)},
 		{"GET /logins", authed(s.logins)},

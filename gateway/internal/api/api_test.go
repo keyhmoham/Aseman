@@ -308,7 +308,7 @@ func TestEveryRouteButHealthAndSessionNeedsASession(t *testing.T) {
 			continue
 		}
 		method, path, _ := strings.Cut(rt.pattern, " ")
-		path = strings.NewReplacer("{chat}", "x", "{event}", "e", "{key}", "k", "{token}", "t", "{process}", "p", "{platform}", "telegram", "{login}", "l").Replace(path)
+		path = strings.NewReplacer("{chat}", "x", "{event}", "e", "{key}", "k", "{token}", "t", "{process}", "p", "{platform}", "telegram", "{login}", "l", "{id}", "telegram").Replace(path)
 		code, out := r.do(t, method, path, "", nil)
 		if code != 401 {
 			t.Errorf("%s answered %d without a session: %v", rt.pattern, code, out)
@@ -752,5 +752,35 @@ func TestPluginsAreListedWithAHashAndServedByIt(t *testing.T) {
 	}
 	if code, _ := r.do(t, "GET", "/plugins", "", nil); code != 401 {
 		t.Fatalf("plugins are for signed-in people: %d", code)
+	}
+}
+
+// Connecting a messenger asks for its chat list to be read: the answer says how many chats the person has
+// there and whether more are coming, and it never touches another network or another person.
+func TestSyncingANetworkReportsItsChatsAndRefusesWhatIsNotRunning(t *testing.T) {
+	r := newRig(t, nil)
+	tok := r.login(t, acctA)
+	code, out := r.do(t, "POST", "/platforms/telegram/sync", tok, nil)
+	if code != 200 {
+		t.Fatalf("%d %v", code, out)
+	}
+	if out["platform"] != "telegram" || out["chats"] != float64(0) || out["syncing"] != false {
+		t.Fatalf("a connected network with no chat yet: %v", out)
+	}
+	if logins, _ := out["logins"].([]any); len(logins) != 1 {
+		t.Fatalf("the person's accounts on the network are reported: %v", out)
+	}
+	if code, out := r.do(t, "POST", "/platforms/whatsapp/sync", tok, nil); code != 409 || errCode(out) != "platform_disabled" {
+		t.Fatalf("a network that is not running: %d %v", code, out)
+	}
+	if code, out := r.do(t, "POST", "/platforms/nonesuch/sync", tok, nil); code != 404 {
+		t.Fatalf("an unknown network: %d %v", code, out)
+	}
+	r.tg.mu.Lock()
+	defer r.tg.mu.Unlock()
+	for _, s := range r.tg.seen {
+		if !strings.Contains(s, identity.MXID(acctA, server)) {
+			t.Fatalf("the bridge was asked about someone else: %s", s)
+		}
 	}
 }

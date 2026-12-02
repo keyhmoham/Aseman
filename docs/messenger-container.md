@@ -46,6 +46,7 @@ or `docker compose up -d --build` (same variables, see `docker-compose.yml`; wit
 | `ASEMAN_DATABASE_URL` | **Required.** The PostgreSQL connection string, `postgresql://user:password@host:port/database`; `DATABASE_URL` is read too. Supabase: the **Session pooler** string. A password with special characters must be percent-encoded. There is no default: without it the container stops at start and says so |
 | `ASEMAN_SERVER_NAME` | The homeserver's name, part of every Matrix id it makes. **Choose once**: a volume refuses to start under another name. Default `aseman.local` |
 | `ASEMAN_BRIDGES` | Which bridges run: names separated by commas or spaces (`telegram,whatsapp`), or `all`. **Default: none.** Each is a process (tens of MB) with a database |
+| `ASEMAN_SYNC_CHATS` | How many chats a bridge that takes only a count (Google Messages, Discord) makes rooms for after a login. Default 5000, i.e. all. Every other bridge is set to "no limit" in its own terms; see `sync_whole_chat_list` in `container/lib/bridges.sh` |
 | `ASEMAN_TELEGRAM_API_ID`, `ASEMAN_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
 | `DECILLION_API_URL` | The Decillion node people sign in to. Default `https://preview.decillionai.com` |
 | `ASEMAN_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |

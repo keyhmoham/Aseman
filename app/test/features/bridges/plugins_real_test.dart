@@ -80,7 +80,7 @@ void main() {
   test('every real plugin loads, by hash, into its own runtime', () async {
     final h = await host(realApi());
     if (h == null) return;
-    expect(h.loadedIds.toSet(), {'generic', 'whatsapp', 'telegram', 'discord'});
+    expect(h.loadedIds.toSet(), {'generic', 'whatsapp', 'telegram', 'discord', 'signal', 'slack', 'meta', 'gmessages', 'gvoice', 'twitter', 'linkedin', 'bluesky', 'zulip', 'irc'});
     expect(h.failures, isEmpty);
   });
 
@@ -193,8 +193,19 @@ void main() {
   test('a Discord webhook\'s own name is shown', () async {
     final h = await host(realApi());
     if (h == null) return;
-    final s = (await h.render(message({'body': 'build passed', 'native': {'com.beeper.per_message_profile': {'displayname': 'CI'}}}), chat('discord')))!;
-    expect(s.above.single['props']['text'], 'CI · via webhook');
+    final s = (await h.render(
+        message({'body': 'build passed', 'native': {'com.beeper.per_message_profile': {'displayname': 'CI'}, 'fi.mau.discord.webhook_metadata': {'id': '1', 'name': 'CI'}}}),
+        chat('discord')))!;
+    expect([for (final n in s.above) n['props']['text']], ['Sent as CI', 'Sent by a webhook']);
+  });
+
+  test('an edit that changes what a bridge added, but not how many keys, is drawn again', () async {
+    final h = await host(realApi());
+    if (h == null) return;
+    final a = message({'id': r'$same', 'native': {'fi.mau.telegram.dice': {'emoticon': '🎲', 'value': 2}}});
+    final b = message({'id': r'$same', 'native': {'fi.mau.telegram.dice': {'emoticon': '🎲', 'value': 6}}});
+    expect((await h.render(a, chat('telegram')))!.body!['props']['caption'], 'Dice: 2');
+    expect((await h.render(b, chat('telegram')))!.body!['props']['caption'], 'Dice: 6');
   });
 
   test('a message with nothing special draws nothing, and a deleted one draws nothing', () async {
@@ -211,11 +222,188 @@ void main() {
     expect(s.above.single['props']['text'], startsWith('Could not be decrypted'));
   });
 
-  test('a network with no plugin of its own is drawn by the generic one', () async {
+  test('a network the server has no plugin for is drawn by the generic one', () async {
     final h = await host(realApi());
     if (h == null) return;
     final m = message({'poll': {'question': 'q', 'max_selections': 1, 'disclosed': true, 'answers': [{'id': 'a', 'text': 'A'}]}});
-    expect((await h.render(m, chat('signal')))!.body!['type'], 'ChatPoll');
+    expect((await h.render(m, chat('somenewnetwork')))!.body!['type'], 'ChatPoll');
+  });
+
+  // ── every network's plugin, against the shapes its bridge produces (read from the bridge's source) ──
+
+  List<String> texts(PluginSlots? s) => [for (final n in [...?s?.above, ...?s?.below]) '${n['props']['text']}'];
+
+  group('every network has a plugin, and it draws what its bridge sends', () {
+    test('every network the gateway can run is named by a plugin the host loads', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      const networks = ['whatsapp', 'telegram', 'signal', 'discord', 'slack', 'facebook', 'instagram', 'gmessages', 'gvoice', 'twitter', 'linkedin', 'bluesky', 'zulip', 'irc'];
+      for (final n in networks) {
+        expect(h.loadedFor(n), isTrue, reason: '$n has a plugin');
+        // Its own plugin, not only the generic one.
+        final own = realApi().pluginList.where((p) => p.networks.contains(n));
+        expect(own, isNotEmpty, reason: '$n is named by a plugin of its own');
+      }
+    });
+
+    test('calls, disappearing timers and view-once media are drawn on every network (bridgev2\'s shared keys)', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      for (final n in ['whatsapp', 'signal', 'telegram', 'facebook', 'gvoice']) {
+        final call = await h.render(message({'native': {'com.beeper.action_message': {'type': 'call', 'call_type': 'video'}}}), chat(n));
+        expect(texts(call), ['Video call'], reason: n);
+      }
+      final voice = await h.render(message({'native': {'com.beeper.action_message': {'type': 'call', 'call_type': 'voice'}}}), chat('gvoice'));
+      expect(texts(voice), ['Voice call']);
+      // mautrix-whatsapp's own notice for a changed timer.
+      final timer = await h.render(message({'native': {'com.beeper.action_message': {'type': 'disappearing_timer', 'timer': 86400000, 'timer_type': 'after_read'}}}), chat('whatsapp'));
+      expect(texts(timer), ['Disappearing messages: 1 day']);
+      final off = await h.render(message({'native': {'com.beeper.action_message': {'type': 'disappearing_timer', 'timer': 0}}}), chat('whatsapp'));
+      expect(texts(off), ['Disappearing messages are off']);
+      final per = await h.render(message({'native': {'com.beeper.disappearing_timer': {'type': 'after_read', 'timer': 7200000}}}), chat('signal'));
+      expect(texts(per), ['Disappears 2 hours after it is read']);
+      final once = await h.render(message({'native': {'com.beeper.view_limited': {'type': 'count', 'count': 1}}}), chat('signal'));
+      expect(texts(once), ['View once']);
+      final upgrade = await h.render(message({'native': {'com.beeper.action_message': {'type': 'telegram_supergroup_upgrade'}}}), chat('telegram'));
+      expect(texts(upgrade), ['This group was upgraded to a supergroup']);
+    });
+
+    test('WhatsApp: an AI response, a sticker pack, a file that could not be fetched, an answer to a business message', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      final ai = await h.render(message({'native': {'fi.mau.whatsapp.rich_response_id': 'r1', 'fi.mau.whatsapp.rich_message': <String, dynamic>{}}}), chat('whatsapp'));
+      expect(texts(ai), ['AI-generated response']);
+      final failed = await h.render(message({'kind': 'image', 'native': {'fi.mau.whatsapp.failed_media': <String, dynamic>{}}}), chat('whatsapp'));
+      expect(texts(failed), ['This file could not be downloaded from WhatsApp yet']);
+      final reply = await h.render(message({'native': {'fi.mau.whatsapp.interactive_response_message': <String, dynamic>{}}}), chat('whatsapp'));
+      expect(texts(reply), ['Reply to a business message']);
+
+      final m = message({'native': {'fi.mau.whatsapp.stickerpack': {'id': 'pack 1', 'name': 'Cats', 'publisher': 'Ann', 'description': 'Cute', 'animated': true, 'lottie': false}}});
+      final pack = (await h.render(m, chat('whatsapp')))!.body!;
+      expect(pack['type'], 'ChatCard');
+      expect(pack['props']['title'], 'Cats');
+      expect(pack['props']['subtitle'], 'By Ann');
+      final acts = await h.act('pack_action', {'id': 'open_pack'}, m, chat('whatsapp'));
+      expect((acts.single as PluginOpenUrl).url.toString(), 'https://wa.me/stickerpack/pack%201');
+      // The plugin never reacts, replies or sends anything for the person: nothing but a link.
+      expect(acts.whereType<PluginReact>(), isEmpty);
+    });
+
+    test('Telegram: a sticker pack, a GIF, an image sent as a file', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      final m = message({'native': {'fi.mau.telegram.stickerpack': {'id': '5', 'short_name': 'Cats_by_x', 'emoji_pack': false}}});
+      final pack = (await h.render(m, chat('telegram')))!.body!;
+      expect(pack['props']['title'], 'Sticker pack');
+      final acts = await h.act('pack_action', {'id': 'open_pack'}, m, chat('telegram'));
+      expect((acts.single as PluginOpenUrl).url.toString(), 'https://t.me/addstickers/Cats_by_x');
+      final emoji = message({'native': {'fi.mau.telegram.stickerpack': {'id': '6', 'short_name': 'Smile', 'emoji_pack': true}}});
+      expect((await h.act('pack_action', {'id': 'open_pack'}, emoji, chat('telegram'))).single, isA<PluginOpenUrl>().having((a) => a.url.path, 'path', '/addemoji/Smile'));
+      final gif = await h.render(message({'kind': 'video', 'native': {'info': {'fi.mau.telegram.gif': true}, 'fi.mau.telegram.force_document': true}}), chat('telegram'));
+      expect(texts(gif), ['GIF', 'Sent as a file, not compressed']);
+      final empty = await h.render(message({'native': {'fi.mau.telegram.unexpected_empty_message': true}}), chat('telegram'));
+      expect(texts(empty), ['Telegram sent an empty message']);
+    });
+
+    test('Signal: a shared contact, a payment, a gift badge, a sticker pack', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      final m = message({'native': {'fi.mau.signal.contact': {
+        'name': {'givenName': 'Ann', 'familyName': 'Lee'},
+        'number': [{'value': '+15551234567'}, {'value': '+15557654321', 'label': 'work'}],
+        'email': [{'value': 'ann@example.com'}],
+        'organization': 'Acme',
+      }}});
+      final card = (await h.render(m, chat('signal')))!.body!;
+      expect(card['props']['title'], 'Ann Lee');
+      expect(card['props']['subtitle'], '+15551234567');
+      expect(card['props']['lines'], containsAll(['Acme', 'ann@example.com', '+15557654321']));
+      final acts = await h.act('contact_action', {'id': 'copy_phone'}, m, chat('signal'));
+      expect((acts.single as PluginCopy).text, '+15551234567');
+
+      final pay = await h.render(message({'native': {'fi.mau.signal.payment': {'Item': {'Notification': {'note': 'lunch'}}}}}), chat('signal'));
+      expect(texts(pay), ['Payment: lunch', 'Open Signal to see or answer a payment']);
+      final gift = await h.render(message({'native': {'fi.mau.signal.gift_badge': {'receiptCredentialPresentation': 'AAAA'}}}), chat('signal'));
+      expect(texts(gift), ['Gift badge', 'Open Signal to see a gift badge']);
+
+      final pk = message({'native': {'fi.mau.signal.stickerpack': {'pack_id': 'ab12', 'pack_key': 'cd34'}}});
+      expect((await h.render(pk, chat('signal')))!.body!['props']['title'], 'Sticker pack');
+      expect(((await h.act('pack_action', {'id': 'open_pack'}, pk, chat('signal'))).single as PluginOpenUrl).url.toString(), 'https://signal.art/addstickers/#pack_id=ab12&pack_key=cd34');
+      // A key that is not hex never becomes a link.
+      final bad = message({'native': {'fi.mau.signal.stickerpack': {'pack_id': 'ab12', 'pack_key': 'x&evil=1'}}});
+      expect(await h.act('pack_action', {'id': 'open_pack'}, bad, chat('signal')), isEmpty);
+    });
+
+    test('Slack: a huddle that ended, a bot, a layout that could not be read', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      final huddle = await h.render(message({'kind': 'notice', 'body': 'Huddle ended'}), chat('slack'));
+      expect(texts(huddle), ['Huddle ended']);
+      final bot = await h.render(message({'body': 'deploy done', 'sender': {'id': '@b', 'name': 'Deploybot (bot)', 'me': false}}), chat('slack'));
+      expect(texts(bot), ['Bot']);
+      final blocks = await h.render(message({'kind': 'notice', 'body': 'Failed to convert Slack message blocks'}), chat('slack'));
+      expect(texts(blocks), ['Slack sent a layout that could not be shown here']);
+      expect(await h.render(message({'body': 'plain'}), chat('slack')), isNull);
+    });
+
+    test('Facebook and Instagram: a shared post, a story reply, a post that was not loaded', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      for (final n in ['facebook', 'instagram']) {
+        final m = message({'native': {
+          'external_url': 'https://www.instagram.com/p/abc/',
+          'com.beeper.meta.full_post_title': 'Sunset by the sea',
+          'com.beeper.meta.caption_body_text': 'caption here',
+          'fi.mau.instagram.xma_fetch_status': 'skip',
+          'com.beeper.unresolved_media': {'kind': 'permanent'},
+        }});
+        final s = (await h.render(m, chat(n)))!;
+        final card = s.below.firstWhere((x) => x['type'] == 'ChatCard');
+        expect(card['props']['title'], 'Sunset by the sea');
+        expect(card['props']['subtitle'], 'www.instagram.com');
+        expect(card['props']['lines'], ['caption here']);
+        expect(texts(s), contains('The shared post is not loaded here. Open it with the link.'));
+        final acts = await h.act('post_action', {'id': 'open_post'}, m, chat(n));
+        expect((acts.single as PluginOpenUrl).url.toString(), 'https://www.instagram.com/p/abc/');
+      }
+      final story = await h.render(message({'native': {'com.beeper.relation_preview_type': 'story_reply', 'com.beeper.relation_snippet': 'Replied to your story'}}), chat('instagram'));
+      expect(texts(story), ['Reply to a story']);
+      // An address that is not http(s) never becomes a card or a link.
+      final js = message({'native': {'external_url': 'javascript:alert(1)', 'com.beeper.meta.full_post_title': 'x'}});
+      final s = (await h.render(js, chat('instagram')))!;
+      expect(s.below.where((x) => x['type'] == 'ChatCard'), isEmpty);
+      expect(await h.act('post_action', {'id': 'open_post'}, js, chat('instagram')), isEmpty);
+    });
+
+    test('Google Voice, X, Bluesky: the notices their bridges send', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      expect(texts(await h.render(message({'body': 'Voicemail: call me back'}), chat('gvoice'))), ['Voicemail']);
+      expect(texts(await h.render(message({'body': 'Voicemail • 0:42'}), chat('gvoice'))), ['Voicemail']);
+      expect(await h.render(message({'body': 'a voicemail is a thing'}), chat('gvoice')), isNull);
+      expect(texts(await h.render(message({'kind': 'notice', 'body': 'Failed to convert attachment from Twitter'}), chat('twitter'))), ['An attachment could not be shown here. Open it on X.']);
+      expect(texts(await h.render(message({'kind': 'notice', 'body': 'Unsupported message'}), chat('bluesky'))), ['This kind of message is not supported here. Open it on Bluesky.']);
+    });
+
+    test('Google Messages, LinkedIn, Zulip and IRC send nothing a plugin can add, and say so by drawing nothing', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      for (final n in ['gmessages', 'linkedin', 'zulip', 'irc']) {
+        expect(await h.render(message({'body': 'hello'}), chat(n)), isNull, reason: n);
+      }
+      // Link previews, polls and locations still come from the generic plugin on those networks.
+      final p = await h.render(message({'native': {'com.beeper.linkpreviews': [{'matched_url': 'https://example.com', 'og:title': 'Example'}]}}), chat('linkedin'));
+      expect(p!.below.single['type'], 'ChatLinkPreview');
+    });
+
+    test('a plugin asks the host for nothing the manifest did not grant: the WhatsApp plugin cannot copy', () async {
+      final h = await host(realApi());
+      if (h == null) return;
+      final m = message({'native': {'fi.mau.telegram.contact': {'first_name': 'A', 'phone_number': '1'}}});
+      // Telegram's plugin may copy; WhatsApp's was never granted it.
+      expect(await h.act('contact_action', {'id': 'copy_phone'}, m, chat('telegram')), hasLength(1));
+      expect(await h.act('contact_action', {'id': 'copy_phone'}, m, chat('whatsapp')), isEmpty);
+    });
   });
 
   group('the host does not trust a plugin', () {

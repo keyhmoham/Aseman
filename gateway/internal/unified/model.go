@@ -161,14 +161,16 @@ type Chat struct {
 
 // Event is one change a client is told about.
 type Event struct {
-	Type    string   `json:"type"` // chat, chat_remove, message, message_update, typing, read, bridge
+	Type    string   `json:"type"` // chat, chat_remove, message, message_update, typing, read, bridge, sync
 	ChatID  string   `json:"chat_id,omitempty"`
 	Chat    *Chat    `json:"chat,omitempty"`
 	Message *Message `json:"message,omitempty"`
 	Typing  []string `json:"typing,omitempty"`
-	// Platform and State describe a bridge event (a login or bridge going up or down).
+	// Platform and State describe a bridge event (a login or bridge going up or down) or a
+	// chat-list sync ("sync" events: State is "syncing" or "idle", Count the chats of that network).
 	Platform string `json:"platform,omitempty"`
 	State    string `json:"state,omitempty"`
+	Count    int    `json:"count,omitempty"`
 }
 
 // ChatID makes the opaque chat id of a Matrix room.

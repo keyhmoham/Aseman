@@ -55,15 +55,18 @@ class AppDependencies {
     sessionController.addListener(() {
       if (!sessionController.isLoggedIn) gateway.reset();
     });
+    // A messenger's chats are read into the Chats tab when its plugin loads.
+    final plugins = MessengerPluginHost(gateway);
+    final messengers = MessengerRepository(gateway)..attachPlugins(plugins);
     return AppDependencies(
       sessionController: sessionController,
       service: service,
       marketRepository: MarketRepository(service),
       roomRepository: RoomRepository(service),
       messengerApi: gateway,
-      messengers: MessengerRepository(gateway),
+      messengers: messengers,
       agentApi: DecillionAgentApi(service),
-      messengerPlugins: MessengerPluginHost(gateway),
+      messengerPlugins: plugins,
     );
   }
 

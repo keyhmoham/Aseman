@@ -24,6 +24,10 @@ abstract class MessengerApi {
   Future<void> cancelLogin(String process);
   Future<void> logout(String platform, String loginId);
 
+  /// Reads a connected network's chat list into the person's chats (and says whether more
+  /// are still arriving). Never writes to a chat.
+  Future<PlatformSync> syncPlatform(String platform);
+
   Future<List<BridgedChat>> chats();
   Future<({List<BridgedMessage> messages, String next})> history(String chatId, {String before = '', int limit = 40});
   Future<String> send(String chatId, String text, {String replyTo = '', String editOf = '', String txn = ''});
@@ -270,6 +274,12 @@ class MessengerGateway implements MessengerApi {
   @override
   Future<void> logout(String platform, String loginId) async {
     await _call('DELETE', '/logins/${Uri.encodeComponent(platform)}/${Uri.encodeComponent(loginId)}');
+  }
+
+  @override
+  Future<PlatformSync> syncPlatform(String platform) async {
+    final j = await _call('POST', '/platforms/${Uri.encodeComponent(platform)}/sync');
+    return PlatformSync.fromJson(j);
   }
 
   @override

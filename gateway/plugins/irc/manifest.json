@@ -1,0 +1,17 @@
+{
+  "id": "irc",
+  "name": "IRC messages",
+  "version": "1.0.0",
+  "networks": [
+    "irc"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render"
+  ]
+}

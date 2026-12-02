@@ -11,7 +11,8 @@ import (
 //
 // It opens with one `snapshot` event (every chat as it is now), then sends one
 // event per change, named by its type: chat, chat_remove, message,
-// message_update, typing. A heartbeat comment keeps the connection alive. The
+// message_update, typing, sync (a network's chat list is filling or has settled:
+// platform, state "syncing"|"idle", count). A heartbeat comment keeps the connection alive. The
 // stream ends if the client falls too far behind; it then reconnects and gets
 // a new snapshot, so it never has to reconcile a gap.
 func (s *Server) events(w http.ResponseWriter, r *http.Request) {

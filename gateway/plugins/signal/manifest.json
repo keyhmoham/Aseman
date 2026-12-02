@@ -1,0 +1,19 @@
+{
+  "id": "signal",
+  "name": "Signal messages",
+  "version": "1.0.0",
+  "networks": [
+    "signal"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render",
+    "messenger.copy",
+    "messenger.open_url"
+  ]
+}

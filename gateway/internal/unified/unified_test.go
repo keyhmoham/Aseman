@@ -368,3 +368,26 @@ func TestAFileTheRoomTakesInNoKindIsNotSent(t *testing.T) {
 		t.Fatalf("undeclared room: %q %v", kind, ok)
 	}
 }
+
+// Keys a bridge adds that a client can draw are passed on; its debugging payload is not.
+func TestNativeKeepsWhatAClientCanDrawAndDropsDebuggingPayloads(t *testing.T) {
+	content := map[string]json.RawMessage{
+		"external_url":                    json.RawMessage(`"https://www.instagram.com/p/abc/"`),
+		"fi.mau.gmessages.raw_debug_data": json.RawMessage(`"AAAA"`),
+		"com.beeper.action_message":       json.RawMessage(`{"type":"call","call_type":"voice"}`),
+		"body":                            json.RawMessage(`"hi"`),
+	}
+	got := nativeOf(content)
+	if _, ok := got["external_url"]; !ok {
+		t.Fatalf("a shared post's address is kept: %v", got)
+	}
+	if _, ok := got["com.beeper.action_message"]; !ok {
+		t.Fatalf("a call notice is kept: %v", got)
+	}
+	if _, ok := got["fi.mau.gmessages.raw_debug_data"]; ok {
+		t.Fatalf("the raw debugging payload must not reach a client: %v", got)
+	}
+	if _, ok := got["body"]; ok {
+		t.Fatalf("standard fields are not native: %v", got)
+	}
+}

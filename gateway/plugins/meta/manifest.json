@@ -1,0 +1,19 @@
+{
+  "id": "meta",
+  "name": "Facebook and Instagram messages",
+  "version": "1.0.0",
+  "networks": [
+    "facebook",
+    "instagram"
+  ],
+  "runtime": "quickjs",
+  "entry": "main.js",
+  "hooks": [
+    "renderMessage",
+    "onAction"
+  ],
+  "capabilities": [
+    "messenger.render",
+    "messenger.open_url"
+  ]
+}

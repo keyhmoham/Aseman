@@ -288,6 +288,54 @@ func (s *Server) loginCancel(w http.ResponseWriter, r *http.Request) {
 	write(w, http.StatusOK, map[string]any{"ok": true})
 }
 
+// POST /platforms/{id}/sync
+//
+// Reads a connected network's chat list into the person's chats: it asks the bridge how the person's
+// accounts on the network stand, joins any room the bridge made that the person's sync loop missed,
+// and answers how many chats the network has now and whether more are still arriving. The app calls
+// it when a messenger is connected (its plugin loads, or a login completes) and again until
+// `syncing` is false. It never writes to a chat or to the network.
+func (s *Server) syncPlatform(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	p, _, err := s.provisioner(id)
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
+	defer cancel()
+	st, err := p.Status(ctx, s.mxid(r))
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	connecting := false
+	for _, l := range st.Logins {
+		if l.State == "CONNECTING" || l.State == "" {
+			connecting = true
+		}
+	}
+	u, err := s.user(r)
+	if err != nil {
+		fail(w, err, s.Log)
+		return
+	}
+	joined := 0
+	if len(st.Logins) > 0 {
+		// A failure here is not the person's problem: the sync loop is still running.
+		if n, err := u.Reconcile(ctx); err != nil {
+			s.Log.Warn("could not re-read the invitations", "platform", id, "error", err)
+		} else {
+			joined = n
+		}
+	}
+	info := u.SyncInfo(id, connecting && len(st.Logins) > 0)
+	write(w, http.StatusOK, map[string]any{
+		"platform": info.Platform, "chats": info.Chats, "syncing": info.Syncing,
+		"joined": joined, "logins": st.Logins,
+	})
+}
+
 // DELETE /logins/{platform}/{login}
 func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 	p, _, err := s.provisioner(r.PathValue("platform"))

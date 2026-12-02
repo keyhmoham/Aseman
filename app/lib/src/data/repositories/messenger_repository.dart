@@ -5,15 +5,36 @@ import 'package:flutter/foundation.dart';
 import '../../core/network/messenger_gateway.dart';
 import '../models/messenger.dart';
 
+/// What the repository needs of the messenger plugins to sync chats when one is loaded. A plugin
+/// host implements it; the repository never imports the host.
+abstract interface class ChatSyncPlugins {
+  /// Notifies when plugins finish loading (or load again).
+  Listenable get changes;
+
+  /// Starts loading the plugins (safe to call repeatedly).
+  Future<void> ensureLoaded();
+
+  /// Whether a loaded plugin draws messages of [network].
+  bool loadedFor(String network);
+}
+
 /// The person's messengers: which networks are connected, their chats and the
 /// messages of the chats they open. Everything comes from the gateway, in the
 /// one shape every network shares.
 class MessengerRepository extends ChangeNotifier {
-  MessengerRepository(this.api, {this.pollEvery = const Duration(seconds: 4), this.messagePollEvery = const Duration(milliseconds: 2500)});
+  MessengerRepository(this.api,
+      {this.pollEvery = const Duration(seconds: 4),
+      this.messagePollEvery = const Duration(milliseconds: 2500),
+      this.syncEvery = const Duration(seconds: 3),
+      this.syncTries = 60});
 
   final MessengerApi api;
   final Duration pollEvery;
   final Duration messagePollEvery;
+
+  /// How often a network whose chats are still arriving is asked again, and how many times.
+  final Duration syncEvery;
+  final int syncTries;
 
   /// null until the server has been asked; false when it has no gateway (the
   /// messenger features then do not appear at all).
@@ -22,6 +43,15 @@ class MessengerRepository extends ChangeNotifier {
   List<BridgedChat> chats = const [];
   String? error;
   bool loadingChats = false;
+
+  /// Where each network's chat list stands (its chats, and whether more are arriving).
+  final Map<String, PlatformSync> syncState = {};
+
+  /// Whether a network's chat list is still filling.
+  bool isSyncing(String platform) => syncState[platform]?.syncing ?? _syncRunning.contains(platform);
+
+  /// Whether any network's chat list is still filling.
+  bool get anySyncing => syncState.values.any((s) => s.syncing) || _syncRunning.isNotEmpty;
 
   final Map<String, List<BridgedMessage>> _messages = {};
   final Map<String, String> _older = {};
@@ -37,11 +67,63 @@ class MessengerRepository extends ChangeNotifier {
   bool _liveOn = false;
   bool _disposed = false;
 
-  /// Asks whether there is a gateway and, if so, loads the chats.
+  /// Asks whether there is a gateway and, if so, loads the chats, finds the connected networks
+  /// (each is read into the chat list) and starts the plugins.
   Future<void> init() async {
     available = await api.available();
     notifyListeners();
-    if (available == true) await refreshChats();
+    if (available != true) return;
+    unawaited(_plugins?.ensureLoaded());
+    unawaited(refreshPlatforms());
+    await refreshChats();
+  }
+
+  ChatSyncPlugins? _plugins;
+  final Set<String> _syncRunning = {};
+  final Set<String> _synced = {};
+
+  /// Syncs a network's chat list whenever its plugin is loaded: a connected messenger's plugin
+  /// coming up is the moment its chats are read into the Chats tab.
+  void attachPlugins(ChatSyncPlugins plugins) {
+    _plugins?.changes.removeListener(_pluginsChanged);
+    _plugins = plugins;
+    plugins.changes.addListener(_pluginsChanged);
+  }
+
+  void _pluginsChanged() {
+    final plugins = _plugins;
+    if (_disposed || available != true || plugins == null) return;
+    for (final p in connectedPlatforms) {
+      if (plugins.loadedFor(p.id)) unawaited(syncPlatform(p.id));
+    }
+  }
+
+  /// Reads a connected network's chat list into the Chats tab and follows it until no more chats
+  /// are arriving. Returns the last state the gateway reported (null when one is already running,
+  /// or the network could not be asked).
+  Future<PlatformSync?> syncPlatform(String platform) async {
+    if (_disposed || available != true || !_syncRunning.add(platform)) return null;
+    _notify();
+    PlatformSync? last;
+    try {
+      for (var i = 0; i < syncTries && !_disposed; i++) {
+        try {
+          last = await api.syncPlatform(platform);
+        } on GatewayException catch (e) {
+          error = e.message;
+          break;
+        }
+        syncState[platform] = last;
+        _synced.add(platform);
+        await refreshChats();
+        if (!last.syncing) break;
+        await Future<void>.delayed(syncEvery);
+      }
+    } finally {
+      _syncRunning.remove(platform);
+      _notify();
+    }
+    return last;
   }
 
   List<MessengerPlatform> get connectedPlatforms => [for (final p in platforms) if (p.logins.isNotEmpty) p];
@@ -57,6 +139,14 @@ class MessengerRepository extends ChangeNotifier {
       error = e.message;
     }
     _notify();
+    // A network that has just been connected (a login finished, or the app opened with one) has its
+    // chat list read in; one that was disconnected is forgotten, so connecting it again reads it again.
+    final connected = {for (final p in connectedPlatforms) p.id};
+    _synced.removeWhere((id) => !connected.contains(id));
+    syncState.removeWhere((id, _) => !connected.contains(id));
+    for (final id in connected) {
+      if (!_synced.contains(id)) unawaited(syncPlatform(id));
+    }
   }
 
   Future<void> refreshChats() async {
@@ -307,6 +397,12 @@ class MessengerRepository extends ChangeNotifier {
         if (m != null && _messages.containsKey(m.chatId)) {
           _messages[m.chatId] = _merge(_messages[m.chatId]!, [m]);
         }
+      case 'sync':
+        if (e.platform.isNotEmpty) {
+          syncState[e.platform] = PlatformSync(platform: e.platform, chats: e.count, syncing: e.state == 'syncing');
+          // A list that has settled is read once more, so nothing that arrived during the burst is missed.
+          if (e.state == 'idle') unawaited(refreshChats());
+        }
       case 'typing':
         if (e.typing.isEmpty) {
           _typing.remove(e.chatId);
@@ -337,6 +433,7 @@ class MessengerRepository extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _plugins?.changes.removeListener(_pluginsChanged);
     stopLive();
     super.dispose();
   }

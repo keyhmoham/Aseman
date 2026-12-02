@@ -756,6 +756,46 @@ class _ChatListState extends State<_ChatList> {
     );
   }
 
+  /// A slim line under the header while a connected messenger's chats are still being read in:
+  /// "Syncing WhatsApp · 34 chats". Gone as soon as every list has settled.
+  Widget? _syncNotice() {
+    final repo = widget.dependencies.messengers;
+    if (repo == null || repo.available != true || !repo.anySyncing) return null;
+    final names = <String>[];
+    var chats = 0;
+    for (final p in repo.connectedPlatforms) {
+      if (!repo.isSyncing(p.id)) continue;
+      names.add(p.name);
+      chats += repo.syncState[p.id]?.chats ?? 0;
+    }
+    if (names.isEmpty) return null;
+    final label = 'Syncing ${names.join(', ')}'
+        '${chats > 0 ? ' · $chats ${chats == 1 ? 'chat' : 'chats'}' : ''}';
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      key: const ValueKey('messenger-sync-notice'),
+      padding: const EdgeInsets.only(top: 8, bottom: 4),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 14,
+            height: 14,
+            child: CircularProgressIndicator(strokeWidth: 2, color: scheme.primary),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width < Breakpoints.compact;
@@ -817,6 +857,7 @@ class _ChatListState extends State<_ChatList> {
     final tiles = pageScroll
         ? _groupedTiles(shown, dense)
         : _chatTiles(shown, dense);
+    final syncNotice = _syncNotice();
 
     if (pageScroll) {
       return Scaffold(
@@ -830,6 +871,7 @@ class _ChatListState extends State<_ChatList> {
             padding: EdgeInsets.fromLTRB(gutter, top, gutter, listBottom),
             children: [
               chrome,
+              if (syncNotice != null) syncNotice,
               if (waiting)
                 _listPlaceholder(shown, expand: false)
               else
@@ -850,6 +892,7 @@ class _ChatListState extends State<_ChatList> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             chrome,
+            if (syncNotice != null) syncNotice,
             Expanded(
               child: waiting
                   ? _listPlaceholder(shown, expand: true)

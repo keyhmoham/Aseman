@@ -206,6 +206,57 @@ void main() {
       await tester.pump();
     }
 
+    testWidgets('the agent desk is offered once the node has said where the thread is, and opens that room', (tester) async {
+      tester.view.physicalSize = const Size(900, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      api = FakeMessengerApi()
+        ..chatList = [chatOf(access: true)]
+        ..messages['chat1'] = [msg(r'$1', 'Hi', ts: 1)];
+      agents = FakeAgentApi()
+        ..threadSpace = 's' * 32
+        ..threadRoom = 'r' * 32;
+      repo = MessengerRepository(api);
+      await repo.init();
+      String? opened;
+      await tester.pumpWidget(MaterialApp(
+        home: BridgedChatPage(
+          repo: repo,
+          api: api,
+          chatId: 'chat1',
+          agents: agents,
+          platformName: 'Telegram',
+          deskBuilder: (context, space, room, title) {
+            opened = '$space/$room/$title';
+            return const Text('desk body');
+          },
+        ),
+      ));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.byTooltip('Agents'));
+      await tester.pumpAndSettle();
+      expect(find.text('Agent desk'), findsOneWidget);
+      await tester.tap(find.text('Agent desk'));
+      await tester.pumpAndSettle();
+      expect(opened, '${'s' * 32}/${'r' * 32}/Dana');
+      expect(find.text('desk body'), findsOneWidget);
+      expect(find.text(onlyYouNotice('Telegram')), findsOneWidget, reason: 'the desk says it is not the chat');
+      await tester.pumpWidget(const SizedBox());
+      repo.dispose();
+    });
+
+    testWidgets('without the node saying where the thread is, there is no desk to open', (tester) async {
+      await open(tester);
+      await tester.tap(find.byTooltip('Agents'));
+      await tester.pumpAndSettle();
+      expect(find.text('Agent desk'), findsNothing);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      repo.dispose();
+    });
+
     testWidgets('a tapped answer asks the same agent again in the same thread, and sends nothing to the network', (tester) async {
       await open(tester);
       await tester.tap(find.byKey(const ValueKey('ask-agent')));

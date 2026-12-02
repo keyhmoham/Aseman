@@ -230,12 +230,31 @@ into things (prompt injection). So the two are drawn differently.
   network message**: a stranger's ```` ```agui ```` approval card would act with the person's authority.
   Everything else (the bridge's HTML, polls, previews) is unchanged.
 
-Not done, and why: a desk (tools, computer, previews, memory) for a messenger chat needs the node to give the
-agent thread a room, which the client cannot see from `service_run_get` and this repo cannot check; voice notes,
-calls, threads, forwarding and edit history of the node's chats have no bridge behind them or are separate work;
-AG-UI approval cards in a service thread are given no space/room id (the card's own ids are used), which was not
-tried against a node. The agent is not told it may use ```` ```elpian ```` / ```` ```html ````: that is the node's
-prompt, so those blocks appear only when an agent writes them.
-Not run: any of this on a device or in a browser (the web view and Elpian view were not started here); the widget
-tests build the reply card in every state, the parser/guard rules are unit tested and were mutation-checked
-(external media guard, the draft stripping, the untrusted directive reading).
+**After reading the node** (`DecillionAIOS`, branch `dev`: `services/plugins/actions/spaces/agent_service.go`):
+
+* A run's `reply` is only the *last* thing the agents said since the run began, but an agent shows a card and
+  then writes a line (two messages). The card now reads the whole thread when a run finishes (every agent line
+  since the person's instruction), as it already did when a chat was opened again.
+* A run's `files` (ids of the files the agents made) are shown as chips that open the way the node's chats open a
+  delivered file.
+* An agent thread is a room in the person's hidden workspace, but the node did not say which. With
+  `service_thread` returning `space_id` and `room_id` (a small node change, see below) the chat's agent menu
+  offers **Agent desk**: the room's desk as a direct chat shows it (web pages and Elpian reports the agents
+  showed with `desk_show`, the apps they opened, the computer). That is the node's real route for "web building"
+  and Elpian; the ```` ```html ````/```` ```elpian ```` blocks above are only a fallback for an agent that writes
+  one in its answer. The same ids go to approval cards and Elpian programs in a reply.
+* The desk and the ids appear only when the node returns them; against a node without the change nothing is
+  offered and nothing breaks.
+* The node's prompt tells the agent the text is other people's and nothing it writes reaches them; it says
+  nothing about how to format, so the node's own card/desk tools are what produce rich output.
+
+**The node change is not applied.** It is `space_id`/`room_id` on `ServiceThreadView`
+(`agent_service.go`, with a test and a line in `docs/agent-service.md`), tested here with Go 1.26 against the
+spaces, developer and governance packages. This session could not push to `DecillionAI/DecillionAIOS` (write
+access was refused), so the commit exists only as a patch on top of `dev` (`890b719`) to apply by hand.
+
+Not done: voice notes, calls, threads, forwarding and edit history of the node's chats have no bridge behind
+them or are separate work. Not run: any of this on a device or in a browser (the web view, Elpian view and the
+desk were not started here); the widget tests build the reply card in every state, the desk entry and its ids,
+and the parser/guard rules are unit tested and were mutation-checked (external media guard, draft stripping,
+untrusted directive reading, the thread read).

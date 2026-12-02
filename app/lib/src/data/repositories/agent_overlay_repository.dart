@@ -38,6 +38,7 @@ class AgentExchange {
     this.about = '',
     this.agentId = 'brain',
     this.computer = true,
+    this.files = const [],
   });
 
   final String runId;
@@ -58,9 +59,23 @@ class AgentExchange {
   final String agentId;
   final bool computer;
 
+  /// The ids of the files the agent made in the person's workspace during this run.
+  List<String> files;
+
   bool get finished => const {'done', 'failed', 'cancelled', 'blocked'}.contains(status);
   bool get waitingForPerson => status == 'needs_input' && questionId.isNotEmpty;
   bool get working => !finished && !waitingForPerson;
+}
+
+/// A conversation as the node keeps it: what was said, and the workspace and room it lives in (the
+/// person's own hidden workspace), which an app needs to show that room's desk. The ids are empty
+/// from a node that does not say.
+class AgentThread {
+  const AgentThread({this.lines = const [], this.spaceId = '', this.roomId = ''});
+  final List<({String role, String text, DateTime at})> lines;
+  final String spaceId;
+  final String roomId;
+  bool get hasRoom => spaceId.isNotEmpty && roomId.isNotEmpty;
 }
 
 abstract class AgentApi {
@@ -78,6 +93,9 @@ abstract class AgentApi {
   Future<void> cancel(String runId);
   Future<void> answer(String runId, String questionId, String answer);
   Future<List<({String role, String text, DateTime at})>> thread(String key);
+
+  /// The conversation with where it lives. Where the node says nothing of that, just its lines.
+  Future<AgentThread> readThread(String key) async => AgentThread(lines: await thread(key));
   Future<void> clear(String key);
 }
 
@@ -131,12 +149,19 @@ class DecillionAgentApi implements AgentApi {
       service.actionMap('spaces', 'service_answer', body: {'run': runId, 'question': questionId, 'answer': answer});
 
   @override
-  Future<List<({String role, String text, DateTime at})>> thread(String key) async {
+  Future<List<({String role, String text, DateTime at})>> thread(String key) async => (await readThread(key)).lines;
+
+  @override
+  Future<AgentThread> readThread(String key) async {
     final j = await service.actionMap('spaces', 'service_thread', body: {'thread_key': key, 'limit': 60});
-    return [
-      for (final m in (j['messages'] as List? ?? const []))
-        if (m is Map) (role: '${m['role']}', text: '${m['text']}', at: DateTime.tryParse('${m['at']}') ?? DateTime.now())
-    ];
+    return AgentThread(
+      lines: [
+        for (final m in (j['messages'] as List? ?? const []))
+          if (m is Map) (role: '${m['role']}', text: '${m['text']}', at: DateTime.tryParse('${m['at']}') ?? DateTime.now())
+      ],
+      spaceId: '${j['space_id'] ?? ''}',
+      roomId: '${j['room_id'] ?? ''}',
+    );
   }
 
   @override
@@ -177,6 +202,11 @@ class AgentChatController extends ChangeNotifier {
 
   final List<AgentExchange> exchanges = [];
   List<AgentChoice> choices = const [];
+
+  /// Where this chat's agent thread lives on the node, once the node has said: its desk is there.
+  String spaceId = '';
+  String roomId = '';
+  bool get hasDesk => spaceId.isNotEmpty && roomId.isNotEmpty;
   String? error;
   bool loaded = false;
   bool _disposed = false;
@@ -193,7 +223,10 @@ class AgentChatController extends ChangeNotifier {
       choices = const [AgentChoice(id: 'brain', name: 'Decillion', kind: 'brain')];
     }
     try {
-      final lines = await api.thread(threadKey);
+      final thread = await api.readThread(threadKey);
+      final lines = thread.lines;
+      spaceId = thread.spaceId;
+      roomId = thread.roomId;
       exchanges.clear();
       AgentExchange? open;
       for (final l in lines) {
@@ -237,6 +270,7 @@ class AgentChatController extends ChangeNotifier {
         e.status = '${j['status'] ?? e.status}';
         e.reply = '${j['reply'] ?? e.reply}';
         e.error = '${j['error'] ?? ''}';
+        if (j['files'] is List) e.files = [for (final f in j['files'] as List) '$f'];
         final q = j['question'];
         if (q is Map) {
           e.questionId = '${q['id']}';
@@ -249,11 +283,37 @@ class AgentChatController extends ChangeNotifier {
         if (e.finished) {
           t.cancel();
           _timers.remove(e.runId);
+          await _settle(e);
         }
       } catch (_) {
         // A missed poll is retried by the next one.
       }
     });
+  }
+
+  /// A finished run's `reply` is only the last thing the agent said. An agent that shows a card and
+  /// then says a line has said two things, and the thread has both: so what the card shows is every
+  /// agent line since the person's instruction, as it is when the chat is opened again.
+  Future<void> _settle(AgentExchange e) async {
+    try {
+      final thread = await api.readThread(threadKey);
+      // The first run of a chat makes its thread: only now does it have a room.
+      spaceId = thread.spaceId;
+      roomId = thread.roomId;
+      final lines = thread.lines;
+      final from = lines.lastIndexWhere((l) => l.role == 'person');
+      // Only when the last thing the person said is this run's instruction: another run may have begun.
+      if (from < 0 || lines[from].text.trim() != e.instruction.trim()) return;
+      final said = [
+        for (var i = from + 1; i < lines.length; i++)
+          if (lines[i].role != 'person' && lines[i].text.trim().isNotEmpty) lines[i].text,
+      ];
+      if (said.isEmpty) return;
+      e.reply = said.join('\n\n');
+      _notify();
+    } catch (_) {
+      // The last line stays.
+    }
   }
 
   Future<void> answer(AgentExchange e, String text) async {

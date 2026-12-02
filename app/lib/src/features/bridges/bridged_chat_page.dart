@@ -47,6 +47,7 @@ class BridgedChatPage extends StatefulWidget {
     this.platformName,
     this.plugins,
     this.richHost = const AgentRichHost(),
+    this.deskBuilder,
     this.pickFile,
     this.openUrl,
     this.embedded = false,
@@ -64,6 +65,10 @@ class BridgedChatPage extends StatefulWidget {
 
   /// How an agent's reply reaches the node's features (cards that act, delivered files and pages).
   final AgentRichHost richHost;
+
+  /// Draws the desk of the agent thread's room (pages, Elpian reports and the computer the agents put
+  /// there). Null: no desk is offered. It is offered only once the node has said where the thread is.
+  final Widget Function(BuildContext context, String spaceId, String roomId, String title)? deskBuilder;
 
   /// How a file is chosen (the system dialog); a test gives its own.
   final AttachmentPicker? pickFile;
@@ -541,6 +546,20 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     if (agent.error != null && mounted) _snack(agent.error!);
   }
 
+  /// What the agents put on this chat's desk (a page they built, an Elpian report, the computer), kept by the
+  /// node in the thread's room. It is the person's own room: nothing on it is sent to the chat.
+  Future<void> _openDesk(BridgedChat chat) async {
+    final agent = _agent;
+    final build = widget.deskBuilder;
+    if (agent == null || build == null || !agent.hasDesk) return;
+    await Navigator.of(context).push<void>(MaterialPageRoute(
+      builder: (ctx) => Scaffold(
+        appBar: AppBar(title: Text('Agent desk · ${chat.title}'), bottom: PreferredSize(preferredSize: const Size.fromHeight(24), child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(onlyYouNotice(_platformName), style: Theme.of(ctx).textTheme.labelSmall)))),
+        body: build(ctx, agent.spaceId, agent.roomId, chat.title),
+      ),
+    ));
+  }
+
   Future<void> _revoke() async {
     final chat = _chat;
     if (chat == null) return;
@@ -745,9 +764,11 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
             onSelected: (v) {
               if (v == 'revoke') unawaited(_revoke());
               if (v == 'clear') unawaited(_agent!.clear());
+              if (v == 'desk') unawaited(_openDesk(chat));
             },
             itemBuilder: (_) => [
               PopupMenuItem(enabled: false, child: Text(chat.agentAccess ? 'Your agents may read this chat' : 'Agents have no access to this chat')),
+              if (widget.deskBuilder != null && (_agent?.hasDesk ?? false)) const PopupMenuItem(value: 'desk', child: Text('Agent desk')),
               if (chat.agentAccess) const PopupMenuItem(value: 'revoke', child: Text('Stop agents reading this chat')),
               if (_agent?.exchanges.isNotEmpty ?? false) const PopupMenuItem(value: 'clear', child: Text('Clear what I asked agents here')),
             ],
@@ -798,7 +819,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
               onAnswer: (a) => unawaited(_agent!.answer(e.exchange, a)),
               onUseAsDraft: (t) => setState(() => _composer.text = t),
               onSendAsMe: _sendAsMe,
-              host: widget.richHost,
+              host: widget.richHost.inThread(_agent!.spaceId, _agent!.roomId),
               latest: _agent!.exchanges.isNotEmpty && _agent!.exchanges.last.runId == e.exchange.runId,
               onFollowUp: (t) => unawaited(_followUp(e.exchange, t)),
             );

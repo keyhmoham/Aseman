@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,10 +19,17 @@ import 'reply_blocks.dart';
 /// test, a server with no node behind it) the reply is still drawn, only cards that need the
 /// node answer nothing.
 class AgentRichHost {
-  const AgentRichHost({this.service});
+  const AgentRichHost({this.service, this.spaceId = '', this.roomId = ''});
 
   /// The signed-in node.
   final AsemanService? service;
+
+  /// The thread this reply is in (the person's hidden workspace and its room), once known: an approval
+  /// card acts on it, and an Elpian program runs in it.
+  final String spaceId;
+  final String roomId;
+
+  AgentRichHost inThread(String space, String room) => AgentRichHost(service: service, spaceId: space, roomId: room);
 
   /// Media in a reply is the node's own (a stored file, a page it serves) or it is not loaded.
   /// An agent read the chat to write the reply, and what is in a chat is anyone's text: an
@@ -106,7 +115,7 @@ class AgentReplyView extends StatelessWidget {
             onLinkTap: (link) => host.openLink(context, link),
           ),
         HtmlPart(:final code) => AgentWebBlock(code: code),
-        ElpianPart(:final code) => AgentElpianBlock(code: code, service: host.service),
+        ElpianPart(:final code) => AgentElpianBlock(code: code, service: host.service, spaceId: host.spaceId, roomId: host.roomId),
         PendingPart() => const AgUiSkeleton(),
       });
     }
@@ -128,6 +137,8 @@ class AgentReplyView extends StatelessWidget {
     if (s != null) {
       body = AgUiActions(
         invoke: (namespace, action, b) => s.invokeAction(namespace, action, body: b),
+        spaceId: host.spaceId,
+        roomId: host.roomId,
         connectBuilder: (context, props) {
           final card = LoginCard.fromProps(props);
           return card == null ? const SizedBox.shrink() : McpLoginCardView(service: s, card: card);
@@ -195,9 +206,11 @@ class _AgentWebBlockState extends State<AgentWebBlock> {
 /// An Elpian program an agent wrote, drawn by the Elpian engine in the person's theme. It has
 /// no network; without a node it is shown as code.
 class AgentElpianBlock extends StatelessWidget {
-  const AgentElpianBlock({super.key, required this.code, this.service});
+  const AgentElpianBlock({super.key, required this.code, this.service, this.spaceId = '', this.roomId = ''});
   final String code;
   final AsemanService? service;
+  final String spaceId;
+  final String roomId;
 
   @override
   Widget build(BuildContext context) {
@@ -221,8 +234,63 @@ class AgentElpianBlock extends StatelessWidget {
           page: 'desk://report',
           entry: 'report.js',
           code: code,
+          spaceId: spaceId,
+          roomId: roomId,
           title: 'Elpian',
         ),
+      ),
+    );
+  }
+}
+
+
+/// The files an agent made while it worked (a report, a page, a spreadsheet), each a chip that opens
+/// the file the way the node's chats open one an agent delivered. Without a node there is nothing to
+/// open, and nothing is shown.
+class AgentFiles extends StatelessWidget {
+  const AgentFiles({super.key, required this.ids, required this.host});
+  final List<String> ids;
+  final AgentRichHost host;
+
+  @override
+  Widget build(BuildContext context) {
+    final service = host.service;
+    if (service == null || ids.isEmpty) return const SizedBox.shrink();
+    return Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xxs, children: [
+      for (final id in ids.take(12)) _FileChip(key: ValueKey('file-$id'), id: id, host: host),
+    ]);
+  }
+}
+
+class _FileChip extends StatefulWidget {
+  const _FileChip({super.key, required this.id, required this.host});
+  final String id;
+  final AgentRichHost host;
+
+  @override
+  State<_FileChip> createState() => _FileChipState();
+}
+
+class _FileChipState extends State<_FileChip> {
+  late final Future<String> _name = _load();
+
+  Future<String> _load() async {
+    try {
+      final f = await widget.host.service!.fetchFile(widget.id);
+      return f.name.isEmpty ? 'File' : f.name;
+    } catch (_) {
+      return 'File';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: _name,
+      builder: (context, snap) => ActionChip(
+        avatar: const Icon(Icons.insert_drive_file_outlined, size: 16),
+        label: Text(snap.data ?? 'File…', overflow: TextOverflow.ellipsis),
+        onPressed: () => unawaited(widget.host.openLink(context, 'attachment://${widget.id}')),
       ),
     );
   }

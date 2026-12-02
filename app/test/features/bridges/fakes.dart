@@ -263,6 +263,10 @@ class FakeAgentApi implements AgentApi {
   final cleared = <String>[];
   final List<Map<String, dynamic>> runScript = [];
   List<({String role, String text, DateTime at})> history = [];
+
+  /// Where the node says the thread lives, once it does ('' from a node that does not say).
+  String threadSpace = '';
+  String threadRoom = '';
   int _runs = 0;
 
   @override
@@ -293,6 +297,9 @@ class FakeAgentApi implements AgentApi {
 
   @override
   Future<List<({String role, String text, DateTime at})>> thread(String key) async => history;
+
+  @override
+  Future<AgentThread> readThread(String key) async => AgentThread(lines: history, spaceId: threadSpace, roomId: threadRoom);
 
   @override
   Future<void> clear(String key) async => cleared.add(key);

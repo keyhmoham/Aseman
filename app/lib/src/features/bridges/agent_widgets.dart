@@ -268,6 +268,10 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
                 ]),
               ],
             ],
+            if (e.files.isNotEmpty && widget.host.service != null) ...[
+              const SizedBox(height: AppSpacing.xs),
+              AgentFiles(ids: e.files, host: widget.host),
+            ],
           ]),
         ),
       ),

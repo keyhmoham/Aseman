@@ -21,6 +21,7 @@ import '../../../data/models/space.dart';
 import '../../../data/services/aseman_service.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/bot_avatar.dart';
+import '../../../shared/widgets/floating_chat_header.dart';
 import '../../../shared/widgets/glass_surface.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/segmented_tab_bar.dart';
@@ -1219,7 +1220,7 @@ class _ChatPageState extends State<ChatPage> {
                     top: topPad,
                     left: 0,
                     right: 0,
-                    child: _CollapsingDmHeader(
+                    child: FloatingChatHeader(
                       height: _avatarHeaderHeight,
                       collapse: _avatarCollapse,
                       title: chat.title,
@@ -1320,7 +1321,7 @@ class _ChatPageState extends State<ChatPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _CollapsingDmHeader(
+                FloatingChatHeader(
                   height: _avatarHeaderHeight,
                   collapse: _avatarCollapse,
                   title: chat.title,
@@ -1410,132 +1411,6 @@ class _ChatPageState extends State<ChatPage> {
         bottom: !embedded,
         child: body,
       ),
-    );
-  }
-}
-
-/// Collapsing app bar shared by agent and person direct chats. [avatarBuilder]
-/// supplies the face (configurable humanoid vs the peer's picture).
-class _CollapsingDmHeader extends StatelessWidget {
-  const _CollapsingDmHeader({
-    required this.height,
-    required this.collapse,
-    required this.title,
-    required this.subtitle,
-    required this.avatarBuilder,
-    this.leading,
-    this.onCustomize,
-    this.onRoom,
-    this.actions = const [],
-    this.menu,
-  });
-
-  final double height;
-  final double collapse;
-  final String title;
-  final String subtitle;
-  final Widget Function(double size) avatarBuilder;
-  final Widget? leading;
-  final VoidCallback? onCustomize;
-  final VoidCallback? onRoom;
-  final List<Widget> actions;
-  final Widget? menu;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final tight = constraints.maxWidth < 420;
-        final size = tight
-            ? 36.0
-            : 92.0 + (36.0 - 92.0) * collapse;
-        final subtitleOpacity = tight
-            ? 0.0
-            : (1 - collapse * 1.35).clamp(0.0, 1.0);
-        final titleSize = tight ? 15.0 : 17.0 - 2.5 * collapse;
-        return SizedBox(
-          height: height,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(8, 4 + 2 * (1 - collapse), 8, 4),
-            child: GlassSurface(
-              alpha: AppSurfaces.cardAlphaOf(context) * (0.5 + 0.45 * collapse),
-              blur: AppSurfaces.blurSigmaOf(context),
-              borderRadius: AppShape.borderRadius(context, 20),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Row(
-                  children: [
-                    if (onRoom != null)
-                      IconButton(
-                        tooltip: 'Library',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: onRoom,
-                        icon: const Icon(Icons.menu_rounded, size: 20),
-                      ),
-                    if (leading != null) leading!,
-                    avatarBuilder(size),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: titleSize,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -.2,
-                            ),
-                          ),
-                          if (subtitleOpacity > 0.05)
-                            Opacity(
-                              opacity: subtitleOpacity,
-                              child: Text(
-                                subtitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  height: 1.15,
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    if (onCustomize != null)
-                      IconButton(
-                        tooltip: 'Customize avatar',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: onCustomize,
-                        icon: const Icon(
-                          Icons.face_retouching_natural_outlined,
-                          size: 20,
-                        ),
-                      ),
-                    for (final action in actions)
-                      IconButtonTheme(
-                        data: const IconButtonThemeData(
-                          style: ButtonStyle(
-                            visualDensity: VisualDensity.compact,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          ),
-                        ),
-                        child: action,
-                      ),
-                    if (menu != null) menu!,
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

@@ -277,8 +277,14 @@ func (u *User) Typing(ctx context.Context, roomID string, typing bool) error {
 	return u.c.do(ctx, http.MethodPut, "/_matrix/client/v3/rooms/"+esc(roomID)+"/typing/"+esc(u.MXID), u.q(nil), body, nil)
 }
 
-// Upload stores media and returns its mxc:// URI.
-func (u *User) Upload(ctx context.Context, contentType, filename string, data io.Reader) (string, error) {
+// Upload stores media and returns its mxc:// URI. size is the length of data: the homeserver
+// refuses an upload that does not state it ("Request must specify a Content-Length"), and a
+// request made from a reader Go cannot measure (a client's request body, a limited reader) goes
+// out chunked, with no length at all.
+func (u *User) Upload(ctx context.Context, contentType, filename string, size int64, data io.Reader) (string, error) {
+	if size <= 0 {
+		return "", fmt.Errorf("an upload needs its length")
+	}
 	q := u.q(nil)
 	if filename != "" {
 		q.Set("filename", filename)
@@ -287,6 +293,7 @@ func (u *User) Upload(ctx context.Context, contentType, filename string, data io
 	if err != nil {
 		return "", err
 	}
+	req.ContentLength = size
 	req.Header.Set("Authorization", "Bearer "+u.c.ASToken)
 	req.Header.Set("Content-Type", contentType)
 	resp, err := u.c.HTTP.Do(req)

@@ -204,7 +204,7 @@ func (u *User) SendMedia(ctx context.Context, chatID string, req MediaReq) (stri
 	if name == "" {
 		name = "file"
 	}
-	mxc, err := u.mx.Upload(ctx, mime, name, req.Body)
+	mxc, err := u.mx.Upload(ctx, mime, name, req.Size, req.Body)
 	if err != nil {
 		return "", err
 	}

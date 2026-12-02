@@ -213,9 +213,9 @@ type GroupEdit struct {
 }
 
 // UploadAvatar stores a picture and returns its mxc:// address.
-func (u *User) UploadAvatar(ctx context.Context, contentType, name string, body io.Reader) (string, error) {
+func (u *User) UploadAvatar(ctx context.Context, contentType, name string, size int64, body io.Reader) (string, error) {
 	u.touch()
-	return u.mx.Upload(ctx, contentType, name, body)
+	return u.mx.Upload(ctx, contentType, name, size, body)
 }
 
 // EditGroup changes a group's name, topic or picture, each as the person, and waits for the

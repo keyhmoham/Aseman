@@ -124,7 +124,7 @@ func (s *Server) uploadAvatar(w http.ResponseWriter, r *http.Request) {
 		fail(w, err, s.Log)
 		return
 	}
-	mxc, err := u.UploadAvatar(r.Context(), ct, "avatar", io.LimitReader(r.Body, maxAvatar))
+	mxc, err := u.UploadAvatar(r.Context(), ct, "avatar", r.ContentLength, io.LimitReader(r.Body, maxAvatar))
 	if err != nil {
 		fail(w, err, s.Log)
 		return

@@ -8,8 +8,8 @@ import '../../../data/models/messenger.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../plugins/chat_kit.dart';
 import '../plugins/plugin_contract.dart';
-import 'html_text.dart';
 import 'media_view.dart';
+import 'message_text.dart';
 import 'timeline.dart';
 
 /// One message of a bridged chat, drawn with the app's own chat bubble (so every theme
@@ -148,7 +148,7 @@ class BridgedBubble extends StatelessWidget {
       } else if (caption) {
         children.add(m.kind == 'emote'
             ? Text('* ${m.sender.name} ${m.body}', style: text.copyWith(fontStyle: FontStyle.italic))
-            : RichMessageText(body: m.body, html: m.html, style: text, linkColor: mine ? fg : scheme.primary, onOpenLink: onOpenLink));
+            : NetworkMessageText(body: m.body, html: m.html, style: text, linkColor: mine ? fg : scheme.primary, onOpenLink: onOpenLink));
       }
       if (m.location.isNotEmpty && slots?.body == null) {
         children.add(Padding(padding: const EdgeInsets.only(top: 2), child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.place_rounded, size: 16, color: fg), const SizedBox(width: 4), Flexible(child: Text(m.location, style: text))])));

@@ -6,6 +6,8 @@ import '../../core/theme/theme_chrome.dart';
 import '../../data/repositories/agent_overlay_repository.dart';
 import '../../shared/widgets/app_form.dart';
 import '../../shared/widgets/app_inputs.dart';
+import 'agent_reply.dart';
+import 'reply_blocks.dart';
 
 /// The words the app uses wherever an agent's work appears next to a chat. They
 /// say the one thing that must never be in doubt: it stays with the person.
@@ -161,6 +163,9 @@ class AgentExchangeCard extends StatefulWidget {
     required this.onAnswer,
     required this.onUseAsDraft,
     required this.onSendAsMe,
+    this.host = const AgentRichHost(),
+    this.latest = false,
+    this.onFollowUp,
   });
   final AgentExchange exchange;
   final String platformName;
@@ -172,6 +177,16 @@ class AgentExchangeCard extends StatefulWidget {
 
   /// Sends the answer to the chat, as the person. Only after they confirm.
   final Future<void> Function(String text) onSendAsMe;
+
+  /// How the reply reaches the node's features (AG-UI actions, files, pages).
+  final AgentRichHost host;
+
+  /// The newest exchange: the answers its reply offers are shown, and only here.
+  final bool latest;
+
+  /// A card of the reply answered, or an offered answer tapped: asks the agent again, in the
+  /// same thread. Never sends anything to the network.
+  final void Function(String text)? onFollowUp;
 
   @override
   State<AgentExchangeCard> createState() => _AgentExchangeCardState();
@@ -228,33 +243,42 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
             if (e.status == 'failed' || e.status == 'blocked') Text(e.error.isEmpty ? 'This did not finish.' : e.error, style: TextStyle(color: scheme.error)),
             if (e.status == 'cancelled') Text('Stopped.', style: muted),
             if (e.reply.isNotEmpty) ...[
-              SelectableText(e.reply),
+              SelectionArea(child: AgentReplyView(key: ValueKey('reply-${e.runId}'), reply: e.reply, id: e.runId, host: widget.host, showReplies: widget.latest && e.finished, onFollowUp: widget.onFollowUp)),
+              // What can be copied or sent is the reply's words: never its cards of JSON.
+              if (_text(e).isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xxs, children: [
+                  OutlinedButton.icon(
+                    onPressed: () => Clipboard.setData(ClipboardData(text: _text(e))),
+                    icon: const Icon(Icons.copy_rounded, size: 16),
+                    label: const Text('Copy'),
+                  ),
+                  OutlinedButton.icon(
+                    key: const ValueKey('use-as-draft'),
+                    onPressed: () => widget.onUseAsDraft(_text(e)),
+                    icon: const Icon(Icons.edit_note_rounded, size: 18),
+                    label: const Text('Use as draft'),
+                  ),
+                  FilledButton.tonalIcon(
+                    key: const ValueKey('send-as-me'),
+                    onPressed: () => _confirmSend(_text(e)),
+                    icon: const Icon(Icons.send_rounded, size: 16),
+                    label: const Text('Send as me…'),
+                  ),
+                ]),
+              ],
+            ],
+            if (e.files.isNotEmpty && widget.host.service != null) ...[
               const SizedBox(height: AppSpacing.xs),
-              Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xxs, children: [
-                OutlinedButton.icon(
-                  onPressed: () => Clipboard.setData(ClipboardData(text: e.reply)),
-                  icon: const Icon(Icons.copy_rounded, size: 16),
-                  label: const Text('Copy'),
-                ),
-                OutlinedButton.icon(
-                  key: const ValueKey('use-as-draft'),
-                  onPressed: () => widget.onUseAsDraft(e.reply),
-                  icon: const Icon(Icons.edit_note_rounded, size: 18),
-                  label: const Text('Use as draft'),
-                ),
-                FilledButton.tonalIcon(
-                  key: const ValueKey('send-as-me'),
-                  onPressed: () => _confirmSend(e.reply),
-                  icon: const Icon(Icons.send_rounded, size: 16),
-                  label: const Text('Send as me…'),
-                ),
-              ]),
+              AgentFiles(ids: e.files, host: widget.host),
             ],
           ]),
         ),
       ),
     );
   }
+
+  static String _text(AgentExchange e) => agentReplyText(e.reply);
 
   Widget _question(BuildContext context, AgentExchange e) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(e.question, style: const TextStyle(fontWeight: FontWeight.w600)),

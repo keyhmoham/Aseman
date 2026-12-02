@@ -204,3 +204,57 @@ and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers
 **Groups** (see `docs/messenger-groups.md`): create, rename, topic, picture, add, remove, leave and admin
 roles, offered per network from what each bridge handles; verified against a real IRC bridge, not against
 WhatsApp, Signal or Telegram accounts.
+
+**Rich rendering and agentic features in messenger chats** (client only; `app/lib/src/features/bridges/`)
+
+The rule that decides everything below: *who wrote it*. A message from a network is anyone's text; an agent
+reply is the person's own agent, but the agent read that same anyone's text to write it, so it can be talked
+into things (prompt injection). So the two are drawn differently.
+
+* **Agent replies** (the cards beside the chat) are drawn like the node's own chats draw an agent's message:
+  extended markdown (`RichPostContent`: code with highlighting, tables, lists, callouts, charts), **AG-UI**
+  cards with their actions (approvals, sign-in cards; answering a card or tapping an offered `<replies>` chip
+  asks the same agent again in the same thread and sends nothing to the network), a skeleton while a card is
+  still being written, an **Elpian** program (```` ```elpian ````) drawn by the Elpian engine, and a **web page**
+  (```` ```html ````) shown as code and run only when the person taps *Run page*. Links go through the node
+  chats' own handler, so agent-built sites (`/v1/proxy/…`) and delivered files open as they do there.
+* **What an agent reply may not do**: load media from another site (an address can carry what the agent read, so
+  only the node's own files and pages load; the card says "Media from another site is not loaded here"); a web
+  page runs under a policy with no network at all (`lockedHtml`), links in it open only on a tap (native) and
+  popups/forms are off (web). *Copy*, *Use as draft* and *Send as me* carry the reply's words only: never an
+  AG-UI card's JSON, an Elpian program or the offered-answers line.
+* **Messages from a network** are drawn with the same markdown renderer in its *untrusted* mode
+  (`parseRichMarkdown(trusted: false)`) when the text has structure (a code block, heading, table, list of two or
+  more): `:::` directives, pictures and media links are plain text, links keep their address only for
+  http(s)/mailto, written-out addresses become links. **AG-UI, Elpian and web pages are never drawn from a
+  network message**: a stranger's ```` ```agui ```` approval card would act with the person's authority.
+  Everything else (the bridge's HTML, polls, previews) is unchanged.
+
+**After reading the node** (`DecillionAIOS`, branch `dev`: `services/plugins/actions/spaces/agent_service.go`):
+
+* A run's `reply` is only the *last* thing the agents said since the run began, but an agent shows a card and
+  then writes a line (two messages). The card now reads the whole thread when a run finishes (every agent line
+  since the person's instruction), as it already did when a chat was opened again.
+* A run's `files` (ids of the files the agents made) are shown as chips that open the way the node's chats open a
+  delivered file.
+* An agent thread is a room in the person's hidden workspace, but the node did not say which. With
+  `service_thread` returning `space_id` and `room_id` (a small node change, see below) the chat's agent menu
+  offers **Agent desk**: the room's desk as a direct chat shows it (web pages and Elpian reports the agents
+  showed with `desk_show`, the apps they opened, the computer). That is the node's real route for "web building"
+  and Elpian; the ```` ```html ````/```` ```elpian ```` blocks above are only a fallback for an agent that writes
+  one in its answer. The same ids go to approval cards and Elpian programs in a reply.
+* The desk and the ids appear only when the node returns them; against a node without the change nothing is
+  offered and nothing breaks.
+* The node's prompt tells the agent the text is other people's and nothing it writes reaches them; it says
+  nothing about how to format, so the node's own card/desk tools are what produce rich output.
+
+**The node change is not applied.** It is `space_id`/`room_id` on `ServiceThreadView`
+(`agent_service.go`, with a test and a line in `docs/agent-service.md`), tested here with Go 1.26 against the
+spaces, developer and governance packages. This session could not push to `DecillionAI/DecillionAIOS` (write
+access was refused), so the commit exists only as a patch on top of `dev` (`890b719`) to apply by hand.
+
+Not done: voice notes, calls, threads, forwarding and edit history of the node's chats have no bridge behind
+them or are separate work. Not run: any of this on a device or in a browser (the web view, Elpian view and the
+desk were not started here); the widget tests build the reply card in every state, the desk entry and its ids,
+and the parser/guard rules are unit tested and were mutation-checked (external media guard, draft stripping,
+untrusted directive reading, the thread read).

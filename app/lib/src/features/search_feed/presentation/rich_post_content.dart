@@ -28,6 +28,37 @@ abstract final class PostLinks {
   }
 }
 
+/// What a host's `resolveUrl` returns for media it will not load. The block then
+/// says so instead of fetching: an address written by someone else (or by an
+/// agent that read someone else's message) must not make the app request it.
+const blockedMediaUrl = 'blocked://external-media';
+
+/// A line standing in for media that was not loaded.
+class _BlockedMedia extends StatelessWidget {
+  const _BlockedMedia();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.shield_outlined, size: 16, color: scheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text('Media from another site is not loaded here',
+              style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
+        ),
+      ]),
+    );
+  }
+}
+
 /// Caps nested `:::post` / forward expansion in the widget tree so a hostile
 /// or cyclic body cannot blow the stack during chat/feed build (release
 /// [ErrorWidget] = grey box over the message list).
@@ -42,10 +73,16 @@ class RichPostContent extends StatelessWidget {
       this.headers = const {},
       this.resolveUrl,
       this.onLinkTap,
-      this.depth = 0});
+      this.depth = 0,
+      this.trusted = true});
 
   final String source;
   final Map<String, String> headers;
+
+  /// False for text someone else wrote (a message from a messenger network):
+  /// it is drawn for its formatting only and never fetches anything, see
+  /// [parseRichMarkdown].
+  final bool trusted;
 
   /// Turns a markup media address (file id, `/v1/files/…`, relative path)
   /// into an absolute URL the network image/player can load.
@@ -64,7 +101,7 @@ class RichPostContent extends StatelessWidget {
     }
     List<PostBlock> blocks;
     try {
-      blocks = parseRichMarkdown(source);
+      blocks = parseRichMarkdown(source, trusted: trusted);
     } catch (_) {
       return _plainFallback(source);
     }
@@ -314,6 +351,7 @@ class _BlockView extends StatelessWidget {
         final raw = block.url ?? '';
         if (raw.isEmpty) return const SizedBox.shrink();
         final url = resolveUrl(raw);
+        if (url == blockedMediaUrl) return const _BlockedMedia();
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: ClipRRect(
@@ -336,6 +374,7 @@ class _BlockView extends StatelessWidget {
         final raw = block.url ?? '';
         if (raw.isEmpty) return const SizedBox.shrink();
         final url = resolveUrl(raw);
+        if (url == blockedMediaUrl) return const _BlockedMedia();
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: LayoutBuilder(
@@ -349,6 +388,7 @@ class _BlockView extends StatelessWidget {
         final raw = block.url ?? '';
         if (raw.isEmpty) return const SizedBox.shrink();
         final url = resolveUrl(raw);
+        if (url == blockedMediaUrl) return const _BlockedMedia();
         return Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.all(10),
@@ -492,6 +532,9 @@ InlineSpan _tokenSpan(
       final raw = t.href ?? '';
       if (raw.isEmpty) return TextSpan(text: t.text, style: base);
       final url = resolveUrl?.call(raw) ?? raw;
+      if (url == blockedMediaUrl) {
+        return TextSpan(text: '[${t.text.isEmpty ? 'image' : t.text}]', style: base);
+      }
       return WidgetSpan(
           alignment: PlaceholderAlignment.middle,
           child: Padding(

@@ -9,19 +9,23 @@ bool get htmlPreviewSupported => true;
 /// [html] in an `<iframe srcdoc>`. Its scripts, forms and popups run, but
 /// without `allow-same-origin` the page has an opaque origin: it cannot
 /// read the app's storage or call the node as the person.
-Widget htmlPreview({Key? key, required String html}) =>
-    _HtmlIframe(key: key, html: html);
+///
+/// [locked] (a page someone else's words may have shaped) keeps only scripts: no
+/// popups, forms or dialogs. Pair it with [lockedHtml] to cut the network.
+Widget htmlPreview({Key? key, required String html, bool locked = false}) =>
+    _HtmlIframe(key: key, html: html, locked: locked);
 
 class _HtmlIframe extends StatelessWidget {
-  const _HtmlIframe({super.key, required this.html});
+  const _HtmlIframe({super.key, required this.html, this.locked = false});
   final String html;
+  final bool locked;
 
   void _created(Object element) {
     final iframe = element as JSObject;
     iframe.callMethod<JSAny?>(
       'setAttribute'.toJS,
       'sandbox'.toJS,
-      'allow-scripts allow-forms allow-popups allow-modals'.toJS,
+      (locked ? 'allow-scripts' : 'allow-scripts allow-forms allow-popups allow-modals').toJS,
     );
     iframe.callMethod<JSAny?>(
       'setAttribute'.toJS,

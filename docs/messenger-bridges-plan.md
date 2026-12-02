@@ -204,3 +204,38 @@ and the Flutter client (`app/lib/src/features/bridges/`, Settings → Messengers
 **Groups** (see `docs/messenger-groups.md`): create, rename, topic, picture, add, remove, leave and admin
 roles, offered per network from what each bridge handles; verified against a real IRC bridge, not against
 WhatsApp, Signal or Telegram accounts.
+
+**Rich rendering and agentic features in messenger chats** (client only; `app/lib/src/features/bridges/`)
+
+The rule that decides everything below: *who wrote it*. A message from a network is anyone's text; an agent
+reply is the person's own agent, but the agent read that same anyone's text to write it, so it can be talked
+into things (prompt injection). So the two are drawn differently.
+
+* **Agent replies** (the cards beside the chat) are drawn like the node's own chats draw an agent's message:
+  extended markdown (`RichPostContent`: code with highlighting, tables, lists, callouts, charts), **AG-UI**
+  cards with their actions (approvals, sign-in cards; answering a card or tapping an offered `<replies>` chip
+  asks the same agent again in the same thread and sends nothing to the network), a skeleton while a card is
+  still being written, an **Elpian** program (```` ```elpian ````) drawn by the Elpian engine, and a **web page**
+  (```` ```html ````) shown as code and run only when the person taps *Run page*. Links go through the node
+  chats' own handler, so agent-built sites (`/v1/proxy/…`) and delivered files open as they do there.
+* **What an agent reply may not do**: load media from another site (an address can carry what the agent read, so
+  only the node's own files and pages load; the card says "Media from another site is not loaded here"); a web
+  page runs under a policy with no network at all (`lockedHtml`), links in it open only on a tap (native) and
+  popups/forms are off (web). *Copy*, *Use as draft* and *Send as me* carry the reply's words only: never an
+  AG-UI card's JSON, an Elpian program or the offered-answers line.
+* **Messages from a network** are drawn with the same markdown renderer in its *untrusted* mode
+  (`parseRichMarkdown(trusted: false)`) when the text has structure (a code block, heading, table, list of two or
+  more): `:::` directives, pictures and media links are plain text, links keep their address only for
+  http(s)/mailto, written-out addresses become links. **AG-UI, Elpian and web pages are never drawn from a
+  network message**: a stranger's ```` ```agui ```` approval card would act with the person's authority.
+  Everything else (the bridge's HTML, polls, previews) is unchanged.
+
+Not done, and why: a desk (tools, computer, previews, memory) for a messenger chat needs the node to give the
+agent thread a room, which the client cannot see from `service_run_get` and this repo cannot check; voice notes,
+calls, threads, forwarding and edit history of the node's chats have no bridge behind them or are separate work;
+AG-UI approval cards in a service thread are given no space/room id (the card's own ids are used), which was not
+tried against a node. The agent is not told it may use ```` ```elpian ```` / ```` ```html ````: that is the node's
+prompt, so those blocks appear only when an agent writes them.
+Not run: any of this on a device or in a browser (the web view and Elpian view were not started here); the widget
+tests build the reply card in every state, the parser/guard rules are unit tested and were mutation-checked
+(external media guard, the draft stripping, the untrusted directive reading).

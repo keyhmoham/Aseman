@@ -36,6 +36,8 @@ class AgentExchange {
     this.options = const [],
     this.agentName = '',
     this.about = '',
+    this.agentId = 'brain',
+    this.computer = true,
   });
 
   final String runId;
@@ -51,6 +53,10 @@ class AgentExchange {
 
   /// What it was about ("the last 40 messages", "1 message").
   String about;
+
+  /// Who was asked and whether it may use the person's computer: a follow-up asks the same.
+  final String agentId;
+  final bool computer;
 
   bool get finished => const {'done', 'failed', 'cancelled', 'blocked'}.contains(status);
   bool get waitingForPerson => status == 'needs_input' && questionId.isNotEmpty;
@@ -211,7 +217,7 @@ class AgentChatController extends ChangeNotifier {
     error = null;
     try {
       final r = await api.start(agent: agent, instruction: instruction, threadKey: threadKey, context: context, computer: computer);
-      final e = AgentExchange(runId: r.runId, instruction: instruction, startedAt: DateTime.now(), status: r.status, agentName: r.agentName, about: about);
+      final e = AgentExchange(runId: r.runId, instruction: instruction, startedAt: DateTime.now(), status: r.status, agentName: r.agentName, about: about, agentId: agent, computer: computer);
       exchanges.add(e);
       _notify();
       _follow(e);

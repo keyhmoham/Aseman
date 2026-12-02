@@ -15,6 +15,7 @@ import '../../shared/widgets/app_form.dart';
 import '../../shared/widgets/floating_chat_header.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../messenger/presentation/chat_page.dart' show ChatAvatar;
+import 'agent_reply.dart';
 import 'agent_widgets.dart';
 import 'bridged_summary.dart';
 import 'chat/attachments.dart';
@@ -45,6 +46,7 @@ class BridgedChatPage extends StatefulWidget {
     this.agents,
     this.platformName,
     this.plugins,
+    this.richHost = const AgentRichHost(),
     this.pickFile,
     this.openUrl,
     this.embedded = false,
@@ -59,6 +61,9 @@ class BridgedChatPage extends StatefulWidget {
 
   /// What draws each network's own message features; without it every message is drawn by the app.
   final MessengerPluginHost? plugins;
+
+  /// How an agent's reply reaches the node's features (cards that act, delivered files and pages).
+  final AgentRichHost richHost;
 
   /// How a file is chosen (the system dialog); a test gives its own.
   final AttachmentPicker? pickFile;
@@ -521,6 +526,21 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     if (_selecting && mounted) setState(_selected.clear);
   }
 
+  /// A card of an agent's reply answered, or an answer it offered tapped: the agent is asked
+  /// again, in the same thread, what was shown to it before. The answer goes to the agent only.
+  Future<void> _followUp(AgentExchange from, String text) async {
+    final chat = _chat;
+    final agent = _agent;
+    if (chat == null || agent == null || text.trim().isEmpty) return;
+    if (!chat.agentAccess) {
+      _snack('Your agents can no longer read this chat.');
+      return;
+    }
+    final shown = agentContextFor(chat, _platformName, widget.repo.messagesOf(chat.id));
+    await agent.ask(text.trim(), shown, agent: from.agentId, computer: from.computer, about: 'your answer');
+    if (agent.error != null && mounted) _snack(agent.error!);
+  }
+
   Future<void> _revoke() async {
     final chat = _chat;
     if (chat == null) return;
@@ -778,6 +798,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
               onAnswer: (a) => unawaited(_agent!.answer(e.exchange, a)),
               onUseAsDraft: (t) => setState(() => _composer.text = t),
               onSendAsMe: _sendAsMe,
+              host: widget.richHost,
+              latest: _agent!.exchanges.isNotEmpty && _agent!.exchanges.last.runId == e.exchange.runId,
+              onFollowUp: (t) => unawaited(_followUp(e.exchange, t)),
             );
           case MessageEntry():
             final m = e.message;

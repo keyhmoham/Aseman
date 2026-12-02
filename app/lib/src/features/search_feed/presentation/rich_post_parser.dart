@@ -106,7 +106,14 @@ class PostBlock {
 }
 
 /// Splits the raw markdown string into [PostBlock]s.
-List<PostBlock> parseRichMarkdown(String source) {
+///
+/// [trusted] is false for text written by someone else (a message from a
+/// messenger network): it is read for its formatting only. Nothing in it can
+/// make the app fetch an address or draw an entity: the `:::` directives are
+/// ordinary text, a picture or a media link is a link, and an inline image is
+/// its words. Charts and code are drawn from the text itself, so they stay.
+List<PostBlock> parseRichMarkdown(String source, {bool trusted = true}) {
+  List<InlineToken> inline(String s) => parseInline(s, trusted: trusted);
   final blocks = <PostBlock>[];
   final lines = source.split('\n');
   var inFence = false;
@@ -117,7 +124,7 @@ List<PostBlock> parseRichMarkdown(String source) {
   void flushParagraph() {
     if (paragraphBuf.isEmpty) return;
     blocks.add(
-        PostBlock(BlockKind.paragraph, [parseInline(paragraphBuf.join('\n'))]));
+        PostBlock(BlockKind.paragraph, [inline(paragraphBuf.join('\n'))]));
     paragraphBuf.clear();
   }
 
@@ -137,7 +144,7 @@ List<PostBlock> parseRichMarkdown(String source) {
         parts = parts.sublist(0, parts.length - 1);
       }
       if (parts.isEmpty) continue;
-      final rowCells = [for (final part in parts) parseInline(part)];
+      final rowCells = [for (final part in parts) inline(part)];
       grid.add(rowCells);
       flat.add([
         for (final cell in rowCells)
@@ -207,7 +214,7 @@ List<PostBlock> parseRichMarkdown(String source) {
     }
 
     // Directives.
-    if (trimmed.startsWith(':::')) {
+    if (trusted && trimmed.startsWith(':::')) {
       flushParagraph();
       final dir = trimmed.substring(3).trim();
       final space = dir.indexOf(' ');
@@ -237,8 +244,10 @@ List<PostBlock> parseRichMarkdown(String source) {
     }
 
     // A line that is only `![alt](url)` → block image (same as :::image).
-    final aloneImage = RegExp(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$')
-        .firstMatch(trimmed);
+    final aloneImage = !trusted
+        ? null
+        : RegExp(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$')
+            .firstMatch(trimmed);
     if (aloneImage != null) {
       flushParagraph();
       blocks.add(
@@ -247,8 +256,9 @@ List<PostBlock> parseRichMarkdown(String source) {
     }
 
     // A line that is only a link to a picture, clip or audio file.
-    final aloneLink =
-        RegExp(r'^\[([^\]]*)\]\((https?:[^)\s]+)\)$').firstMatch(trimmed);
+    final aloneLink = !trusted
+        ? null
+        : RegExp(r'^\[([^\]]*)\]\((https?:[^)\s]+)\)$').firstMatch(trimmed);
     if (aloneLink != null) {
       final kind = _mediaKind(aloneLink.group(2)!);
       if (kind != null) {
@@ -262,7 +272,7 @@ List<PostBlock> parseRichMarkdown(String source) {
     final hMatch = RegExp(r'^(#{1,6})\s+(.*)$').firstMatch(trimmed);
     if (hMatch != null) {
       flushParagraph();
-      blocks.add(PostBlock(BlockKind.heading, [parseInline(hMatch.group(2)!)],
+      blocks.add(PostBlock(BlockKind.heading, [inline(hMatch.group(2)!)],
           level: hMatch.group(1)!.length));
       continue;
     }
@@ -279,7 +289,7 @@ List<PostBlock> parseRichMarkdown(String source) {
     if (trimmed.startsWith('>')) {
       flushParagraph();
       blocks.add(PostBlock(
-          BlockKind.quote, [parseInline(trimmed.substring(1).trim())]));
+          BlockKind.quote, [inline(trimmed.substring(1).trim())]));
       continue;
     }
 
@@ -287,13 +297,13 @@ List<PostBlock> parseRichMarkdown(String source) {
     if (RegExp(r'^[-*+]\s+').hasMatch(trimmed)) {
       flushParagraph();
       blocks.add(PostBlock(BlockKind.bulletList,
-          [parseInline(trimmed.replaceFirst(RegExp(r'^[-*+]\s+'), ''))]));
+          [inline(trimmed.replaceFirst(RegExp(r'^[-*+]\s+'), ''))]));
       continue;
     }
     if (RegExp(r'^\d+\.\s+').hasMatch(trimmed)) {
       flushParagraph();
       blocks.add(PostBlock(BlockKind.orderedList,
-          [parseInline(trimmed.replaceFirst(RegExp(r'^\d+\.\s+'), ''))]));
+          [inline(trimmed.replaceFirst(RegExp(r'^\d+\.\s+'), ''))]));
       continue;
     }
 
@@ -395,7 +405,10 @@ Map<String, dynamic>? chartFence(String lang, String text) {
 
 /// Parses inline formatting into tokens (bold, italic, strike, code, links,
 /// images, mentions). Falls back to treating the whole run as text on error.
-List<InlineToken> parseInline(String source) {
+///
+/// With [trusted] false (someone else's text) an inline image is only its
+/// words, and a link keeps its address only when it is http(s) or mailto.
+List<InlineToken> parseInline(String source, {bool trusted = true}) {
   final out = <InlineToken>[];
   var i = 0;
   final buf = StringBuffer();
@@ -409,7 +422,7 @@ List<InlineToken> parseInline(String source) {
   while (i < source.length) {
     final ch = source[i];
     // Images ![alt](url)
-    if (ch == '!' && i + 1 < source.length && source[i + 1] == '[') {
+    if (trusted && ch == '!' && i + 1 < source.length && source[i + 1] == '[') {
       final close = source.indexOf('](', i + 2);
       final end = close < 0 ? -1 : source.indexOf(')', close + 2);
       if (close >= 0 && end >= 0) {
@@ -425,11 +438,14 @@ List<InlineToken> parseInline(String source) {
       final close = source.indexOf('](', i + 1);
       final end = close < 0 ? -1 : source.indexOf(')', close + 2);
       if (close >= 0 && end >= 0) {
-        flushText();
-        out.add(InlineToken(InlineKind.link, source.substring(i + 1, close),
-            href: source.substring(close + 2, end)));
-        i = end + 1;
-        continue;
+        final href = source.substring(close + 2, end);
+        if (trusted || _safeHref(href)) {
+          flushText();
+          out.add(InlineToken(InlineKind.link, source.substring(i + 1, close),
+              href: href));
+          i = end + 1;
+          continue;
+        }
       }
     }
     // Mentions @handle
@@ -502,7 +518,44 @@ List<InlineToken> parseInline(String source) {
     i++;
   }
   flushText();
-  return out.isEmpty ? [InlineToken(InlineKind.text, source)] : out;
+  if (out.isEmpty) return [InlineToken(InlineKind.text, source)];
+  return trusted ? out : _linkBareAddresses(out);
+}
+
+final _bareAddress = RegExp(r'https?://[^\s<>"]+', caseSensitive: false);
+
+/// Someone else's text has no markup for most links: an address written out is
+/// a link, as in the messenger it came from. Only plain text is searched.
+List<InlineToken> _linkBareAddresses(List<InlineToken> tokens) {
+  final out = <InlineToken>[];
+  for (final t in tokens) {
+    if (t.kind != InlineKind.text) {
+      out.add(t);
+      continue;
+    }
+    var at = 0;
+    for (final m in _bareAddress.allMatches(t.text)) {
+      var url = m.group(0)!;
+      // Punctuation that ends a sentence is not part of the address.
+      while (url.isNotEmpty && '.,;:!?)]}\'"'.contains(url[url.length - 1])) {
+        url = url.substring(0, url.length - 1);
+      }
+      if (!_safeHref(url)) continue;
+      if (m.start > at) out.add(InlineToken(InlineKind.text, t.text.substring(at, m.start)));
+      out.add(InlineToken(InlineKind.link, url, href: url));
+      at = m.start + url.length;
+    }
+    if (at < t.text.length) out.add(InlineToken(InlineKind.text, t.text.substring(at)));
+  }
+  return out;
+}
+
+/// An address someone else's text may link to.
+bool _safeHref(String href) {
+  final u = Uri.tryParse(href.trim());
+  if (u == null) return false;
+  return (u.hasScheme && (u.scheme == 'https' || u.scheme == 'http') && u.host.isNotEmpty) ||
+      (u.scheme == 'mailto' && u.path.isNotEmpty);
 }
 
 bool _word(String ch) => RegExp(r'[A-Za-z0-9_]').hasMatch(ch);

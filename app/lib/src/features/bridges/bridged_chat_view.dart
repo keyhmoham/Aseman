@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
 import '../../data/models/space.dart';
+import 'agent_reply.dart';
 import 'bridged_chat_page.dart';
 import 'network_mark.dart';
 
@@ -27,6 +28,7 @@ class BridgedChatView extends StatelessWidget {
       agents: dependencies.agentApi,
       platformName: networkName(chat.network),
       plugins: dependencies.messengerPlugins,
+      richHost: AgentRichHost(service: dependencies.service),
       embedded: embedded,
     );
   }

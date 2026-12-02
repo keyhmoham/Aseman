@@ -233,10 +233,18 @@ type MessagesPage struct {
 	State []Event `json:"state"`
 }
 
+// HistoryFilter is what a page of history is asked to hold: everything the aggregator turns into
+// a message, a change to one, or a count on one. Polls are three event types of their own (the
+// poll, each person's vote, its end): a history without them loses a poll the person sent (and
+// every vote on any poll) the moment the chat is read again, though live sync, which asks for
+// no types, showed them. The aggregator's own list is checked against this in its tests.
+const HistoryFilter = `{"types":["m.room.message","m.room.redaction","m.reaction","m.sticker","m.room.encrypted",` +
+	`"org.matrix.msc3381.poll.start","org.matrix.msc3381.poll.response","org.matrix.msc3381.poll.end",` +
+	`"m.poll.start","m.poll.response","m.poll.end"],"lazy_load_members":true}`
+
 // Messages reads history backwards from a token ("" = the newest).
 func (u *User) Messages(ctx context.Context, roomID, from string, limit int) (*MessagesPage, error) {
-	q := url.Values{"dir": {"b"}, "limit": {strconv.Itoa(limit)},
-		"filter": {`{"types":["m.room.message","m.room.redaction","m.reaction","m.sticker","m.room.encrypted"],"lazy_load_members":true}`}}
+	q := url.Values{"dir": {"b"}, "limit": {strconv.Itoa(limit)}, "filter": {HistoryFilter}}
 	if from != "" {
 		q.Set("from", from)
 	}

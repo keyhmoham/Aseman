@@ -12,7 +12,7 @@ import (
 )
 
 // maxUpload is the largest file the gateway takes from a client.
-const maxUpload = 64 << 20
+const maxUpload = hub.MaxUpload
 
 // GET /chats
 func (s *Server) chats(w http.ResponseWriter, r *http.Request) {

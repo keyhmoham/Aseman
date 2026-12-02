@@ -18,6 +18,11 @@ Three layers, each with one job:
    gateway also passes through what the bridge added (`fi.mau.*`, `com.beeper.*`, `org.matrix.msc*`) as
    `native`, drops keys that carry nothing a person can read, and rewrites image URLs in link previews.
    What the network can do comes from the bridge's own `com.beeper.room_features` (`caps`).
+   Two things follow from that and need no plugin: a file goes as the kind the bridge's declaration takes
+   its media type as (WhatsApp takes no HEIC photo as an image, so it goes as a document; a type the room
+   takes as no kind is refused with a reason), and a chat states the smaller of its network's file limit and
+   the gateway's own (`hub.MaxUpload`). History is read with every event type the aggregator folds in,
+   polls (start, vote, end) included, so a poll survives the chat being read again.
 2. **Logic** (plugin). A small JavaScript file per network, plus one generic one. It runs with no
    window, no network and no host calls: JSON in, JSON out.
 3. **Rendering** (app). The chat kit draws the plugin's tree with the app's own widgets, so every theme

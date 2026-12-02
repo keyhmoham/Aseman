@@ -390,13 +390,24 @@ func (u *User) Subscribe() (<-chan unified.Event, func()) {
 	}
 }
 
+// capsOf is what a chat states it accepts: what its bridge declares, within what the gateway can
+// carry. A bridge may take a file the gateway has no way to take (WhatsApp takes 2000 MiB, the
+// gateway 64), and a client told the bridge's limit would send a file only to have it refused.
+func capsOf(info *unified.RoomInfo) unified.Caps {
+	c := info.Caps()
+	if c.Files && (c.MaxFileBytes == 0 || c.MaxFileBytes > MaxUpload) {
+		c.MaxFileBytes = MaxUpload
+	}
+	return c
+}
+
 func (u *User) chatLocked(rm *room) *unified.Chat {
 	info := rm.info
 	c := &unified.Chat{
 		ID: rm.agg.ChatID, Platform: info.Platform, LoginID: info.LoginID, RemoteID: info.RemoteID,
 		Title: info.Title(u.MXID), Topic: info.Topic, Kind: info.Kind(), Workspace: info.Workspace,
 		Members: info.Joined, Unread: rm.unread, Highlights: rm.highlights, Request: info.Request, Blocked: info.Blocked,
-		Caps: info.Caps(),
+		Caps: capsOf(info),
 	}
 	avatar := info.Avatar
 	if avatar == "" && info.Kind() == unified.KindDM {

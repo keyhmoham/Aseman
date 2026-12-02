@@ -257,6 +257,55 @@ func (r *RoomInfo) Caps() Caps {
 	return c
 }
 
+// mimeRejected is the level a bridge gives a media type it refuses (mautrix CapLevelRejected).
+const mimeRejected = -2
+
+// mimeLevel reads how a declared file kind takes a media type, with the matching the bridge
+// framework applies to what it receives (mautrix event.FileFeatures.GetMimeSupport): the exact
+// type, the type without its parameters, then "type/*", then "*/*". A type that matches nothing
+// is refused.
+func mimeLevel(declared map[string]int, mime string) int {
+	mime = strings.ToLower(strings.TrimSpace(mime))
+	if lvl, ok := declared[mime]; ok {
+		return lvl
+	}
+	if i := strings.IndexByte(mime, ';'); i >= 0 {
+		if lvl, ok := declared[strings.TrimSpace(mime[:i])]; ok {
+			return lvl
+		}
+	}
+	if i := strings.IndexByte(mime, '/'); i > 0 {
+		if lvl, ok := declared[mime[:i]+"/*"]; ok {
+			return lvl
+		}
+	}
+	if lvl, ok := declared["*/*"]; ok {
+		return lvl
+	}
+	return mimeRejected
+}
+
+// FileKind says how a file of a media type is sent to this room: the Matrix message type the
+// bridge takes it as, and the most it takes of that kind (0: no limit stated).
+//
+// natural is the kind the type is usually sent as (an image as m.image). A bridge lists, per
+// kind, which media types it takes, and refuses the rest, so a type refused as its own kind
+// (WhatsApp takes no HEIC photo as an image, and no WAV clip as audio) is sent as a plain file
+// when the bridge takes that, which is what the network's own app does with it. ok is false when
+// the room takes the type as neither. A room that declares no file kinds is sent the natural one.
+func (r *RoomInfo) FileKind(natural, mime string) (kind string, max int64, ok bool) {
+	f := r.Features
+	if f == nil || len(f.File) == 0 {
+		return natural, 0, true
+	}
+	for _, k := range []string{natural, "m.file"} {
+		if ft, declared := f.File[k]; declared && mimeLevel(ft.MimeTypes, mime) > mimeRejected {
+			return k, ft.MaxSize, true
+		}
+	}
+	return "", 0, false
+}
+
 // Title2 names a member for display (a typing notice, a sender line).
 func (r *RoomInfo) Title2(mxid string) string {
 	if m, ok := r.Members[mxid]; ok && m.Name != "" {

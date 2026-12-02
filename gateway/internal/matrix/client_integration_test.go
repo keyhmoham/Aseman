@@ -117,7 +117,7 @@ func TestRealSynapseMasqueradeLifecycle(t *testing.T) {
 
 	// Media round trip through the authenticated media API.
 	payload := []byte("not really a png")
-	mxc, err := alice.Upload(ctx, "image/png", "x.png", bytes.NewReader(payload))
+	mxc, err := alice.Upload(ctx, "image/png", "x.png", int64(len(payload)), bytes.NewReader(payload))
 	if err != nil {
 		t.Fatalf("upload: %v", err)
 	}

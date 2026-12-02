@@ -251,8 +251,11 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     final chat = _chat;
     if (chat == null) return;
     final caps = chat.caps;
-    final extra = await (widget.plugins?.composerEntries(chat) ?? Future.value(const <ComposerEntry>[]));
+    final entries = await (widget.plugins?.composerEntries(chat) ?? Future.value(const <ComposerEntry>[]));
     if (!mounted) return;
+    // The sheet has its own Poll tile wherever the chat takes polls, and the generic plugin offers
+    // the same dialog: one tile for it, not two.
+    final extra = [for (final e in entries) if (!(caps.poll && _isPollDialog(e.action))) e];
     final choice = await showAppSheet<String>(
       context,
       _AttachSheet(photos: caps.files, files: caps.files, poll: caps.poll, extra: extra, platformName: _platformName),
@@ -847,6 +850,8 @@ class _UnreadDivider extends StatelessWidget {
     );
   }
 }
+
+bool _isPollDialog(PluginAction a) => a is PluginDialog && a.kind == 'poll';
 
 class _AttachSheet extends StatelessWidget {
   const _AttachSheet({required this.photos, required this.files, required this.poll, required this.extra, required this.platformName});

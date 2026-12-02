@@ -304,3 +304,67 @@ func TestRoomInfoRemembersWhenTheRoomWasMade(t *testing.T) {
 }
 
 func ptrStr(s string) *string { return &s }
+
+// The file kinds of mautrix-whatsapp (pkg/connector/capabilities.go) as its room event carries
+// them, with ffmpeg present (the container's image has it).
+const waFiles = `{"id":"fi.mau.whatsapp.capabilities.2026_10_01+ffmpeg","file":{
+ "m.image":{"mime_types":{"image/jpeg":2,"image/png":1,"image/webp":1,"image/gif":1},"caption":2,"max_size":2097152000},
+ "m.audio":{"mime_types":{"audio/mpeg":2,"audio/mp4":2,"audio/ogg":2,"audio/aac":2,"audio/amr":2},"caption":-1,"max_size":2097152000},
+ "m.video":{"mime_types":{"video/mp4":2,"video/3gpp":2,"video/webm":1,"video/quicktime":1},"caption":2,"max_size":2097152000},
+ "m.file":{"mime_types":{"*/*":2},"caption":2,"max_size":2097152000}}}`
+
+func TestAFileGoesAsTheKindTheBridgeTakesItAs(t *testing.T) {
+	r := NewRoomInfo(room)
+	r.ApplyState([]matrix.Event{state("com.beeper.room_features", "", waFiles)})
+	natural := func(mime string) string {
+		switch {
+		case strings.HasPrefix(mime, "image/"):
+			return "m.image"
+		case strings.HasPrefix(mime, "video/"):
+			return "m.video"
+		case strings.HasPrefix(mime, "audio/"):
+			return "m.audio"
+		}
+		return "m.file"
+	}
+	for mime, want := range map[string]string{
+		"image/jpeg":               "m.image",
+		"image/png":                "m.image",
+		"image/heic":               "m.file", // a phone's own photo format: not an image to WhatsApp, still a document
+		"image/svg+xml":            "m.file",
+		"video/mp4":                "m.video",
+		"video/quicktime":          "m.video",
+		"video/x-matroska":         "m.file",
+		"audio/mpeg":               "m.audio",
+		"audio/ogg; codecs=opus":   "m.audio", // the parameters are not part of the type the bridge lists
+		"audio/wav":                "m.file",
+		"application/pdf":          "m.file",
+		"application/octet-stream": "m.file",
+	} {
+		kind, max, ok := r.FileKind(natural(mime), mime)
+		if !ok || kind != want || max != 2097152000 {
+			t.Errorf("%s: %q %d %v, want %s", mime, kind, max, ok, want)
+		}
+	}
+}
+
+func TestAFileTheRoomTakesInNoKindIsNotSent(t *testing.T) {
+	// A bridge that takes pictures and nothing else.
+	r := NewRoomInfo(room)
+	r.ApplyState([]matrix.Event{state("com.beeper.room_features", "", `{"file":{"m.image":{"mime_types":{"image/*":2},"max_size":1000}}}`)})
+	if kind, max, ok := r.FileKind("m.image", "image/png"); !ok || kind != "m.image" || max != 1000 {
+		t.Fatalf("a picture: %q %d %v", kind, max, ok)
+	}
+	if _, _, ok := r.FileKind("m.file", "application/pdf"); ok {
+		t.Fatal("a document went to a room that takes none")
+	}
+	// A type the bridge lists as refused (what it does without ffmpeg) is refused, not guessed at.
+	r.ApplyState([]matrix.Event{state("com.beeper.room_features", "", `{"file":{"m.image":{"mime_types":{"image/gif":-2,"image/*":2}}}}`)})
+	if _, _, ok := r.FileKind("m.image", "image/gif"); ok {
+		t.Fatal("a refused type was sent")
+	}
+	// A room that declares nothing keeps the natural kind, as before.
+	if kind, _, ok := NewRoomInfo(room).FileKind("m.video", "video/mp4"); !ok || kind != "m.video" {
+		t.Fatalf("undeclared room: %q %v", kind, ok)
+	}
+}

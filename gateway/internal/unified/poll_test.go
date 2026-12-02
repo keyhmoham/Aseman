@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/keyhmoham/aseman/gateway/internal/matrix"
 )
 
 // The content below is what the real converters send: WhatsApp's from
@@ -192,5 +194,29 @@ func TestInfoFlagsAndLinkPreviewsAreSafeForAClient(t *testing.T) {
 	}
 	if _, third := lp[1]["og:image"]; third {
 		t.Fatalf("an image on someone else's server would make the client fetch it: %v", lp[1])
+	}
+}
+
+// History is read with a type filter. A poll the person sent (and every vote, from anyone) is
+// an event of its own type: when the filter leaves one out, the poll shows live and is gone the
+// next time the chat is read. Every type the aggregator folds in must be asked for.
+func TestHistoryAsksForEveryEventTypeTheAggregatorUnderstands(t *testing.T) {
+	var f struct {
+		Types []string `json:"types"`
+	}
+	if err := json.Unmarshal([]byte(matrix.HistoryFilter), &f); err != nil {
+		t.Fatal(err)
+	}
+	asked := map[string]bool{}
+	for _, typ := range f.Types {
+		asked[typ] = true
+	}
+	for _, typ := range []string{
+		"m.room.message", "m.sticker", "m.room.encrypted", "m.reaction", "m.room.redaction",
+		pollStartUnstable, pollStartStable, pollResponseUnstable, pollResponseStable, pollEndUnstable, pollEndStable,
+	} {
+		if !asked[typ] {
+			t.Errorf("history does not ask for %s", typ)
+		}
 	}
 }

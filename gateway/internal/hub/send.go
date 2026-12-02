@@ -29,6 +29,12 @@ var (
 // maxText is a sanity bound for networks that declare no limit.
 const maxText = 65536
 
+// MaxUpload is the largest file the gateway takes from a client (the proxy and the homeserver
+// are set to match). A chat states this, not what its network would take, as the limit a person
+// can send within: WhatsApp takes 2000 MiB, and a client offered that would send a video the
+// gateway can only refuse.
+const MaxUpload = 64 << 20
+
 var txnRe = regexp.MustCompile(`^[A-Za-z0-9_.-]{1,64}$`)
 
 func newTxn() string {
@@ -175,12 +181,18 @@ func (u *User) SendMedia(ctx context.Context, chatID string, req MediaReq) (stri
 	if d, ok := u.declared(rm, func(c *unified.Caps) bool { return c.Files }); d && !ok {
 		return "", fmt.Errorf("%w: files", ErrNotAllowed)
 	}
-	if max := rm.info.Caps().MaxFileBytes; max > 0 && req.Size > max {
-		return "", fmt.Errorf("%w (%d bytes at most)", ErrFileTooBig, max)
-	}
 	mime := req.Mime
 	if mime == "" {
 		mime = "application/octet-stream"
+	}
+	// The bridge says which media types it takes as which kind; one it refuses as an image or
+	// a clip goes as a plain file where it takes those (a bridge refuses the rest of the send).
+	msgtype, max, ok := rm.info.FileKind(msgtypeOf(mime), mime)
+	if !ok {
+		return "", fmt.Errorf("%w: files of this type (%s)", ErrNotAllowed, mime)
+	}
+	if max > 0 && req.Size > max {
+		return "", fmt.Errorf("%w (%d bytes at most)", ErrFileTooBig, max)
 	}
 	txn := req.Txn
 	if txn == "" {
@@ -207,11 +219,11 @@ func (u *User) SendMedia(ctx context.Context, chatID string, req MediaReq) (stri
 		info["duration"] = req.DurationMS
 	}
 	body := name
-	content := map[string]any{"msgtype": msgtypeOf(mime), "body": body, "filename": name, "url": mxc, "info": info}
+	content := map[string]any{"msgtype": msgtype, "body": body, "filename": name, "url": mxc, "info": info}
 	if caption := strings.TrimSpace(req.Caption); caption != "" {
 		content["body"], content["filename"] = caption, name
 	}
-	if req.Voice && strings.HasPrefix(mime, "audio/") {
+	if req.Voice && msgtype == "m.audio" {
 		content["org.matrix.msc3245.voice"] = map[string]any{}
 	}
 	if req.ReplyTo != "" {

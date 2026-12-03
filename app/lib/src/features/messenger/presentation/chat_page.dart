@@ -1488,7 +1488,8 @@ class _VoiceFab extends StatelessWidget {
   final bool active;
   final VoidCallback onPressed;
 
-  /// The desk's size (40, as its other bottom controls), in the desk's row.
+  /// The desk's size and shape (40, round, as the switch beside it), in the
+  /// desk's row.
   final bool mini;
 
   @override
@@ -1496,6 +1497,8 @@ class _VoiceFab extends StatelessWidget {
         // The desk keeps its copy mounted under Chat: one hero tag each.
         heroTag: mini ? 'agent-voice-fab-desk' : 'agent-voice-fab',
         mini: mini,
+        // In the desk's row it is round, like the switch beside it.
+        circle: mini,
         tooltip: active ? 'End voice call' : 'Voice call',
         onPressed: onPressed,
         danger: active,

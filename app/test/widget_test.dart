@@ -176,6 +176,14 @@ void main() {
     }
 
     sameRow();
+    // Round, like the switch beside it.
+    final callShape = tester
+        .widget<Material>(
+          find.descendant(of: call, matching: find.byType(Material)).first,
+        )
+        .shape;
+    expect(callShape, isA<CircleBorder>());
+    expect(tester.getSize(call), const Size(40, 40));
     await tester.tap(layout);
     await tester.pumpAndSettle();
     sameRow();

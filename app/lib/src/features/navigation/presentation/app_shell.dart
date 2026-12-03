@@ -51,8 +51,9 @@ class _AppShellState extends State<AppShell> {
   String? _initialRoom;
   String? _initialRoomId;
 
-  /// Phone home tab. Chats on first land and when leaving a workspace.
-  HomeMobileTab _mobileTab = HomeMobileTab.chats;
+  /// Phone home tab. The assistant on first land; Chats when leaving a
+  /// workspace (a workspace is opened from the chats list).
+  HomeMobileTab _mobileTab = HomeMobileTab.assistant;
 
   /// Bumps whenever the workspace is opened from outside (feed, chats,
   /// spaces). Decides when the docked workspace gets a fresh state; internal

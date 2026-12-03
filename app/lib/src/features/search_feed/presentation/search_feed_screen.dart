@@ -39,9 +39,10 @@ import 'search_feed_view_model.dart';
 
 /// Landing page. On a wide screen the feed sits to the left of Aseman
 /// (chat + desk), which fills the right side. On a phone a floating pill
-/// switches Chats, Explore and You — Aseman lives in the chats list. You is
-/// the former top-right profile sheet.
-enum HomeMobileTab { chats, explore, you }
+/// switches Assistant, Chats, Explore and You. Assistant (the Decillion
+/// assistant's chat / desk page) is the first tab and the one the app opens
+/// on. You is the former top-right profile sheet.
+enum HomeMobileTab { assistant, chats, explore, you }
 
 class SearchFeedScreen extends StatefulWidget {
   const SearchFeedScreen({
@@ -50,7 +51,7 @@ class SearchFeedScreen extends StatefulWidget {
     this.workspace = 'Home',
     this.onOpenWorkspace,
     this.onOpenSpaceRoom,
-    this.initialMobileTab = HomeMobileTab.chats,
+    this.initialMobileTab = HomeMobileTab.assistant,
     this.desktopShell = false,
   });
 
@@ -72,8 +73,8 @@ class SearchFeedScreen extends StatefulWidget {
   )?
   onOpenSpaceRoom;
 
-  /// Which phone tab to show on mount. Chats on first land and when the
-  /// workspace Home button returns here.
+  /// Which phone tab to show on mount. The assistant on first land; the
+  /// shell passes Chats when the workspace Home button returns here.
   final HomeMobileTab initialMobileTab;
 
   @override
@@ -108,6 +109,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   void initState() {
     super.initState();
     _mobileSlot = switch (widget.initialMobileTab) {
+      HomeMobileTab.assistant => FeatureSlots.homeAssistant,
       HomeMobileTab.chats => FeatureSlots.homeChats,
       HomeMobileTab.explore => FeatureSlots.homeExplore,
       HomeMobileTab.you => FeatureSlots.homeYou,
@@ -313,7 +315,10 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
 
   /// Full-bleed like Chats / Explore: glass fills under the floating tab bar;
   /// [bottomInset] is reserved inside chat/desk content only.
-  Widget _asemanPane({required double bottomInset}) {
+  ///
+  /// [topInset] clears the floating app bar on a phone, where the assistant
+  /// is a tab under it; the wide layouts draw their bar in the page column.
+  Widget _asemanPane({required double bottomInset, double topInset = 0}) {
     if (_asemanLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -351,6 +356,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
       chat: _asemanChat!,
       embedded: true,
       bottomInset: bottomInset,
+      topInset: topInset,
     );
   }
 
@@ -397,6 +403,16 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                               .indexWhere((t) => t.slot == _mobileSlot)
                               .clamp(0, phoneTabs.length - 1);
                     Widget tabBody(String slot) {
+                      if (slot == FeatureSlots.homeAssistant) {
+                        // The assistant's chat / desk page, the same one the
+                        // wide layouts dock beside the feed.
+                        return glassTab(
+                          _asemanPane(
+                            topInset: appBarInset,
+                            bottomInset: HomeTabBar.occupied(context),
+                          ),
+                        );
+                      }
                       if (slot == FeatureSlots.homeChats) {
                         return glassTab(
                           MessengerPanel(
@@ -868,6 +884,14 @@ class HomeTabBar extends StatelessWidget {
   final ImageProvider? avatar;
 
   static _HomeTabSpec _specFor(ShellTabMeta meta) {
+    if (meta.slot == FeatureSlots.homeAssistant) {
+      return _HomeTabSpec(
+        meta.slot,
+        meta.label,
+        icon: Icons.auto_awesome_outlined,
+        selectedIcon: Icons.auto_awesome_rounded,
+      );
+    }
     if (meta.slot == FeatureSlots.homeYou) {
       return _HomeTabSpec(meta.slot, meta.label, avatar: true);
     }

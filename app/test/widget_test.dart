@@ -125,7 +125,7 @@ void main() {
     );
   });
 
-  testWidgets('phone home bottom nav switches chats, explore and you', (
+  testWidgets('phone home bottom nav switches assistant, chats, explore, you', (
     tester,
   ) async {
     await seedSession();
@@ -139,21 +139,40 @@ void main() {
       matching: find.text(label),
     );
 
-    // Phones land on the Chats tab. The bar is a short centered pill —
-    // Chats, Explore and You (Aseman lives in the chats list).
-    expect(find.text('Maya Chen'), findsOneWidget);
+    // Phones land on the Assistant tab: the Decillion assistant's chat / desk
+    // page, with its Desk and Chat surfaces. The bar is a short centered
+    // pill — Assistant, Chats, Explore and You, Assistant first.
+    expect(find.text('Message Decillion assistant…'), findsOneWidget);
+    expect(find.text('Desk'), findsOneWidget);
+    expect(find.text('Chat'), findsOneWidget);
+    expect(find.text('Maya Chen'), findsNothing);
     final capsule = tester.getRect(
       find.descendant(
         of: find.byType(HomeTabBar),
         matching: find.byType(GlassSurface),
       ),
     );
-    expect(capsule.width, lessThan(280));
+    expect(capsule.width, lessThan(320));
     expect(capsule.center.dx, closeTo(195, 12));
+    expect(navLabel('Assistant'), findsOneWidget);
     expect(navLabel('Chats'), findsOneWidget);
     expect(navLabel('Explore'), findsOneWidget);
     expect(navLabel('You'), findsOneWidget);
     expect(navLabel('Aseman'), findsNothing);
+    final order = [
+      for (final label in ['Assistant', 'Chats', 'Explore', 'You'])
+        tester.getCenter(navLabel(label)).dx,
+    ];
+    expect(order, [...order]..sort(), reason: 'Assistant is the leftmost tab');
+
+    await tester.tap(navLabel('Chats'));
+    await tester.pumpAndSettle();
+    expect(find.text('Maya Chen'), findsOneWidget);
+    expect(find.text('Message Decillion assistant…'), findsNothing);
+
+    await tester.tap(navLabel('Assistant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Message Decillion assistant…'), findsOneWidget);
 
     await tester.tap(navLabel('Explore'));
     await tester.pumpAndSettle();

@@ -242,15 +242,17 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    if (size.width >= 840) {
-      await tester.tap(
-        find.descendant(
-          of: find.byType(NavigationRail),
-          matching: find.text('Chats'),
-        ),
-      );
-      await tester.pumpAndSettle();
-    }
+    // Desktop opens Chats from the rail; a phone opens on the Assistant tab,
+    // so Chats is one tap away in the tab pill.
+    await tester.tap(
+      find.descendant(
+        of: size.width >= 840
+            ? find.byType(NavigationRail)
+            : find.byType(HomeTabBar),
+        matching: find.text('Chats'),
+      ),
+    );
+    await tester.pumpAndSettle();
   }
 
   /// Enough direct chats that the list is taller than either the phone tab

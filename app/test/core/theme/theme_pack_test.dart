@@ -7,7 +7,7 @@ import 'package:aseman/src/core/theme/control_look.dart';
 import 'package:aseman/src/core/theme/default_theme_packs.dart';
 import 'package:aseman/src/core/theme/design_language.dart';
 import 'package:aseman/src/core/theme/shell_layout.dart';
-import 'package:aseman/src/core/theme/shell_layout.dart';
+import 'package:aseman/src/core/theme/shell_layout_builder.dart';
 import 'package:aseman/src/core/theme/theme_chrome.dart';
 import 'package:aseman/src/core/theme/theme_pack.dart';
 import 'package:aseman/src/core/theme/theme_roles.dart';
@@ -803,6 +803,64 @@ void main() {
     );
     expect(identity, theme.colorScheme.primary);
     expect(nav, theme.colorScheme.primary);
+  });
+
+  testWidgets('the assistant is always the first phone home tab', (
+    tester,
+  ) async {
+    Future<List<String>> tabsOf(ThemePack pack) async {
+      late List<String> slots;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.fromPack(pack, Brightness.light),
+          home: Builder(
+            builder: (context) {
+              slots = [for (final t in homePhoneTabsOf(context)) t.slot];
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      // The theme eases between packs; read the settled one.
+      await tester.pumpAndSettle();
+      return slots;
+    }
+
+    // Default packs, including one that reorders the tabs after it.
+    for (final pack in DefaultThemePacks.all) {
+      final slots = await tabsOf(pack);
+      expect(slots.first, FeatureSlots.homeAssistant, reason: pack.id);
+      expect(slots.where((s) => s == FeatureSlots.homeAssistant), hasLength(1));
+    }
+    expect(
+      await tabsOf(DefaultThemePacks.compact),
+      [
+        FeatureSlots.homeAssistant,
+        FeatureSlots.homeExplore,
+        FeatureSlots.homeChats,
+        FeatureSlots.homeYou,
+      ],
+    );
+
+    // A theme cannot move or hide it, only arrange the tabs after it.
+    final pushy = DefaultThemePacks.sky.copyWith(
+      shell: const ShellLayoutSpec(
+        home: HomeShellSpec(
+          phoneTabs: [
+            FeatureSlots.homeYou,
+            FeatureSlots.homeAssistant,
+            FeatureSlots.homeChats,
+          ],
+        ),
+      ),
+      ui: const ThemeUiSpec(
+        disabled: {FeatureSlots.homeAssistant, FeatureSlots.homeExplore},
+      ),
+    );
+    expect(
+      await tabsOf(pushy),
+      [FeatureSlots.homeAssistant, FeatureSlots.homeYou, FeatureSlots.homeChats],
+    );
   });
 
   test('theme ui disabled slots and elpian surfaces round-trip', () {

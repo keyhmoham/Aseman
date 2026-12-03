@@ -101,6 +101,7 @@ class ChatPage extends StatefulWidget {
     this.asModal = false,
     this.embedded = false,
     this.bottomInset = 0,
+    this.topInset = 0,
   });
 
   final AppDependencies dependencies;
@@ -114,6 +115,10 @@ class ChatPage extends StatefulWidget {
 
   /// Extra bottom padding when embedded under the home tab pill.
   final double bottomInset;
+
+  /// Extra top space when embedded under a floating app bar (the phone home's
+  /// Assistant tab), so the avatar header and tabs start below it.
+  final double topInset;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -1065,7 +1070,7 @@ class _ChatPageState extends State<ChatPage> {
     final modal = widget.asModal;
     final embedded = widget.embedded;
     final receipts = chat.direct && !chat.saved && !(peer?.isAgent ?? false);
-    final topPad = MediaQuery.paddingOf(context).top;
+    final topPad = MediaQuery.paddingOf(context).top + widget.topInset;
     final bottomInset = widget.bottomInset;
     final chrome = _chromeHeight;
     // Every direct chat keeps the collapsing avatar. Phones add Desk/Chat
@@ -1402,7 +1407,15 @@ class _ChatPageState extends State<ChatPage> {
               backgroundColor: Colors.transparent,
               width: math.min(340, MediaQuery.sizeOf(context).width * .88),
               child: GlassDrawerSurface(
-                child: SafeArea(child: _library()),
+                // Embedded under the home app bar and tab pill, which float
+                // over this page: keep the library clear of both.
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: widget.topInset,
+                    bottom: embedded ? bottomInset : 0,
+                  ),
+                  child: SafeArea(child: _library()),
+                ),
               ),
             )
           : null,

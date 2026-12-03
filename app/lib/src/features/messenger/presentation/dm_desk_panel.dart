@@ -8,6 +8,7 @@ import '../../desk/domain/desk_models.dart';
 import '../../desk/presentation/compact_desk.dart';
 import '../../desk/presentation/compact_summary.dart';
 import '../../desk/presentation/desk_controller.dart';
+import '../../desk/presentation/desk_layout_switch.dart';
 import '../../desk/presentation/desk_report_view.dart';
 import '../../desk/presentation/floating_desk.dart';
 import '../../desk/presentation/free_desk.dart';
@@ -123,36 +124,54 @@ class DmDeskPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Surface stays full-bleed; bottomInset clears the floating home tab bar.
-    final desk = LayoutBuilder(
-      builder: (context, box) {
-        // A desk wider than a small tablet is a free whiteboard.
-        if (board && box.maxWidth >= freeDeskWidth) {
-          return FreeDesk(
-            controller: controller,
-            topInset: topInset,
-            windowContent: _windowContent,
-            pinPreview: _pinPreview,
-            emptyState: _empty(context),
-          );
-        }
-        final widgets = board || box.maxWidth < compactDeskWidth;
-        return widgets
-            ? CompactDesk(
-                controller: controller,
-                topInset: topInset,
-                floatOnOpen: board,
-                windowContent: _windowContent,
-                pinPreview: _pinPreview,
-                emptyState: _empty(context),
-              )
-            : FloatingDesk(
-                controller: controller,
-                topInset: topInset,
-                windowContent: _windowContent,
-                pinPreview: _pinPreview,
-                emptyState: _empty(context),
-              );
-      },
+    final desk = ListenableBuilder(
+      listenable: DeskBoardMode.listenable,
+      builder: (context, _) => LayoutBuilder(
+        builder: (context, box) {
+          // A desk wider than a small tablet is a free whiteboard.
+          if (board && box.maxWidth >= freeDeskWidth) {
+            return FreeDesk(
+              controller: controller,
+              topInset: topInset,
+              windowContent: _windowContent,
+              pinPreview: _pinPreview,
+              emptyState: _empty(context),
+            );
+          }
+          // A narrower one is the widget grid, or the whiteboard if the
+          // person switched to it.
+          final narrow = DeskBoardMode.narrow(box.maxWidth);
+          if (narrow && DeskBoardMode.on) {
+            return FreeDesk(
+              controller: controller,
+              topInset: topInset,
+              windowContent: _windowContent,
+              pinPreview: _pinPreview,
+              emptyState: _empty(context),
+              layoutSwitch: const DeskLayoutSwitch(board: true),
+            );
+          }
+          return board || narrow
+              ? CompactDesk(
+                  controller: controller,
+                  topInset: topInset,
+                  floatOnOpen: board,
+                  windowContent: _windowContent,
+                  pinPreview: _pinPreview,
+                  emptyState: _empty(context),
+                  layoutSwitch: narrow
+                      ? const DeskLayoutSwitch(board: false)
+                      : null,
+                )
+              : FloatingDesk(
+                  controller: controller,
+                  topInset: topInset,
+                  windowContent: _windowContent,
+                  pinPreview: _pinPreview,
+                  emptyState: _empty(context),
+                );
+        },
+      ),
     );
     final surface = ElpianMediaScope(
       resolver: ToolMedia.forSpace(dependencies.service, spaceId).call,

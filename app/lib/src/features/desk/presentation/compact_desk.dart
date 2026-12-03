@@ -39,6 +39,7 @@ class CompactDesk extends StatefulWidget {
     this.emptyState,
     this.topInset = 0,
     this.floatOnOpen = false,
+    this.layoutSwitch,
   });
 
   final DeskController controller;
@@ -53,6 +54,10 @@ class CompactDesk extends StatefulWidget {
   /// Open a tapped widget as a floating card ([DeskController.present])
   /// instead of a bottom sheet. The desktop room desk uses this.
   final bool floatOnOpen;
+
+  /// Drawn at the bottom right, over the dock: the shortcut to the
+  /// whiteboard on a narrow desk.
+  final Widget? layoutSwitch;
 
   @override
   State<CompactDesk> createState() => CompactDeskState();
@@ -481,6 +486,8 @@ class CompactDeskState extends State<CompactDesk> {
           bottom: 12,
           child: Center(child: DeskDock(controller: c, compact: true)),
         ),
+        if (widget.layoutSwitch != null)
+          Positioned(right: 12, bottom: 80, child: widget.layoutSwitch!),
         Positioned.fill(
           bottom: 84,
           top: widget.topInset,

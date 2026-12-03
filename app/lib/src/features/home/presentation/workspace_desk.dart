@@ -133,43 +133,66 @@ class _CenterDesk extends StatelessWidget {
             // project files, stored files and the node, as this person.
             child: ElpianMediaScope(
               resolver: ToolMedia.forSpace(dependencies.service, spaceId).call,
-              // Phones: the windows as compact widgets on a board, each
-              // opened in a bottom sheet; wider screens: floating card windows.
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final widgets = board || box.maxWidth < compactDeskWidth;
-                  // A desk wider than a small tablet is a free whiteboard.
-                  if (board && box.maxWidth >= freeDeskWidth) {
-                    return FreeDesk(
-                      controller: controller,
-                      topInset: topContentInset,
-                      windowContent: _windowContent,
-                      pinPreview: _pinPreview,
-                      emptyState: _emptyState(
-                        context,
-                        widgets: true,
-                        free: true,
-                      ),
-                    );
-                  }
-                  return widgets
-                      ? CompactDesk(
-                          controller: controller,
-                          topInset: topContentInset,
-                          floatOnOpen: board,
-                          windowContent: _windowContent,
-                          pinPreview: _pinPreview,
-                          emptyState: _emptyState(context, widgets: true),
-                        )
-                      : FloatingDesk(
-                          controller: controller,
-                          topInset: topContentInset,
-                          underlay: underlay,
-                          windowContent: _windowContent,
-                          pinPreview: _pinPreview,
-                          emptyState: _emptyState(context, widgets: false),
-                        );
-                },
+              // Phones: the windows as compact widgets on a grid, each opened
+              // in a bottom sheet, or (by the person's switch) the free
+              // whiteboard; wider screens: floating card windows.
+              child: ListenableBuilder(
+                listenable: DeskBoardMode.listenable,
+                builder: (context, _) => LayoutBuilder(
+                  builder: (context, box) {
+                    // A desk wider than a small tablet is a free whiteboard.
+                    if (board && box.maxWidth >= freeDeskWidth) {
+                      return FreeDesk(
+                        controller: controller,
+                        topInset: topContentInset,
+                        windowContent: _windowContent,
+                        pinPreview: _pinPreview,
+                        emptyState: _emptyState(
+                          context,
+                          widgets: true,
+                          free: true,
+                        ),
+                      );
+                    }
+                    // A narrower one is the widget grid, or the whiteboard
+                    // if the person switched to it.
+                    final narrow = DeskBoardMode.narrow(box.maxWidth);
+                    if (narrow && DeskBoardMode.on) {
+                      return FreeDesk(
+                        controller: controller,
+                        topInset: topContentInset,
+                        windowContent: _windowContent,
+                        pinPreview: _pinPreview,
+                        emptyState: _emptyState(
+                          context,
+                          widgets: true,
+                          free: true,
+                        ),
+                        layoutSwitch: const DeskLayoutSwitch(board: true),
+                      );
+                    }
+                    return board || narrow
+                        ? CompactDesk(
+                            controller: controller,
+                            topInset: topContentInset,
+                            floatOnOpen: board,
+                            windowContent: _windowContent,
+                            pinPreview: _pinPreview,
+                            emptyState: _emptyState(context, widgets: true),
+                            layoutSwitch: narrow
+                                ? const DeskLayoutSwitch(board: false)
+                                : null,
+                          )
+                        : FloatingDesk(
+                            controller: controller,
+                            topInset: topContentInset,
+                            underlay: underlay,
+                            windowContent: _windowContent,
+                            pinPreview: _pinPreview,
+                            emptyState: _emptyState(context, widgets: false),
+                          );
+                  },
+                ),
               ),
             ),
           ),

@@ -1016,6 +1016,7 @@ class SkyFab extends StatelessWidget {
     this.heroTag,
     this.mini = false,
     this.danger = false,
+    this.circle = false,
   });
 
   final VoidCallback? onPressed;
@@ -1025,6 +1026,10 @@ class SkyFab extends StatelessWidget {
   final Object? heroTag;
   final bool mini;
   final bool danger;
+
+  /// A round button (icon only), to sit with round controls in a row; the
+  /// pack's colours, rim and ink still apply.
+  final bool circle;
 
   @override
   Widget build(BuildContext context) {
@@ -1072,12 +1077,19 @@ class SkyFab extends StatelessWidget {
     );
     final inkKind =
         fab?.ink ?? tokens?.language.interaction.ink ?? InkKind.ripple;
-    final shape = AppFab.shapeOf(
-      scheme,
-      radius: mini ? radius : null,
-      danger: danger,
-      tokens: tokens,
-    );
+    final rim = AppFab.rimOf(scheme, danger: danger, tokens: tokens);
+    final shape = circle
+        ? CircleBorder(
+            side: rim == null
+                ? BorderSide.none
+                : BorderSide(color: rim, width: fab?.borderWidth ?? 1),
+          )
+        : AppFab.shapeOf(
+            scheme,
+            radius: mini ? radius : null,
+            danger: danger,
+            tokens: tokens,
+          );
     final elevation = fab?.elevation ?? 0;
     final shadows = elevation > 0
         ? tokens?.language.shadow.resolve(

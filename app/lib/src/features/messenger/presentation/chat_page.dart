@@ -1008,12 +1008,6 @@ class _ChatPageState extends State<ChatPage> {
   /// Matches [RoomChat] flat `bottomPad` (composer band) + a FAB gap.
   static const _voiceFabBottom = 72.0 + 12.0;
 
-  /// On the Desk tab the call button rides above the desk's bottom controls
-  /// instead: the dock and the grid / whiteboard switch (bottom right, up to
-  /// 120 px), or the board's two rows of bars (up to about 116 px). See
-  /// DeskLayoutSwitch in the desk feature.
-  static const _voiceFabBottomOnDesk = 132.0;
-
   double get _avatarExpanded => 132.0;
 
   double get _avatarCollapsed => 56.0;
@@ -1321,6 +1315,15 @@ class _ChatPageState extends State<ChatPage> {
                   title: chat.title,
                   topInset: topPad + chrome,
                   bottomInset: embedded ? bottomInset : 0,
+                  // On the desk the call button joins the desk's bottom
+                  // row, after the grid / whiteboard switch.
+                  trailing: _isAiChat
+                      ? _VoiceFab(
+                          active: _voice?.active ?? false,
+                          onPressed: _openVoiceSheet,
+                          mini: true,
+                        )
+                      : null,
                 ),
                 Column(
                   children: [
@@ -1423,17 +1426,14 @@ class _ChatPageState extends State<ChatPage> {
                 ),
               ),
             ),
-          if (_isAiChat)
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 260),
-              curve: Curves.easeOutCubic,
-              right: 18,
+          // On Chat the call button floats over the composer's band; the
+          // desk carries its own in its bottom row.
+          if (_isAiChat && _surface == 1)
+            Positioned(
+              right: 16,
               // RoomChat's flat composer sits in a ~72px bottom band; clear
               // that band (+ gap) so the FAB floats above the message bar.
-              // On the desk, clear the dock, the layout switch and the
-              // board's bars, all bottom right.
-              bottom: (_surface == 0 ? _voiceFabBottomOnDesk : _voiceFabBottom) +
-                  (embedded ? bottomInset : 0),
+              bottom: _voiceFabBottom + (embedded ? bottomInset : 0),
               child: _VoiceFab(
                 active: _voice?.active ?? false,
                 onPressed: _openVoiceSheet,
@@ -1479,14 +1479,26 @@ class _ChatPageState extends State<ChatPage> {
 }
 
 class _VoiceFab extends StatelessWidget {
-  const _VoiceFab({required this.active, required this.onPressed});
+  const _VoiceFab({
+    required this.active,
+    required this.onPressed,
+    this.mini = false,
+  });
 
   final bool active;
   final VoidCallback onPressed;
 
+  /// The desk's size and shape (40, round, as the switch beside it), in the
+  /// desk's row.
+  final bool mini;
+
   @override
   Widget build(BuildContext context) => SkyFab(
-        heroTag: 'agent-voice-fab',
+        // The desk keeps its copy mounted under Chat: one hero tag each.
+        heroTag: mini ? 'agent-voice-fab-desk' : 'agent-voice-fab',
+        mini: mini,
+        // In the desk's row it is round, like the switch beside it.
+        circle: mini,
         tooltip: active ? 'End voice call' : 'Voice call',
         onPressed: onPressed,
         danger: active,
@@ -1880,6 +1892,7 @@ class _DeferredDmDeskPanel extends StatefulWidget {
     this.topInset = 0,
     this.bottomInset = 0,
     this.board = false,
+    this.trailing,
   });
 
   final AppDependencies dependencies;
@@ -1890,6 +1903,7 @@ class _DeferredDmDeskPanel extends StatefulWidget {
   final double topInset;
   final double bottomInset;
   final bool board;
+  final Widget? trailing;
 
   @override
   State<_DeferredDmDeskPanel> createState() => _DeferredDmDeskPanelState();
@@ -1929,6 +1943,7 @@ class _DeferredDmDeskPanelState extends State<_DeferredDmDeskPanel> {
       topInset: widget.topInset,
       bottomInset: widget.bottomInset,
       board: widget.board,
+      trailing: widget.trailing,
     );
   }
 }

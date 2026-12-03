@@ -23,7 +23,14 @@ const double freeDeskWidth = 600;
 const double _origin = 30000;
 
 /// Room under the things for the bar of tools when the view is fitted.
-const double _bottomBand = 84;
+const double _bottomBandWide = 84;
+
+/// On a narrow board (a phone) the undo and zoom pills ride a row above the
+/// bar of tools, so the band is two bars tall.
+const double _bottomBandNarrow = 136;
+
+/// Below this the bars of a board are stacked in two rows.
+const double _narrowBoard = 600;
 
 const double _minScale = .25, _maxScale = 3;
 
@@ -44,6 +51,7 @@ class FreeDesk extends StatefulWidget {
     required this.pinPreview,
     this.emptyState,
     this.topInset = 0,
+    this.layoutSwitch,
   });
 
   final DeskController controller;
@@ -59,6 +67,10 @@ class FreeDesk extends StatefulWidget {
 
   /// Room at the top for something drawn over the desk.
   final double topInset;
+
+  /// Drawn at the bottom right, beside the zoom: the shortcut back to the
+  /// widget grid on a narrow desk.
+  final Widget? layoutSwitch;
 
   @override
   State<FreeDesk> createState() => _FreeDeskState();
@@ -189,6 +201,10 @@ class _FreeDeskState extends State<FreeDesk>
   Offset _toScreen(Offset world) => world * _scale + _pan;
   Rect _toScreenRect(Rect r) =>
       Rect.fromPoints(_toScreen(r.topLeft), _toScreen(r.bottomRight));
+
+  bool get _narrow => _viewport != Size.zero && _viewport.width < _narrowBoard;
+
+  double get _bottomBand => _narrow ? _bottomBandNarrow : _bottomBandWide;
 
   Rect _visibleWorld() => Rect.fromPoints(
     _toWorld(Offset.zero),
@@ -1202,23 +1218,36 @@ class _FreeDeskState extends State<FreeDesk>
         out.addAll(_endHandles(one, scheme));
       }
     }
+    final selectionBar = BoardContextBar(
+      items: sel,
+      onChange: _change,
+      onDelete: _delete,
+      onDuplicate: _duplicate,
+      onFront: _front,
+      onLabel: () {
+        if (sel.length == 1 && sel.first.isArrow) {
+          unawaited(_editLabel(sel.first));
+        }
+      },
+    );
     final bar = Positioned(
-      left: (union.center.dx - 180).clamp(8.0, math.max(8.0, _viewport.width - 368)),
+      left: (union.center.dx - 180).clamp(
+        8.0,
+        math.max(8.0, _viewport.width - 368),
+      ),
       top: union.top - 54 < widget.topInset + 4
           ? math.min(union.bottom + 14, _viewport.height - _bottomBand - 50)
           : union.top - 54,
-      child: BoardContextBar(
-        items: sel,
-        onChange: _change,
-        onDelete: _delete,
-        onDuplicate: _duplicate,
-        onFront: _front,
-        onLabel: () {
-          if (sel.length == 1 && sel.first.isArrow) {
-            unawaited(_editLabel(sel.first));
-          }
-        },
-      ),
+      child: _narrow
+          // A phone may be narrower than the bar: it scrolls sideways.
+          ? ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: _viewport.width - 16),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: selectionBar,
+              ),
+            )
+          : selectionBar,
     );
     out.add(bar);
     return out;
@@ -1368,6 +1397,20 @@ class _FreeDeskState extends State<FreeDesk>
 
   Widget _bars(BuildContext context, List<DeskWindow> windows) {
     final scheme = Theme.of(context).colorScheme;
+    final narrow = _narrow;
+    // On a phone the tools take the bottom row by themselves (scrolling
+    // sideways if the screen is narrower than they are), and undo, zoom and
+    // the switch back to the grid ride the row above.
+    final pillsBottom = narrow ? 72.0 : 14.0;
+    final tools = BoardToolbar(
+      tool: _tool,
+      onTool: _setTool,
+      shape: _shape,
+      onShape: (s) => setState(() => _shape = s),
+      color: _color ?? 'gray',
+      onColor: (v) => setState(() => _color = v),
+      apps: _appsMenu(windows),
+    );
     return Positioned.fill(
       child: Stack(
         children: [
@@ -1376,20 +1419,20 @@ class _FreeDeskState extends State<FreeDesk>
             right: 0,
             bottom: 14,
             child: Center(
-              child: BoardToolbar(
-                tool: _tool,
-                onTool: _setTool,
-                shape: _shape,
-                onShape: (s) => setState(() => _shape = s),
-                color: _color ?? 'gray',
-                onColor: (v) => setState(() => _color = v),
-                apps: _appsMenu(windows),
-              ),
+              child: narrow
+                  ? SingleChildScrollView(
+                      key: const ValueKey('board-toolbar-scroll'),
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      clipBehavior: Clip.none,
+                      child: tools,
+                    )
+                  : tools,
             ),
           ),
           Positioned(
             left: 12,
-            bottom: 14,
+            bottom: pillsBottom,
             child: _pill(scheme, [
               BoardBarButton(
                 key: const ValueKey('board-undo'),
@@ -1407,42 +1450,51 @@ class _FreeDeskState extends State<FreeDesk>
           ),
           Positioned(
             right: 12,
-            bottom: 14,
-            child: _pill(scheme, [
-              BoardBarButton(
-                key: const ValueKey('board-zoom-out'),
-                icon: Icons.remove_rounded,
-                tooltip: 'Zoom out',
-                onPressed: () => _zoomBy(1 / 1.25),
-              ),
-              InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => _glideTo(Offset(0, widget.topInset), 1),
-                child: Tooltip(
-                  message: 'Reset zoom',
-                  child: SizedBox(
-                    width: 44,
-                    child: Text(
-                      '${(_scale * 100).round()}%',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.labelMedium,
+            bottom: pillsBottom,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _pill(scheme, [
+                  BoardBarButton(
+                    key: const ValueKey('board-zoom-out'),
+                    icon: Icons.remove_rounded,
+                    tooltip: 'Zoom out',
+                    onPressed: () => _zoomBy(1 / 1.25),
+                  ),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () => _glideTo(Offset(0, widget.topInset), 1),
+                    child: Tooltip(
+                      message: 'Reset zoom',
+                      child: SizedBox(
+                        width: 44,
+                        child: Text(
+                          '${(_scale * 100).round()}%',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              BoardBarButton(
-                key: const ValueKey('board-zoom-in'),
-                icon: Icons.add_rounded,
-                tooltip: 'Zoom in',
-                onPressed: () => _zoomBy(1.25),
-              ),
-              BoardBarButton(
-                key: const ValueKey('board-fit'),
-                icon: Icons.fit_screen_outlined,
-                tooltip: 'Show everything',
-                onPressed: _fit,
-              ),
-            ]),
+                  BoardBarButton(
+                    key: const ValueKey('board-zoom-in'),
+                    icon: Icons.add_rounded,
+                    tooltip: 'Zoom in',
+                    onPressed: () => _zoomBy(1.25),
+                  ),
+                  BoardBarButton(
+                    key: const ValueKey('board-fit'),
+                    icon: Icons.fit_screen_outlined,
+                    tooltip: 'Show everything',
+                    onPressed: _fit,
+                  ),
+                ]),
+                if (widget.layoutSwitch != null) ...[
+                  const SizedBox(width: 8),
+                  widget.layoutSwitch!,
+                ],
+              ],
+            ),
           ),
           if (_offscreenNew)
             Positioned(
@@ -1453,7 +1505,11 @@ class _FreeDeskState extends State<FreeDesk>
                 child: ActionChip(
                   key: const ValueKey('board-new-offscreen'),
                   avatar: const Icon(Icons.auto_awesome_rounded, size: 16),
-                  label: const Text('New on the board, out of view · Show'),
+                  label: Text(
+                    narrow
+                        ? 'New, out of view · Show'
+                        : 'New on the board, out of view · Show',
+                  ),
                   onPressed: _fit,
                 ),
               ),

@@ -135,7 +135,7 @@ lib/
     └── features/
         ├── auth/                   # Login / register + auth gate
         ├── navigation/             # AppShell: Pulse feed root, push workspace
-        ├── search_feed/            # Pulse home (Chats / Explore / You)
+        ├── search_feed/            # Pulse home (Assistant / Chats / Explore / You)
         ├── home/                   # Workspace desk, rooms, bots, facilities
         ├── messenger/              # DMs and chat surfaces
         ├── desk/                   # Floating framed windows in a space

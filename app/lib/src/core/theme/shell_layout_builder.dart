@@ -43,6 +43,13 @@ class ShellTabMeta {
   final String label;
   final IconData icon;
 
+  /// The phone home's fixed first tab: the Decillion assistant (chat / desk).
+  static const assistant = ShellTabMeta(
+    FeatureSlots.homeAssistant,
+    'Assistant',
+    Icons.auto_awesome_rounded,
+  );
+
   static const home = <String, ShellTabMeta>{
     FeatureSlots.homeChats:
         ShellTabMeta(FeatureSlots.homeChats, 'Chats', Icons.forum_rounded),
@@ -102,11 +109,15 @@ List<ShellTabMeta> settingsSectionsOf(BuildContext context) {
 }
 
 /// Ordered home phone tab metas from the active shell (built-ins + islands).
+///
+/// The assistant is always the first tab, whatever the theme's `phone_tabs`
+/// or `disabled` list say: themes arrange the tabs after it.
 List<ShellTabMeta> homePhoneTabsOf(BuildContext context) {
   final ui = AsemanTokens.maybeOf(context)?.ui ?? const ThemeUiSpec();
   final tabs = _enabled(context, shellOf(context).home.resolvedPhoneTabs);
-  final out = <ShellTabMeta>[];
+  final out = <ShellTabMeta>[ShellTabMeta.assistant];
   for (final id in tabs) {
+    if (id == FeatureSlots.homeAssistant) continue;
     final builtin = ShellTabMeta.home[id];
     if (builtin != null) {
       out.add(builtin);

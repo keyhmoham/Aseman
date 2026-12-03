@@ -117,12 +117,15 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
     final tools = tester.getRect(
-      find.byKey(const ValueKey('board-toolbar-scroll')),
+      find.byKey(const ValueKey('board-toolbar-fit')),
     );
     final undo = tester.getRect(find.byKey(const ValueKey('board-undo')));
     final fit = tester.getRect(find.byKey(const ValueKey('board-fit')));
     final toggle = tester.getRect(layoutSwitch());
-    expect(tools.right, lessThanOrEqualTo(360));
+    expect(tools.left, greaterThanOrEqualTo(0));
+    expect(tools.right, lessThanOrEqualTo(360), reason: 'every tool shows');
+    final apps = tester.getRect(find.byTooltip('Color for new things'));
+    expect(apps.right, lessThanOrEqualTo(360));
     for (final r in [undo, fit, toggle]) {
       expect(r.bottom, lessThan(tools.top), reason: 'above the bar of tools');
       expect(r.left, greaterThanOrEqualTo(0));

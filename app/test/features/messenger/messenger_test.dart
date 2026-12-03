@@ -16,6 +16,7 @@ import 'package:aseman/src/shared/widgets/profile_menu.dart';
 import 'package:aseman/src/shared/widgets/workspace_header.dart';
 
 import '../../fake_aseman_service.dart';
+import '../../home_nav.dart';
 
 Finder profileAvatar() => find.descendant(
   of: find.byType(WorkspaceHeader),
@@ -243,7 +244,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     // Desktop opens Chats from the rail; a phone opens on the Assistant tab,
-    // so Chats is one tap away in the tab pill.
+    // so Chats is in the tab pill its header's shortcut pops up.
+    await showHomeNav(tester);
     await tester.tap(
       find.descendant(
         of: size.width >= 840

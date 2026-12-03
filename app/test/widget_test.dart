@@ -15,6 +15,7 @@ import 'package:aseman/src/shared/widgets/profile_menu.dart';
 import 'package:aseman/src/shared/widgets/workspace_header.dart';
 
 import 'fake_aseman_service.dart';
+import 'home_nav.dart';
 
 void main() {
   tearDown(() {
@@ -46,6 +47,7 @@ void main() {
 
   /// Opens the phone You tab (replaces the app-bar avatar on compact widths).
   Future<void> openYouTab(WidgetTester tester) async {
+    await showHomeNav(tester);
     await tester.tap(
       find.descendant(of: find.byType(HomeTabBar), matching: find.text('You')),
     );
@@ -140,12 +142,61 @@ void main() {
     );
 
     // Phones land on the Assistant tab: the Decillion assistant's chat / desk
-    // page, with its Desk and Chat surfaces. The bar is a short centered
-    // pill — Assistant, Chats, Explore and You, Assistant first.
+    // page, with its Desk and Chat surfaces. Its own header is the app bar
+    // (no home app bar over it), and the tab pill is put away.
     expect(find.text('Message Decillion assistant…'), findsOneWidget);
     expect(find.text('Desk'), findsOneWidget);
     expect(find.text('Chat'), findsOneWidget);
     expect(find.text('Maya Chen'), findsNothing);
+    expect(find.byType(WorkspaceHeader), findsNothing);
+    final shortcut = find.byKey(const ValueKey('assistant-home-nav'));
+    expect(shortcut, findsOneWidget);
+    await tester.tap(navLabel('Chats'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Maya Chen'),
+      findsNothing,
+      reason: 'the put-away pill takes no taps',
+    );
+
+    // The call button floats clear of the desk's grid / whiteboard switch,
+    // on the grid and on the board, whose bars now reach the bottom.
+    await tester.tap(find.text('Desk'));
+    await tester.pumpAndSettle();
+    final call = find.byTooltip('Voice call');
+    final layout = find.byKey(const ValueKey('desk-layout-switch'));
+    expect(call, findsOneWidget);
+    expect(layout, findsOneWidget);
+    expect(tester.getRect(call).overlaps(tester.getRect(layout)), isFalse);
+    await tester.tap(layout);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(call).overlaps(tester.getRect(layout)), isFalse);
+    for (final key in ['board-fit', 'board-zoom-in']) {
+      final r = tester.getRect(find.byKey(ValueKey(key)));
+      expect(tester.getRect(call).overlaps(r), isFalse, reason: key);
+    }
+    expect(
+      tester.getRect(find.byKey(const ValueKey('board-tool-note'))).bottom,
+      greaterThan(844 - 40),
+      reason: 'the board\'s tools take the pill\'s place at the bottom',
+    );
+    await tester.tap(layout);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chat'));
+    await tester.pumpAndSettle();
+
+    // Its shortcut pops the pill up; a tap outside puts it away again.
+    await tester.tap(shortcut);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Hide navigation'), findsOneWidget);
+    await tester.tapAt(const Offset(195, 400));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Show navigation'), findsOneWidget);
+    expect(find.text('Message Decillion assistant…'), findsOneWidget);
+
+    // The pill is a short centered capsule: Assistant, Chats, Explore and
+    // You, Assistant first.
+    await showHomeNav(tester);
     final capsule = tester.getRect(
       find.descendant(
         of: find.byType(HomeTabBar),
@@ -170,10 +221,16 @@ void main() {
     expect(find.text('Maya Chen'), findsOneWidget);
     expect(find.text('Message Decillion assistant…'), findsNothing);
 
+    // Other tabs keep the home app bar and the pill.
+    expect(find.byType(WorkspaceHeader), findsOneWidget);
+    expect(find.byKey(const ValueKey('assistant-home-nav')), findsNothing);
+
     await tester.tap(navLabel('Assistant'));
     await tester.pumpAndSettle();
     expect(find.text('Message Decillion assistant…'), findsOneWidget);
+    expect(find.byTooltip('Show navigation'), findsOneWidget);
 
+    await showHomeNav(tester);
     await tester.tap(navLabel('Explore'));
     await tester.pumpAndSettle();
     expect(find.text('Search people, agents, posts…'), findsOneWidget);

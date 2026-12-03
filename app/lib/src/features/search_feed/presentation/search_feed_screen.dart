@@ -101,6 +101,11 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   int _unreadNotifications = 0;
 
   late String _mobileSlot;
+
+  /// On the phone's Assistant tab the tab pill is put away; its shortcut in
+  /// the assistant's header pops it up. Whether it is up now.
+  bool _assistantNavOpen = false;
+
   ChatSummary? _asemanChat;
   Object? _asemanError;
   bool _asemanLoading = true;
@@ -221,9 +226,32 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   }
 
   void _setMobileSlot(String slot) {
-    if (_mobileSlot == slot) return;
-    setState(() => _mobileSlot = slot);
+    if (_mobileSlot == slot) {
+      if (_assistantNavOpen) setState(() => _assistantNavOpen = false);
+      return;
+    }
+    setState(() {
+      _mobileSlot = slot;
+      _assistantNavOpen = false;
+    });
   }
+
+  /// The phone's Assistant tab gives the whole screen to the assistant: no
+  /// floating home app bar (the assistant's own header takes its place).
+  bool get _assistantTab =>
+      _compact && _mobileSlot == FeatureSlots.homeAssistant;
+
+  /// On the Assistant tab the tab pill is put away behind a shortcut in the
+  /// assistant's header, once its chat page is there to carry it (while it
+  /// loads or failed, the pill stays, so the person can always leave).
+  bool get _assistantNavCollapsible =>
+      _assistantTab &&
+      !_asemanLoading &&
+      (_asemanChat?.direct ?? false) &&
+      !themeSlotDisabled(context, ThemeChromeSlots.homeTabBar);
+
+  void _toggleAssistantNav() =>
+      setState(() => _assistantNavOpen = !_assistantNavOpen);
 
   /// The search bar opens the search panel: people, spaces, Following posts,
   /// direct chats and the market.
@@ -318,7 +346,12 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   ///
   /// [topInset] clears the floating app bar on a phone, where the assistant
   /// is a tab under it; the wide layouts draw their bar in the page column.
-  Widget _asemanPane({required double bottomInset, double topInset = 0}) {
+  Widget _asemanPane({
+    required double bottomInset,
+    double topInset = 0,
+    VoidCallback? onHomeNav,
+    bool homeNavOpen = false,
+  }) {
     if (_asemanLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -357,6 +390,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
       embedded: true,
       bottomInset: bottomInset,
       topInset: topInset,
+      onHomeNav: onHomeNav,
+      homeNavOpen: homeNavOpen,
     );
   }
 
@@ -405,11 +440,19 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                     Widget tabBody(String slot) {
                       if (slot == FeatureSlots.homeAssistant) {
                         // The assistant's chat / desk page, the same one the
-                        // wide layouts dock beside the feed.
+                        // wide layouts dock beside the feed. Its own header
+                        // is the app bar here, and with the tab pill put
+                        // away the desk, board and chat reach the bottom
+                        // (clear of the home indicator).
+                        final collapsible = _assistantNavCollapsible;
                         return glassTab(
                           _asemanPane(
-                            topInset: appBarInset,
-                            bottomInset: HomeTabBar.occupied(context),
+                            topInset: 0,
+                            bottomInset: collapsible
+                                ? MediaQuery.viewPaddingOf(context).bottom
+                                : HomeTabBar.occupied(context),
+                            onHomeNav: collapsible ? _toggleAssistantNav : null,
+                            homeNavOpen: collapsible && _assistantNavOpen,
                           ),
                         );
                       }
@@ -538,8 +581,9 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
               ),
             ),
           ),
-          // Phones keep the floating pill. Desktop draws its bar in the page column.
-          if (compact)
+          // Phones keep the floating pill (but the Assistant tab, under the
+          // assistant's own header). Desktop draws its bar in the page column.
+          if (compact && !_assistantTab)
             SafeArea(
               bottom: false,
               child: ThemeSlotHost(
@@ -550,38 +594,81 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                 ),
               ),
             ),
-          if (compact)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: ThemeSlotHost(
-                slot: ThemeChromeSlots.homeTabBar,
-                child: ListenableBuilder(
-                  listenable: widget.dependencies.sessionController,
-                  builder: (context, _) => HomeTabBar(
-                    selectedSlot: _mobileSlot,
-                    onSelect: _setMobileSlot,
-                    handle:
-                        widget.dependencies.sessionController.session?.handle ??
-                        '',
-                    accountId:
-                        widget
-                            .dependencies
-                            .sessionController
-                            .session
-                            ?.accountId ??
-                        '',
-                    avatar: widget.dependencies.service.avatarImage(
-                      widget.dependencies.sessionController.avatar,
-                    ),
+          if (compact) ..._phoneTabBar(scheme),
+        ],
+      ),
+    );
+  }
+
+  /// The phone's floating tab pill. On the Assistant tab it is put away and
+  /// pops up (with a scrim that puts it away again) from the shortcut in the
+  /// assistant's header; elsewhere it always floats at the bottom.
+  List<Widget> _phoneTabBar(ColorScheme scheme) {
+    final session = widget.dependencies.sessionController;
+    final bar = ThemeSlotHost(
+      slot: ThemeChromeSlots.homeTabBar,
+      child: ListenableBuilder(
+        listenable: session,
+        builder: (context, _) => HomeTabBar(
+          selectedSlot: _mobileSlot,
+          onSelect: _setMobileSlot,
+          handle: session.session?.handle ?? '',
+          accountId: session.session?.accountId ?? '',
+          avatar: widget.dependencies.service.avatarImage(session.avatar),
+        ),
+      ),
+    );
+    if (!_assistantNavCollapsible) {
+      return [Positioned(left: 0, right: 0, bottom: 0, child: bar)];
+    }
+    final open = _assistantNavOpen;
+    const duration = Duration(milliseconds: 320);
+    return [
+      if (open)
+        Positioned.fill(
+          child: GestureDetector(
+            key: const ValueKey('home-nav-scrim'),
+            behavior: HitTestBehavior.opaque,
+            onTap: _toggleAssistantNav,
+            child: ColoredBox(color: scheme.scrim.withValues(alpha: .18)),
+          ),
+        ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: PopScope(
+          // Back puts the popped-up pill away first.
+          canPop: !open,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && _assistantNavOpen) _toggleAssistantNav();
+          },
+          child: IgnorePointer(
+            ignoring: !open,
+            child: ExcludeSemantics(
+              excluding: !open,
+              child: AnimatedSlide(
+                key: const ValueKey('home-nav-popup'),
+                offset: open ? Offset.zero : const Offset(0, 1.2),
+                duration: duration,
+                curve: open ? Curves.easeOutBack : Curves.easeInCubic,
+                child: AnimatedScale(
+                  scale: open ? 1 : .85,
+                  duration: duration,
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment.bottomCenter,
+                  child: AnimatedOpacity(
+                    opacity: open ? 1 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: bar,
                   ),
                 ),
               ),
             ),
-        ],
+          ),
+        ),
       ),
-    );
+    ];
   }
 
   /// Compact search bar over the posts. [topInset] is reserved

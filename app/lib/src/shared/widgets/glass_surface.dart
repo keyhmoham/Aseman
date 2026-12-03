@@ -54,6 +54,15 @@ class GlassSurface extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final tokens = AsemanTokens.maybeOf(context);
     final card = tokens?.control('card');
+    // [BorderRadius.zero] asks for a square, edge-to-edge surface (a whole
+    // page or tab), not a card: the pack's card corners must not round it.
+    if (radius == BorderRadius.zero) {
+      return RoundedRectangleBorder(
+        side: border
+            ? BorderSide(color: AppSurfaces.cardBorder(scheme))
+            : BorderSide.none,
+      );
+    }
     if (radius != null) {
       final tl = radius.topLeft.x;
       final uniform = tl == radius.topRight.x &&

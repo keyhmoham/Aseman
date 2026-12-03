@@ -49,4 +49,34 @@ void main() {
     expect(_fill(tester).a, tokens.overlayAlpha);
     expect(_fill(tester).a, lessThan(1));
   });
+
+  testWidgets('a zero radius stays square: full-bleed pages and docked '
+      'sidebars do not take the pack card corners', (tester) async {
+    final theme = AppTheme.fromPack(DefaultThemePacks.sky, Brightness.dark);
+    // The pack's card recipe is rounded, so a plain card would be too.
+    expect(
+      theme.extension<AsemanTokens>()!.control('card').radius,
+      greaterThan(0),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        home: const GlassSurface(
+          border: false,
+          borderRadius: BorderRadius.zero,
+          child: SizedBox(width: 120, height: 80),
+        ),
+      ),
+    );
+    final shape = tester
+        .widget<Material>(
+          find.descendant(
+            of: find.byType(GlassSurface),
+            matching: find.byType(Material),
+          ),
+        )
+        .shape;
+    expect(shape, isA<RoundedRectangleBorder>());
+    expect((shape! as RoundedRectangleBorder).borderRadius, BorderRadius.zero);
+  });
 }

@@ -26,6 +26,7 @@ import 'package:aseman/src/shared/widgets/workspace_header.dart';
 
 import '../fake_aseman_service.dart';
 import '../features/admin/admin_fixtures.dart' show loadFonts;
+import '../home_nav.dart';
 
 Finder profileAvatar() => find.descendant(
   of: find.byType(WorkspaceHeader),
@@ -34,6 +35,7 @@ Finder profileAvatar() => find.descendant(
 
 Future<void> openProfile(WidgetTester tester, {required bool phone}) async {
   if (phone) {
+    await showHomeNav(tester);
     await tester.tap(
       find.descendant(of: find.byType(HomeTabBar), matching: find.text('You')),
     );
@@ -408,6 +410,7 @@ void main() {
       // On a phone the feed is the Explore tab (the app opens on Chats).
       Future<void> openFeed() async {
         if (!phone) return;
+        await showHomeNav(tester);
         await tester.tap(
           find.descendant(
             of: find.byType(HomeTabBar),

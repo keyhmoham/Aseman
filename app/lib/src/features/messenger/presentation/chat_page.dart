@@ -102,6 +102,8 @@ class ChatPage extends StatefulWidget {
     this.embedded = false,
     this.bottomInset = 0,
     this.topInset = 0,
+    this.onHomeNav,
+    this.homeNavOpen = false,
   });
 
   final AppDependencies dependencies;
@@ -119,6 +121,14 @@ class ChatPage extends StatefulWidget {
   /// Extra top space when embedded under a floating app bar (the phone home's
   /// Assistant tab), so the avatar header and tabs start below it.
   final double topInset;
+
+  /// The phone home's Assistant tab puts its tab pill away: this shows the
+  /// shortcut that pops it up (on the Desk / Chat tabs row, clear of the
+  /// composer, the call button and the desk's own bars).
+  final VoidCallback? onHomeNav;
+
+  /// The home tab pill is up now.
+  final bool homeNavOpen;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -998,6 +1008,12 @@ class _ChatPageState extends State<ChatPage> {
   /// Matches [RoomChat] flat `bottomPad` (composer band) + a FAB gap.
   static const _voiceFabBottom = 72.0 + 12.0;
 
+  /// On the Desk tab the call button rides above the desk's bottom controls
+  /// instead: the dock and the grid / whiteboard switch (bottom right, up to
+  /// 120 px), or the board's two rows of bars (up to about 116 px). See
+  /// DeskLayoutSwitch in the desk feature.
+  static const _voiceFabBottomOnDesk = 132.0;
+
   double get _avatarExpanded => 132.0;
 
   double get _avatarCollapsed => 56.0;
@@ -1378,12 +1394,46 @@ class _ChatPageState extends State<ChatPage> {
               ),
             ),
           ),
-          if (_isAiChat)
+          // The phone home's tab pill, put away on the Assistant tab: its
+          // shortcut mirrors the Library button on the tabs row.
+          if (widget.onHomeNav != null)
             Positioned(
+              top: topPad + _avatarHeaderHeight + 12,
+              right: 12,
+              child: GlassSurface(
+                alpha: AppSurfaces.overlayAlphaOf(context),
+                blur: AppSurfaces.blurSigmaOf(context),
+                borderRadius: AppShape.borderRadius(context, 24),
+                child: IconButton(
+                  key: const ValueKey('assistant-home-nav'),
+                  tooltip: widget.homeNavOpen
+                      ? 'Hide navigation'
+                      : 'Show navigation',
+                  onPressed: widget.onHomeNav,
+                  isSelected: widget.homeNavOpen,
+                  icon: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: Icon(
+                      widget.homeNavOpen
+                          ? Icons.keyboard_arrow_down_rounded
+                          : Icons.apps_rounded,
+                      key: ValueKey(widget.homeNavOpen),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_isAiChat)
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutCubic,
               right: 18,
               // RoomChat's flat composer sits in a ~72px bottom band; clear
               // that band (+ gap) so the FAB floats above the message bar.
-              bottom: _voiceFabBottom + (embedded ? bottomInset : 0),
+              // On the desk, clear the dock, the layout switch and the
+              // board's bars, all bottom right.
+              bottom: (_surface == 0 ? _voiceFabBottomOnDesk : _voiceFabBottom) +
+                  (embedded ? bottomInset : 0),
               child: _VoiceFab(
                 active: _voice?.active ?? false,
                 onPressed: _openVoiceSheet,

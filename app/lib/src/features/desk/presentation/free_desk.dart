@@ -1398,9 +1398,9 @@ class _FreeDeskState extends State<FreeDesk>
   Widget _bars(BuildContext context, List<DeskWindow> windows) {
     final scheme = Theme.of(context).colorScheme;
     final narrow = _narrow;
-    // On a phone the tools take the bottom row by themselves (scrolling
-    // sideways if the screen is narrower than they are), and undo, zoom and
-    // the switch back to the grid ride the row above.
+    // On a phone the tools take the bottom row by themselves (a little
+    // smaller if the screen is narrower than they are, so all of them show),
+    // and undo, zoom and the switch back to the grid ride the row above.
     final pillsBottom = narrow ? 72.0 : 14.0;
     final tools = BoardToolbar(
       tool: _tool,
@@ -1420,12 +1420,13 @@ class _FreeDeskState extends State<FreeDesk>
             bottom: 14,
             child: Center(
               child: narrow
-                  ? SingleChildScrollView(
-                      key: const ValueKey('board-toolbar-scroll'),
-                      scrollDirection: Axis.horizontal,
+                  ? Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      clipBehavior: Clip.none,
-                      child: tools,
+                      child: FittedBox(
+                        key: const ValueKey('board-toolbar-fit'),
+                        fit: BoxFit.scaleDown,
+                        child: tools,
+                      ),
                     )
                   : tools,
             ),

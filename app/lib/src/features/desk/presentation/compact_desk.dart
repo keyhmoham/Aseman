@@ -40,6 +40,7 @@ class CompactDesk extends StatefulWidget {
     this.topInset = 0,
     this.floatOnOpen = false,
     this.layoutSwitch,
+    this.trailing,
   });
 
   final DeskController controller;
@@ -55,9 +56,13 @@ class CompactDesk extends StatefulWidget {
   /// instead of a bottom sheet. The desktop room desk uses this.
   final bool floatOnOpen;
 
-  /// Drawn at the bottom right, over the dock: the shortcut to the
+  /// Drawn at the bottom right, in the dock's row: the shortcut to the
   /// whiteboard on a narrow desk.
   final Widget? layoutSwitch;
+
+  /// Drawn after [layoutSwitch], at the right end of the dock's row: the
+  /// host's own control (the assistant's call button).
+  final Widget? trailing;
 
   @override
   State<CompactDesk> createState() => CompactDeskState();
@@ -430,6 +435,10 @@ class CompactDeskState extends State<CompactDesk> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final windows = _windows();
+    final ends = [
+      if (widget.layoutSwitch != null) widget.layoutSwitch!,
+      if (widget.trailing != null) widget.trailing!,
+    ];
     return Stack(
       children: [
         Positioned.fill(
@@ -480,14 +489,31 @@ class CompactDeskState extends State<CompactDesk> {
             },
           ),
         ),
-        Positioned(
-          left: 12,
-          right: 12,
-          bottom: 12,
-          child: Center(child: DeskDock(controller: c, compact: true)),
-        ),
-        if (widget.layoutSwitch != null)
-          Positioned(right: 12, bottom: 80, child: widget.layoutSwitch!),
+        if (ends.isEmpty)
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: Center(child: DeskDock(controller: c, compact: true)),
+          )
+        else
+          // One row along the bottom: the dock in the room left over, then
+          // the switch and the call button, a compact window's 16 from the
+          // edges and 8 apart.
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 16,
+            child: Row(
+              key: const ValueKey('desk-controls-row'),
+              children: [
+                Expanded(
+                  child: Center(child: DeskDock(controller: c, compact: true)),
+                ),
+                for (final w in ends) ...[const SizedBox(width: 8), w],
+              ],
+            ),
+          ),
         Positioned.fill(
           bottom: 84,
           top: widget.topInset,

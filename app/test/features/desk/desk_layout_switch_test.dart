@@ -4,6 +4,7 @@ import 'package:aseman/src/app_dependencies.dart';
 import 'package:aseman/src/core/layout/split_pane.dart';
 import 'package:aseman/src/features/desk/presentation/compact_desk.dart';
 import 'package:aseman/src/features/desk/presentation/desk_controller.dart';
+import 'package:aseman/src/features/desk/presentation/desk_dock.dart';
 import 'package:aseman/src/features/desk/presentation/desk_layout_switch.dart';
 import 'package:aseman/src/features/desk/presentation/floating_desk.dart';
 import 'package:aseman/src/features/desk/presentation/free_desk.dart';
@@ -65,7 +66,7 @@ void main() {
     expect(find.byTooltip('Show as widget grid'), findsOneWidget);
     // The board's own tools come with it.
     expect(find.byKey(const ValueKey('board-tool-note')), findsOneWidget);
-    expect(find.byKey(const ValueKey('board-zoom-in')), findsOneWidget);
+    expect(find.byKey(const ValueKey('board-fit')), findsOneWidget);
 
     await tester.tap(layoutSwitch());
     await tester.pumpAndSettle();
@@ -92,57 +93,115 @@ void main() {
     expect(layoutSwitch(), findsNothing);
   });
 
-  testWidgets('on a phone the board\'s bars sit in two rows that fit', (
-    tester,
-  ) async {
+  /// A stand-in for the host's call button: 40 square, like the switch.
+  const call = SizedBox(
+    key: ValueKey('call'),
+    width: 40,
+    height: 40,
+    child: Placeholder(),
+  );
+
+  for (final width in [320.0, 360.0, 412.0]) {
+    testWidgets('on a ${width.round()} px phone the board\'s bars sit in two '
+        'rows, 16 from the edges and 8 apart', (tester) async {
+      tester.view.physicalSize = Size(width, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final (c, _) = fakeDesk([window('a', 't1', 0)]);
+      addTearDown(c.dispose);
+      await tester.runAsync(() => c.refresh(force: true));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FreeDesk(
+              controller: c,
+              windowContent: (context, w) => Text('content of ${w.id}'),
+              pinPreview: (_) => const SizedBox.shrink(),
+              layoutSwitch: const DeskLayoutSwitch(board: true),
+              trailing: call,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'nothing overflows');
+
+      Rect at(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final tools = at('board-toolbar-fit');
+      final row = at('board-controls-row');
+      final undo = at('board-undo');
+      final fit = at('board-fit');
+      final toggle = tester.getRect(layoutSwitch());
+      final phone = at('call');
+
+      // Every tool shows, and the bar sits 16 above the bottom.
+      expect(tools.left, greaterThanOrEqualTo(16));
+      expect(tools.right, lessThanOrEqualTo(width - 16));
+      expect(tools.bottom, closeTo(740 - 16, .5));
+      // The row of controls is 8 above it, from edge to edge less 16.
+      expect(tools.top - row.bottom, closeTo(8, .5));
+      expect(row.left, closeTo(16, .5));
+      expect(row.right, closeTo(width - 16, .5));
+      // Undo and zoom on the left, the switch then the call button on the
+      // right, 8 apart, all on one line.
+      expect(undo.left, greaterThanOrEqualTo(16));
+      expect(undo.right, lessThan(fit.left));
+      expect(toggle.left - fit.right, greaterThanOrEqualTo(8));
+      expect(phone.left - toggle.right, closeTo(8, .5));
+      expect(phone.right, closeTo(width - 16, .5));
+      for (final r in [undo, fit, toggle]) {
+        expect(r.center.dy, closeTo(phone.center.dy, .5));
+      }
+      // A phone zooms with two fingers: no − / +.
+      expect(find.byKey(const ValueKey('board-zoom-in')), findsNothing);
+      expect(find.byKey(const ValueKey('board-zoom-reset')), findsOneWidget);
+
+      // The bar of tools still works: the note tool is picked.
+      await tester.tap(find.byKey(const ValueKey('board-tool-note')));
+      await tester.pump();
+      final note = tester.widget<IconButton>(
+        find.descendant(
+          of: find.byKey(const ValueKey('board-tool-note')),
+          matching: find.byType(IconButton),
+        ),
+      );
+      expect(note.isSelected, isTrue);
+    });
+  }
+
+  testWidgets('on a phone the grid\'s dock, switch and call button share '
+      'one row', (tester) async {
     tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final (c, _) = fakeDesk([window('a', 't1', 0)]);
     addTearDown(c.dispose);
-    await tester.runAsync(() => c.refresh(force: true));
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: FreeDesk(
+          body: CompactDesk(
             controller: c,
             windowContent: (context, w) => Text('content of ${w.id}'),
             pinPreview: (_) => const SizedBox.shrink(),
-            layoutSwitch: const DeskLayoutSwitch(board: true),
+            layoutSwitch: const DeskLayoutSwitch(board: false),
+            trailing: call,
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull, reason: 'nothing overflows');
-
-    final tools = tester.getRect(
-      find.byKey(const ValueKey('board-toolbar-fit')),
-    );
-    final undo = tester.getRect(find.byKey(const ValueKey('board-undo')));
-    final fit = tester.getRect(find.byKey(const ValueKey('board-fit')));
+    expect(tester.takeException(), isNull);
+    final row = tester.getRect(find.byKey(const ValueKey('desk-controls-row')));
+    final dock = tester.getRect(find.byType(DeskDock));
     final toggle = tester.getRect(layoutSwitch());
-    expect(tools.left, greaterThanOrEqualTo(0));
-    expect(tools.right, lessThanOrEqualTo(360), reason: 'every tool shows');
-    final apps = tester.getRect(find.byTooltip('Color for new things'));
-    expect(apps.right, lessThanOrEqualTo(360));
-    for (final r in [undo, fit, toggle]) {
-      expect(r.bottom, lessThan(tools.top), reason: 'above the bar of tools');
-      expect(r.left, greaterThanOrEqualTo(0));
-      expect(r.right, lessThanOrEqualTo(360));
+    final phone = tester.getRect(find.byKey(const ValueKey('call')));
+    expect(row.bottom, closeTo(740 - 16, .5));
+    expect(phone.right, closeTo(360 - 16, .5));
+    expect(phone.left - toggle.right, closeTo(8, .5));
+    expect(toggle.left - dock.right, greaterThanOrEqualTo(8));
+    expect(dock.left, greaterThanOrEqualTo(16));
+    for (final r in [dock, toggle]) {
+      expect(r.center.dy, closeTo(phone.center.dy, .5));
     }
-    expect(undo.right, lessThan(fit.left), reason: 'undo and zoom apart');
-    expect(fit.right, lessThanOrEqualTo(toggle.left));
-
-    // The bar of tools still works: the note tool is picked.
-    await tester.tap(find.byKey(const ValueKey('board-tool-note')));
-    await tester.pump();
-    final note = tester.widget<IconButton>(
-      find.descendant(
-        of: find.byKey(const ValueKey('board-tool-note')),
-        matching: find.byType(IconButton),
-      ),
-    );
-    expect(note.isSelected, isTrue);
   });
 }

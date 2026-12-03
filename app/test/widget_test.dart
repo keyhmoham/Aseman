@@ -159,22 +159,26 @@ void main() {
       reason: 'the put-away pill takes no taps',
     );
 
-    // The call button floats clear of the desk's grid / whiteboard switch,
-    // on the grid and on the board, whose bars now reach the bottom.
+    // On the desk the call button joins the desk's bottom row, after the
+    // grid / whiteboard switch, on the grid and on the board, whose bars now
+    // take the pill's place at the bottom.
     await tester.tap(find.text('Desk'));
     await tester.pumpAndSettle();
     final call = find.byTooltip('Voice call');
     final layout = find.byKey(const ValueKey('desk-layout-switch'));
     expect(call, findsOneWidget);
     expect(layout, findsOneWidget);
-    expect(tester.getRect(call).overlaps(tester.getRect(layout)), isFalse);
+    void sameRow() {
+      final c = tester.getRect(call), l = tester.getRect(layout);
+      expect(c.center.dy, closeTo(l.center.dy, .5));
+      expect(c.left - l.right, closeTo(8, .5));
+      expect(c.right, closeTo(390 - 16, .5));
+    }
+
+    sameRow();
     await tester.tap(layout);
     await tester.pumpAndSettle();
-    expect(tester.getRect(call).overlaps(tester.getRect(layout)), isFalse);
-    for (final key in ['board-fit', 'board-zoom-in']) {
-      final r = tester.getRect(find.byKey(ValueKey(key)));
-      expect(tester.getRect(call).overlaps(r), isFalse, reason: key);
-    }
+    sameRow();
     expect(
       tester.getRect(find.byKey(const ValueKey('board-tool-note'))).bottom,
       greaterThan(844 - 40),

@@ -33,6 +33,7 @@ class DmDeskPanel extends StatelessWidget {
     this.topInset = 0,
     this.bottomInset = 0,
     this.board = false,
+    this.trailing,
   });
 
   final AppDependencies dependencies;
@@ -45,6 +46,10 @@ class DmDeskPanel extends StatelessWidget {
 
   /// Widget grid, as the workspace room desk. Opening one floats its card.
   final bool board;
+
+  /// On a narrow desk, drawn at the right end of its bottom controls, after
+  /// the grid / whiteboard switch: the assistant's call button.
+  final Widget? trailing;
 
   Widget _windowContent(BuildContext context, DeskWindow w) =>
       _DmWindowContent(
@@ -149,6 +154,7 @@ class DmDeskPanel extends StatelessWidget {
               pinPreview: _pinPreview,
               emptyState: _empty(context),
               layoutSwitch: const DeskLayoutSwitch(board: true),
+              trailing: trailing,
             );
           }
           return board || narrow
@@ -162,6 +168,7 @@ class DmDeskPanel extends StatelessWidget {
                   layoutSwitch: narrow
                       ? const DeskLayoutSwitch(board: false)
                       : null,
+                  trailing: narrow ? trailing : null,
                 )
               : FloatingDesk(
                   controller: controller,

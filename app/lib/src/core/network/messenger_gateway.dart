@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
+import '../../data/models/bale_pay.dart';
 import '../../data/models/messenger.dart';
 import 'session_store.dart';
 import 'signing.dart';
@@ -86,6 +87,15 @@ abstract class MessengerApi {
   /// The same without waiting: null while there is no session to put in it (the
   /// caller shows initials and asks again once the chats have loaded).
   String? mediaUrlNow(String relative);
+
+  // ── paying for credits through Bale ──
+  /// Whether this server takes Bale payments and what it sells. Never throws: a
+  /// server without them (or an unreachable one) is [BalePayInfo.off].
+  Future<BalePayInfo> balePayInfo();
+
+  /// Starts a payment for one of the server's packs. The price is the server's, not the app's.
+  Future<BaleCheckout> balePayCheckout(String packId);
+  Future<BalePayment> balePayStatus(String paymentId);
 
   /// Live changes. Throws [UnsupportedError] where streaming is not possible.
   Stream<GatewayEvent> events();
@@ -457,6 +467,27 @@ class MessengerGateway implements MessengerApi {
 
   @override
   Future<GroupOutcome> leaveGroup(String chatId) async => GroupOutcome.fromJson(await _call('POST', '/chats/$chatId/leave', body: const {}));
+
+  // ── paying for credits through Bale ──
+
+  @override
+  Future<BalePayInfo> balePayInfo() async {
+    try {
+      return BalePayInfo.fromJson(await _call('GET', '/payments/bale'));
+    } on GatewayException catch (e) {
+      // No gateway, no payments on this server, or not signed in: nothing to offer.
+      if (e.isUnavailable || e.isExpiredSession || e.code == 'payments_disabled') return BalePayInfo.off;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaleCheckout> balePayCheckout(String packId) async =>
+      BaleCheckout.fromJson(await _call('POST', '/payments/bale/checkout', body: {'pack_id': packId}));
+
+  @override
+  Future<BalePayment> balePayStatus(String paymentId) async =>
+      BalePayment.fromJson(await _call('GET', '/payments/bale/${Uri.encodeComponent(paymentId)}'));
 
   @override
   Future<String> mediaUrl(String relative) async {

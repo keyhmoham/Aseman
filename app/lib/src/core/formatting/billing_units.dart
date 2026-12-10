@@ -24,7 +24,7 @@ String formatLedgerCredits(num units, {bool exact = false}) {
   final sign = units < 0 ? '−' : '';
   if (!exact && value > 0 && value < 1) return appL10n.n1Credit(sign);
   final amount = exact ? compactDecimal(value) : value.floor().toString();
-  return '$sign$amount credit${value == 1 ? '' : 's'}';
+  return '$sign$amount ${appL10n.data(value == 1 ? 'credit' : 'credits')}';
 }
 
 String formatLedgerUsd(num units) {

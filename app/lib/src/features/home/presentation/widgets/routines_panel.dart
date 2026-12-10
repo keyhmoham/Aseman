@@ -49,21 +49,21 @@ String _statusOf(Map<String, dynamic> r) => r['status'] as String? ?? 'active';
 ) =>
     switch (status) {
       'paused' => (
-          'Paused',
+          context.l10n.data('Paused'),
           AppColors.warningOf(context),
           Icons.pause_circle_outline
         ),
       'done' => (
-          'Done',
+          context.l10n.data('Done'),
           AppColors.successOf(context),
           Icons.check_circle_outline
         ),
       'failed' => (
-          'Failed',
+          context.l10n.data('Failed'),
           AppColors.dangerOf(context),
           Icons.error_outline_rounded
         ),
-      _ => ('Active', scheme.primary, Icons.bolt_rounded),
+      _ => (context.l10n.data('Active'), scheme.primary, Icons.bolt_rounded),
     };
 
 class RoutinesPanel extends StatefulWidget {
@@ -495,7 +495,7 @@ class _RoutineCard extends StatelessWidget {
       child: InkWell(
         onTap: onEdit,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 6, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 6, 14),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 44,

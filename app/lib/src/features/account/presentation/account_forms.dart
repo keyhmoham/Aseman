@@ -332,7 +332,7 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
           },
       };
 
-  String? required(String? v) => (v ?? '').trim().isEmpty ? 'Required' : null;
+  String? required(String? v) => (v ?? '').trim().isEmpty ? appL10n.data('Required') : null;
 
   @override
   Widget build(BuildContext context) {
@@ -375,7 +375,7 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
               : const [],
           presetLabel: (v) =>
               v == available.floorToDouble() ? context.l10n.all : compactDecimal(v),
-          format: (v) => '${compactDecimal(v)} credits',
+          format: (v) => '${compactDecimal(v)} ${appL10n.data('credits')}',
           onChanged: (v) => setState(() => credits = v),
         ),
         AppSegmentedField<String>(

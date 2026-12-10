@@ -135,11 +135,11 @@ ShapeBorder boardShape(String shape) => switch (shape) {
   'pill' => const StadiumBorder(),
   'circle' => const CircleBorder(),
   'leaf' => const RoundedRectangleBorder(
-    borderRadius: BorderRadius.only(
-      topLeft: Radius.circular(44),
-      bottomRight: Radius.circular(44),
-      topRight: Radius.circular(12),
-      bottomLeft: Radius.circular(12),
+    borderRadius: BorderRadiusDirectional.only(
+      topStart: Radius.circular(44),
+      bottomEnd: Radius.circular(44),
+      topEnd: Radius.circular(12),
+      bottomStart: Radius.circular(12),
     ),
   ),
   _ => const RoundedRectangleBorder(
@@ -700,8 +700,8 @@ class CompactWidgetTile extends StatelessWidget {
                 )
               : border,
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors: [
               accent.withValues(alpha: lifted || fresh ? .28 : .16),
               scheme.primary.withValues(alpha: .12),
@@ -719,7 +719,7 @@ class CompactWidgetTile extends StatelessWidget {
         child: ClipPath(
           clipper: ShapeBorderClipper(shape: border),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(
+            padding: EdgeInsetsDirectional.fromSTEB(
               inset,
               round || pill ? 14 : 10,
               round || pill ? inset : 8,
@@ -764,7 +764,7 @@ class CompactWidgetTile extends StatelessWidget {
                   // A glance: taps open the widget, they do not reach in.
                   child: IgnorePointer(
                     child: Padding(
-                      padding: EdgeInsets.only(right: round ? 0 : 6),
+                      padding: EdgeInsetsDirectional.only(end: round ? 0 : 6),
                       child: child,
                     ),
                   ),
@@ -815,7 +815,7 @@ class _WindowSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpacing.md + 4,
                 0,
                 AppSpacing.xs,

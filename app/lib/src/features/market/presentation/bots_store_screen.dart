@@ -115,7 +115,7 @@ class _StoreBar extends StatelessWidget {
     final mark = Icon(Icons.storefront_rounded, size: 18, color: scheme.primary);
     final sections = SegmentedTabBar(
       alignment: Alignment.centerLeft,
-      labels: [for (final t in tabs) t.label],
+      labels: [for (final t in tabs) context.l10n.data(t.label)],
       icons: [for (final t in tabs) t.icon],
     );
     final close = onClose == null

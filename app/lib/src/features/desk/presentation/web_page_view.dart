@@ -207,7 +207,7 @@ class _WebPageViewState extends State<WebPageView> {
         text:
             _error ??
             context.l10n.webPagesShowInTheApp,
-        action: url == null ? null : ('Open page', () => _openExternal()),
+        action: url == null ? null : (appL10n.data('Open page'), () => _openExternal()),
       );
     } else {
       body = Stack(
@@ -262,7 +262,7 @@ class _WebPageViewState extends State<WebPageView> {
       children: [
         Container(
           height: 34,
-          padding: const EdgeInsets.only(left: 12, right: 2),
+          padding: const EdgeInsetsDirectional.only(start: 12, end: 2),
           color: scheme.surfaceContainer,
           child: Row(
             children: [

@@ -87,7 +87,10 @@ class DocumentPageView extends StatelessWidget {
         );
       case DocBlockKind.listItem:
         return Padding(
-          padding: EdgeInsets.only(left: 18.0 + b.level * 22, bottom: 4),
+          padding: EdgeInsetsDirectional.only(
+            start: 18.0 + b.level * 22,
+            bottom: 4,
+          ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -349,7 +352,7 @@ class SlidesView extends StatelessWidget {
                   ),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    alignment: Alignment.topLeft,
+                    alignment: AlignmentDirectional.topStart,
                     child: SizedBox(
                       width: 640,
                       child: Column(

@@ -98,7 +98,7 @@ class ChatComposer extends StatelessWidget {
                 Container(
                   key: const ValueKey('composer-context'),
                   margin: const EdgeInsets.fromLTRB(4, 2, 4, 6),
-                  padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+                  padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(AppShape.innerOf(context)),

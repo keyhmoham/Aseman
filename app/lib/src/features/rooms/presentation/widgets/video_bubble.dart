@@ -132,8 +132,8 @@ class _VideoBubbleState extends State<VideoBubble> {
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
+                              begin: AlignmentDirectional.topStart,
+                              end: AlignmentDirectional.bottomEnd,
                               colors: [Color(0xFF2A2340), Color(0xFF0E0C16)],
                             ),
                           ),

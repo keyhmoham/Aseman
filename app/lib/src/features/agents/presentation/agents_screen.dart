@@ -422,7 +422,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
               toolbar: SegmentedTabBar(
                 compact: compact,
                 alignment: Alignment.centerLeft,
-                labels: const ['Agents', 'Apps'],
+                labels: [appL10n.data('Agents'), appL10n.data('Apps')],
                 icons: const [Icons.smart_toy_outlined, Icons.apps_outlined],
               ),
               body: body,
@@ -631,7 +631,7 @@ class _AgentCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm - 2),
       child: SoftCard(
         showOrb: false,
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.sm, AppSpacing.sm, AppSpacing.sm - 2, AppSpacing.sm),
         child: Row(children: [
           Stack(
@@ -742,11 +742,11 @@ class _ToolCard extends StatelessWidget {
         children: [
           Container(
             height: 44,
-            padding: const EdgeInsets.fromLTRB(12, 0, 4, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 4, 0),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
                 colors: [
                   AppColors.cyanOf(context).withValues(alpha: .16),
                   AppColors.cyanOf(context).withValues(alpha: .04),
@@ -1073,7 +1073,7 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
           height: MediaQuery.sizeOf(context).height * 0.7,
           child: Column(children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 8, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 12),
               child: Row(children: [
                 Container(
                   width: 40,
@@ -1149,8 +1149,8 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
                         final isUser = m['role'] == 'user';
                         return Align(
                           alignment: isUser
-                              ? Alignment.centerRight
-                              : Alignment.centerLeft,
+                              ? AlignmentDirectional.centerEnd
+                              : AlignmentDirectional.centerStart,
                           child: Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.symmetric(

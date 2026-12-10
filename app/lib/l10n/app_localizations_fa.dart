@@ -12230,4 +12230,527 @@ class AppLocalizationsFa extends AppLocalizations {
   String packColour(Object pack) {
     return 'رنگ $pack';
   }
+
+  @override
+  String get adminApi => 'API مدیر';
+
+  @override
+  String get deleteForEveryone => 'حذف برای همه';
+
+  @override
+  String get edited2 => 'ویرایش‌شده';
+
+  @override
+  String get follow => 'دنبال کردن';
+
+  @override
+  String get from2 => 'از';
+
+  @override
+  String get hall => 'سالن';
+
+  @override
+  String get hideForMe => 'پنهان کردن برای من';
+
+  @override
+  String get keepFiles => 'نگه داشتن فایل‌ها';
+
+  @override
+  String get page => 'صفحه';
+
+  @override
+  String get photoOrVideo => 'عکس یا ویدیو';
+
+  @override
+  String get poll => 'نظرسنجی';
+
+  @override
+  String get react2 => 'واکنش';
+
+  @override
+  String get savedToTheVault => 'در صندوق ذخیره شد';
+
+  @override
+  String get showOnScreen => 'نمایش روی صفحه';
+
+  @override
+  String get thisActionCanRemoveOrDisable =>
+      'این کنش می‌تواند داده‌ها را حذف یا غیرفعال کند.';
+
+  @override
+  String get coding => 'برنامه‌نویسی';
+
+  @override
+  String get coordination => 'هماهنگی';
+
+  @override
+  String get elpianReport => 'گزارش Elpian';
+
+  @override
+  String get enterOrGenerateAPassword => 'یک رمز عبور وارد یا ساخته کنید';
+
+  @override
+  String get fair => 'متوسط';
+
+  @override
+  String get good => 'خوب';
+
+  @override
+  String get hidden => 'پنهان';
+
+  @override
+  String get interrupted => 'متوقف‌شده';
+
+  @override
+  String get invites => 'دعوت‌ها';
+
+  @override
+  String get liveRoom => 'اتاق زنده';
+
+  @override
+  String get monitoring => 'پایش';
+
+  @override
+  String get strong => 'قوی';
+
+  @override
+  String get tooShort => 'بسیار کوتاه';
+
+  @override
+  String get videoConnected => 'ویدیو متصل شد';
+
+  @override
+  String get videoConnecting => 'در حال اتصال ویدیو…';
+
+  @override
+  String get voiceConnected => 'صدا متصل شد';
+
+  @override
+  String get voiceConnecting => 'در حال اتصال صدا…';
+
+  @override
+  String get webReport => 'گزارش وب';
+
+  @override
+  String get writing => 'نگارش';
+
+  @override
+  String get idle => 'بی‌کار';
+
+  @override
+  String get itIsTakingTooLongTo => 'بیدار شدن بیش از حد طول می‌کشد';
+
+  @override
+  String get live3 => 'زنده';
+
+  @override
+  String couldNotRenameThread(Object e) {
+    return 'تغییر نام ممکن نشد: $e';
+  }
+
+  @override
+  String couldNotDeleteThread(Object e) {
+    return 'حذف ممکن نشد: $e';
+  }
+
+  @override
+  String countFound(Object count) {
+    return '$count یافت شد';
+  }
+
+  @override
+  String get n00000600 => '۰۰:۰۰ – ۰۶:۰۰';
+
+  @override
+  String get n100 => '۱۰۰';
+
+  @override
+  String get n200 => '۲۰۰';
+
+  @override
+  String get n22000800 => '۲۲:۰۰ – ۰۸:۰۰';
+
+  @override
+  String get n23000700 => '۲۳:۰۰ – ۰۷:۰۰';
+
+  @override
+  String get n25 => '۲۵';
+
+  @override
+  String get n50 => '۵۰';
+
+  @override
+  String get calls => 'تماس‌ها';
+
+  @override
+  String get directMessages => 'پیام‌های مستقیم';
+
+  @override
+  String get ethereum => 'Ethereum';
+
+  @override
+  String get incomingCallAlerts => 'هشدار تماس‌های ورودی';
+
+  @override
+  String get javascript => 'JavaScript';
+
+  @override
+  String get member2 => 'عضو';
+
+  @override
+  String get messagesInProjectRooms => 'پیام‌ها در اتاق‌های پروژه';
+
+  @override
+  String get paypal => 'PayPal';
+
+  @override
+  String get projectInvitations => 'دعوت‌های پروژه';
+
+  @override
+  String get quickjs => 'QuickJS';
+
+  @override
+  String get whoMayInviteYou => 'چه کسی می‌تواند شما را دعوت کند';
+
+  @override
+  String get whoMayMessageYou => 'چه کسی می‌تواند به شما پیام بدهد';
+
+  @override
+  String get whoMayVideoCallYou => 'چه کسی می‌تواند با شما تماس تصویری بگیرد';
+
+  @override
+  String get whoMayVoiceCallYou => 'چه کسی می‌تواند با شما تماس صوتی بگیرد';
+
+  @override
+  String get credits2 => 'اعتبار';
+
+  @override
+  String unreadAcrossYourChats(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خوانده‌نشده در گفتگوهای شما',
+      one: '۱ خوانده‌نشده در گفتگوهای شما',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomsTag(Object count) {
+    return '$count اتاق';
+  }
+
+  @override
+  String newCountChip(Object count) {
+    return '$count جدید';
+  }
+
+  @override
+  String pendingCountChip(Object count) {
+    return '$count در انتظار';
+  }
+
+  @override
+  String get pinned2 => 'سنجاق‌شده';
+
+  @override
+  String get recent => 'اخیر';
+
+  @override
+  String get room3 => 'اتاق';
+
+  @override
+  String get agent3 => 'عامل';
+
+  @override
+  String get credit => 'اعتبار';
+
+  @override
+  String newRepliesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پاسخ تازه',
+      one: '۱ پاسخ تازه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postsCountLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پست',
+      one: '۱ پست',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youColonText(Object text) {
+    return 'شما: $text';
+  }
+
+  @override
+  String get working3 => 'در حال کار';
+
+  @override
+  String get writing2 => 'در حال نوشتن';
+
+  @override
+  String get thingsNeedYou => 'مورد نیاز به شما دارند';
+
+  @override
+  String get thingNeedsYou => 'مورد نیاز به شما دارد';
+
+  @override
+  String get health2 => 'سلامت';
+
+  @override
+  String get deployCheckNeedsFixing => 'بررسی استقرار نیاز به رفع دارد';
+
+  @override
+  String get deployChecksNeedFixing => 'بررسی استقرار نیاز به رفع دارند';
+
+  @override
+  String get payoutRequest => 'درخواست برداشت';
+
+  @override
+  String get payoutRequests => 'درخواست برداشت';
+
+  @override
+  String get marketplaceListingWaitsForReview =>
+      'آگهی بازار در انتظار بازبینی است';
+
+  @override
+  String get marketplaceListingsWaitForReview =>
+      'آگهی بازار در انتظار بازبینی‌اند';
+
+  @override
+  String get agentRunFailedRecently => 'اجرای عامل اخیراً ناموفق بوده';
+
+  @override
+  String get agentRunsFailedRecently => 'اجرای عامل اخیراً ناموفق بوده‌اند';
+
+  @override
+  String get deploymentChecksAreWorthALook => 'بررسی استقرار شایستهٔ نگاه‌اند';
+
+  @override
+  String get deploymentCheckIsWorthALook => 'بررسی استقرار شایستهٔ نگاه است';
+
+  @override
+  String get finance => 'مالی';
+
+  @override
+  String get payouts => 'برداشت‌ها';
+
+  @override
+  String get checks => 'بررسی';
+
+  @override
+  String get runs2 => 'اجرا';
+
+  @override
+  String get accounts2 => 'حساب';
+
+  @override
+  String get projects3 => 'پروژه';
+
+  @override
+  String get agents3 => 'عامل';
+
+  @override
+  String get agent4 => 'عامل';
+
+  @override
+  String get platform3 => 'سکو';
+
+  @override
+  String get app2 => 'برنامه';
+
+  @override
+  String get people3 => 'نفر';
+
+  @override
+  String get collaboration => 'همکاری';
+
+  @override
+  String get research2 => 'پژوهش';
+
+  @override
+  String get spent3 => 'مصرف‌شده';
+
+  @override
+  String get margin => 'حاشیهٔ سود';
+
+  @override
+  String get balanceMismatch => 'ناهمخوانی موجودی';
+
+  @override
+  String get waiting3 => 'در انتظار';
+
+  @override
+  String get refunds => 'بازپرداخت';
+
+  @override
+  String get refund2 => 'بازپرداخت';
+
+  @override
+  String get credited => 'اعتبار داده شد';
+
+  @override
+  String get request2 => 'درخواست';
+
+  @override
+  String get requests2 => 'درخواست';
+
+  @override
+  String get rejected2 => 'ردشده';
+
+  @override
+  String get bank2 => 'بانک';
+
+  @override
+  String get externalLabel2 => 'بیرونی';
+
+  @override
+  String get enabled2 => 'فعال';
+
+  @override
+  String get partlyInEffectMemoriesAreLearned =>
+      'تا حدی فعال: حافظه‌ها آموخته می‌شوند اما بازیابی نمی‌شوند.';
+
+  @override
+  String get checkNeedsFixing => 'بررسی نیاز به رفع دارد';
+
+  @override
+  String get checksNeedFixing => 'بررسی نیاز به رفع دارند';
+
+  @override
+  String get reCheck => 'بررسی دوباره';
+
+  @override
+  String get healthy2 => 'سالم';
+
+  @override
+  String get payments => 'پرداخت‌ها';
+
+  @override
+  String get unset => 'تنظیم‌نشده';
+
+  @override
+  String get goroutines => 'گوروتین';
+
+  @override
+  String get cores => 'هسته';
+
+  @override
+  String get unreachable => 'در دسترس نیست';
+
+  @override
+  String get central => 'مرکزی';
+
+  @override
+  String get lines => 'خط';
+
+  @override
+  String get machines => 'ماشین';
+
+  @override
+  String get orphan => 'بی‌صاحب';
+
+  @override
+  String get storage2 => 'ذخیره‌سازی';
+
+  @override
+  String get volumes2 => 'حجم';
+
+  @override
+  String get min4 => 'دقیقه';
+
+  @override
+  String get fix => 'رفع:';
+
+  @override
+  String get load => 'بار';
+
+  @override
+  String get issue => 'مشکل';
+
+  @override
+  String get issues => 'مشکل';
+
+  @override
+  String get auto => 'خودکار';
+
+  @override
+  String get hour2 => 'ساعت';
+
+  @override
+  String get hours => 'ساعت';
+
+  @override
+  String get day => 'روز';
+
+  @override
+  String get days => 'روز';
+
+  @override
+  String messagesCountPlural(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پیام',
+      one: '۱ پیام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appsSitHereAsWidgetsOpen =>
+      'برنامه‌ها اینجا به‌صورت ابزارک قرار می‌گیرند. یکی را باز کنید تا روی فضای کاری شناور شود.';
+
+  @override
+  String get appResultsOpenHereAsWidgets =>
+      'نتیجهٔ برنامه‌ها اینجا به‌صورت ابزارک باز می‌شود. از یک عامل بخواهید یا برنامه‌ای را از کتابخانه باز کنید.';
+
+  @override
+  String get moderator => 'ناظر';
+
+  @override
+  String get guest => 'مهمان';
+
+  @override
+  String get viewer => 'بیننده';
+
+  @override
+  String get editor => 'ویرایشگر';
+
+  @override
+  String modelPriceInOut(Object input, Object output) {
+    return '$input ورودی · $output خروجی / هر ۱ میلیون';
+  }
+
+  @override
+  String modelPricePerMillionTokens(Object price) {
+    return '$price / هر ۱ میلیون توکن';
+  }
+
+  @override
+  String pricePerImage(Object price) {
+    return '$price / هر تصویر';
+  }
+
+  @override
+  String get embedding => 'تعبیه‌سازی';
+
+  @override
+  String get speech => 'گفتار';
+
+  @override
+  String get transcription => 'رونویسی';
+
+  @override
+  String get rerank => 'رتبه‌بندی مجدد';
 }

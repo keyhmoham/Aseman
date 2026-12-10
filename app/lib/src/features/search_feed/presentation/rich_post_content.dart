@@ -187,7 +187,7 @@ class _BlockView extends StatelessWidget {
       case BlockKind.bulletList:
       case BlockKind.orderedList:
         return Padding(
-          padding: const EdgeInsets.only(bottom: 6, left: 6),
+          padding: const EdgeInsetsDirectional.only(bottom: 6, start: 6),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (var i = 0; i < block.inline.length; i++)
@@ -945,7 +945,7 @@ class ForwardedTag extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 3, 10, 3),
             child: Row(children: [
               Builder(builder: (context) {
                 const radius = 10.0;

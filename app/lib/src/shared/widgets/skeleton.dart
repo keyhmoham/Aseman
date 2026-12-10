@@ -165,10 +165,10 @@ class SkeletonLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final line = SkeletonBox(width: width, height: height, radius: height / 2);
     if (width != null) {
-      return Align(alignment: AlignmentDirectional.centerStart, child: line);
+      return Align(alignment: Alignment.centerLeft, child: line);
     }
     return FractionallySizedBox(
-        alignment: AlignmentDirectional.centerStart,
+        alignment: Alignment.centerLeft,
         widthFactor: widthFactor,
         child: line);
   }

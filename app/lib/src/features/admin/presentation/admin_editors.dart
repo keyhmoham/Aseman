@@ -75,7 +75,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
   }
 
   void _say(String text) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AdminText(text)));
 
   Future<void> save() async {
     final modelId = id.text.trim();
@@ -226,7 +226,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
+                  child: AdminText(
                     editing ? context.l10n.editModel : context.l10n.addModel,
                     style: const TextStyle(
                       fontSize: 24,
@@ -243,7 +243,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
             ),
             if ('${previous['source'] ?? ''}'.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(
+              AdminText(
                 previous['markup'] is num
                     ? context.l10n.importedFromAtItsPriceTyping("${previous['source']}", compactDecimal(_number(previous['markup'])))
                     : context.l10n.importedFrom("${previous['source']}"),
@@ -265,7 +265,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
                 for (final p in widget.providers)
                   DropdownMenuItem(
                     value: '${p['id']}',
-                    child: Text(
+                    child: AdminText(
                       '${p['name']} · ${p['kind']}',
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -343,7 +343,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
               children: [
                 TextButton(
                   onPressed: saving ? null : () => Navigator.pop(context),
-                  child: Text(context.l10n.cancel),
+                  child: AdminText(context.l10n.cancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton.icon(
@@ -355,7 +355,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.save_outlined, size: 18),
-                  label: Text(saving ? context.l10n.saving : context.l10n.save),
+                  label: AdminText(saving ? context.l10n.saving : context.l10n.save),
                 ),
               ],
             ),
@@ -405,14 +405,14 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     icon: const Icon(Icons.download_rounded),
-    title: Text(context.l10n.importFromVercel),
+    title: AdminText(context.l10n.importFromVercel),
     content: SizedBox(
       width: 440,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AdminText(
             context.l10n.bringsVercelAiGatewaySModels,
           ),
           const SizedBox(height: 16),
@@ -451,9 +451,9 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(context.l10n.cancel),
+        child: AdminText(context.l10n.cancel),
       ),
-      FilledButton(onPressed: submit, child: Text(context.l10n.importLabel)),
+      FilledButton(onPressed: submit, child: AdminText(context.l10n.importLabel)),
     ],
   );
 }
@@ -483,7 +483,7 @@ class _SaveBar extends StatelessWidget {
           : Container(
               key: const ValueKey('dirty'),
               margin: const EdgeInsets.only(bottom: 16),
-              padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 8, 8),
               decoration: BoxDecoration(
                 color: scheme.inverseSurface,
                 borderRadius: BorderRadius.circular(999),
@@ -493,7 +493,7 @@ class _SaveBar extends StatelessWidget {
                   Icon(Icons.edit_note_rounded, color: scheme.onInverseSurface),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: AdminText(
                       message,
                       style: TextStyle(
                         color: scheme.onInverseSurface,
@@ -506,7 +506,7 @@ class _SaveBar extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: scheme.inversePrimary,
                     ),
-                    child: Text(context.l10n.reset),
+                    child: AdminText(context.l10n.reset),
                   ),
                   const SizedBox(width: 4),
                   FilledButton.icon(
@@ -518,7 +518,7 @@ class _SaveBar extends StatelessWidget {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.save_rounded, size: 18),
-                    label: Text(busy ? context.l10n.saving : context.l10n.save),
+                    label: AdminText(busy ? context.l10n.saving : context.l10n.save),
                   ),
                 ],
               ),
@@ -680,7 +680,7 @@ class _PricingEditorState extends State<_PricingEditor> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AdminText(
                   '\$${hourly.fold<double>(0, (sum, s) => sum + s.value).toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 34,
@@ -748,11 +748,11 @@ class _PricingEditorState extends State<_PricingEditor> {
             icon: Icons.memory_rounded,
             subtitle: context.l10n.inputAndOutputPricesAreSet,
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.tonalIcon(
                 onPressed: widget.onModels,
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: Text(context.l10n.editModelPrices),
+                label: AdminText(context.l10n.editModelPrices),
               ),
             ),
           ),
@@ -913,9 +913,9 @@ class _MachineEditorState extends State<_MachineEditor> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text(
-            context.l10n.reserveBilledCeiling(reserve == null ? 'auto' : _size(reserve, unit), _size(billed, unit), max == null ? 'auto' : _size(max, unit)),
+          AdminText(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+          AdminText(
+            context.l10n.reserveBilledCeiling(reserve == null ? appL10n.data('auto') : _size(reserve, unit), _size(billed, unit), max == null ? appL10n.data('auto') : _size(max, unit)),
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
@@ -1004,7 +1004,7 @@ class _MachineEditorState extends State<_MachineEditor> {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Text(label, style: const TextStyle(fontSize: 12)),
+                          AdminText(label, style: const TextStyle(fontSize: 12)),
                         ],
                       ),
                   ],
@@ -1286,7 +1286,7 @@ class _PromptEditorState extends State<_PromptEditor> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.quickAdd, style: _labelStyle(scheme)),
+                AdminText(context.l10n.quickAdd, style: _labelStyle(scheme)),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -1300,7 +1300,7 @@ class _PromptEditorState extends State<_PromptEditor> {
                               : Icons.add_rounded,
                           size: 18,
                         ),
-                        label: Text(e.key),
+                        label: AdminText(e.key),
                         onPressed: controller.text.contains(e.value)
                             ? null
                             : () => _insert(e.value),
@@ -1391,7 +1391,7 @@ class _DetailFrame extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        AdminText(
                           title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -1400,7 +1400,7 @@ class _DetailFrame extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        Text(
+                        AdminText(
                           subtitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -1534,7 +1534,7 @@ class _UserDialogState extends State<_UserDialog> {
             value: 'delete',
             child: ListTile(
               leading: const Icon(Icons.delete_outline_rounded),
-              title: Text(context.l10n.deleteUser),
+              title: AdminText(context.l10n.deleteUser),
             ),
           ),
         ],
@@ -1645,18 +1645,18 @@ class _UserDialogState extends State<_UserDialog> {
       columns: [
         AdminTableColumn(context.l10n.purchased, width: 160),
         AdminTableColumn(context.l10n.product, width: 220),
-        AdminTableColumn(context.l10n.amount, width: 120, align: TextAlign.right),
+        AdminTableColumn(context.l10n.amount, width: 120, align: TextAlign.end),
         AdminTableColumn(context.l10n.status, width: 130),
         AdminTableColumn(context.l10n.transaction, width: 240),
       ],
       rows: [
         for (final p in rows)
           [
-            Text(_date(p['created_at'])),
-            Text('${p['product_id'] ?? 'Credit pack'}'),
-            Text(
+            AdminText(_date(p['created_at'])),
+            AdminText('${p['product_id'] ?? 'Credit pack'}'),
+            AdminText(
               _money(p['amount'] ?? p['listed_amount']),
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
             ),
             AdminStatusPill('${p['status'] ?? 'credited'}'),
             SelectableText('${p['transaction_id'] ?? p['id']}'),
@@ -1673,18 +1673,18 @@ class _UserDialogState extends State<_UserDialog> {
         AdminTableColumn(context.l10n.when, width: 160),
         AdminTableColumn(context.l10n.description, width: 320),
         AdminTableColumn(context.l10n.kind, width: 130),
-        AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.right),
-        AdminTableColumn(context.l10n.balance, width: 130, align: TextAlign.right),
+        AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.end),
+        AdminTableColumn(context.l10n.balance, width: 130, align: TextAlign.end),
       ],
       rows: [
         for (final e in rows)
           [
-            Text(_date(e['created_at'])),
-            Text('${e['description'] ?? e['reason'] ?? e['kind']}'),
+            AdminText(_date(e['created_at'])),
+            AdminText('${e['description'] ?? e['reason'] ?? e['kind']}'),
             _Tag('${e['kind'] ?? e['type']}'),
-            Text(
+            AdminText(
               _credits(e['amount']),
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: _number(e['amount']) < 0
@@ -1692,7 +1692,7 @@ class _UserDialogState extends State<_UserDialog> {
                     : AppColors.successOf(context),
               ),
             ),
-            Text(_credits(e['balance']), textAlign: TextAlign.right),
+            AdminText(_credits(e['balance']), textAlign: TextAlign.end),
           ],
       ],
     );
@@ -1711,7 +1711,7 @@ class _UserDialogState extends State<_UserDialog> {
           trailing: FilledButton.tonalIcon(
             onPressed: widget.onEdit,
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: Text(context.l10n.edit),
+            label: AdminText(context.l10n.edit),
           ),
           child: Column(
             children: [
@@ -1816,12 +1816,12 @@ class _ActionTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AdminText(
                       title,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                    AdminText(
                       subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -1956,7 +1956,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
             value: 'budget',
             child: ListTile(
               leading: const Icon(Icons.savings_outlined),
-              title: Text(context.l10n.setBudget),
+              title: AdminText(context.l10n.setBudget),
             ),
           ),
           const PopupMenuDivider(),
@@ -1964,7 +1964,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
             value: 'delete',
             child: ListTile(
               leading: const Icon(Icons.delete_outline_rounded),
-              title: Text(context.l10n.deleteProject),
+              title: AdminText(context.l10n.deleteProject),
             ),
           ),
         ],
@@ -2112,7 +2112,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
           trailing: FilledButton.tonalIcon(
             onPressed: () => _setBudget(id),
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: Text(context.l10n.setBudget),
+            label: AdminText(context.l10n.setBudget),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -2159,7 +2159,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
     empty: context.l10n.noProjectFiles,
     columns: [
       AdminTableColumn(context.l10n.path, width: 420),
-      AdminTableColumn(context.l10n.size, width: 120, align: TextAlign.right),
+      AdminTableColumn(context.l10n.size, width: 120, align: TextAlign.end),
       AdminTableColumn(context.l10n.modified, width: 160),
     ],
     rows: [
@@ -2174,11 +2174,11 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                 size: 18,
               ),
               const SizedBox(width: 8),
-              Expanded(child: Text('${f['path'] ?? f['name']}')),
+              Expanded(child: AdminText('${f['path'] ?? f['name']}')),
             ],
           ),
-          Text(_bytes(f['size']), textAlign: TextAlign.right),
-          Text(_date(f['modified_at'] ?? f['updated_at'])),
+          AdminText(_bytes(f['size']), textAlign: TextAlign.end),
+          AdminText(_date(f['modified_at'] ?? f['updated_at'])),
         ],
     ],
   );
@@ -2212,7 +2212,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
 
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-      child: Text(
+      child: AdminText(
         text,
         style: TextStyle(
           fontSize: 11,
@@ -2241,7 +2241,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
               collapsedShape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppShape.controlOf(context)),
               ),
-              title: Text(
+              title: AdminText(
                 [
                   _stringList(run['agents']).isNotEmpty
                       ? _stringList(run['agents']).join(', ')
@@ -2250,7 +2250,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                 ].join(' · '),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              subtitle: Text(
+              subtitle: AdminText(
                 '${_date(run['created_at'])}${took(run)} · ${'${run['prompt'] ?? ''}'.replaceAll('\n', ' ')}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -2263,7 +2263,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                   AdminKeyValue(context.l10n.error, '${run['error']}'),
                 if (_listOfMaps(run['spans']).isNotEmpty) ...[
                   const SizedBox(height: 6),
-                  Text(
+                  AdminText(
                     context.l10n.whereTheTimeWent,
                     style: TextStyle(
                       fontSize: 12,
@@ -2284,7 +2284,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        AdminText(
                           '${e['sender'] ?? '—'} · ${e['kind'] == '' || e['kind'] == null ? 'message' : e['kind']} · ${_date(e['created_at'])}',
                           style: TextStyle(
                             fontSize: 11,
@@ -2313,15 +2313,15 @@ class _ProjectDialogState extends State<_ProjectDialog> {
             AdminTableColumn(context.l10n.agent, width: 150),
             AdminTableColumn(context.l10n.model, width: 200),
             AdminTableColumn(context.l10n.usage, width: 320),
-            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.right),
+            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.end),
           ],
           rows: [
             for (final u in usage)
               [
-                Text(_date(u['created_at'])),
-                Text('${u['bot_name'] ?? '—'}'),
+                AdminText(_date(u['created_at'])),
+                AdminText('${u['bot_name'] ?? '—'}'),
                 _primaryCell('${u['model'] ?? '—'}', '${u['provider'] ?? ''}'),
-                Text(
+                AdminText(
                   [
                     if ('${u['summary'] ?? ''}'.isNotEmpty) '${u['summary']}',
                     if (_integer(u['decision_in']) +
@@ -2332,14 +2332,14 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                       '${_integer(u['image_count'])} image(s)${'${u['image_model'] ?? ''}'.isEmpty ? '' : ' with ${u['image_model']}'}',
                   ].join(' · '),
                 ),
-                Text(_money(u['cost']), textAlign: TextAlign.right),
+                AdminText(_money(u['cost']), textAlign: TextAlign.end),
               ],
           ],
         ),
         heading('MEMORY'),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-          child: Text(
+          child: AdminText(
             context.l10n.theAgentsMemoryIsChargedTo,
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
@@ -2348,21 +2348,21 @@ class _ProjectDialogState extends State<_ProjectDialog> {
           empty: context.l10n.noMemoryChargesYet,
           columns: [
             AdminTableColumn(context.l10n.time, width: 150),
-            AdminTableColumn(context.l10n.tokens, width: 140, align: TextAlign.right),
+            AdminTableColumn(context.l10n.tokens, width: 140, align: TextAlign.end),
             AdminTableColumn(
               context.l10n.ofWhichInput,
               width: 140,
-              align: TextAlign.right,
+              align: TextAlign.end,
             ),
-            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.right),
+            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.end),
           ],
           rows: [
             for (final m in memory)
               [
-                Text(_date(m['created_at'])),
-                Text(_compact(m['tokens']), textAlign: TextAlign.right),
-                Text(_compact(m['tokens_in']), textAlign: TextAlign.right),
-                Text(_money(m['cost']), textAlign: TextAlign.right),
+                AdminText(_date(m['created_at'])),
+                AdminText(_compact(m['tokens']), textAlign: TextAlign.end),
+                AdminText(_compact(m['tokens_in']), textAlign: TextAlign.end),
+                AdminText(_money(m['cost']), textAlign: TextAlign.end),
               ],
           ],
         ),
@@ -2398,7 +2398,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
               ],
             ),
             _Tag('${p['role'] ?? 'member'}'),
-            Text(_date(p['created_at'] ?? p['joined_at'])),
+            AdminText(_date(p['created_at'] ?? p['joined_at'])),
           ],
       ],
     );
@@ -2432,7 +2432,7 @@ class _Tag extends StatelessWidget {
             const SizedBox(width: 4),
           ],
           Flexible(
-            child: Text(
+            child: AdminText(
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -2612,7 +2612,7 @@ String _modelPurpose(Map<String, dynamic> model) {
   for (final (capability, label) in _modelKinds.skip(1)) {
     if (capabilities.any((c) => c.contains(capability))) return label;
   }
-  return appL10n.agent;
+  return 'Agent';
 }
 
 /// A model's prices other than tokens, as the console edits them: the
@@ -2645,7 +2645,7 @@ String _modelPriceText(Map<String, dynamic> m) {
       .$1;
   final u = _map(m['units']);
   final parts = <String>[
-    if (_number(u['image']) > 0) '${_unitUsd(_number(u['image']))} / image',
+    if (_number(u['image']) > 0) appL10n.pricePerImage(_unitUsd(_number(u['image']))),
     if (kind == 'video' && _map(u['second_by']).isNotEmpty)
       _map(u['second_by']).entries
           .map((e) => '${e.key} ${_unitUsd(_number(e.value))}/s')
@@ -2662,8 +2662,8 @@ String _modelPriceText(Map<String, dynamic> m) {
   if (input > 0 || output > 0 || parts.isEmpty) {
     parts.add(
       output > 0
-          ? '${_modelPrice(input)} in · ${_modelPrice(output)} out / 1M'
-          : '${_modelPrice(input)} / 1M tokens',
+          ? appL10n.modelPriceInOut(_modelPrice(input), _modelPrice(output))
+          : appL10n.modelPricePerMillionTokens(_modelPrice(input)),
     );
   }
   return parts.join(' · ');
@@ -2699,7 +2699,7 @@ Widget _primaryCell(String primary, String secondary) => Column(
   crossAxisAlignment: CrossAxisAlignment.start,
   mainAxisSize: MainAxisSize.min,
   children: [
-    Text(
+    AdminText(
       primary,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -2707,7 +2707,7 @@ Widget _primaryCell(String primary, String secondary) => Column(
     ),
     if (secondary.isNotEmpty)
       Builder(
-        builder: (context) => Text(
+        builder: (context) => AdminText(
           secondary,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -2754,7 +2754,7 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
         .toList();
     return AlertDialog(
       icon: const Icon(Icons.admin_panel_settings_rounded),
-      title: Text(context.l10n.chooseTheAdminsSpace),
+      title: AdminText(context.l10n.chooseTheAdminsSpace),
       content: SizedBox(
         width: 440,
         height: 420,
@@ -2773,7 +2773,7 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
             Expanded(
               child: rows.isEmpty
                   ? Center(
-                      child: Text(
+                      child: AdminText(
                         widget.projects.isEmpty
                             ? context.l10n.noProjectsCreatedYet
                             : context.l10n.noProjectsMatch,
@@ -2791,8 +2791,8 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
                             icon: Icons.folder_rounded,
                             avatar: _avatarOf(s),
                           ),
-                          title: Text('${s['name'] ?? s['id']}'),
-                          subtitle: Text('${_owner(s)} · ${_shortId(s['id'])}'),
+                          title: AdminText('${s['name'] ?? s['id']}'),
+                          subtitle: AdminText('${_owner(s)} · ${_shortId(s['id'])}'),
                           trailing: selected
                               ? const Icon(Icons.check_rounded)
                               : null,
@@ -2808,7 +2808,7 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel),
+          child: AdminText(context.l10n.cancel),
         ),
       ],
     );

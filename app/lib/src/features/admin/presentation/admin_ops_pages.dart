@@ -55,7 +55,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
             FilledButton.tonalIcon(
               onPressed: state.widget.onRefresh,
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Re-check'),
+              label: const AdminText('Re-check'),
             ),
           ],
           visual: AdminDonutChart(
@@ -104,7 +104,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
         for (final group in groups.entries) ...[
           AdminSectionCard(
             title: group.key,
-            trailing: Text(
+            trailing: AdminText(
               '${group.value.where((c) => adminTone(statusOf(c)) == AdminTone.ok).length}/${group.value.length} ok',
               style: state._muted(),
             ),
@@ -136,7 +136,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
+                                  AdminText(
                                     '${c['label'] ?? c['name'] ?? c['id']}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
@@ -144,7 +144,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                                   ),
                                   if (detail.isNotEmpty) ...[
                                     const SizedBox(height: 3),
-                                    Text(detail, style: state._muted()),
+                                    AdminText(detail, style: state._muted()),
                                   ],
                                   if (fix.isNotEmpty &&
                                       tone != AdminTone.ok) ...[
@@ -168,7 +168,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                                           ),
                                           const SizedBox(width: 6),
                                           Flexible(
-                                            child: Text(
+                                            child: AdminText(
                                               'Fix: $fix',
                                               style: TextStyle(
                                                 fontSize: 12,
@@ -209,7 +209,7 @@ Widget _buildLiveChip(_AppPageContentState state, String period) => FilterChip(
     selected: state.live,
     showCheckmark: false,
     avatar: Icon(state.live ? Icons.sensors_rounded : Icons.pause_rounded, size: 18),
-    label: Text(state.live ? state.context.l10n.live(period) : state.context.l10n.paused),
+    label: AdminText(state.live ? state.context.l10n.live(period) : state.context.l10n.paused),
     onSelected: (value) => state.setState(() => state.live = value),
   );
 
@@ -231,7 +231,7 @@ Widget _buildNodePage(_AppPageContentState state) {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AdminText(
                 '${node['id'] ?? 'This node'}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -310,7 +310,7 @@ Widget _buildNodePage(_AppPageContentState state) {
                 samples: state.cpu,
                 value: '${(state.cpu.isEmpty ? 0 : state.cpu.last).round()}%',
                 subtitle:
-                    'load ${load.map((v) => v.toStringAsFixed(2)).join(' / ')}',
+                    '${appL10n.data('load')} ${load.map((v) => v.toStringAsFixed(2)).join(' / ')}',
                 color: AppColors.cyanOf(context),
               ),
               AdminLiveChart(
@@ -345,7 +345,7 @@ Widget _buildNodePage(_AppPageContentState state) {
           child: plugins.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text(state.context.l10n.noTelemetryYet, style: state._muted()),
+                  child: AdminText(state.context.l10n.noTelemetryYet, style: state._muted()),
                 )
               : Column(
                   children: [
@@ -359,11 +359,11 @@ Widget _buildNodePage(_AppPageContentState state) {
                               ? AppColors.successOf(state.context)
                               : AppColors.dangerOf(state.context),
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${p['name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text('${p['message'] ?? ''}'),
+                        subtitle: AdminText('${p['message'] ?? ''}'),
                         trailing: AdminStatusPill(
                           p['ok'] == true ? 'healthy' : 'error',
                         ),
@@ -379,7 +379,7 @@ Widget _buildNodePage(_AppPageContentState state) {
           child: nodes.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text(
+                  child: AdminText(
                     state.context.l10n.thisNodeIsNotFederatedWith,
                     style: state._muted(),
                   ),
@@ -394,11 +394,11 @@ Widget _buildNodePage(_AppPageContentState state) {
                               ? Icons.hub_rounded
                               : Icons.dns_rounded,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${n['id']}${n['id'] == mesh['local_node'] ? ' (s node)' : ''}${n['is_central'] == true ? ' · central' : ''}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           state.context.l10n.lastSeen("${n['url'] ?? ''}", _date(n['last_seen'])),
                         ),
                         trailing: AdminStatusPill(
@@ -517,11 +517,11 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                           ? Icons.cable_rounded
                           : Icons.api_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${p['name']}${p['version'] == null ? '' : '  v${p['version']}'}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         _stringList(p['provides']).join(', '),
                         p['state_changed'] == null
@@ -543,7 +543,7 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                             'plugins_set_active',
                             {'category': p['category'], 'plugin': p['name']},
                           ),
-                          child: Text(state.context.l10n.makeActive),
+                          child: AdminText(state.context.l10n.makeActive),
                         ),
                       AdminStatusPill(
                         '${p['last_error'] == null ? p['state'] : 'error'}',
@@ -666,7 +666,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
                 await Clipboard.setData(ClipboardData(text: dump));
                 if (state.mounted) {
                   ScaffoldMessenger.of(state.context).showSnackBar(
-                    SnackBar(content: Text(state.context.l10n.filteredLogCopied)),
+                    SnackBar(content: AdminText(state.context.l10n.filteredLogCopied)),
                   );
                 }
               },
@@ -741,7 +741,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
                       ],
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
+                        child: AdminText(
                           '${rows.length} lines${all.length >= 500 ? ' · showing latest' : ''}',
                           style: TextStyle(
                             color: Theme.of(
@@ -758,7 +758,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
                 Expanded(
                   child: rows.isEmpty
                       ? Center(
-                          child: Text(
+                          child: AdminText(
                             state.context.l10n.noLinesYetForThisFilter,
                             style: TextStyle(
                               color: Theme.of(
@@ -799,7 +799,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
+        AdminText(
           state.live ? state.context.l10n.updatedAtLive(TimeOfDay.now().format(state.context)) : state.context.l10n.updatedAtPaused(TimeOfDay.now().format(state.context)),
           style: state._muted(),
         ),
@@ -818,7 +818,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
         values.isEmpty
         ? Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(empty, style: state._muted()),
+            child: AdminText(empty, style: state._muted()),
           )
         : Column(
             children: [
@@ -828,7 +828,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
                     '${_map(row['project'])['name'] ?? row['id']}',
                     icon: Icons.computer_rounded,
                   ),
-                  title: Text(
+                  title: AdminText(
                     '${_map(row['project'])['name'] ?? row['machine'] ?? row['name'] ?? 'Unknown machine'}',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
@@ -840,7 +840,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
                     if (_map(row['project']).isNotEmpty)
                       TextButton(
                         onPressed: () => state._showProject(_map(row['project'])),
-                        child: Text(state.context.l10n.openProject),
+                        child: AdminText(state.context.l10n.openProject),
                       )
                     else
                       TextButton.icon(
@@ -849,7 +849,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
                           Icons.power_settings_new_rounded,
                           size: 18,
                         ),
-                        label: Text(state.context.l10n.terminate),
+                        label: AdminText(state.context.l10n.terminate),
                       ),
                   ],
                 ),
@@ -924,18 +924,18 @@ Future<void> _buildTerminateSandbox(_AppPageContentState state, Map<String, dyna
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.power_settings_new_rounded),
-        title: Text(context.l10n.terminateThisMachine),
-        content: Text(
+        title: AdminText(context.l10n.terminateThisMachine),
+        content: AdminText(
           context.l10n.runsAtTheProviderWithoutA("${row['machine'] ?? row['name'] ?? row['id']}"),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.terminate),
+            child: AdminText(context.l10n.terminate),
           ),
         ],
       ),
@@ -970,7 +970,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
         values.isEmpty
         ? Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(empty, style: state._muted()),
+            child: AdminText(empty, style: state._muted()),
           )
         : Column(
             children: [
@@ -980,7 +980,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
                     '${_map(v['project'])['name'] ?? v['name'] ?? v['id']}',
                     icon: Icons.storage_rounded,
                   ),
-                  title: Text(
+                  title: AdminText(
                     '${_map(v['project'])['name'] ?? v['name'] ?? v['id']}',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
@@ -995,7 +995,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
                     if (_map(v['project']).isNotEmpty)
                       TextButton(
                         onPressed: () => state._showProject(_map(v['project'])),
-                        child: Text(state.context.l10n.openProject),
+                        child: AdminText(state.context.l10n.openProject),
                       ),
                   ],
                 ),
@@ -1136,7 +1136,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
             FilledButton.icon(
               onPressed: () => state._addCategory(enabled),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: Text(state.context.l10n.addCategory),
+              label: AdminText(state.context.l10n.addCategory),
             ),
           ],
         ),
@@ -1154,7 +1154,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
                   FilterChip(
                     selected: enabled.contains(e.key),
                     avatar: Icon(e.value, size: 18),
-                    label: Text(label(e.key)),
+                    label: AdminText(label(e.key)),
                     onSelected: (_) => toggle(e.key),
                   ),
             ],
@@ -1165,7 +1165,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
           title: state.context.l10n.custom,
           icon: Icons.new_label_rounded,
           child: custom.where(match).isEmpty
-              ? Text(
+              ? AdminText(
                   custom.isEmpty
                       ? state.context.l10n.noCustomCategoriesYetAddOne
                       : state.context.l10n.noCustomCategoryMatches,
@@ -1178,7 +1178,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
                     for (final id in custom)
                       if (match(id))
                         InputChip(
-                          label: Text(label(id)),
+                          label: AdminText(label(id)),
                           avatar: Icon(
                             Icons.label_rounded,
                             size: 18,
@@ -1207,7 +1207,7 @@ Future<void> _buildAddCategory(_AppPageContentState state, List<String> enabled)
       builder: (context) => StatefulBuilder(
         builder: (context, setDialog) => AlertDialog(
           icon: const Icon(Icons.new_label_rounded),
-          title: Text(context.l10n.addCategory),
+          title: AdminText(context.l10n.addCategory),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1226,20 +1226,20 @@ Future<void> _buildAddCategory(_AppPageContentState state, List<String> enabled)
               if (slug(controller.text).isNotEmpty)
                 Chip(
                   avatar: const Icon(Icons.label_rounded, size: 18),
-                  label: Text(slug(controller.text)),
+                  label: AdminText(slug(controller.text)),
                 ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.cancel),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: slug(controller.text).isEmpty
                   ? null
                   : () => Navigator.pop(context, controller.text),
-              child: Text(context.l10n.add2),
+              child: AdminText(context.l10n.add2),
             ),
           ],
         ),

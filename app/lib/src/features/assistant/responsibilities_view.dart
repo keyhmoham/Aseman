@@ -165,7 +165,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
         AppCard(
           margin: const EdgeInsets.only(bottom: 8),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 6, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -208,7 +208,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
           ),
         ),
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: FilledButton.icon(
           onPressed: triggers.isEmpty ? null : _create,
           icon: const Icon(Icons.add_rounded),

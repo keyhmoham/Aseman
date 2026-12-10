@@ -220,7 +220,7 @@ class _SharePostSheetState extends State<SharePostSheet> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 8, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 8, 4),
             child: Row(
               children: [
                 Expanded(

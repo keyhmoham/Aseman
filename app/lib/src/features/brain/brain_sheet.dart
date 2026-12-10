@@ -75,7 +75,7 @@ class BuddyBrainButton extends StatelessWidget {
           borderRadius: radius,
           onTap: open,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

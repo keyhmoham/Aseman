@@ -319,8 +319,8 @@ class _FileAudioPlayerState extends State<FileAudioPlayer> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(36),
                   gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
                     colors: [widget.color, widget.color.withValues(alpha: .45)],
                   ),
                   boxShadow: [

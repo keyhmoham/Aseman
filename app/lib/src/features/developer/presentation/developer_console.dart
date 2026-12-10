@@ -386,7 +386,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 padding: const EdgeInsets.fromLTRB(
                     AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xs),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: SegmentedTabBar(
                     alignment: Alignment.centerLeft,
                     labels: [
@@ -459,7 +459,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 10, 10, 10),
                 child: Material(
                   color: scheme.surface,
                   clipBehavior: Clip.antiAlias,

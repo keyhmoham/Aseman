@@ -1213,7 +1213,7 @@ class _ChatPageState extends State<ChatPage> {
           // and the two can trade places (kept per kind of chat).
           SplitPane(
             storageKey: chat.isBuddy ? 'desk.assistant' : 'desk.direct',
-            sideLabel: 'desk',
+            sideLabel: context.l10n.desk,
             swappable: true,
             minSideWidth: 220,
             minMainWidth: 320,
@@ -1371,7 +1371,7 @@ class _ChatPageState extends State<ChatPage> {
                     child: SegmentedTabBar(
                       selectedIndex: _surface,
                       onTap: _selectSurface,
-                      labels: const ['Desk', 'Chat'],
+                      labels: [context.l10n.desk, context.l10n.chat],
                       icons: const [
                         Icons.dashboard_customize_outlined,
                         Icons.forum_outlined,

@@ -68,7 +68,7 @@ class _ActionsSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.xs),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Text(previewOf(message), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
             ),
           ),
@@ -118,11 +118,11 @@ Future<void> showMessageDetails(BuildContext context, BridgedMessage m, String p
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             Text(context.l10n.messageDetails, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: AppSpacing.sm),
-            _row(context, 'From', m.sender.me ? 'You' : (m.sender.name.isEmpty ? m.sender.id : m.sender.name)),
-            _row(context, 'Sent', '${dayLabel(m.at)} · ${clock(m.at)}'),
-            _row(context, 'Network', platformName),
-            if (m.edited) _row(context, 'Edited', 'Yes'),
-            if (m.media != null && humanSize(m.media!.size).isNotEmpty) _row(context, 'Size', humanSize(m.media!.size)),
+            _row(context, appL10n.data('From'), m.sender.me ? appL10n.data('You') : (m.sender.name.isEmpty ? m.sender.id : m.sender.name)),
+            _row(context, appL10n.data('Sent'), '${dayLabel(m.at)} · ${clock(m.at)}'),
+            _row(context, appL10n.data('Network'), platformName),
+            if (m.edited) _row(context, appL10n.data('Edited'), appL10n.data('Yes')),
+            if (m.media != null && humanSize(m.media!.size).isNotEmpty) _row(context, appL10n.data('Size'), humanSize(m.media!.size)),
             if (m.reactions.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(context.l10n.reactions, style: Theme.of(context).textTheme.labelLarge),

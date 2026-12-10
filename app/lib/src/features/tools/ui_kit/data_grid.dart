@@ -86,10 +86,10 @@ class GridColumn {
       };
 
   TextAlign get textAlign => switch (align) {
-        'end' || 'right' => TextAlign.right,
+        'end' || 'right' => TextAlign.end,
         'center' => TextAlign.center,
-        'start' || 'left' => TextAlign.left,
-        _ => numeric ? TextAlign.right : TextAlign.left,
+        'start' || 'left' => TextAlign.start,
+        _ => numeric ? TextAlign.end : TextAlign.start,
       };
 }
 
@@ -223,9 +223,9 @@ class _DataGridState extends State<DataGrid> {
             padding: EdgeInsets.symmetric(horizontal: dense ? 8 : 12),
             child: Align(
               alignment: switch (c.textAlign) {
-                TextAlign.right => Alignment.centerRight,
+                TextAlign.end => AlignmentDirectional.centerEnd,
                 TextAlign.center => Alignment.center,
-                _ => Alignment.centerLeft,
+                _ => AlignmentDirectional.centerStart,
               },
               child: child,
             ),

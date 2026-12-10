@@ -93,7 +93,7 @@ class DeskDock extends StatelessWidget {
                   child: focus == null
                       ? const SizedBox.shrink()
                       : Padding(
-                          padding: const EdgeInsets.only(left: 6),
+                          padding: const EdgeInsetsDirectional.only(start: 6),
                           child: _DockButton(
                             size: item,
                             icon: Icons.view_quilt_rounded,

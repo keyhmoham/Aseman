@@ -206,7 +206,7 @@ class _AppPageContentState extends State<AdminPageContent> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: AdminText(
                       errors
                           .map((e) => '${e.key}: ${_map(e.value)['error']}')
                           .join('\n'),
@@ -425,16 +425,16 @@ class _AppPageContentState extends State<AdminPageContent> {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(Icons.help_outline_rounded),
-          title: Text(title),
-          content: Text(message),
+          title: AdminText(title),
+          content: AdminText(message),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(context.l10n.cancel),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(action),
+              child: AdminText(action),
             ),
           ],
         ),
@@ -485,7 +485,7 @@ class _AppPageContentState extends State<AdminPageContent> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        AdminText(
           context.l10n.whatEveryAgentOnThisNode,
         ),
         const SizedBox(height: 16),
@@ -495,7 +495,7 @@ class _AppPageContentState extends State<AdminPageContent> {
           children: [
             for (final e in engines.entries)
               ChoiceChip(
-                label: Text(e.value),
+                label: AdminText(e.value),
                 selected: e.key == current,
                 onSelected: (_) {
                   if (e.key != current) {
@@ -530,7 +530,7 @@ class _AppPageContentState extends State<AdminPageContent> {
 
   Widget _heading(String text) => Padding(
     padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-    child: Text(
+    child: AdminText(
       text,
       style: const TextStyle(
         fontSize: 18,

@@ -286,7 +286,7 @@ class _AgUiSecretState extends State<AgUiSecret> {
       );
       value.clear();
       if (mounted)
-        setState(() => done = decline ? 'Declined' : 'Saved to the vault');
+        setState(() => done = decline ? appL10n.data('Declined') : appL10n.data('Saved to the vault'));
     } catch (e) {
       if (mounted) setState(() => error = _error(e));
     } finally {
@@ -303,7 +303,7 @@ class _AgUiSecretState extends State<AgUiSecret> {
       title: context.l10n.anAgentNeedsThing('${p['name'] ?? context.l10n.aCredential}'),
       subtitle: site.isEmpty ? '' : context.l10n.forLabel(site),
       status: done,
-      statusTone: done == context.l10n.declined ? AgUiTone.neutral : AgUiTone.success,
+      statusTone: done == appL10n.data('Declined') ? AgUiTone.neutral : AgUiTone.success,
       children: [
         if ('${p['reason'] ?? ''}'.isNotEmpty)
           Text(
@@ -526,7 +526,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
         'id': '${widget.props['task'] ?? widget.props['id'] ?? ''}',
       });
       if (mounted)
-        setState(() => done = action == 'task_start' ? 'Started' : 'Hidden');
+        setState(() => done = action == 'task_start' ? appL10n.data('Started') : appL10n.data('Hidden'));
     } catch (e) {
       if (mounted) setState(() => error = _error(e));
     } finally {
@@ -542,7 +542,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
       icon: Icons.lightbulb_outline_rounded,
       title: '${p['title'] ?? 'A suggestion'}',
       status: done,
-      statusTone: done == context.l10n.started ? AgUiTone.success : AgUiTone.neutral,
+      statusTone: done == appL10n.data('Started') ? AgUiTone.success : AgUiTone.neutral,
       children: [
         if ('${p['detail'] ?? ''}'.isNotEmpty)
           Text(
@@ -550,7 +550,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
             style: const TextStyle(fontSize: 13, height: 1.35),
           ),
         if (done.isNotEmpty)
-          (a?.onOpenTasks != null && done == 'Started')
+          (a?.onOpenTasks != null && done == appL10n.data('Started'))
               ? Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(

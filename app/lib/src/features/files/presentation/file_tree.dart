@@ -403,7 +403,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
                   icon: Icons.folder_open_outlined,
                   text:
                       context.l10n.noFilesYetFilesAgentsAnd,
-                  action: ('New file', () => _newFile(WorkspaceFiles.root)),
+                  action: (appL10n.data('New file'), () => _newFile(WorkspaceFiles.root)),
                 )
               : RefreshIndicator(
                   onRefresh: _refresh,
@@ -424,10 +424,10 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
     final e = row.entry;
     if (e == null) {
       return Padding(
-        padding: EdgeInsets.fromLTRB(indent + 22, 6, 8, 6),
+        padding: EdgeInsetsDirectional.fromSTEB(indent + 22, 6, 8, 6),
         child: row.loading
             ? const Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: SkeletonLine(width: 120, height: 10),
               )
             : Text(
@@ -448,7 +448,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
       onTap: () => e.isDirectory ? _toggle(e) : widget.onOpen(e),
       onMenu: (at) => _menu(e, at),
       builder: (hovered, menuButton) => Padding(
-        padding: EdgeInsets.fromLTRB(indent, 5, hovered ? 2 : 8, 5),
+        padding: EdgeInsetsDirectional.fromSTEB(indent, 5, hovered ? 2 : 8, 5),
         child: Row(
           children: [
             SizedBox(

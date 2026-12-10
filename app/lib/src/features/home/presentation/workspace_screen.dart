@@ -564,7 +564,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
                               children: [
                                 SplitPane(
                                   storageKey: 'desk.room',
-                                  sideLabel: 'desk',
+                                  sideLabel: context.l10n.desk,
                                   swappable: true,
                                   minSideWidth: 220,
                                   minMainWidth: 320,

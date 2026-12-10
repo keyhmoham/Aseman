@@ -196,7 +196,7 @@ class SettingsInfoRow extends StatelessWidget {
           Expanded(
             child:
                 trailing != null
-                    ? Align(alignment: Alignment.centerRight, child: trailing)
+                    ? Align(alignment: AlignmentDirectional.centerEnd, child: trailing)
                     : Text(
                         value == null || value!.isEmpty ? '—' : value!,
                         textAlign: TextAlign.end,
@@ -256,7 +256,7 @@ class SettingsChoiceRow<T> extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 140),
             child: Text(
-              current?.label ?? '${value ?? ''}',
+              current != null ? context.l10n.data(current.label) : '${value ?? ''}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),

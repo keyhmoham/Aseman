@@ -122,13 +122,13 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
   }
 
   Future<List<WidgetsLibraryPin>> _pinsOf(Workspace space) async {
-    final rooms = <(String, String)>[('home', 'Hall')];
+    final rooms = <(String, String)>[('home', appL10n.data('Hall'))];
     try {
       final listed =
           await widget.dependencies.service.fetchRoomsForSpace(space.id);
       for (final room in listed) {
         if (room.id.isEmpty) continue;
-        rooms.add((room.id, room.name.isEmpty ? 'Room' : room.name));
+        rooms.add((room.id, room.name.isEmpty ? appL10n.data('Room') : room.name));
       }
     } catch (_) {}
     final api = DeskApi.of(widget.dependencies.service);
@@ -178,7 +178,7 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(
+            padding: EdgeInsetsDirectional.fromSTEB(
               compact ? 12 : 20,
               compact ? 8 : 16,
               8,
@@ -288,7 +288,7 @@ class _SpacePinsGrid extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 12, 8),
           child: Row(
             children: [
               Expanded(
@@ -355,7 +355,7 @@ class _PinCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: ToolAvatar(
                   tool: item.pin.tool,
                   name: item.pin.name,
@@ -385,7 +385,7 @@ class _PinCard extends StatelessWidget {
               ],
               const Spacer(),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Icon(
                   Icons.push_pin_rounded,
                   size: 16,

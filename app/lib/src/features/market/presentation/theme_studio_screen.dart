@@ -173,7 +173,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
           content: Text(
-              context.l10n.preview2(pack.language.label, context.l10n.data(pack.meta.name)))),
+              context.l10n.preview2(pack.language.label, context.l10n.dataLoose(pack.meta.name)))),
     );
   }
 
@@ -241,7 +241,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacing.lg,
               AppSpacing.lg,
               AppSpacing.md,
@@ -359,7 +359,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
           children: [
             for (final pack in DefaultThemePacks.all)
               ChoiceChip(
-                label: Text(context.l10n.data(pack.meta.name)),
+                label: Text(context.l10n.dataLoose(pack.meta.name)),
                 selected: _baseId == pack.id,
                 onSelected: (_) => _loadBase(pack.id),
               ),
@@ -649,7 +649,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
         ),
         const SizedBox(height: AppSpacing.sm),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: _syncJsonIntoDraft,
             icon: const Icon(Icons.sync_rounded),
@@ -675,7 +675,7 @@ class _LanguagePreview extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${pack.language.label} · ${context.l10n.data(pack.meta.name)}',
+              '${pack.language.label} · ${context.l10n.dataLoose(pack.meta.name)}',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -835,7 +835,7 @@ class _PartAccentRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: SoftCard(
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,
           AppSpacing.sm,
           AppSpacing.sm,

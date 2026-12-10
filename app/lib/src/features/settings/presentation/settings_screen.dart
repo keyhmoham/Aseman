@@ -223,7 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (ok) await _clearCache();
   }
 
-  static final _textSizes = <double, String>{
+  static Map<double, String> get _textSizes => <double, String>{
     .85: appL10n.small,
     1.0: appL10n.defaultLabel,
     1.15: appL10n.large,
@@ -452,7 +452,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     _SettingsPane.notifications,
                     context.l10n.notifications,
                     Icons.notifications_none_rounded,
-                    subtitle: quietHours == context.l10n.off
+                    subtitle: quietHours == 'Off'
                         ? context.l10n.quietHoursOff
                         : context.l10n.quiet(quietHours),
                   ),
@@ -517,7 +517,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     _SettingsPane.storage,
                     context.l10n.storageData,
                     Icons.storage_outlined,
-                    subtitle: context.l10n.cacheMedia(_cacheSize, mediaQuality),
+                    subtitle: context.l10n.cacheMedia(_cacheSize, context.l10n.data(mediaQuality)),
                   ),
                 ],
               ),
@@ -726,7 +726,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     for (final p in DefaultThemePacks.all)
                       ChoiceChip(
-                        label: Text(context.l10n.data(p.meta.name)),
+                        label: Text(context.l10n.dataLoose(p.meta.name)),
                         selected: active == p.id,
                         onSelected: packs == null
                             ? null
@@ -740,7 +740,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 if (deps != null) ...[
                   const SizedBox(height: AppSpacing.xs),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => showBotsStore(context, deps),
                       icon: const Icon(Icons.storefront_outlined),
@@ -752,7 +752,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SettingsCard(
-            caption: context.l10n.packColour(context.l10n.data(pack.meta.name)),
+            caption: context.l10n.packColour(context.l10n.dataLoose(pack.meta.name)),
             child: Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
@@ -1125,89 +1125,89 @@ class _SettingsNav extends StatelessWidget {
   final bool showAdmin;
   final ValueChanged<_SettingsPane> onSelect;
 
-  static const _items =
-      <({_SettingsPane pane, String label, IconData icon, bool signedIn})>[
+  static List<({_SettingsPane pane, String label, IconData icon, bool signedIn})>
+  get _items => <({_SettingsPane pane, String label, IconData icon, bool signedIn})>[
         (
           pane: _SettingsPane.account,
-          label: 'Account',
+          label: appL10n.data('Account'),
           icon: Icons.account_circle_outlined,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.profile,
-          label: 'Profile',
+          label: appL10n.data('Profile'),
           icon: Icons.person_outline,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.appearance,
-          label: 'Appearance',
+          label: appL10n.data('Appearance'),
           icon: Icons.palette_outlined,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.wallet,
-          label: 'Wallet',
+          label: appL10n.data('Wallet'),
           icon: Icons.account_balance_wallet_outlined,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.assistant,
-          label: 'Setup',
+          label: appL10n.data('Setup'),
           icon: Icons.checklist_rounded,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.approvals,
-          label: 'Approvals',
+          label: appL10n.data('Approvals'),
           icon: Icons.verified_user_outlined,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.connections,
-          label: 'Connections',
+          label: appL10n.data('Connections'),
           icon: Icons.hub_outlined,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.messengers,
-          label: 'Messengers',
+          label: appL10n.data('Messengers'),
           icon: Icons.forum_outlined,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.agents,
-          label: 'Agents',
+          label: appL10n.data('Agents'),
           icon: Icons.smart_toy_outlined,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.notifications,
-          label: 'Notifications',
+          label: appL10n.data('Notifications'),
           icon: Icons.notifications_none_rounded,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.privacy,
-          label: 'Privacy',
+          label: appL10n.data('Privacy'),
           icon: Icons.lock_outline_rounded,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.devices,
-          label: 'Devices',
+          label: appL10n.data('Devices'),
           icon: Icons.devices_outlined,
           signedIn: true,
         ),
         (
           pane: _SettingsPane.storage,
-          label: 'Storage',
+          label: appL10n.data('Storage'),
           icon: Icons.storage_outlined,
           signedIn: false,
         ),
         (
           pane: _SettingsPane.about,
-          label: 'About',
+          label: appL10n.data('About'),
           icon: Icons.info_outline_rounded,
           signedIn: false,
         ),

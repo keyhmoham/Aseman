@@ -116,7 +116,7 @@ class ConnectionsPanel extends StatelessWidget {
           ),
         for (final b in bindings)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () async {
                 final out = await runAction(
@@ -136,7 +136,7 @@ class ConnectionsPanel extends StatelessWidget {
           ),
         if (available.isNotEmpty)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
               icon: const Icon(Icons.add_link_rounded),
               label: Text(context.l10n.linkAnAccount),

@@ -361,24 +361,24 @@ class _DesktopShell extends StatelessWidget {
   final AppDependencies dependencies;
   final Widget body;
 
-  static const _destinations = <AppDestination>[
+  static List<AppDestination> get _destinations => <AppDestination>[
     AppDestination(
-      label: 'Home',
+      label: appL10n.data('Home'),
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
     ),
     AppDestination(
-      label: 'Chats',
+      label: appL10n.data('Chats'),
       icon: Icons.forum_outlined,
       selectedIcon: Icons.forum_rounded,
     ),
     AppDestination(
-      label: 'Store',
+      label: appL10n.data('Store'),
       icon: Icons.storefront_outlined,
       selectedIcon: Icons.storefront_rounded,
     ),
     AppDestination(
-      label: 'Settings',
+      label: appL10n.data('Settings'),
       icon: Icons.settings_outlined,
       selectedIcon: Icons.settings_rounded,
     ),

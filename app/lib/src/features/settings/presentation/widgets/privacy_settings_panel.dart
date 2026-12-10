@@ -121,7 +121,7 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
                   for (final f in _fields)
                     SettingsChoiceRow<String>(
                       icon: f.$3,
-                      label: f.$2,
+                      label: context.l10n.data(f.$2),
                       choices: _audienceChoices,
                       value: _prefs[f.$1]!,
                       onChanged: (v) => _set(f.$1, v),
@@ -158,7 +158,7 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
                     children: [
                       QuietTile(
                         icon: f.$3,
-                        label: f.$2,
+                        label: context.l10n.data(f.$2),
                         trailing: const SizedBox.shrink(),
                       ),
                       Padding(
@@ -171,7 +171,10 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
                         child: SegmentedButton<String>(
                           segments: [
                             for (final a in _audiences)
-                              ButtonSegment(value: a.$1, label: Text(a.$2)),
+                              ButtonSegment(
+                                value: a.$1,
+                                label: Text(context.l10n.data(a.$2)),
+                              ),
                           ],
                           selected: {_prefs[f.$1]!},
                           onSelectionChanged: (v) => _set(f.$1, v.first),

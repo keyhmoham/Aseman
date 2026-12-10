@@ -205,7 +205,7 @@ class _MarketScreenState extends State<MarketScreen> {
   Widget _kindTabs({required bool compact}) => SegmentedTabBar(
     compact: compact,
     alignment: Alignment.centerLeft,
-    labels: const ['Agents', 'Apps'],
+    labels: [context.l10n.data('Agents'), context.l10n.data('Apps')],
     icons: const [Icons.smart_toy_outlined, Icons.apps_outlined],
   );
 
@@ -553,7 +553,7 @@ class _CategoryRail extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         children: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: ChoiceChip(
               label: Text(context.l10n.all),
               selected: selected == null,
@@ -562,7 +562,7 @@ class _CategoryRail extends StatelessWidget {
           ),
           for (final category in categories)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
                 label: Text(category),
                 selected: selected == category,
@@ -691,8 +691,8 @@ class _Spotlight extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors: [
               scheme.primaryContainer.withValues(alpha: dark ? .72 : .9),
               Color.alphaBlend(
@@ -786,7 +786,7 @@ class _ChartTile extends StatelessWidget {
           const Spacer(),
           if (onInstall != null)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.tonal(
                 onPressed: onInstall,
                 style: FilledButton.styleFrom(
@@ -1009,7 +1009,7 @@ class _AddToDialogState extends State<_AddToDialog> {
     return Material(
       color: Colors.transparent,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 8, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1032,7 +1032,7 @@ class _AddToDialogState extends State<_AddToDialog> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: Text(
                 context.l10n.chooseWhereShouldLiveAWorkspace(widget.listingName),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -1299,7 +1299,7 @@ class _PublishDialogState extends State<_PublishDialog> {
             unit: 'credits',
             presets: const [0, 50, 100, 500, 1000],
             presetLabel: (v) => v == 0 ? context.l10n.free : compactDecimal(v),
-            format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} credits',
+            format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} ${appL10n.data('credits')}',
             onChanged: (v) => setState(() => _price = v),
           ),
         ],

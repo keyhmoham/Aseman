@@ -206,9 +206,9 @@ class _RequestCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final status = '${request['status']}';
     final (label, color) = switch (status) {
-      'open' => ('Open', scheme.primary),
-      'hidden' => ('Removed by an admin', scheme.error),
-      _ => ('Closed', scheme.onSurfaceVariant),
+      'open' => (appL10n.data('Open'), scheme.primary),
+      'hidden' => (appL10n.data('Removed by an admin'), scheme.error),
+      _ => (appL10n.data('Closed'), scheme.onSurfaceVariant),
     };
     final skills = [for (final s in request['skills'] as List? ?? const []) '$s'];
     return SoftCard(
@@ -452,7 +452,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
               ],
               const SizedBox(height: AppSpacing.md + 2),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton.icon(
                     onPressed: _busy ? null : _submit,
                     icon: _busy

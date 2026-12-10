@@ -735,7 +735,7 @@ class _SearchResultsState extends State<_SearchResults> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      section,
+                      context.l10n.data(section),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
@@ -756,7 +756,7 @@ class _SearchResultsState extends State<_SearchResults> {
                 Chip(
                   avatar: const Icon(Icons.auto_awesome_rounded, size: 13),
                   label: Text(
-                    '$count found',
+                    context.l10n.countFound(count),
                     style: const TextStyle(fontSize: 9),
                   ),
                 ),
@@ -1148,7 +1148,7 @@ class _PostPreview extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 14, 8, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 8, 4),
           child: Row(
             children: [
               Icon(Icons.article_outlined, color: scheme.primary),

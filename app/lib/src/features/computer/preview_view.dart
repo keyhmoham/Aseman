@@ -367,7 +367,7 @@ class _LivePreviewState extends State<LivePreview> {
         children: [
           Container(
             height: 56,
-            padding: const EdgeInsets.only(left: 16, right: 4),
+            padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
             decoration: BoxDecoration(
               color: scheme.surfaceContainer,
               border: Border(
@@ -606,7 +606,7 @@ class PreviewThumbnail extends StatelessWidget {
     Widget dot(Color c) => Container(
       width: 6,
       height: 6,
-      margin: const EdgeInsets.only(right: 4),
+      margin: const EdgeInsetsDirectional.only(end: 4),
       decoration: BoxDecoration(color: c, shape: BoxShape.circle),
     );
     return Container(
@@ -633,7 +633,7 @@ class PreviewThumbnail extends StatelessWidget {
                   child: Container(
                     height: 12,
                     padding: const EdgeInsets.symmetric(horizontal: 6),
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(6),
@@ -680,8 +680,8 @@ class _DarkPage extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: const BoxDecoration(
       gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+        begin: AlignmentDirectional.topStart,
+        end: AlignmentDirectional.bottomEnd,
         colors: [Color(0xFF0D1117), Color(0xFF07090C)],
       ),
     ),

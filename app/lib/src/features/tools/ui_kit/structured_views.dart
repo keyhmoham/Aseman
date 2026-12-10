@@ -51,8 +51,8 @@ class _TreeViewState extends State<TreeView> {
         },
         child: Container(
           color: _selected == path ? p.hover : null,
-          padding: EdgeInsets.only(
-              left: 4 + level * 18.0, top: 6, bottom: 6, right: 8),
+          padding: EdgeInsetsDirectional.only(
+              start: 4 + level * 18.0, top: 6, bottom: 6, end: 8),
           child: Row(children: [
             SizedBox(
               width: 20,
@@ -136,7 +136,7 @@ class _JsonViewState extends State<JsonView> {
           ? const TextSpan()
           : TextSpan(
               text: '$key: ', style: mono.copyWith(color: p.textSecondary));
-      final indent = EdgeInsets.only(left: level * 16.0);
+      final indent = EdgeInsetsDirectional.only(start: level * 16.0);
       if (v is Map || v is List) {
         final entries = v is Map
             ? [for (final e in v.entries) ('${e.key}', e.value)]
@@ -167,14 +167,14 @@ class _JsonViewState extends State<JsonView> {
             walk(v is Map ? k : null, child, '$path/$k', level + 1);
           }
           rows.add(Padding(
-            padding: indent.add(const EdgeInsets.only(left: 16)),
+            padding: indent.add(const EdgeInsetsDirectional.only(start: 16)),
             child: Text(brackets.$2, style: mono.copyWith(color: p.textMuted)),
           ));
         }
         return;
       }
       rows.add(Padding(
-        padding: indent.add(const EdgeInsets.only(left: 16)),
+        padding: indent.add(const EdgeInsetsDirectional.only(start: 16)),
         child: Text.rich(TextSpan(children: [keySpan, scalar(v)])),
       ));
     }
@@ -224,10 +224,10 @@ class CodeBlock extends StatelessWidget {
         children: [
           if (numbers)
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: Text(
                 [for (var i = 1; i <= lines.length; i++) '$i'].join('\n'),
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.end,
                 style: mono.copyWith(color: p.textMuted),
               ),
             ),
@@ -253,7 +253,7 @@ class CodeBlock extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: const EdgeInsets.only(left: 12),
+            padding: const EdgeInsetsDirectional.only(start: 12),
             decoration: BoxDecoration(
                 border: Border(bottom: BorderSide(color: p.grid))),
             child: Row(children: [

@@ -6345,5 +6345,231 @@
     "placeholders": {
       "pack": {}
     }
-  }
+  },
+  "adminApi": "Admin API",
+  "deleteForEveryone": "Delete for everyone",
+  "edited2": "Edited",
+  "follow": "Follow",
+  "from2": "From",
+  "hall": "Hall",
+  "hideForMe": "Hide for me",
+  "keepFiles": "Keep files",
+  "page": "Page",
+  "photoOrVideo": "Photo or video",
+  "poll": "Poll",
+  "react2": "React",
+  "savedToTheVault": "Saved to the vault",
+  "showOnScreen": "Show on screen",
+  "thisActionCanRemoveOrDisable": "This action can remove or disable data.",
+  "coding": "Coding",
+  "coordination": "Coordination",
+  "elpianReport": "Elpian report",
+  "enterOrGenerateAPassword": "Enter or generate a password",
+  "fair": "Fair",
+  "good": "Good",
+  "hidden": "Hidden",
+  "interrupted": "Interrupted",
+  "invites": "Invites",
+  "liveRoom": "Live room",
+  "monitoring": "Monitoring",
+  "strong": "Strong",
+  "tooShort": "Too short",
+  "videoConnected": "Video connected",
+  "videoConnecting": "Video connecting…",
+  "voiceConnected": "Voice connected",
+  "voiceConnecting": "Voice connecting…",
+  "webReport": "Web report",
+  "writing": "Writing",
+  "idle": "idle",
+  "itIsTakingTooLongTo": "it is taking too long to wake up",
+  "live3": "live",
+  "couldNotRenameThread": "Could not rename: {e}",
+  "@couldNotRenameThread": {
+    "placeholders": {
+      "e": {}
+    }
+  },
+  "couldNotDeleteThread": "Could not delete: {e}",
+  "@couldNotDeleteThread": {
+    "placeholders": {
+      "e": {}
+    }
+  },
+  "countFound": "{count} found",
+  "@countFound": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "n00000600": "00:00 – 06:00",
+  "n100": "100",
+  "n200": "200",
+  "n22000800": "22:00 – 08:00",
+  "n23000700": "23:00 – 07:00",
+  "n25": "25",
+  "n50": "50",
+  "calls": "Calls",
+  "directMessages": "Direct messages",
+  "ethereum": "Ethereum",
+  "incomingCallAlerts": "Incoming call alerts",
+  "javascript": "JavaScript",
+  "member2": "MEMBER",
+  "messagesInProjectRooms": "Messages in project rooms",
+  "paypal": "PayPal",
+  "projectInvitations": "Project invitations",
+  "quickjs": "QuickJS",
+  "whoMayInviteYou": "Who may invite you",
+  "whoMayMessageYou": "Who may message you",
+  "whoMayVideoCallYou": "Who may video-call you",
+  "whoMayVoiceCallYou": "Who may voice-call you",
+  "credits2": "credits",
+  "unreadAcrossYourChats": "{count, plural, =1{1 unread across your chats} other{{count} unread across your chats}}",
+  "@unreadAcrossYourChats": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "roomsTag": "{count} ROOMS",
+  "@roomsTag": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "newCountChip": "{count} new",
+  "@newCountChip": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "pendingCountChip": "{count} pending",
+  "@pendingCountChip": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "pinned2": "PINNED",
+  "recent": "RECENT",
+  "room3": "ROOM",
+  "agent3": "AGENT",
+  "credit": "credit",
+  "newRepliesCount": "{count, plural, =1{1 new reply} other{{count} new replies}}",
+  "@newRepliesCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "postsCountLabel": "{count, plural, =1{1 post} other{{count} posts}}",
+  "@postsCountLabel": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "youColonText": "You: {text}",
+  "@youColonText": {
+    "placeholders": {
+      "text": {}
+    }
+  },
+  "working3": "working",
+  "writing2": "writing",
+  "thingsNeedYou": "things need you",
+  "thingNeedsYou": "thing needs you",
+  "health2": "health",
+  "deployCheckNeedsFixing": "deploy check needs fixing",
+  "deployChecksNeedFixing": "deploy checks need fixing",
+  "payoutRequest": "payout request",
+  "payoutRequests": "payout requests",
+  "marketplaceListingWaitsForReview": "marketplace listing waits for review",
+  "marketplaceListingsWaitForReview": "marketplace listings wait for review",
+  "agentRunFailedRecently": "agent run failed recently",
+  "agentRunsFailedRecently": "agent runs failed recently",
+  "deploymentChecksAreWorthALook": "deployment checks are worth a look",
+  "deploymentCheckIsWorthALook": "deployment check is worth a look",
+  "finance": "Finance",
+  "payouts": "Payouts",
+  "checks": "checks",
+  "runs2": "runs",
+  "accounts2": "accounts",
+  "projects3": "projects",
+  "agents3": "agents",
+  "agent4": "agent",
+  "platform3": "platform",
+  "app2": "app",
+  "people3": "people",
+  "collaboration": "collaboration",
+  "research2": "research",
+  "spent3": "spent",
+  "margin": "margin",
+  "balanceMismatch": "balance mismatch",
+  "waiting3": "waiting",
+  "refunds": "refunds",
+  "refund2": "refund",
+  "credited": "Credited",
+  "request2": "request",
+  "requests2": "requests",
+  "rejected2": "rejected",
+  "bank2": "bank",
+  "externalLabel2": "external",
+  "enabled2": "enabled",
+  "partlyInEffectMemoriesAreLearned": "Partly in effect: memories are learned but not recalled.",
+  "checkNeedsFixing": "check needs fixing",
+  "checksNeedFixing": "checks need fixing",
+  "reCheck": "Re-check",
+  "healthy2": "healthy",
+  "payments": "Payments",
+  "unset": "Unset",
+  "goroutines": "goroutines",
+  "cores": "cores",
+  "unreachable": "Unreachable",
+  "central": "central",
+  "lines": "lines",
+  "machines": "machines",
+  "orphan": "orphan",
+  "storage2": "storage",
+  "volumes2": "volumes",
+  "min4": "min",
+  "fix": "Fix:",
+  "load": "load",
+  "issue": "issue",
+  "issues": "issues",
+  "auto": "auto",
+  "hour2": "hour",
+  "hours": "hours",
+  "day": "day",
+  "days": "days",
+  "messagesCountPlural": "{count, plural, =1{1 message} other{{count} messages}}",
+  "@messagesCountPlural": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "appsSitHereAsWidgetsOpen": "Apps sit here as widgets. Open one and it floats over the workspace.",
+  "appResultsOpenHereAsWidgets": "App results open here as widgets. Ask an agent, or open an app from the library.",
+  "moderator": "Moderator",
+  "guest": "Guest",
+  "viewer": "Viewer",
+  "editor": "Editor",
+  "modelPriceInOut": "{input} in · {output} out / 1M",
+  "@modelPriceInOut": {
+    "placeholders": {
+      "input": {},
+      "output": {}
+    }
+  },
+  "modelPricePerMillionTokens": "{price} / 1M tokens",
+  "@modelPricePerMillionTokens": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "pricePerImage": "{price} / image",
+  "@pricePerImage": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "embedding": "Embedding",
+  "speech": "Speech",
+  "transcription": "Transcription",
+  "rerank": "Rerank"
 }

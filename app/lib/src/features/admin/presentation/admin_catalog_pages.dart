@@ -31,7 +31,7 @@ Widget _buildAgentsPage(_AppPageContentState state) {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         state._toolbar(
-          Text(
+          AdminText(
             state.context.l10n.agentsOnThisNode(bots.length),
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
@@ -43,13 +43,13 @@ Widget _buildAgentsPage(_AppPageContentState state) {
                 const <String, dynamic>{},
               ),
               icon: const Icon(Icons.download_rounded, size: 18),
-              label: Text(state.context.l10n.importCatalogue),
+              label: AdminText(state.context.l10n.importCatalogue),
             ),
             FilledButton.icon(
               onPressed: () =>
                   state.widget.onAction('bots', 'bot_create', {'kind': 'agent'}),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: Text(state.context.l10n.addAgent),
+              label: AdminText(state.context.l10n.addAgent),
             ),
           ],
         ),
@@ -156,9 +156,9 @@ Widget _buildAgentsPage(_AppPageContentState state) {
             AdminTableColumn(state.context.l10n.agent, width: 240),
             AdminTableColumn(state.context.l10n.owner, width: 140),
             AdminTableColumn(state.context.l10n.backbone, width: 200),
-            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.end),
             AdminTableColumn(state.context.l10n.listing, width: 120),
-            AdminTableColumn(state.context.l10n.actions, width: 220, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.actions, width: 220, align: TextAlign.end),
           ],
           rows: [for (final b in rows) state._agentRow(b, byBot['${b['id']}'])],
         ),
@@ -180,14 +180,14 @@ List<Widget> _buildAgentRow(
         icon: Icons.smart_toy_rounded,
         avatar: _avatarOf(b),
       ),
-      Text('@${b['owner_handle'] ?? _shortId(b['owner_id'])}'),
+      AdminText('@${b['owner_handle'] ?? _shortId(b['owner_id'])}'),
       _primaryCell(
         '${b['model'] ?? 'Default'}',
         '${b['provider'] ?? 'platform'}',
       ),
-      Text(
+      AdminText(
         _perMinute(b['per_minute'] ?? _map(b['cost'])['per_minute']),
-        textAlign: TextAlign.right,
+        textAlign: TextAlign.end,
       ),
       AdminStatusPill(status == 'approved' ? 'listed' : status),
       Wrap(
@@ -266,7 +266,7 @@ List<Widget> _buildAgentRow(
                 value: 'delete',
                 child: ListTile(
                   leading: const Icon(Icons.delete_outline_rounded),
-                  title: Text(state.context.l10n.deleteAgent),
+                  title: AdminText(state.context.l10n.deleteAgent),
                 ),
               ),
             ],
@@ -355,7 +355,7 @@ Widget _buildAppsPage(_AppPageContentState state) {
               onPressed: () =>
                   state.widget.onAction('tools', 'mcp_register', const {}),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: Text(state.context.l10n.addAnApp),
+              label: AdminText(state.context.l10n.addAnApp),
             ),
           ],
         ),
@@ -408,11 +408,11 @@ Widget _buildAppSection(
                           avatar: _avatarOf(b),
                           icon: server ? Icons.hub_rounded : Icons.apps_rounded,
                         ),
-                        title: Text(
+                        title: AdminText(
                           name,
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           [
                             server ? context.l10n.mcpServer : 'app',
                             '${b['url'] ?? _map(b['descriptor'])['url'] ?? ''}',
@@ -535,7 +535,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: Text(context.l10n.signInClientFor(name)),
+        title: AdminText(context.l10n.signInClientFor(name)),
         content: SizedBox(
           width: 520,
           child: SingleChildScrollView(
@@ -543,7 +543,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AdminText(
                   context.l10n.forAProviderThatWillNot,
                 ),
                 if (state.widget.oauthRedirectUri.isNotEmpty) ...[
@@ -581,11 +581,11 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
                 'bot': server['id'],
                 'client_id': '',
               }),
-              child: Text(context.l10n.removeClient),
+              child: AdminText(context.l10n.removeClient),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, {
@@ -594,7 +594,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
                 if (e.key != 'client_secret' || e.value.text.trim().isNotEmpty)
                   e.key: e.value.text.trim(),
             }),
-            child: Text(context.l10n.save),
+            child: AdminText(context.l10n.save),
           ),
         ],
       ),
@@ -736,9 +736,9 @@ Widget _buildTalentPage(_AppPageContentState state) {
           columns: [
             AdminTableColumn(state.context.l10n.person, width: 230),
             AdminTableColumn(state.context.l10n.skills, width: 300),
-            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.end),
             AdminTableColumn(state.context.l10n.status, width: 110),
-            AdminTableColumn(state.context.l10n.actions, width: 200, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.actions, width: 200, align: TextAlign.end),
           ],
           rows: [
             for (final t in rows)
@@ -758,9 +758,9 @@ Widget _buildTalentPage(_AppPageContentState state) {
                       _Tag('+${_stringList(t['skills']).length - 3}'),
                   ],
                 ),
-                Text(
+                AdminText(
                   _credits(t['rate'] ?? t['hourly_rate']),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
                 AdminStatusPill('${t['status'] ?? 'pending'}'),
                 Wrap(
@@ -775,7 +775,7 @@ Widget _buildTalentPage(_AppPageContentState state) {
                               'profile': {'marketStatus': 'approved'},
                             }),
                         icon: const Icon(Icons.check_rounded, size: 18),
-                        label: Text(state.context.l10n.approve),
+                        label: AdminText(state.context.l10n.approve),
                       ),
                     if ('${t['status']}' != 'rejected')
                       IconButton(
@@ -926,11 +926,11 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                           icon: Icons.work_rounded,
                           size: 40,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${r['title']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           '${r['category']} · ${budget(r)} · @${r['owner_handle'] ?? '—'} · ${_date(r['created_at'])}',
                         ),
                         trailing: AdminStatusPill(
@@ -973,7 +973,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                           if ('${r['status']}' != 'deleted') ...[
                             const SizedBox(height: 10),
                             Align(
-                              alignment: Alignment.centerRight,
+                              alignment: AlignmentDirectional.centerEnd,
                               child: '${r['status']}' == 'hidden'
                                   ? OutlinedButton.icon(
                                       onPressed: () => setStatus(r, 'open'),
@@ -981,7 +981,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                                         Icons.undo_rounded,
                                         size: 18,
                                       ),
-                                      label: Text(state.context.l10n.restore),
+                                      label: AdminText(state.context.l10n.restore),
                                     )
                                   : OutlinedButton.icon(
                                       onPressed: () => setStatus(r, 'hidden'),
@@ -989,7 +989,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                                         Icons.visibility_off_outlined,
                                         size: 18,
                                       ),
-                                      label: Text(state.context.l10n.takeDown),
+                                      label: AdminText(state.context.l10n.takeDown),
                                     ),
                             ),
                           ],
@@ -1013,13 +1013,13 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                 child: FilledButton.icon(
                   onPressed: state._createPartnerKey,
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(state.context.l10n.newPartnerKey),
+                  label: AdminText(state.context.l10n.newPartnerKey),
                 ),
               ),
               if (keys.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text(state.context.l10n.noPartnerKeysYet, style: state._muted()),
+                  child: AdminText(state.context.l10n.noPartnerKeysYet, style: state._muted()),
                 )
               else
                 for (final k in keys)
@@ -1028,7 +1028,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                       '${k['name']}',
                       icon: Icons.key_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${k['name']}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
@@ -1040,7 +1040,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                       if ('${k['status']}' == 'active')
                         TextButton(
                           onPressed: () => state._revokePartnerKey(k),
-                          child: Text(state.context.l10n.revoke),
+                          child: AdminText(state.context.l10n.revoke),
                         ),
                     ],
                   ),
@@ -1057,7 +1057,7 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: Text(context.l10n.newPartnerKey),
+        title: AdminText(context.l10n.newPartnerKey),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -1071,11 +1071,11 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: Text(context.l10n.create),
+            child: AdminText(context.l10n.create),
           ),
         ],
       ),
@@ -1097,11 +1097,11 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: Text(context.l10n.copyTheKeyNow),
+        title: AdminText(context.l10n.copyTheKeyNow),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            AdminText(
               context.l10n.itIsShownOnlyThisOnce,
             ),
             const SizedBox(height: 12),
@@ -1115,11 +1115,11 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
           TextButton.icon(
             onPressed: () => Clipboard.setData(ClipboardData(text: secret)),
             icon: const Icon(Icons.copy_rounded, size: 18),
-            label: Text(context.l10n.copy),
+            label: AdminText(context.l10n.copy),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.done),
+            child: AdminText(context.l10n.done),
           ),
         ],
       ),
@@ -1131,18 +1131,18 @@ Future<void> _buildRevokePartnerKey(_AppPageContentState state, Map<String, dyna
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_off_rounded),
-        title: Text(context.l10n.revoke2("${key['name']}")),
-        content: Text(
+        title: AdminText(context.l10n.revoke2("${key['name']}")),
+        content: AdminText(
           context.l10n.thePartnerCanNoLongerRead,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.revoke),
+            child: AdminText(context.l10n.revoke),
           ),
         ],
       ),

@@ -158,7 +158,7 @@ class AttachmentBubble extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final fg = mine ? scheme.onPrimaryContainer : scheme.onSurface;
     return Container(
-      padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 12, 10),
       decoration: BoxDecoration(
         color: mine
             ? scheme.onPrimaryContainer.withValues(alpha: .08)
@@ -271,8 +271,8 @@ class AttachmentBubble extends StatelessWidget {
                         progress == null ? child : const SizedBox(),
                   ),
               if (file.isGif)
-                Positioned(
-                  left: 8,
+                PositionedDirectional(
+                  start: 8,
                   top: 8,
                   child: Container(
                     padding:

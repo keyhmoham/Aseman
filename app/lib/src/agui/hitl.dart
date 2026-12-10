@@ -390,7 +390,7 @@ class _AgUiConfirmState extends State<AgUiConfirm> {
   Widget build(BuildContext context) {
     return AgUiCard(
       icon: Icons.help_outline_rounded,
-      title: widget.label,
+      title: context.l10n.data(widget.label),
       subtitle: widget.detail,
       children: [
         if (_picked != null)
@@ -404,7 +404,7 @@ class _AgUiConfirmState extends State<AgUiConfirm> {
                 onPressed: widget.onReply == null
                     ? null
                     : () => _say(widget.confirmLabel, true),
-                child: Text(widget.confirmLabel),
+                child: Text(context.l10n.data(widget.confirmLabel)),
               ),
               OutlinedButton(
                 onPressed: widget.onReply == null
@@ -634,12 +634,12 @@ class _AgUiFormState extends State<AgUiForm> {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   controlAffinity: ListTileControlAffinity.leading,
-                  value: _picked[f.key] == context.l10n.yes,
+                  value: _picked[f.key] == 'Yes',
                   title: Text(f.placeholder.isEmpty ? f.label : f.placeholder),
                   onChanged: locked
                       ? null
                       : (v) => setState(
-                          () => _picked[f.key] = v == true ? context.l10n.yes : '',
+                          () => _picked[f.key] = v == true ? 'Yes' : '',
                         ),
                 )
               else
@@ -671,7 +671,7 @@ class _AgUiFormState extends State<AgUiForm> {
               onPressed: locked || !agUiFormReady(_fields, _values)
                   ? null
                   : _submit,
-              child: Text(widget.submitLabel),
+              child: Text(context.l10n.data(widget.submitLabel)),
             ),
           ),
       ],

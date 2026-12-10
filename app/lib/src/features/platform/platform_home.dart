@@ -111,7 +111,7 @@ class _PlatformHomeState extends State<PlatformHome>
       }
       if (DateTime.now().difference(started) > const Duration(minutes: 6)) {
         if (mounted) {
-          setState(() => _wakeError = 'it is taking too long to wake up');
+          setState(() => _wakeError = appL10n.data('it is taking too long to wake up'));
         }
         return false;
       }
@@ -285,7 +285,7 @@ class _PlatformHomeState extends State<PlatformHome>
                     onAsleep: () => _ensureAwake(force: true),
                   ),
           ),
-          Positioned(top: 4, right: 4, child: _menu()),
+          PositionedDirectional(top: 4, end: 4, child: _menu()),
         ]),
       ),
     );

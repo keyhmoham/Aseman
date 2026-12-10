@@ -172,7 +172,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
         child: SoftCard(
           // Post accent is for avatars / chips only — keep the card surface quiet.
           radius: AppShape.card - 2,
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacing.md, AppSpacing.md - 2, AppSpacing.sm, AppSpacing.sm),
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

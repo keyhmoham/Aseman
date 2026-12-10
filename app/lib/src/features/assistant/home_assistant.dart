@@ -222,7 +222,7 @@ class _HomeAssistantState extends State<HomeAssistant>
       color: ThemeRoles.wellFill(context),
       alpha: .82,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 8, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -438,10 +438,10 @@ class _TasksPulseCard extends StatelessWidget {
             Row(
               children: [
                 for (final (i, (label, count, color)) in [
-                  ('Needs you', pulse.needsYou, needsColor),
-                  ('Working', pulse.working, workingColor),
-                  ('Suggested', pulse.suggested, scheme.primary),
-                  ('Done', pulse.done, scheme.outline),
+                  (appL10n.data('Needs you'), pulse.needsYou, needsColor),
+                  (appL10n.data('Working'), pulse.working, workingColor),
+                  (appL10n.data('Suggested'), pulse.suggested, scheme.primary),
+                  (appL10n.data('Done'), pulse.done, scheme.outline),
                 ].indexed) ...[
                   if (i > 0) const SizedBox(width: 6),
                   Expanded(
@@ -523,7 +523,7 @@ class _CountTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(10),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 6, 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -541,15 +541,19 @@ class _CountTile extends StatelessWidget {
                     dot,
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.fade,
-                        softWrap: false,
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                          color: scheme.onSurfaceVariant,
+                      // Longer translations shrink to fit instead of fading.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ),
@@ -611,7 +615,7 @@ class _PulseRing extends StatelessWidget {
                 ),
               ),
               Text(
-                pulse.quiet ? 'idle' : 'live',
+                pulse.quiet ? appL10n.data('idle') : appL10n.data('live'),
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,

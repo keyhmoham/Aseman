@@ -176,7 +176,7 @@ class _AgentWebBlockState extends State<AgentWebBlock> {
       clipBehavior: Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 8, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 0),
           child: Row(children: [
             Icon(Icons.language_rounded, size: 18, color: scheme.primary),
             const SizedBox(width: 8),

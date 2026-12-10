@@ -141,7 +141,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       context,
       SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Padding(padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.xs), child: Align(alignment: Alignment.centerLeft, child: Text(m.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)))),
+          Padding(padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.xs), child: Align(alignment: AlignmentDirectional.centerStart, child: Text(m.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)))),
           if (m.canSetRole)
             ListTile(
               key: const ValueKey('member-role'),

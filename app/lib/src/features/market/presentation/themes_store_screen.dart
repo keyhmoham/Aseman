@@ -72,7 +72,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
     } catch (_) {}
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.applied(context.l10n.data(pack.meta.name)))),
+      SnackBar(content: Text(context.l10n.applied(context.l10n.dataLoose(pack.meta.name)))),
     );
     setState(() {});
   }
@@ -151,7 +151,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
                 return SizedBox(
                   width: 176,
                   child: _ThemePoster(
-                    name: context.l10n.data(pack.meta.name),
+                    name: context.l10n.dataLoose(pack.meta.name),
                     description: context.l10n.data(pack.meta.description),
                     colors: pack.meta.previewColors,
                     active: activeId == pack.id,
@@ -239,8 +239,8 @@ class _ThemeMasthead extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors: [
               scheme.tertiaryContainer.withValues(alpha: dark ? .7 : .95),
               Color.alphaBlend(
@@ -381,22 +381,22 @@ class _Swatch extends StatelessWidget {
             color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .7),
           ),
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors: shown.length == 1 ? [shown.first, shown.first] : shown,
           ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Align(
-            alignment: Alignment.bottomLeft,
+            alignment: AlignmentDirectional.bottomStart,
             child: Row(
               children: [
                 for (final color in shown.take(3))
                   Container(
                     width: 14,
                     height: 14,
-                    margin: const EdgeInsets.only(right: 6),
+                    margin: const EdgeInsetsDirectional.only(end: 6),
                     decoration: BoxDecoration(
                       color: color,
                       shape: BoxShape.circle,

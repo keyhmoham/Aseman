@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
+
 import '../../core/theme/theme_chrome.dart';
 
 /// Small uppercase pill label used across the app (tags, badges, chips).
@@ -19,7 +21,7 @@ class MiniTag extends StatelessWidget {
       ),
       decoration: context.metaChipDecoration(accent: color),
       child: Text(
-        label,
+        context.l10n.dataLoose(label),
         style: TextStyle(
           fontSize: 7,
           fontWeight: FontWeight.w900,

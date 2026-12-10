@@ -347,7 +347,7 @@ class AgUiSurfaceView extends StatelessWidget {
                             items[i] is Map
                                 ? items[i]
                                 : {
-                                    'c': context.l10n.text,
+                                    'c': 'Text',
                                     'p': {'content': '${items[i]}'},
                                   },
                             '$path.$i',

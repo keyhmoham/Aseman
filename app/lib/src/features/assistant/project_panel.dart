@@ -186,7 +186,7 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
         const SizedBox(height: 8),
         if (recording.isEmpty)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: () => _do(
                 'demo_start',
@@ -199,7 +199,7 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
           )
         else
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: () => _do('demo_stop', {
                 'id': recording.first['id'],
@@ -213,7 +213,7 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
           AppCard(
             margin: const EdgeInsets.only(bottom: 8),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 6, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -322,7 +322,7 @@ class _ComputerControlViewState extends State<ComputerControlView> {
         }),
         const SizedBox(height: 8),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: status == 'controlled'
               ? FilledButton.icon(
                   onPressed: () => _do('control_release'),

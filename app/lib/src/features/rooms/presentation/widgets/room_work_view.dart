@@ -98,7 +98,7 @@ class RoomWorkNeeds extends StatelessWidget {
               ),
             if (!q.approval)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   style: TextButton.styleFrom(
                       visualDensity: VisualDensity.compact,
@@ -208,9 +208,9 @@ class RoomWorkPanel extends StatelessWidget {
 
   Widget _run(BuildContext context, WorkRun r) {
     final (icon, label) = switch (r.status) {
-      'queued' => (Icons.schedule_rounded, 'Waiting'),
-      'blocked' => (Icons.pause_circle_outline, 'Interrupted'),
-      _ => (Icons.autorenew_rounded, 'Working'),
+      'queued' => (Icons.schedule_rounded, appL10n.data('Waiting')),
+      'blocked' => (Icons.pause_circle_outline, appL10n.data('Interrupted')),
+      _ => (Icons.autorenew_rounded, appL10n.data('Working')),
     };
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
@@ -239,12 +239,12 @@ class RoomWorkPanel extends StatelessWidget {
   Widget _entry(BuildContext context, WorkEntry e) {
     final scheme = Theme.of(context).colorScheme;
     final (icon, color, label) = switch (e.kind) {
-      'done' => (Icons.check_circle_outline, AppColors.successOf(context), 'Done'),
-      'failed' => (Icons.error_outline, scheme.error, 'Failed'),
+      'done' => (Icons.check_circle_outline, AppColors.successOf(context), appL10n.data('Done')),
+      'failed' => (Icons.error_outline, scheme.error, appL10n.data('Failed')),
       'cancelled' => (
           Icons.stop_circle_outlined,
           scheme.onSurfaceVariant,
-          'Stopped'
+          appL10n.data('Stopped')
         ),
       _ => (Icons.circle_outlined, scheme.onSurfaceVariant, e.kind),
     };

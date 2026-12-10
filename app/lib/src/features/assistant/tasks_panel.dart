@@ -638,13 +638,13 @@ class TaskTile extends StatelessWidget {
           Icons.rate_review_outlined
         ),
       'failed' => ('Failed', scheme.error, Icons.error_outline_rounded),
-      'working' => ('Working', scheme.primary, Icons.autorenew_rounded),
+      'working' => (appL10n.data('Working'), scheme.primary, Icons.autorenew_rounded),
       'suggested' => (
-          'Suggested',
+          appL10n.data('Suggested'),
           scheme.tertiary,
           Icons.lightbulb_outline_rounded
         ),
-      'resolved' => ('Done', scheme.outline, Icons.check_circle_outline_rounded),
+      'resolved' => (appL10n.data('Done'), scheme.outline, Icons.check_circle_outline_rounded),
       _ => ('Task', scheme.onSurfaceVariant, Icons.task_alt_rounded),
     };
   }
@@ -663,7 +663,7 @@ class TaskTile extends StatelessWidget {
       alpha: .7,
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -827,7 +827,7 @@ class _SuggestionBannerState extends State<SuggestionBanner> {
       color: ThemeRoles.selectedFill(context),
       borderRadius: BorderRadius.circular(14),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
         child: Row(
           children: [
             Icon(

@@ -150,7 +150,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                 AppCard(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 4, 4),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 4),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -240,7 +240,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                   ),
                 ),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: FilledButton.icon(
                   onPressed: projectNames.isEmpty ? null : () => _share(reload),
                   icon: const Icon(Icons.create_new_folder_outlined),
@@ -299,7 +299,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
           ),
         ),
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           onPressed: busy
               ? null

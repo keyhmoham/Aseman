@@ -127,9 +127,9 @@ class _PeoplePickerState extends State<PeoplePicker> {
     final hint = widget.platform.startChat.hint;
     return AppFormFrame(
       icon: Icons.group_add_rounded,
-      title: widget.title,
+      title: context.l10n.data(widget.title),
       subtitle: context.l10n.peopleOn(widget.platform.name),
-      submit: _picked.isEmpty ? widget.action : '${widget.action} ${_picked.length}',
+      submit: _picked.isEmpty ? context.l10n.data(widget.action) : '${context.l10n.data(widget.action)} ${_picked.length}',
       onSubmit: _picked.isEmpty ? null : () => Navigator.pop(context, _picked.values.toList()),
       children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

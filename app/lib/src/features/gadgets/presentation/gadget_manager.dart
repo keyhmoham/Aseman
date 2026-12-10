@@ -47,7 +47,7 @@ class GadgetsEdgeHandle extends StatelessWidget {
     return Positioned.fill(
       child: SafeArea(
         child: Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: Tooltip(
               message: context.l10n.gadgets,
               child: Semantics(
@@ -305,7 +305,7 @@ class _GadgetManagerState extends State<GadgetManager> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 10, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 10, 6),
             child: Row(children: [
               Container(
                 width: 40,
@@ -492,15 +492,15 @@ class _GadgetTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(AppShape.innerOf(context));
     final (String status, Color tone) = switch (mode) {
-      GadgetMode.open => ('On screen', AppColors.successOf(context)),
-      GadgetMode.docked => ('Minimised', scheme.primary),
-      null => ('Page', scheme.primary),
+      GadgetMode.open => (appL10n.data('On screen'), AppColors.successOf(context)),
+      GadgetMode.docked => (appL10n.data('Minimised'), scheme.primary),
+      null => (appL10n.data('Page'), scheme.primary),
     };
     final (IconData primaryIcon, String primaryTip) = switch (mode) {
-      GadgetMode.open => (Icons.minimize_rounded, 'Minimise'),
-      null => (Icons.open_in_new_rounded, 'Open'),
+      GadgetMode.open => (Icons.minimize_rounded, appL10n.data('Minimise')),
+      null => (Icons.open_in_new_rounded, appL10n.data('Open')),
       GadgetMode.docked =>
-        (Icons.open_in_full_rounded, 'Show on screen'),
+        (Icons.open_in_full_rounded, appL10n.data('Show on screen')),
     };
     final onScreen = mode == GadgetMode.open;
 
@@ -540,7 +540,7 @@ class _GadgetTile extends StatelessWidget {
         child: InkWell(
           onTap: onPrimary,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 4, 10),
             child: Row(children: [
               Container(
                 width: 40,

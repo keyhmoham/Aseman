@@ -12219,4 +12219,528 @@ class AppLocalizationsEn extends AppLocalizations {
   String packColour(Object pack) {
     return '$pack colour';
   }
+
+  @override
+  String get adminApi => 'Admin API';
+
+  @override
+  String get deleteForEveryone => 'Delete for everyone';
+
+  @override
+  String get edited2 => 'Edited';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get from2 => 'From';
+
+  @override
+  String get hall => 'Hall';
+
+  @override
+  String get hideForMe => 'Hide for me';
+
+  @override
+  String get keepFiles => 'Keep files';
+
+  @override
+  String get page => 'Page';
+
+  @override
+  String get photoOrVideo => 'Photo or video';
+
+  @override
+  String get poll => 'Poll';
+
+  @override
+  String get react2 => 'React';
+
+  @override
+  String get savedToTheVault => 'Saved to the vault';
+
+  @override
+  String get showOnScreen => 'Show on screen';
+
+  @override
+  String get thisActionCanRemoveOrDisable =>
+      'This action can remove or disable data.';
+
+  @override
+  String get coding => 'Coding';
+
+  @override
+  String get coordination => 'Coordination';
+
+  @override
+  String get elpianReport => 'Elpian report';
+
+  @override
+  String get enterOrGenerateAPassword => 'Enter or generate a password';
+
+  @override
+  String get fair => 'Fair';
+
+  @override
+  String get good => 'Good';
+
+  @override
+  String get hidden => 'Hidden';
+
+  @override
+  String get interrupted => 'Interrupted';
+
+  @override
+  String get invites => 'Invites';
+
+  @override
+  String get liveRoom => 'Live room';
+
+  @override
+  String get monitoring => 'Monitoring';
+
+  @override
+  String get strong => 'Strong';
+
+  @override
+  String get tooShort => 'Too short';
+
+  @override
+  String get videoConnected => 'Video connected';
+
+  @override
+  String get videoConnecting => 'Video connecting…';
+
+  @override
+  String get voiceConnected => 'Voice connected';
+
+  @override
+  String get voiceConnecting => 'Voice connecting…';
+
+  @override
+  String get webReport => 'Web report';
+
+  @override
+  String get writing => 'Writing';
+
+  @override
+  String get idle => 'idle';
+
+  @override
+  String get itIsTakingTooLongTo => 'it is taking too long to wake up';
+
+  @override
+  String get live3 => 'live';
+
+  @override
+  String couldNotRenameThread(Object e) {
+    return 'Could not rename: $e';
+  }
+
+  @override
+  String couldNotDeleteThread(Object e) {
+    return 'Could not delete: $e';
+  }
+
+  @override
+  String countFound(Object count) {
+    return '$count found';
+  }
+
+  @override
+  String get n00000600 => '00:00 – 06:00';
+
+  @override
+  String get n100 => '100';
+
+  @override
+  String get n200 => '200';
+
+  @override
+  String get n22000800 => '22:00 – 08:00';
+
+  @override
+  String get n23000700 => '23:00 – 07:00';
+
+  @override
+  String get n25 => '25';
+
+  @override
+  String get n50 => '50';
+
+  @override
+  String get calls => 'Calls';
+
+  @override
+  String get directMessages => 'Direct messages';
+
+  @override
+  String get ethereum => 'Ethereum';
+
+  @override
+  String get incomingCallAlerts => 'Incoming call alerts';
+
+  @override
+  String get javascript => 'JavaScript';
+
+  @override
+  String get member2 => 'MEMBER';
+
+  @override
+  String get messagesInProjectRooms => 'Messages in project rooms';
+
+  @override
+  String get paypal => 'PayPal';
+
+  @override
+  String get projectInvitations => 'Project invitations';
+
+  @override
+  String get quickjs => 'QuickJS';
+
+  @override
+  String get whoMayInviteYou => 'Who may invite you';
+
+  @override
+  String get whoMayMessageYou => 'Who may message you';
+
+  @override
+  String get whoMayVideoCallYou => 'Who may video-call you';
+
+  @override
+  String get whoMayVoiceCallYou => 'Who may voice-call you';
+
+  @override
+  String get credits2 => 'credits';
+
+  @override
+  String unreadAcrossYourChats(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread across your chats',
+      one: '1 unread across your chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomsTag(Object count) {
+    return '$count ROOMS';
+  }
+
+  @override
+  String newCountChip(Object count) {
+    return '$count new';
+  }
+
+  @override
+  String pendingCountChip(Object count) {
+    return '$count pending';
+  }
+
+  @override
+  String get pinned2 => 'PINNED';
+
+  @override
+  String get recent => 'RECENT';
+
+  @override
+  String get room3 => 'ROOM';
+
+  @override
+  String get agent3 => 'AGENT';
+
+  @override
+  String get credit => 'credit';
+
+  @override
+  String newRepliesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new replies',
+      one: '1 new reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postsCountLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youColonText(Object text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get working3 => 'working';
+
+  @override
+  String get writing2 => 'writing';
+
+  @override
+  String get thingsNeedYou => 'things need you';
+
+  @override
+  String get thingNeedsYou => 'thing needs you';
+
+  @override
+  String get health2 => 'health';
+
+  @override
+  String get deployCheckNeedsFixing => 'deploy check needs fixing';
+
+  @override
+  String get deployChecksNeedFixing => 'deploy checks need fixing';
+
+  @override
+  String get payoutRequest => 'payout request';
+
+  @override
+  String get payoutRequests => 'payout requests';
+
+  @override
+  String get marketplaceListingWaitsForReview =>
+      'marketplace listing waits for review';
+
+  @override
+  String get marketplaceListingsWaitForReview =>
+      'marketplace listings wait for review';
+
+  @override
+  String get agentRunFailedRecently => 'agent run failed recently';
+
+  @override
+  String get agentRunsFailedRecently => 'agent runs failed recently';
+
+  @override
+  String get deploymentChecksAreWorthALook =>
+      'deployment checks are worth a look';
+
+  @override
+  String get deploymentCheckIsWorthALook => 'deployment check is worth a look';
+
+  @override
+  String get finance => 'Finance';
+
+  @override
+  String get payouts => 'Payouts';
+
+  @override
+  String get checks => 'checks';
+
+  @override
+  String get runs2 => 'runs';
+
+  @override
+  String get accounts2 => 'accounts';
+
+  @override
+  String get projects3 => 'projects';
+
+  @override
+  String get agents3 => 'agents';
+
+  @override
+  String get agent4 => 'agent';
+
+  @override
+  String get platform3 => 'platform';
+
+  @override
+  String get app2 => 'app';
+
+  @override
+  String get people3 => 'people';
+
+  @override
+  String get collaboration => 'collaboration';
+
+  @override
+  String get research2 => 'research';
+
+  @override
+  String get spent3 => 'spent';
+
+  @override
+  String get margin => 'margin';
+
+  @override
+  String get balanceMismatch => 'balance mismatch';
+
+  @override
+  String get waiting3 => 'waiting';
+
+  @override
+  String get refunds => 'refunds';
+
+  @override
+  String get refund2 => 'refund';
+
+  @override
+  String get credited => 'Credited';
+
+  @override
+  String get request2 => 'request';
+
+  @override
+  String get requests2 => 'requests';
+
+  @override
+  String get rejected2 => 'rejected';
+
+  @override
+  String get bank2 => 'bank';
+
+  @override
+  String get externalLabel2 => 'external';
+
+  @override
+  String get enabled2 => 'enabled';
+
+  @override
+  String get partlyInEffectMemoriesAreLearned =>
+      'Partly in effect: memories are learned but not recalled.';
+
+  @override
+  String get checkNeedsFixing => 'check needs fixing';
+
+  @override
+  String get checksNeedFixing => 'checks need fixing';
+
+  @override
+  String get reCheck => 'Re-check';
+
+  @override
+  String get healthy2 => 'healthy';
+
+  @override
+  String get payments => 'Payments';
+
+  @override
+  String get unset => 'Unset';
+
+  @override
+  String get goroutines => 'goroutines';
+
+  @override
+  String get cores => 'cores';
+
+  @override
+  String get unreachable => 'Unreachable';
+
+  @override
+  String get central => 'central';
+
+  @override
+  String get lines => 'lines';
+
+  @override
+  String get machines => 'machines';
+
+  @override
+  String get orphan => 'orphan';
+
+  @override
+  String get storage2 => 'storage';
+
+  @override
+  String get volumes2 => 'volumes';
+
+  @override
+  String get min4 => 'min';
+
+  @override
+  String get fix => 'Fix:';
+
+  @override
+  String get load => 'load';
+
+  @override
+  String get issue => 'issue';
+
+  @override
+  String get issues => 'issues';
+
+  @override
+  String get auto => 'auto';
+
+  @override
+  String get hour2 => 'hour';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String get day => 'day';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String messagesCountPlural(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get appsSitHereAsWidgetsOpen =>
+      'Apps sit here as widgets. Open one and it floats over the workspace.';
+
+  @override
+  String get appResultsOpenHereAsWidgets =>
+      'App results open here as widgets. Ask an agent, or open an app from the library.';
+
+  @override
+  String get moderator => 'Moderator';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get viewer => 'Viewer';
+
+  @override
+  String get editor => 'Editor';
+
+  @override
+  String modelPriceInOut(Object input, Object output) {
+    return '$input in · $output out / 1M';
+  }
+
+  @override
+  String modelPricePerMillionTokens(Object price) {
+    return '$price / 1M tokens';
+  }
+
+  @override
+  String pricePerImage(Object price) {
+    return '$price / image';
+  }
+
+  @override
+  String get embedding => 'Embedding';
+
+  @override
+  String get speech => 'Speech';
+
+  @override
+  String get transcription => 'Transcription';
+
+  @override
+  String get rerank => 'Rerank';
 }

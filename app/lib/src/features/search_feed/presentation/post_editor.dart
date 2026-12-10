@@ -303,7 +303,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
                     child: _activeText == null
                         ? const SizedBox(width: double.infinity)
                         : Container(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             padding: const EdgeInsets.only(bottom: 8),
                             child: _FormatBar(
                               controller: _activeText!,
@@ -324,8 +324,8 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.only(
-                                      left: 4,
+                                    padding: const EdgeInsetsDirectional.only(
+                                      start: 4,
                                       bottom: 6,
                                     ),
                                     child: Text(
@@ -364,7 +364,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
       ],
       Expanded(
         child: Text(
-          widget.title,
+          context.l10n.data(widget.title),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
@@ -512,7 +512,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
         FilledButton.icon(
           onPressed: empty || _tooLong ? null : _publish,
           icon: Icon(widget.publishIcon, size: 18),
-          label: Text(widget.publishLabel),
+          label: Text(context.l10n.data(widget.publishLabel)),
         ),
       ],
     );
@@ -772,7 +772,7 @@ class _BlockCard extends StatelessWidget {
       T selected,
       ValueChanged<T> on,
     ) => Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Wrap(
         spacing: 4,
         runSpacing: 4,
@@ -816,7 +816,7 @@ class _BlockCard extends StatelessWidget {
         });
       case DesignKind.code:
         return Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: DropdownButton<String>(
             value: designCodeLanguages.contains(block.language)
                 ? block.language
@@ -902,7 +902,7 @@ class _BlockCard extends StatelessWidget {
         );
       case DesignKind.quote:
         return Container(
-          padding: const EdgeInsets.only(left: 12),
+          padding: const EdgeInsetsDirectional.only(start: 12),
           decoration: BoxDecoration(
             border: Border(left: BorderSide(color: scheme.primary, width: 3)),
           ),
@@ -1216,7 +1216,7 @@ class _ListEditorState extends State<_ListEditor> {
             ],
           ),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: () => _addAfter(items.length - 1),
             icon: const Icon(Icons.add_rounded, size: 18),

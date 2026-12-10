@@ -331,7 +331,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
                     border: const OutlineInputBorder())),
             const SizedBox(height: 10),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.icon(
                   onPressed: busy ? null : _addServer,
                   icon: _busy == 'custom'

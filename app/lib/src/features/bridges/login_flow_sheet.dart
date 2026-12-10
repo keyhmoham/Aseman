@@ -229,10 +229,10 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
             Expanded(child: Text(e.message, style: const TextStyle(fontSize: 14, height: 1.35, fontWeight: FontWeight.w600))),
           ]),
           if (e.source == 'bridge' && e.code.isNotEmpty)
-            Padding(padding: const EdgeInsets.only(left: 30, top: 4), child: Text(e.code, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant))),
+            Padding(padding: const EdgeInsetsDirectional.only(start: 30, top: 4), child: Text(e.code, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant))),
           const SizedBox(height: 12),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
               onPressed: () => setState(() {
                 _error = null;

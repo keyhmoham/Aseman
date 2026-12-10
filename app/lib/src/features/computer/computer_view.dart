@@ -273,8 +273,8 @@ class _OffScreen extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
           colors: [_Screen.glassLit, _Screen.glass],
         ),
       ),
@@ -682,7 +682,7 @@ class _SessionBar extends StatelessWidget {
     );
     return Container(
       height: showTitle ? 52 : 38,
-      padding: EdgeInsets.only(left: showTitle ? 16 : 12, right: 4),
+      padding: EdgeInsetsDirectional.only(start: showTitle ? 16 : 12, end: 4),
       decoration: const BoxDecoration(
         color: _Screen.bezel,
         border: Border(bottom: BorderSide(color: _Screen.bezelEdge)),

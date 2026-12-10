@@ -47,7 +47,7 @@ class PinnedDesk extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.lg,
+                  padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.lg,
                       AppSpacing.md + 2, AppSpacing.sm, AppSpacing.xs),
                   child: SkySectionHeader(
                     icon: Icons.space_dashboard_rounded,
@@ -140,7 +140,7 @@ class _PinTileState extends State<_PinTile> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: const EdgeInsetsDirectional.fromSTEB(
                     AppSpacing.sm, AppSpacing.sm - 2, 4, AppSpacing.xs - 2),
                 child: Row(children: [
                   ToolAvatar(tool: pin.tool, name: pin.name, size: 30),

@@ -37,7 +37,7 @@ class FeaturePage extends StatelessWidget {
     final heading = _Heading(title, subtitle, icon: icon);
     final body = Column(children: [
       Padding(
-        padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, AppSpacing.md),
+        padding: EdgeInsetsDirectional.fromSTEB(pad.left, pad.top, pad.right, AppSpacing.md),
         child: compact
             ? Row(children: [
                 if (onBack != null)
@@ -64,8 +64,8 @@ class FeaturePage extends StatelessWidget {
       ),
       if (compact)
         Padding(
-            padding: EdgeInsets.fromLTRB(pad.left, 0, pad.right, AppSpacing.sm + 2),
-            child: Align(alignment: Alignment.centerLeft, child: heading)),
+            padding: EdgeInsetsDirectional.fromSTEB(pad.left, 0, pad.right, AppSpacing.sm + 2),
+            child: Align(alignment: AlignmentDirectional.centerStart, child: heading)),
       Expanded(child: child),
     ]);
     return Material(

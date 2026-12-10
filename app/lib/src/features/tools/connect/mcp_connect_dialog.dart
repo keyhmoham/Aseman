@@ -305,7 +305,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                   ),
                   const SizedBox(height: 8),
                   Container(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),

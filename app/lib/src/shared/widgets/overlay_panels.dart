@@ -36,7 +36,7 @@ Future<T?> showAppDialog<T>({
 }) => showGeneralDialog<T>(
   context: context,
   barrierDismissible: barrierDismissible,
-  barrierLabel: barrierLabel,
+  barrierLabel: context.l10n.data(barrierLabel),
   // Scrim is painted with the frost when [frosted]; otherwise the shared
   // barrier colour sits behind panels that already bring their own glass.
   barrierColor: frosted ? Colors.transparent : AppSurfaces.barrierOf(context),
@@ -1011,7 +1011,7 @@ Future<T?> showDockedPanel<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierLabel: barrierLabel,
+    barrierLabel: context.l10n.data(barrierLabel),
     barrierColor: AppSurfaces.barrierOf(context),
     transitionDuration: const Duration(milliseconds: 250),
     pageBuilder: (routeContext, animation, __) {

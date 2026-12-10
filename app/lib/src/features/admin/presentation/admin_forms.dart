@@ -6,6 +6,7 @@ import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/backend_action_ui.dart';
 import '../../../shared/widgets/skeleton.dart';
+import 'admin_widgets.dart';
 
 /// Reads backend data a form needs to offer choices (providers, categories).
 typedef AdminLookup = Future<dynamic> Function(
@@ -525,7 +526,7 @@ class _GrantFormState extends State<_GrantForm> {
           decimals: 0,
           unit: 'credits',
           presets: const [100, 500, 1000, 2500, 5000, 10000],
-          format: (v) => '${compactDecimal(v)} credits',
+          format: (v) => '${compactDecimal(v)} ${appL10n.data('credits')}',
           presetLabel: (v) => compactDecimal(v),
           onChanged: (v) => setState(() => credits = v),
         ),
@@ -541,7 +542,7 @@ class _GrantFormState extends State<_GrantForm> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
               labelText:
-                  reason == context.l10n.other ? context.l10n.describeTheReason : context.l10n.noteOptional,
+                  reason == 'Other' ? context.l10n.describeTheReason : context.l10n.noteOptional,
               prefixIcon: const Icon(Icons.notes_rounded)),
         ),
         AppExpiryField(
@@ -593,14 +594,14 @@ class _BudgetFormState extends State<_BudgetForm> {
           unit: 'credits',
           presets: const [0, 1000, 5000, 10000, 25000, 50000],
           presetLabel: (v) => v == 0 ? context.l10n.noLimit2 : compactDecimal(v),
-          format: (v) => v == 0 ? context.l10n.noLimit2 : '${compactDecimal(v)} credits',
+          format: (v) => v == 0 ? context.l10n.noLimit2 : '${compactDecimal(v)} ${appL10n.data('credits')}',
           onChanged: (v) => setState(() => credits = v),
         ),
         if (spent > 0)
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppFieldLabel(context.l10n.spentSoFar,
                 hint: credits == 0
-                    ? '${compactDecimal(spent)} credits'
+                    ? '${compactDecimal(spent)} ${appL10n.data('credits')}'
                     : context.l10n.ofCredits(compactDecimal(spent), compactDecimal(credits))),
             AppMeter(
                 value: credits == 0 ? 0 : spent / credits,
@@ -702,7 +703,7 @@ class _PayoutFormState extends State<_PayoutForm> {
             minLines: 2,
             maxLines: 4,
             decoration: InputDecoration(
-                labelText: reason == context.l10n.other ? context.l10n.reason : context.l10n.noteOptional,
+                labelText: reason == 'Other' ? context.l10n.reason : context.l10n.noteOptional,
                 alignLabelWithHint: true),
           ),
         ],
@@ -881,7 +882,7 @@ class _AgentFormState extends State<_AgentForm> {
           loading
               ? const SkeletonField()
               : providers.isEmpty
-                  ? Text(
+                  ? AdminText(
                       context.l10n.noLlmProviderIsEnabledYet,
                       style: TextStyle(color: scheme.onSurfaceVariant))
                   : Column(
@@ -1036,7 +1037,7 @@ class _PublishFormState extends State<_PublishForm> {
           unit: 'credits',
           presets: const [0, 50, 100, 500, 1000],
           presetLabel: (v) => v == 0 ? context.l10n.free : compactDecimal(v),
-          format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} credits',
+          format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} ${appL10n.data('credits')}',
           onChanged: (v) => setState(() => price = v),
         ),
       ],
@@ -1099,7 +1100,7 @@ class _DenyFormState extends State<_DenyForm> {
           maxLines: 4,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
-              labelText: reason == context.l10n.other
+              labelText: reason == 'Other'
                   ? context.l10n.reason
                   : context.l10n.adviceForTheOwnerOptional,
               alignLabelWithHint: true),

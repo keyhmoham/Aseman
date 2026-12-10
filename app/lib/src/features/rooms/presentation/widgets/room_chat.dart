@@ -763,23 +763,23 @@ class _RoomChatState extends State<RoomChat> {
     final canWrite = widget.onSend != null && widget.composerNotice == null;
     final canSocial = widget.dependencies != null && m.id.isNotEmpty;
     final actions = <(IconData, String, String)>[
-      if (canWrite) (Icons.reply_rounded, 'Reply', 'reply'),
-      if (canSocial) (Icons.add_reaction_outlined, 'React', 'react'),
+      if (canWrite) (Icons.reply_rounded, appL10n.data('Reply'), 'reply'),
+      if (canSocial) (Icons.add_reaction_outlined, appL10n.data('React'), 'react'),
       if (widget.dependencies != null &&
           (m.body.trim().isNotEmpty || m.attachments.isNotEmpty))
-        (Icons.forward_rounded, 'Forward', 'forward'),
-      if (m.body.trim().isNotEmpty) (Icons.copy_rounded, 'Copy text', 'copy'),
+        (Icons.forward_rounded, appL10n.data('Forward'), 'forward'),
+      if (m.body.trim().isNotEmpty) (Icons.copy_rounded, appL10n.data('Copy text'), 'copy'),
       if (mine && widget.onEdit != null && canWrite && m.body.trim().isNotEmpty)
-        (Icons.edit_outlined, 'Edit', 'edit'),
+        (Icons.edit_outlined, appL10n.data('Edit'), 'edit'),
       if (m.edited && widget.dependencies != null)
-        (Icons.history_rounded, 'Edit history', 'history'),
+        (Icons.history_rounded, appL10n.data('Edit history'), 'history'),
       if (canSocial && !mine && m.attachments.isNotEmpty)
-        (Icons.bookmark_add_outlined, 'Keep files', 'keep'),
-      if (canSocial) (Icons.visibility_off_outlined, 'Hide for me', 'hide'),
+        (Icons.bookmark_add_outlined, appL10n.data('Keep files'), 'keep'),
+      if (canSocial) (Icons.visibility_off_outlined, appL10n.data('Hide for me'), 'hide'),
       if ((mine || widget.canModerate) && widget.onDelete != null)
-        (Icons.delete_outline_rounded, 'Delete for everyone', 'delete'),
+        (Icons.delete_outline_rounded, appL10n.data('Delete for everyone'), 'delete'),
       if (!mine && widget.onReport != null)
-        (Icons.flag_outlined, 'Report', 'report'),
+        (Icons.flag_outlined, appL10n.data('Report'), 'report'),
     ];
     if (actions.isEmpty) return;
     final picked = await showAppPicker<String>(
@@ -1018,7 +1018,7 @@ class _RoomChatState extends State<RoomChat> {
     final who = _isMine(target) ? 'yourself' : _senderOf(target).name;
     return Container(
       margin: const EdgeInsets.fromLTRB(4, 2, 4, 6),
-      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
@@ -1151,7 +1151,7 @@ class _RoomChatState extends State<RoomChat> {
       return (
         name: m.senderName.isNotEmpty && m.senderId != widget.me
             ? m.senderName
-            : 'Decillion assistant',
+            : appL10n.data('Decillion assistant'),
         agent: true,
       );
     }
@@ -1309,16 +1309,16 @@ class _RoomChatState extends State<RoomChat> {
     );
   }
 
-  static const _imageTypes = [
+  static List<XTypeGroup> get _imageTypes => [
     XTypeGroup(
-      label: 'Images',
+      label: appL10n.data('Images'),
       mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
       extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp'],
     ),
   ];
-  static const _videoTypes = [
+  static List<XTypeGroup> get _videoTypes => [
     XTypeGroup(
-      label: 'Videos',
+      label: appL10n.data('Videos'),
       mimeTypes: [
         'video/mp4',
         'video/quicktime',
@@ -1329,9 +1329,9 @@ class _RoomChatState extends State<RoomChat> {
       extensions: ['mp4', 'mov', 'webm', 'ogv', 'avi', 'mkv'],
     ),
   ];
-  static const _audioTypes = [
+  static List<XTypeGroup> get _audioTypes => [
     XTypeGroup(
-      label: 'Audio',
+      label: appL10n.data('Audio'),
       mimeTypes: [
         'audio/mpeg',
         'audio/mp4',
@@ -1357,9 +1357,9 @@ class _RoomChatState extends State<RoomChat> {
       ],
     ),
   ];
-  static const _documentTypes = [
+  static List<XTypeGroup> get _documentTypes => [
     XTypeGroup(
-      label: 'Documents',
+      label: appL10n.data('Documents'),
       mimeTypes: [
         'application/pdf',
         'text/plain',
@@ -1963,7 +1963,7 @@ class _RoomChatState extends State<RoomChat> {
         ? context.l10n.andAreTyping(names[0], names[1])
         : context.l10n.severalPeopleAreTyping;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(42, 8, 12, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(42, 8, 12, 4),
       child: Text(
         who,
         style: TextStyle(
@@ -1980,7 +1980,7 @@ class _RoomChatState extends State<RoomChat> {
     final deps = widget.dependencies;
     final count = widget.messages.where((m) => m.kind != 'log').length;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 12),
       child: LayoutBuilder(
         builder: (context, constraints) => Row(
           children: [
@@ -2037,7 +2037,7 @@ class _RoomChatState extends State<RoomChat> {
                   else
                     Text(
                       widget.subtitle ??
-                          (count == 0 ? 'Live room' : '$count messages'),
+                          (count == 0 ? appL10n.data('Live room') : appL10n.messagesCountPlural(count)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -2270,7 +2270,7 @@ class _RoomChatState extends State<RoomChat> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Wrap(
                     spacing: 6,
                     runSpacing: 6,
@@ -2282,7 +2282,7 @@ class _RoomChatState extends State<RoomChat> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 2, 6, 4),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Wrap(
                     spacing: 6,
                     runSpacing: 4,
@@ -2379,7 +2379,7 @@ class _RoomChatState extends State<RoomChat> {
       decoration: InputDecoration(
         hintText: (_work?.questions.isNotEmpty ?? false)
             ? context.l10n.answer2(_work!.questions.first.agent)
-            : widget.hint,
+            : context.l10n.data(widget.hint),
         hintMaxLines: 1,
         filled: false,
         isDense: true,
@@ -2494,7 +2494,7 @@ class _RoomChatState extends State<RoomChat> {
     }
     final known = widget.memberNames[id];
     if (known != null && known.isNotEmpty) return (name: known, agent: false);
-    if (id.isEmpty) return (name: 'Unknown', agent: false);
+    if (id.isEmpty) return (name: appL10n.data('Unknown'), agent: false);
     return (
       name: id.length > 8 ? 'Member ${id.substring(id.length - 4)}' : id,
       agent: false,
@@ -2697,7 +2697,7 @@ class _RoomChatState extends State<RoomChat> {
                 children: [
                   if (!mine && !continued)
                     Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 3),
+                      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 3),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -2994,7 +2994,7 @@ class _ProxyOpenButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final target = workspacePageTarget(context);
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Material(
         color: scheme.primary,
         borderRadius: AppShape.borderRadius(context, 12),
@@ -3170,9 +3170,9 @@ class _WorkingIndicatorState extends State<_WorkingIndicator>
     final scheme = Theme.of(context).colorScheme;
     final draft = widget.draft.trim();
     final detail = draft.isNotEmpty
-        ? 'writing'
+        ? context.l10n.data('writing')
         : widget.detail.trim().isEmpty
-        ? 'working'
+        ? context.l10n.data('working')
         : widget.detail.trim();
     final muted = TextStyle(
       fontSize: 12,
@@ -3180,10 +3180,10 @@ class _WorkingIndicatorState extends State<_WorkingIndicator>
       color: scheme.onSurfaceVariant,
     );
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 560),
-        margin: const EdgeInsets.only(top: 10, left: 38),
+        margin: const EdgeInsetsDirectional.only(top: 10, start: 38),
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -3331,7 +3331,7 @@ class _LogSection extends StatelessWidget {
             onTap: onToggle,
             borderRadius: BorderRadius.circular(AppShape.controlOf(context)),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 10, 8),
               child: Row(
                 children: [
                   Container(

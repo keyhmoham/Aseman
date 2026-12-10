@@ -66,7 +66,7 @@ class OrbitStrip extends StatelessWidget {
             ),
           if (extra > 0)
             Padding(
-              padding: EdgeInsets.only(left: shown.isEmpty ? 0 : 4),
+              padding: EdgeInsetsDirectional.only(start: shown.isEmpty ? 0 : 4),
               child: Text('+$extra',
                   style: TextStyle(
                       fontSize: 11,

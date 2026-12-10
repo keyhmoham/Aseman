@@ -174,14 +174,14 @@ class _ChatPollViewState extends State<ChatPollView> {
         Expanded(child: Text(widget.question, style: const TextStyle(fontSize: 15, height: 1.3, fontWeight: FontWeight.w700))),
       ]),
       const SizedBox(height: 2),
-      Padding(padding: const EdgeInsets.only(left: 26), child: Text(status, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant))),
+      Padding(padding: const EdgeInsetsDirectional.only(start: 26), child: Text(status, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant))),
       const SizedBox(height: 8),
       for (final a in widget.answers) _option(context, a, total, showCounts),
       if (!_single && _open)
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
               key: const ValueKey('poll-vote'),
               onPressed: _changed ? () => widget.onVote!(_picked.toList()) : null,
@@ -313,7 +313,7 @@ class ChatLocationView extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+            Text(context.l10n.data(title), style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
             Text('${_coord(lat, 'N', 'S')}, ${_coord(lon, 'E', 'W')}', style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
           ]),
         ),

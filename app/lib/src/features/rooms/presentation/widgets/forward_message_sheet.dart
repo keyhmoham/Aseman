@@ -192,7 +192,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 12, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 8),
             child: Row(
               children: [
                 Expanded(

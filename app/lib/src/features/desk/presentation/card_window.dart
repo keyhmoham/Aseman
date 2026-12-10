@@ -147,7 +147,7 @@ class _CardWindowState extends State<CardWindow>
           // The title bar: drag by the label; chrome buttons stay tappable.
           Container(
             height: 56,
-            padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 6, 8),
             color: (widget.front
                     ? scheme.surfaceContainer
                     : scheme.surfaceContainerLow)
@@ -242,7 +242,7 @@ class _CardWindowState extends State<CardWindow>
               ),
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: widget.closeTooltip,
+                tooltip: context.l10n.data(widget.closeTooltip),
                 icon: Icons.close_rounded,
                 danger: true,
                 onPressed: widget.onClose == null ? null : _close,

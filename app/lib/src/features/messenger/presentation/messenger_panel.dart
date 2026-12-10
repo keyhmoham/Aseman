@@ -709,8 +709,8 @@ class _ChatListState extends State<_ChatList> {
       ],
     );
     return [
-      if (pinned.isNotEmpty) group('PINNED', pinned),
-      if (recent.isNotEmpty) group('RECENT', recent),
+      if (pinned.isNotEmpty) group(context.l10n.data('PINNED'), pinned),
+      if (recent.isNotEmpty) group(context.l10n.data('RECENT'), recent),
     ];
   }
 
@@ -821,9 +821,7 @@ class _ChatListState extends State<_ChatList> {
     final chrome = _MessengerChrome(
       title: widget.embedded ? context.l10n.chats : context.l10n.messages,
       subtitle: unreadAll > 0
-          ? (unreadAll == 1
-              ? '1 unread across your chats'
-              : '$unreadAll unread across your chats')
+          ? context.l10n.unreadAcrossYourChats(unreadAll)
           : context.l10n.peopleAgentsYourRooms,
       dense: dense,
       compact: compact,
@@ -1161,8 +1159,8 @@ class _SpaceChatTile extends StatelessWidget {
                             const SizedBox(width: 6),
                             _TypeTag(
                               space.rooms.length > 1
-                                  ? '${space.rooms.length} ROOMS'
-                                  : 'ROOM',
+                                  ? context.l10n.roomsTag(space.rooms.length)
+                                  : context.l10n.data('ROOM'),
                             ),
                           ] else if (space.rooms.length > 1) ...[
                             const SizedBox(width: 6),
@@ -1281,7 +1279,7 @@ class _SpaceRooms extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(left: 28, bottom: 4),
+      padding: const EdgeInsetsDirectional.only(start: 28, bottom: 4),
       child: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(
@@ -1292,7 +1290,7 @@ class _SpaceRooms extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(left: 8),
+          padding: const EdgeInsetsDirectional.only(start: 8),
           child: Column(
             children: [
               for (final room in rooms)
@@ -1551,7 +1549,7 @@ String _chatPreview(ChatSummary chat, String me) {
     if (chat.isBuddy) return appL10n.notesVoice;
     return chat.direct ? appL10n.sayHello : appL10n.noMessagesYet;
   }
-  if (chat.lastSenderId == me) return 'You: $text';
+  if (chat.lastSenderId == me) return appL10n.youColonText(text);
   if (!chat.direct && chat.lastSenderName.isNotEmpty) {
     return '${chat.lastSenderName}: $text';
   }
@@ -1590,7 +1588,7 @@ class _TypeTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
-        text,
+        context.l10n.data(text),
         style: ThemeChrome.numeric(context).copyWith(
           fontSize: 9.5,
           letterSpacing: .8,
@@ -2225,10 +2223,10 @@ class _AgentStatus {
   int get rank => working ? 0 : (waiting ? 1 : 2);
 
   String get label => working
-      ? 'working'
+      ? appL10n.data('working')
       : waiting
-      ? (chat.unread == 1 ? '1 new reply' : '${chat.unread} new replies')
-      : 'idle';
+      ? appL10n.newRepliesCount(chat.unread)
+      : appL10n.data('idle');
 }
 
 /// Horizontal strip of agent chips: avatar, name and a status dot (firoozeh
@@ -2270,7 +2268,7 @@ class _AgentStrip extends StatelessWidget {
               child: InkWell(
                 onTap: onOpen == null ? null : () => onOpen!(a.chat),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
+                  padding: const EdgeInsetsDirectional.fromSTEB(5, 5, 12, 5),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

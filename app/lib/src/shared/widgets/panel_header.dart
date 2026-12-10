@@ -78,7 +78,7 @@ class PanelHeader extends StatelessWidget {
         if (actions.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: Wrap(
                 spacing: AppSpacing.xs,
                 runSpacing: AppSpacing.xs,

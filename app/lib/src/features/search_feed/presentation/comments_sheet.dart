@@ -354,7 +354,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
 
   Widget _header(ColorScheme scheme, {required bool inSheet}) => Padding(
     // Sheet chrome already has a drag handle; tighten the title inset.
-    padding: EdgeInsets.fromLTRB(20, inSheet ? 4 : 12, 8, 4),
+    padding: EdgeInsetsDirectional.fromSTEB(20, inSheet ? 4 : 12, 8, 4),
     child: Row(
       children: [
         Text(
@@ -629,7 +629,7 @@ class _CommentTile extends StatelessWidget {
       duration: const Duration(milliseconds: 160),
       opacity: busy ? .55 : 1,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 6, 8, 2),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 2),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -658,11 +658,11 @@ class _CommentTile extends StatelessWidget {
                         color: scheme.surfaceContainerHighest.withValues(
                           alpha: .55,
                         ),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(6),
-                          topRight: Radius.circular(18),
-                          bottomLeft: Radius.circular(18),
-                          bottomRight: Radius.circular(18),
+                        borderRadius: const BorderRadiusDirectional.only(
+                          topStart: Radius.circular(6),
+                          topEnd: Radius.circular(18),
+                          bottomStart: Radius.circular(18),
+                          bottomEnd: Radius.circular(18),
                         ),
                       ),
                       child: Column(

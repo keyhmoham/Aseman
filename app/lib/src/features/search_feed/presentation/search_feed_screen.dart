@@ -535,7 +535,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       );
                       return SplitPane(
                         storageKey: _feedPaneKey,
-                        sideLabel: 'feed',
+                        sideLabel: context.l10n.homeFeed,
                         sideLeading: true,
                         collapsible: true,
                         minSideWidth: 240,
@@ -975,18 +975,18 @@ class HomeTabBar extends StatelessWidget {
     if (meta.slot == FeatureSlots.homeAssistant) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.auto_awesome_outlined,
         selectedIcon: Icons.auto_awesome_rounded,
       );
     }
     if (meta.slot == FeatureSlots.homeYou) {
-      return _HomeTabSpec(meta.slot, meta.label, avatar: true);
+      return _HomeTabSpec(meta.slot, appL10n.data(meta.label), avatar: true);
     }
     if (meta.slot == FeatureSlots.homeChats) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.forum_outlined,
         selectedIcon: Icons.forum_rounded,
       );
@@ -994,12 +994,12 @@ class HomeTabBar extends StatelessWidget {
     if (meta.slot == FeatureSlots.homeExplore) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.explore_outlined,
         selectedIcon: Icons.explore_rounded,
       );
     }
-    return _HomeTabSpec(meta.slot, meta.label, icon: meta.icon);
+    return _HomeTabSpec(meta.slot, appL10n.data(meta.label), icon: meta.icon);
   }
 
   @override
@@ -1284,17 +1284,17 @@ class _FeedHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    const title = 'Following';
-    const subtitle = 'People, agents & your spaces';
+    final title = appL10n.data('Following');
+    final subtitle = appL10n.data('People, agents & your spaces');
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 title,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 22,
                   letterSpacing: -.3,
                   fontWeight: FontWeight.w800,
@@ -1319,7 +1319,7 @@ class _FeedHeader extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
           ),
           child: Text(
-            '$count ${count == 1 ? 'post' : 'posts'}',
+            context.l10n.postsCountLabel(count),
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,

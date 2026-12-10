@@ -82,16 +82,16 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
           empty: state.context.l10n.noOrganizationUsesTheDeveloperApi,
           columns: [
             AdminTableColumn(state.context.l10n.organization, width: 240),
-            AdminTableColumn(state.context.l10n.balance, width: 110, align: TextAlign.right),
-            AdminTableColumn(state.context.l10n.spend, width: 110, align: TextAlign.right),
-            AdminTableColumn(state.context.l10n.requests, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.balance, width: 110, align: TextAlign.end),
+            AdminTableColumn(state.context.l10n.spend, width: 110, align: TextAlign.end),
+            AdminTableColumn(state.context.l10n.requests, width: 110, align: TextAlign.end),
             AdminTableColumn(
               state.context.l10n.keysPeople,
               width: 130,
-              align: TextAlign.right,
+              align: TextAlign.end,
             ),
             AdminTableColumn(state.context.l10n.lastRequest, width: 150),
-            const AdminTableColumn('', width: 90, align: TextAlign.right),
+            const AdminTableColumn('', width: 90, align: TextAlign.end),
           ],
           rows: [
             for (final o in shown)
@@ -100,20 +100,20 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
                   '${o['name']}',
                   '${o['kind'] == 'personal' ? 'personal' : 'team'} · @${o['owner'] ?? '—'}',
                 ),
-                Text(_money(o['balance']), textAlign: TextAlign.right),
-                Text(_money(o['spend']), textAlign: TextAlign.right),
-                Text(
+                AdminText(_money(o['balance']), textAlign: TextAlign.end),
+                AdminText(_money(o['spend']), textAlign: TextAlign.end),
+                AdminText(
                   '${_compact(o['requests'])}${_integer(o['errors']) > 0 ? ' (${_integer(o['errors'])} failed)' : ''}',
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
-                Text(
+                AdminText(
                   '${_integer(o['keys'])} · ${_integer(o['members'])}',
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
-                Text(_date(o['lastAt'])),
+                AdminText(_date(o['lastAt'])),
                 TextButton(
                   onPressed: () => state._showDeveloperOrg(o),
-                  child: Text(state.context.l10n.open),
+                  child: AdminText(state.context.l10n.open),
                 ),
               ],
           ],
@@ -143,7 +143,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
       child: platforms.isEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(state.context.l10n.noPlatformsYet),
+              child: AdminText(state.context.l10n.noPlatformsYet),
             )
           : AdminDataTable(
               empty: state.context.l10n.noPlatformsYet,
@@ -151,15 +151,15 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
                 AdminTableColumn(state.context.l10n.platform, width: 220),
                 AdminTableColumn(state.context.l10n.slug, width: 140),
                 AdminTableColumn(state.context.l10n.mainBuddy, width: 160),
-                const AdminTableColumn('', width: 140, align: TextAlign.right),
+                const AdminTableColumn('', width: 140, align: TextAlign.end),
               ],
               rows: [
                 for (final p in platforms)
                   [
-                    Text('${p['name']}'),
-                    Text('${p['slug']}',
+                    AdminText('${p['name']}'),
+                    AdminText('${p['slug']}',
                         style: const TextStyle(fontFamily: 'monospace')),
-                    Text(p['mainAccess'] == true ? state.context.l10n.bridged : state.context.l10n.isolated),
+                    AdminText(p['mainAccess'] == true ? state.context.l10n.bridged : state.context.l10n.isolated),
                     TextButton(
                       onPressed: () async {
                         await state.widget.onDirectAction(
@@ -172,7 +172,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
                         );
                         await state.widget.onRefresh();
                       },
-                      child: Text(p['mainAccess'] == true
+                      child: AdminText(p['mainAccess'] == true
                           ? state.context.l10n.isolate
                           : state.context.l10n.bridgeToBuddy),
                     ),
@@ -194,14 +194,14 @@ Widget _buildDeveloperLogs(
       AdminTableColumn(state.context.l10n.request, width: 260),
       AdminTableColumn(state.context.l10n.model, width: 200),
       AdminTableColumn(state.context.l10n.status, width: 90),
-      AdminTableColumn(state.context.l10n.tokens, width: 120, align: TextAlign.right),
-      AdminTableColumn(state.context.l10n.cost, width: 90, align: TextAlign.right),
+      AdminTableColumn(state.context.l10n.tokens, width: 120, align: TextAlign.end),
+      AdminTableColumn(state.context.l10n.cost, width: 90, align: TextAlign.end),
     ],
     rows: [
       for (final l in logs)
         [
-          Text(_date(l['at'])),
-          if (withOrg) Text('${l['orgName'] ?? l['org'] ?? '—'}'),
+          AdminText(_date(l['at'])),
+          if (withOrg) AdminText('${l['orgName'] ?? l['org'] ?? '—'}'),
           _primaryCell(
             '${l['method'] ?? ''} ${l['path'] ?? ''}',
             '${l['keyName'] ?? ''} · ${_integer(l['latencyMs'])} ms',
@@ -215,11 +215,11 @@ Widget _buildDeveloperLogs(
                 ? 'failed ${_integer(l['status'])}'
                 : 'ok ${_integer(l['status'])}',
           ),
-          Text(
+          AdminText(
             '${_compact(l['tokensIn'])} / ${_compact(l['tokensOut'])}',
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.end,
           ),
-          Text(_money(l['cost']), textAlign: TextAlign.right),
+          AdminText(_money(l['cost']), textAlign: TextAlign.end),
         ],
     ],
   );
@@ -310,12 +310,12 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                   AdminTableColumn(
                     context.l10n.thisMonth2,
                     width: 120,
-                    align: TextAlign.right,
+                    align: TextAlign.end,
                   ),
                   AdminTableColumn(
                     context.l10n.requests,
                     width: 100,
-                    align: TextAlign.right,
+                    align: TextAlign.end,
                   ),
                   AdminTableColumn(context.l10n.lastUsed, width: 150),
                 ],
@@ -327,9 +327,9 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                         '${k['prefix']}…${k['last4']}',
                       ),
                       AdminStatusPill('${k['status']}'),
-                      Text(_money(k['spentMonth']), textAlign: TextAlign.right),
-                      Text(_compact(k['requests']), textAlign: TextAlign.right),
-                      Text(_date(k['lastUsedAt'])),
+                      AdminText(_money(k['spentMonth']), textAlign: TextAlign.end),
+                      AdminText(_compact(k['requests']), textAlign: TextAlign.end),
+                      AdminText(_date(k['lastUsedAt'])),
                     ],
                 ],
               ),
@@ -348,7 +348,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                         '${m['name'] ?? m['handle']}',
                         '@${m['handle']}',
                       ),
-                      Text('${m['role']}'),
+                      AdminText('${m['role']}'),
                       AdminStatusPill('${m['status']}'),
                     ],
                 ],
@@ -364,7 +364,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                     AdminTableColumn(
                       context.l10n.minutes,
                       width: 100,
-                      align: TextAlign.right,
+                      align: TextAlign.end,
                     ),
                   ],
                   rows: [
@@ -372,12 +372,12 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                       [
                         _primaryCell('${c['name']}', '${c['image']}'),
                         AdminStatusPill('${c['status']}'),
-                        Text(
+                        AdminText(
                           state.context.l10n.vcpuAndMemory(compactDecimal(_number(_map(c['spec'])['state.cpu'])), _bytes(_number(_map(c['spec'])['memoryMb']) * 1024 * 1024)),
                         ),
-                        Text(
+                        AdminText(
                           compactDecimal(_number(c['minutes']), decimals: 1),
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.end,
                         ),
                       ],
                   ],
@@ -617,10 +617,10 @@ Widget _buildFinancePage(_AppPageContentState state) {
                   AdminStatusPill(balanced ? 'healthy' : 'error'),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: AdminText(
                       balanced
                           ? state.context.l10n.balancedWalletsChecked(_integer(reconcile['checked']))
-                          : state.context.l10n.reconciliationInWallets(issues.length, issues.length == 1 ? 'issue' : 'issues', _integer(reconcile['checked'])),
+                          : state.context.l10n.reconciliationInWallets(issues.length, appL10n.data(issues.length == 1 ? 'issue' : 'issues'), _integer(reconcile['checked'])),
                     ),
                   ),
                 ],
@@ -645,7 +645,7 @@ Widget _buildFinancePage(_AppPageContentState state) {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            AdminText(
                               '${issue['kind']}'.replaceAll('_', ' '),
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
@@ -789,7 +789,7 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
               ? const SizedBox(width: double.infinity)
               : Container(
                   margin: const EdgeInsets.only(top: 12),
-                  padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
                   decoration: BoxDecoration(
                     color: ThemeRoles.selectedFill(state.context),
                     borderRadius: BorderRadius.circular(999),
@@ -802,7 +802,7 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
+                        child: AdminText(
                           '${state.selected.length} selected',
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
@@ -812,19 +812,19 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
                       ),
                       TextButton(
                         onPressed: () => state.setState(state.selected.clear),
-                        child: Text(state.context.l10n.clear),
+                        child: AdminText(state.context.l10n.clear),
                       ),
                       if (selectedLive > 0)
                         OutlinedButton(
                           onPressed: () => state._labelPurchases(selectedRows, true),
-                          child: Text(state.context.l10n.markSandbox(selectedLive)),
+                          child: AdminText(state.context.l10n.markSandbox(selectedLive)),
                         ),
                       if (selectedLive > 0 && selectedSandbox > 0)
                         const SizedBox(width: 8),
                       if (selectedSandbox > 0)
                         FilledButton(
                           onPressed: () => state._labelPurchases(selectedRows, false),
-                          child: Text(state.context.l10n.markLive(selectedSandbox)),
+                          child: AdminText(state.context.l10n.markLive(selectedSandbox)),
                         ),
                     ],
                   ),
@@ -844,7 +844,7 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
             const AdminTableColumn('', width: 48),
             AdminTableColumn(state.context.l10n.customer, width: 240),
             AdminTableColumn(state.context.l10n.product, width: 180),
-            AdminTableColumn(state.context.l10n.amount, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.amount, width: 110, align: TextAlign.end),
             AdminTableColumn(state.context.l10n.status, width: 170),
             AdminTableColumn(state.context.l10n.purchased, width: 150),
             AdminTableColumn(state.context.l10n.transaction, width: 170),
@@ -865,10 +865,10 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
                   '${p['email'] ?? p['account_handle'] ?? 'Unknown'}',
                   _shortId(p['account_id']),
                 ),
-                Text('${p['product_id'] ?? p['product'] ?? '—'}'),
-                Text(
+                AdminText('${p['product_id'] ?? p['product'] ?? '—'}'),
+                AdminText(
                   _money(p['amount'] ?? p['listed_amount']),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
                 Wrap(
                   spacing: 5,
@@ -878,8 +878,8 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
                     if (p['sandbox'] == true) const AdminStatusPill('sandbox'),
                   ],
                 ),
-                Text(_date(p['created_at'] ?? p['purchased_at'])),
-                Text(_shortId(p['transaction_id'] ?? p['id'])),
+                AdminText(_date(p['created_at'] ?? p['purchased_at'])),
+                AdminText(_shortId(p['transaction_id'] ?? p['id'])),
               ],
           ],
         ),
@@ -977,11 +977,11 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                           '${p['handle'] ?? p['account_id'] ?? '?'}',
                           size: 40,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${(p['handle'] ?? '').toString().isEmpty ? p['account_id'] ?? 'Creator' : '@${p['handle']}'}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           '${_money(p['amount'])} · ${_date(p['created_at'])} · ${p['method'] ?? 'external'}',
                         ),
                         trailing: AdminStatusPill(
@@ -1025,7 +1025,7 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                                     Icons.undo_rounded,
                                     size: 18,
                                   ),
-                                  label: Text(state.context.l10n.rejectAndReturnFunds),
+                                  label: AdminText(state.context.l10n.rejectAndReturnFunds),
                                 ),
                                 FilledButton.icon(
                                   onPressed: () => state._resolvePayout(p, 'paid'),
@@ -1033,7 +1033,7 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                                     Icons.price_check_rounded,
                                     size: 18,
                                   ),
-                                  label: Text(state.context.l10n.markPaid),
+                                  label: AdminText(state.context.l10n.markPaid),
                                 ),
                               ],
                             ),

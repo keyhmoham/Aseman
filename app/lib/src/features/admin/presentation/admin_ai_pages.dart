@@ -98,12 +98,12 @@ Widget _buildModelsPage(_AppPageContentState state) {
               OutlinedButton.icon(
                 onPressed: () => state._importVercel(vercel),
                 icon: const Icon(Icons.download_rounded, size: 18),
-                label: Text(state.context.l10n.importFromVercel),
+                label: AdminText(state.context.l10n.importFromVercel),
               ),
             FilledButton.icon(
               onPressed: providers.isEmpty ? null : () => state._showModel(providers),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: Text(state.context.l10n.addModel),
+              label: AdminText(state.context.l10n.addModel),
             ),
           ],
         ),
@@ -140,8 +140,8 @@ Widget _buildModelsPage(_AppPageContentState state) {
             AdminTableColumn(state.context.l10n.provider, width: 180),
             AdminTableColumn(state.context.l10n.model, width: 260),
             AdminTableColumn(state.context.l10n.purpose, width: 130),
-            AdminTableColumn(state.context.l10n.price, width: 260, align: TextAlign.right),
-            AdminTableColumn(state.context.l10n.actions, width: 170, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.price, width: 260, align: TextAlign.end),
+            AdminTableColumn(state.context.l10n.actions, width: 170, align: TextAlign.end),
           ],
           rows: [
             for (final m in shown)
@@ -182,9 +182,9 @@ Widget _buildModelsPage(_AppPageContentState state) {
                   ].join(' · '),
                 ),
                 _Tag(_modelPurpose(m), color: purposeColor[_modelPurpose(m)]),
-                Text(
+                AdminText(
                   _modelPriceText(m),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                   style: m['unpriced'] == true
                       ? TextStyle(
                           color: AppColors.warningOf(state.context),
@@ -279,32 +279,32 @@ Future<void> _buildImportVercel(_AppPageContentState state, List<Map<String, dyn
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.download_done_rounded),
-        title: Text(context.l10n.vercelModelsImported),
+        title: AdminText(context.l10n.vercelModelsImported),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              AdminText(
                 context.l10n.addedUpdatedUnchangedAtVercelS(_integer(r['added']), _integer(r['updated']), _integer(r['unchanged']), compactDecimal(_number(r['markup']))),
               ),
               if (skipped.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
+                AdminText(
                   state.context.l10n.skippedList(skipped.entries.map((e) => '${e.value} ${e.key}').join(', ')),
                   style: state._muted(),
                 ),
               ],
               if (needPrice.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
+                AdminText(
                   context.l10n.needAPriceBeforeTheyAre(needPrice.length, needPrice.take(8).join(', '), needPrice.length > 8 ? '…' : ''),
                   style: TextStyle(color: AppColors.warningOf(context)),
                 ),
               ],
               if (gone.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
+                AdminText(
                   context.l10n.importedBeforeAreNoLongerListed(gone.length, gone.take(8).join(', '), gone.length > 8 ? '…' : ''),
                   style: state._muted(),
                 ),
@@ -315,7 +315,7 @@ Future<void> _buildImportVercel(_AppPageContentState state, List<Map<String, dyn
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.done),
+            child: AdminText(context.l10n.done),
           ),
         ],
       ),
@@ -352,18 +352,18 @@ Future<void> _buildRemoveModel(_AppPageContentState state, Map<String, dynamic> 
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: Text(context.l10n.remove2("${model['name'] ?? model['id']}")),
-        content: Text(
+        title: AdminText(context.l10n.remove2("${model['name'] ?? model['id']}")),
+        content: AdminText(
           context.l10n.agentsUsingItWillFallBack("${provider['name']}"),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.remove),
+            child: AdminText(context.l10n.remove),
           ),
         ],
       ),
@@ -532,7 +532,7 @@ Widget _buildVoicePage(_AppPageContentState state) {
             icon: Icons.record_voice_over_rounded,
             subtitle:
                 state.context.l10n.powersTalkOnTheHomeDecillion,
-            child: Text(
+            child: AdminText(
               providers.isEmpty
                   ? state.context.l10n.noEnabledLlmProviderWithAn
                   : state.context.l10n.eachRoleNeedsAModelMarked,
@@ -625,7 +625,7 @@ Widget _buildVoiceRoleCard(_AppPageContentState state, {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (status.isNotEmpty) ...[
-            Text(
+            AdminText(
               status,
               style: Theme.of(state.context).textTheme.bodySmall?.copyWith(
                     color: active
@@ -801,7 +801,7 @@ Widget _buildMemoryModelsPage(_AppPageContentState state) {
             confirm: true,
           ),
           const SizedBox(height: 14),
-          Text(
+          AdminText(
             state.context.l10n.projectsPayForMemoryTokenUse,
             style: state._muted(),
           ),
@@ -900,7 +900,7 @@ Widget _buildSettingStatus(_AppPageContentState state, Map<String, dynamic> sett
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AdminText(
                   active
                       ? state.context.l10n.inEffect
                       : partly
@@ -912,7 +912,7 @@ Widget _buildSettingStatus(_AppPageContentState state, Map<String, dynamic> sett
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
+                AdminText(
                   '${setting['status'] ?? 'No status from the node.'}',
                   style: state._muted(),
                 ),

@@ -146,7 +146,7 @@ class SharedFileViewer extends StatelessWidget {
         children: [
           if (showHeader)
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 6, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 6),
               child: Row(
                 children: [
                   Container(

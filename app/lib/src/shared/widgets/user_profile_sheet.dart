@@ -408,8 +408,8 @@ class _ProfileHeader extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
                     colors: [
                       scheme.primary,
                       scheme.tertiary,
@@ -428,10 +428,10 @@ class _ProfileHeader extends StatelessWidget {
                         color: Colors.white.withValues(alpha: .17),
                       ),
                     ),
-                    const Positioned(
-                      left: 18,
+                    PositionedDirectional(
+                      start: 18,
                       top: 14,
-                      child: MiniTag('MEMBER', Colors.white),
+                      child: MiniTag(context.l10n.data('MEMBER'), Colors.white),
                     ),
                   ],
                 ),
@@ -491,7 +491,7 @@ class _ProfileHeader extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.sm - 3),
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -628,10 +628,10 @@ class _ProfileStatsStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final cells = [
-      ('$posts', 'Posts'),
-      ('$bots', 'Bots'),
-      ('$balance', 'Credits'),
-      ('$workspaces', 'Spaces'),
+      ('$posts', appL10n.data('Posts')),
+      ('$bots', appL10n.data('Bots')),
+      ('$balance', appL10n.data('Credits')),
+      ('$workspaces', appL10n.data('Spaces')),
     ];
     return SoftCard(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm + 2),

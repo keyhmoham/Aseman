@@ -498,7 +498,7 @@ class SoftSearchField extends StatelessWidget {
       style: TextStyle(fontSize: dense ? 13 : 14.5),
       decoration: ThemeChrome.searchDecoration(
         context,
-        hintText: hintText,
+        hintText: context.l10n.data(hintText),
         dense: dense,
         prefixIcon: Icon(
           Icons.search_rounded,
@@ -1047,7 +1047,7 @@ class DockedBanner extends StatelessWidget {
       onTap: onTap,
       elevated: false,
       showOrb: false,
-      padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 14, 12),
       child: Row(
         children: [
           if (leading != null) ...[
@@ -1344,7 +1344,7 @@ class SoftMetaChip extends StatelessWidget {
           ],
           Flexible(
             child: Text(
-              label,
+              context.l10n.data(label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

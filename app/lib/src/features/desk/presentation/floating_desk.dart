@@ -712,7 +712,7 @@ class _FocusBanner extends StatelessWidget {
         shape: shape,
         clipBehavior: Clip.antiAlias,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 4, 4, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 4, 4, 4),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

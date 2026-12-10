@@ -416,7 +416,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
                     child: Row(
                       children: [
                         Icon(

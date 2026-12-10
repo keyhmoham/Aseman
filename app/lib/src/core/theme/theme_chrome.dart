@@ -1393,7 +1393,7 @@ class _PackSharpSwitch extends StatelessWidget {
           child: AnimatedAlign(
             duration: const Duration(milliseconds: 160),
             curve: Curves.easeOutCubic,
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
             child: Container(
               width: thumb,
               height: thumb,

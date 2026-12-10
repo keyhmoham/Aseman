@@ -769,7 +769,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
       hidden: (supplied && _identifiers.contains(name)) || name == 'request_id',
       fromInitialBody: hasInitial,
       value: value,
-      hint: template?.hint,
+      hint: template?.hint == null ? null : appL10n.data(template!.hint!),
     );
   }
 
@@ -868,10 +868,12 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
       icon: destructive
           ? Icons.warning_amber_rounded
           : _actionIcons[widget.namespace] ?? Icons.tune_rounded,
-      title: _actionTitles[key] ?? _humanLabel(widget.action),
-      subtitle:
-          _actionDescriptions[key] ??
-          (destructive ? 'This action can remove or disable data.' : null),
+      title: appL10n.data(_actionTitles[key] ?? _humanLabel(widget.action)),
+      subtitle: switch (_actionDescriptions[key] ??
+          (destructive ? 'This action can remove or disable data.' : null)) {
+        final text? => appL10n.data(text),
+        null => null,
+      },
       destructive: destructive,
       submit: destructive
           ? context.l10n.confirm
@@ -949,7 +951,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
           max / 2,
         ].map((v) => v.roundToDouble()).toList(),
         presetLabel: (v) => compactDecimal(v),
-        format: (v) => '${compactDecimal(v)} credits',
+        format: (v) => '${compactDecimal(v)} ${appL10n.data('credits')}',
         onChanged: (v) => setState(() => f.value = v),
       );
     }
@@ -1306,7 +1308,7 @@ class _StructuredValue extends StatelessWidget {
       );
     }
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: SelectableText('${value ?? '—'}'),
     );
   }

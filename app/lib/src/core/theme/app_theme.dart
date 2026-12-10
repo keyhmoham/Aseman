@@ -1044,7 +1044,7 @@ class SkyFab extends StatelessWidget {
     final iconSz = tokens?.language.iconSize ?? (mini ? 20 : 22);
     final pad = label == null
         ? EdgeInsets.all(mini ? 10 : (fab?.paddingV ?? 14))
-        : EdgeInsets.fromLTRB(
+        : EdgeInsetsDirectional.fromSTEB(
             mini ? 12 : (fab?.paddingH ?? 14),
             mini ? 10 : (fab?.paddingV ?? 12),
             mini ? 14 : ((fab?.paddingH ?? 14) + 4),

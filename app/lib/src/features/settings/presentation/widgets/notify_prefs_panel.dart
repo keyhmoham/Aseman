@@ -119,8 +119,8 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
                     for (final c in _categories)
                       QuietSwitchTile(
                         icon: c.$4,
-                        label: c.$2,
-                        subtitle: c.$3,
+                        label: context.l10n.data(c.$2),
+                        subtitle: context.l10n.data(c.$3),
                         value: _cats[c.$1] ?? true,
                         onChanged: (v) => _toggle(c.$1, v),
                       ),
@@ -158,8 +158,8 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
                   for (final c in _categories)
                     QuietSwitchTile(
                       icon: c.$4,
-                      label: c.$2,
-                      subtitle: c.$3,
+                      label: context.l10n.data(c.$2),
+                      subtitle: context.l10n.data(c.$3),
                       value: _cats[c.$1] ?? true,
                       onChanged: (v) => _toggle(c.$1, v),
                     ),

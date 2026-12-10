@@ -219,7 +219,7 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
     final scheme = Theme.of(context).colorScheme;
     final muted = TextStyle(color: scheme.onSurfaceVariant, fontSize: 12);
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: (MediaQuery.sizeOf(context).width * .92).clamp(260.0, 620.0)),
         child: Container(

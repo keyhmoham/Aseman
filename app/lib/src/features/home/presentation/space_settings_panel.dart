@@ -406,7 +406,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     return SafeArea(
         child: Column(children: [
       Padding(
-          padding: const EdgeInsets.fromLTRB(24, 18, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 18, 12, 12),
           child: Row(children: [
             AppAvatar(_space.initials,
                 color: colors.primary,
@@ -429,7 +429,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                 ])),
             if (_busy)
               const Padding(
-                  padding: EdgeInsets.only(right: 8),
+                  padding: EdgeInsetsDirectional.only(end: 8),
                   child: SizedBox(
                       width: 18,
                       height: 18,
@@ -557,7 +557,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                   ? AppColors.cyanOf(context)
                   : Theme.of(context).colorScheme.onSurfaceVariant),
           if (_myRole.isNotEmpty)
-            MiniTag(context.l10n.yourRole(_myRole.toUpperCase()), AppColors.warningOf(context)),
+            MiniTag(context.l10n.yourRole(context.l10n.dataLoose(_myRole)), AppColors.warningOf(context)),
         ]),
       ]),
     );

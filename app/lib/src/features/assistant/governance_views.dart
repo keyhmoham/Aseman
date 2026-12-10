@@ -38,7 +38,7 @@ class _Section extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+        padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -137,7 +137,7 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     final tone = color ?? Theme.of(context).colorScheme.onSurfaceVariant;
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 10, 4),
       decoration: BoxDecoration(
         color: tone.withValues(alpha: .15),
         borderRadius: BorderRadius.circular(999),
@@ -918,7 +918,7 @@ class _EgressEditorState extends State<EgressEditor> {
           const SizedBox(height: 12),
           if (canEdit)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.icon(
                 onPressed: _save,
                 icon: const Icon(Icons.save_rounded, size: 18),

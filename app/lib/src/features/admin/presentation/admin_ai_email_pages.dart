@@ -91,7 +91,7 @@ class _AILogPageState extends State<_AILogPage> {
     showAppDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(context.l10n.aiLogEntry),
+        title: AdminText(context.l10n.aiLogEntry),
         content: SizedBox(
           width: 520,
           child: SingleChildScrollView(
@@ -103,7 +103,7 @@ class _AILogPageState extends State<_AILogPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(context.l10n.close),
+            child: AdminText(context.l10n.close),
           ),
         ],
       ),
@@ -159,13 +159,13 @@ class _AILogPageState extends State<_AILogPage> {
                       '${r['handle'] ?? r['kind'] ?? 'AI'}',
                       icon: Icons.auto_awesome_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${r['prompt'] ?? r['plan'] ?? 'Ask'}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         if ('${r['handle'] ?? ''}'.isNotEmpty)
                           '@${r['handle']}',
@@ -239,7 +239,7 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
       await showAppDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text(title),
+          title: AdminText(title),
           content: SizedBox(
             width: 560,
             child: SingleChildScrollView(
@@ -252,14 +252,14 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text(context.l10n.close),
+              child: AdminText(context.l10n.close),
             ),
           ],
         ),
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AdminText('$e')));
     }
   }
 
@@ -297,11 +297,11 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
                       '${t['name'] ?? t['key'] ?? 'Email'}',
                       icon: Icons.mark_email_read_outlined,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${t['name'] ?? t['key'] ?? 'Email'}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       '${t['description'] ?? (t['content'] is Map ? (t['content'] as Map)['subject'] : '')}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -311,7 +311,7 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
                         '${t['key'] ?? ''}',
                         '${t['name'] ?? t['key'] ?? 'Preview'}',
                       ),
-                      child: Text(context.l10n.preview),
+                      child: AdminText(context.l10n.preview),
                     ),
                   ),
               ],

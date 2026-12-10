@@ -329,7 +329,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
               ),
               const SizedBox(width: 6),
               Text(
-                whole == 1 && fraction.isEmpty ? 'credit' : 'credits',
+                context.l10n.data(whole == 1 && fraction.isEmpty ? 'credit' : 'credits'),
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -765,7 +765,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
             AdminTableColumn(context.l10n.when, width: 170),
             AdminTableColumn(context.l10n.description, width: 340),
             AdminTableColumn(context.l10n.type, width: 130),
-            AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.right),
+            AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.end),
           ],
           rows: [
             for (final e in activity)
@@ -781,7 +781,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                       ? 'expired'
                       : '${e['type'] ?? 'entry'}',
                 ),
-                Text(_signedCredits(e['amount']), textAlign: TextAlign.right),
+                Text(_signedCredits(e['amount']), textAlign: TextAlign.end),
               ],
           ],
         ),
@@ -882,12 +882,12 @@ class _AccountHubContentState extends State<AccountHubContent> {
           empty: context.l10n.noProjectUsageYet2,
           columns: [
             AdminTableColumn(context.l10n.project, width: 260),
-            AdminTableColumn(context.l10n.agent, width: 120, align: TextAlign.right),
-            AdminTableColumn(context.l10n.compute, width: 120, align: TextAlign.right),
-            AdminTableColumn(context.l10n.apps, width: 120, align: TextAlign.right),
-            AdminTableColumn(context.l10n.models, width: 120, align: TextAlign.right),
-            AdminTableColumn(context.l10n.total, width: 130, align: TextAlign.right),
-            AdminTableColumn(context.l10n.details, width: 130, align: TextAlign.right),
+            AdminTableColumn(context.l10n.agent, width: 120, align: TextAlign.end),
+            AdminTableColumn(context.l10n.compute, width: 120, align: TextAlign.end),
+            AdminTableColumn(context.l10n.apps, width: 120, align: TextAlign.end),
+            AdminTableColumn(context.l10n.models, width: 120, align: TextAlign.end),
+            AdminTableColumn(context.l10n.total, width: 130, align: TextAlign.end),
+            AdminTableColumn(context.l10n.details, width: 130, align: TextAlign.end),
           ],
           rows: [
             for (final p in rows)
@@ -896,11 +896,11 @@ class _AccountHubContentState extends State<AccountHubContent> {
                   '${p['space_name'] ?? p['name'] ?? 'Project'}',
                   '${p['space_id'] ?? ''}',
                 ),
-                Text(_credits(p['agent_time']), textAlign: TextAlign.right),
-                Text(_credits(p['compute']), textAlign: TextAlign.right),
-                Text(_credits(p['tools']), textAlign: TextAlign.right),
-                Text(_credits(p['llm']), textAlign: TextAlign.right),
-                Text(_credits(p['spent']), textAlign: TextAlign.right),
+                Text(_credits(p['agent_time']), textAlign: TextAlign.end),
+                Text(_credits(p['compute']), textAlign: TextAlign.end),
+                Text(_credits(p['tools']), textAlign: TextAlign.end),
+                Text(_credits(p['llm']), textAlign: TextAlign.end),
+                Text(_credits(p['spent']), textAlign: TextAlign.end),
                 TextButton(
                   onPressed: () => widget.onAction('usage', 'summary', {
                     'space': p['space_id'],
@@ -936,7 +936,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
               'pending · ${_date(r['created_at'])}',
             ),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
               onPressed: pending.isNotEmpty
                   ? null
@@ -967,7 +967,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
               AdminKeyValue(context.l10n.email, '${me['email'] ?? '—'}'),
               AdminKeyValue(
                 context.l10n.emailStatus,
-                me['email_verified'] == true ? 'Verified' : 'Not verified',
+                me['email_verified'] == true ? appL10n.data('Verified') : appL10n.data('Not verified'),
               ),
               AdminKeyValue(
                 context.l10n.authentication,
@@ -975,7 +975,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
               ),
               if (me['email_verified'] != true)
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     onPressed: () =>
                         widget.onAction('auth', 'send_verification', const {}),
@@ -1040,7 +1040,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
           subtitle:
               context.l10n.permanentlyDeleteYourIdentityProjectsOwned,
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.dangerOf(context),

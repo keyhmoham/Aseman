@@ -18,7 +18,7 @@ void _openEntityProfile(
   String entityId = '',
 ]) {
   final profile = _EntityProfileScreen(
-    section: section == context.l10n.spaces ? context.l10n.workspaces : section,
+    section: section == 'Spaces' ? context.l10n.workspaces : section,
     title: title,
     dependencies: dependencies,
     spaceId: spaceId,
@@ -465,7 +465,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
   (String, bool)? get _action {
     final u = _user;
     if (u != null)
-      return u.amFollowing ? ('Following', true) : ('Follow', false);
+      return u.amFollowing ? (appL10n.data('Following'), true) : (appL10n.data('Follow'), false);
     final b = _bot;
     if (b != null)
       return _inSpace ? ('Added', true) : ('Add to workspace', false);
@@ -491,7 +491,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
         ),
         (
           '${u.following}',
-          'Following',
+          appL10n.data('Following'),
           deps == null
               ? null
               : () => _showAccountList(context, deps, u.id, true),
@@ -743,8 +743,8 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
               for (final (i, stat) in stats.indexed)
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.only(
-                      right: i == stats.length - 1 ? 0 : 7,
+                    padding: EdgeInsetsDirectional.only(
+                      end: i == stats.length - 1 ? 0 : 7,
                     ),
                     child: ProfileStat(stat.$1, stat.$2, onTap: stat.$3),
                   ),

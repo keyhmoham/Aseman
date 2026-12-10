@@ -324,7 +324,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
               ])
                 FilterChip(
                   avatar: Icon(icon, size: 17),
-                  label: Text(label),
+                  label: Text(context.l10n.data(label)),
                   selected: capabilities.contains(label),
                   onSelected: (sel) => setState(() {
                     if (sel) {

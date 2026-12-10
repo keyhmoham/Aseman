@@ -114,7 +114,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       await widget.service.renameRoomThread(thread.id, title.trim());
       await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = 'Could not rename: $e');
+      if (mounted) setState(() => _error = context.l10n.couldNotRenameThread('$e'));
     }
   }
 
@@ -147,7 +147,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       }
       await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = 'Could not delete: $e');
+      if (mounted) setState(() => _error = context.l10n.couldNotDeleteThread('$e'));
     }
   }
 
@@ -162,7 +162,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 12, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 6),
             child: Row(children: [
               Expanded(
                 child: Column(
@@ -239,7 +239,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text(
-          preview.isNotEmpty ? preview : (subtitle ?? 'No messages yet'),
+          preview.isNotEmpty ? preview : (subtitle ?? appL10n.data('No messages yet')),
           maxLines: 1,
           overflow: TextOverflow.ellipsis),
       trailing: t.isMain

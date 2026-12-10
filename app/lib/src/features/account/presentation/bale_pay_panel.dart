@@ -227,7 +227,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
           for (final p in widget.info.packs)
             QuietTile(
               icon: Icons.add_card_rounded,
-              label: '${groupDigits(p.credits)} credits',
+              label: '${groupDigits(p.credits)} ${appL10n.data('credits')}',
               subtitle: '${groupDigits(p.priceToman)} toman',
               trailing: _choosing?.id == p.id
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))

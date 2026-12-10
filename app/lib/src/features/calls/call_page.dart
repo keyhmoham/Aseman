@@ -102,7 +102,7 @@ class _CallPageState extends State<CallPage> {
       _state = 'active';
     }
     _status = widget.incoming
-        ? (widget.video ? 'Incoming video call' : 'Incoming voice call')
+        ? (widget.video ? appL10n.data('Incoming video call') : appL10n.data('Incoming voice call'))
         : context.l10n.calling;
     final every = CallService.mediaSupported
         ? const Duration(seconds: 1)
@@ -158,7 +158,7 @@ class _CallPageState extends State<CallPage> {
     try {
       final sdp = await rtc.createOffer();
       await _calls.signal(widget.callId, kind: 'offer', payload: sdp);
-      if (mounted) setState(() => _status = 'Connecting…');
+      if (mounted) setState(() => _status = appL10n.data('Connecting…'));
     } catch (e) {
       _offerSent = false;
       if (mounted) setState(() => _status = 'Offer failed: $e');
@@ -186,7 +186,7 @@ class _CallPageState extends State<CallPage> {
               kind: 'answer', payload: answer);
           if (mounted) {
             setState(() => _status =
-                widget.video ? 'Video connected' : 'Voice connected');
+                widget.video ? appL10n.data('Video connected') : appL10n.data('Voice connected'));
           }
         case 'answer':
           if (!_isCaller || _answerSet) return;
@@ -194,7 +194,7 @@ class _CallPageState extends State<CallPage> {
           await rtc.setAnswer(payload);
           if (mounted) {
             setState(() => _status =
-                widget.video ? 'Video connected' : 'Voice connected');
+                widget.video ? appL10n.data('Video connected') : appL10n.data('Voice connected'));
           }
         case 'ice':
           await rtc.addIce(payload);
@@ -227,10 +227,15 @@ class _CallPageState extends State<CallPage> {
           if (CallService.mediaSupported) {
             await _ensureMedia();
             if (_isCaller) await _sendOffer();
-            _status = _status.startsWith('Video') ||
-                    _status.startsWith('Voice')
+            final mediaStatuses = {
+              appL10n.data('Video connecting…'),
+              appL10n.data('Voice connecting…'),
+              appL10n.data('Video connected'),
+              appL10n.data('Voice connected'),
+            };
+            _status = mediaStatuses.contains(_status)
                 ? _status
-                : (widget.video ? 'Video connecting…' : 'Voice connecting…');
+                : (widget.video ? appL10n.data('Video connecting…') : appL10n.data('Voice connecting…'));
           } else {
             _status = context.l10n.connectedSignalingOnlyOnThisPlatform;
           }
@@ -289,7 +294,7 @@ class _CallPageState extends State<CallPage> {
         child: Column(
           children: [
             Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: IconButton(
                 tooltip: context.l10n.close,
                 onPressed: ended
@@ -317,8 +322,8 @@ class _CallPageState extends State<CallPage> {
                               ),
                         ),
                         if (local != null)
-                          Positioned(
-                            right: 16,
+                          PositionedDirectional(
+                            end: 16,
                             bottom: 16,
                             width: 112,
                             height: 160,

@@ -291,7 +291,7 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
     final scheme = Theme.of(context).colorScheme;
     final type = _type;
     return Padding(
-      padding: EdgeInsets.fromLTRB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         widget.showHeader ? 14 : 10,
         widget.showHeader ? 10 : 4,
         6,
@@ -593,8 +593,8 @@ class _ZoomableState extends State<_Zoomable> {
             ),
           ),
         ),
-        Positioned(
-          right: 10,
+        PositionedDirectional(
+          end: 10,
           bottom: 10,
           child: Material(
             color: scheme.surfaceContainerHighest.withValues(alpha: .9),

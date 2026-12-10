@@ -162,7 +162,7 @@ class _CallOverlayState extends State<CallOverlay> {
                 borderRadius: AppShape.borderRadius(context, 16),
                 color: scheme.surfaceContainerHighest,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
                   child: Row(
                     children: [
                       Builder(builder: (context) {

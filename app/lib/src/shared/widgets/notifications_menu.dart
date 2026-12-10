@@ -172,7 +172,7 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
     final unread = list == null ? 0 : list.where((n) => !n.read).length;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 12, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 12, 8),
         child: SkySectionHeader(
           icon: Icons.notifications_none_rounded,
           title: context.l10n.notifications,
@@ -182,10 +182,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
           dense: true,
           actions: [
             if (tab == 0 && unread > 0)
-              SoftMetaChip(label: '$unread new', accent: scheme.primary),
+              SoftMetaChip(label: context.l10n.newCountChip(unread), accent: scheme.primary),
             if (tab == 1 && pending > 0)
               SoftMetaChip(
-                  label: '$pending pending', accent: scheme.tertiary),
+                  label: context.l10n.pendingCountChip(pending), accent: scheme.tertiary),
           ],
         ),
       ),
@@ -193,7 +193,7 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
         child: SegmentedTabBar(
           compact: true,
-          labels: const ['All', 'Invites'],
+          labels: [appL10n.data('All'), appL10n.data('Invites')],
           icons: const [
             Icons.notifications_none_rounded,
             Icons.mark_email_unread_outlined,

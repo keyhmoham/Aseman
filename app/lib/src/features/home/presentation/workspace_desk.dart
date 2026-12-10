@@ -101,8 +101,8 @@ class _CenterDesk extends StatelessWidget {
                     ? context.l10n.aFreeWhiteboardAppsOpenHere
                     : widgets
                     ? (board
-                          ? 'Apps sit here as widgets. Open one and it floats over the workspace.'
-                          : 'App results open here as widgets. Ask an agent, or open an app from the library.')
+                          ? context.l10n.data('Apps sit here as widgets. Open one and it floats over the workspace.')
+                          : context.l10n.data('App results open here as widgets. Ask an agent, or open an app from the library.'))
                     : context.l10n.appResultsOpenHereAsWindows,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),

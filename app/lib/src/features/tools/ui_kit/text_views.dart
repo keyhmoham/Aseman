@@ -228,13 +228,13 @@ class _KitMarkdownState extends State<KitMarkdown> {
               : (RegExp(r'^\d').hasMatch(marker)
                   ? Text('${marker.replaceAll(')', '.')} ', style: body.copyWith(color: s.onSurfaceVariant, fontFeatures: const [FontFeature.tabularFigures()]))
                   : Padding(
-                      padding: const EdgeInsets.only(top: 9, right: 2),
+                      padding: const EdgeInsetsDirectional.only(top: 9, end: 2),
                       child: Container(width: 6, height: 6, decoration: BoxDecoration(color: depth == 0 ? s.primary : s.onSurfaceVariant, shape: depth == 0 ? BoxShape.circle : BoxShape.rectangle)),
                     ));
           items.add(Padding(
-            padding: EdgeInsets.only(left: 18.0 * depth, top: 2, bottom: 2),
+            padding: EdgeInsetsDirectional.only(start: 18.0 * depth, top: 2, bottom: 2),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(width: 22, child: Align(alignment: Alignment.topLeft, child: bullet)),
+              SizedBox(width: 22, child: Align(alignment: AlignmentDirectional.topStart, child: bullet)),
               Expanded(child: rich(m.group(4)!, done ? body.copyWith(decoration: TextDecoration.lineThrough, color: s.onSurfaceVariant) : body)),
             ]),
           ));

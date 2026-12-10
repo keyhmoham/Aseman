@@ -147,7 +147,7 @@ class _LibraryPanel extends StatelessWidget {
       children: [
         Container(
           width: 58,
-          margin: const EdgeInsets.fromLTRB(8, 10, 6, 10),
+          margin: const EdgeInsetsDirectional.fromSTEB(8, 10, 6, 10),
           padding: const EdgeInsets.symmetric(vertical: 7),
           decoration: BoxDecoration(
             color: Theme.of(
@@ -240,7 +240,7 @@ class _LibraryPanel extends StatelessWidget {
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 16, 14, 14),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 16, 14, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

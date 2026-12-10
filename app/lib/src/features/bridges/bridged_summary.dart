@@ -1,6 +1,7 @@
 import '../../data/models/messenger.dart';
 import '../../data/models/space.dart';
 import 'chat/timeline.dart';
+import '../../core/l10n/l10n.dart';
 
 /// A bridged chat as a row of the Chats list: the same [ChatSummary] Decillion's
 /// own chats are, so the list's search, ordering, unread counts and open-beside
@@ -27,7 +28,7 @@ ChatSummary summaryOfBridged(
     peer: inWorkspace ? null : ChatPeer(id: 'bridge:${c.platform}:${c.id}', name: c.title),
     lastBody: last == null ? '' : previewOf(last),
     lastSenderId: last == null || !last.sender.me ? '' : '@me',
-    lastSenderName: last == null ? '' : (last.sender.me ? 'You' : last.sender.name),
+    lastSenderName: last == null ? '' : (last.sender.me ? appL10n.data('You') : last.sender.name),
     lastAttachments: 0,
     updatedAt: c.activityAt > 0 ? DateTime.fromMillisecondsSinceEpoch(c.activityAt) : null,
     unread: c.unread,

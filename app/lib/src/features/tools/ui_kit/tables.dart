@@ -81,7 +81,7 @@ class PivotTable extends StatelessWidget {
           child: Container(
             color: bg,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            alignment: right ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: right ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
             child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: style ?? num0),
           ),
         );

@@ -13,6 +13,7 @@ import 'admin_ai_email_pages.dart';
 import 'admin_forms.dart';
 import 'admin_page_content.dart';
 import 'admin_trust_pages.dart';
+import 'admin_widgets.dart';
 import 'llm_providers_tab.dart';
 
 typedef JsonMap = Map<String, dynamic>;
@@ -629,7 +630,7 @@ class _AppScreenState extends State<AdminScreen> {
                 size: 20,
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text(message)),
+              Expanded(child: AdminText(message)),
             ],
           ),
         ),
@@ -776,7 +777,7 @@ class _AppScreenState extends State<AdminScreen> {
           // On compact screens the app bar carries the title and actions.
           if (!compact)
             Padding(
-              padding: const EdgeInsets.fromLTRB(28, 22, 20, 14),
+              padding: const EdgeInsetsDirectional.fromSTEB(28, 22, 20, 14),
               child: Row(
                 children: [
                   Container(
@@ -799,7 +800,7 @@ class _AppScreenState extends State<AdminScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        AdminText(
                           context.l10n.data(sections[section].label).toUpperCase(),
                           style: TextStyle(
                             fontSize: 11,
@@ -808,7 +809,7 @@ class _AppScreenState extends State<AdminScreen> {
                             color: scheme.primary,
                           ),
                         ),
-                        Text(
+                        AdminText(
                           context.l10n.data(current.label),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -819,7 +820,7 @@ class _AppScreenState extends State<AdminScreen> {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        Text(
+                        AdminText(
                           context.l10n.data(current.hint),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -910,7 +911,7 @@ class _AppScreenState extends State<AdminScreen> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AdminText(
                   context.l10n.data(current.label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -920,7 +921,7 @@ class _AppScreenState extends State<AdminScreen> {
                     letterSpacing: -.3,
                   ),
                 ),
-                Text(
+                AdminText(
                   context.l10n.data(current.hint),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -959,7 +960,7 @@ class _AppScreenState extends State<AdminScreen> {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+                  padding: const EdgeInsetsDirectional.fromSTEB(0, 10, 10, 10),
                   child: Material(
                     color: scheme.surface,
                     clipBehavior: Clip.antiAlias,
@@ -1082,7 +1083,7 @@ class _NavTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: AdminText(
                       context.l10n.data(page.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1135,8 +1136,8 @@ class _AdminSearch extends SearchDelegate<(int, int)?> {
         for (final e in shown)
           ListTile(
             leading: Icon(e.$3.icon),
-            title: Text(context.l10n.data(e.$3.label)),
-            subtitle: Text(context.l10n.data(e.$3.hint)),
+            title: AdminText(context.l10n.data(e.$3.label)),
+            subtitle: AdminText(context.l10n.data(e.$3.hint)),
             onTap: () => close(context, (e.$1, e.$2)),
           ),
       ],

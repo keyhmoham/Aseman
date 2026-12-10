@@ -107,7 +107,7 @@ class AppChoiceField<T> extends StatelessWidget {
                         ? scheme.onSecondaryContainer
                         : scheme.onSurfaceVariant),
             showCheckmark: choice.icon == null,
-            label: Text(choice.label),
+            label: Text(context.l10n.dataLoose(choice.label)),
             onSelected: (_) => onChanged(choice.value),
           ),
       ]),
@@ -150,7 +150,7 @@ class AppSegmentedField<T> extends StatelessWidget {
             for (final c in choices)
               ButtonSegment(
                   value: c.value,
-                  label: Text(c.label,
+                  label: Text(context.l10n.dataLoose(c.label),
                       maxLines: 1, overflow: TextOverflow.ellipsis),
                   icon: c.icon == null ? null : Icon(c.icon, size: 18)),
           ],
@@ -192,7 +192,7 @@ class AppSwitchCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       onTap: onChanged == null ? null : () => onChanged!(!value),
       child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
           child: Row(children: [
             if (icon != null) ...[
               Icon(icon,
@@ -304,7 +304,7 @@ class AppAmountField extends StatelessWidget {
             ],
             onSubmitted: (_) => submit(),
             decoration:
-                InputDecoration(labelText: context.l10n.exactValue, suffixText: unit),
+                InputDecoration(labelText: context.l10n.exactValue, suffixText: unit == null ? null : context.l10n.data(unit!)),
           ),
           actions: [
             TextButton(
@@ -335,7 +335,7 @@ class AppAmountField extends StatelessWidget {
             customBorder: const StadiumBorder(),
             onTap: () => _exact(context),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 10, 8),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Flexible(
                   child: Text(format(value),
@@ -538,31 +538,31 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     if (RegExp(r'[0-9]').hasMatch(value)) score++;
     if (RegExp(r'[^A-Za-z0-9]').hasMatch(value)) score++;
     if (value.isEmpty)
-      return (0, 'Enter or generate a password', AppColors.muted);
+      return (0, appL10n.data('Enter or generate a password'), AppColors.muted);
     if (value.length < 8) {
       return (
         .15,
-        'Too short',
+        appL10n.data('Too short'),
         context != null ? AppColors.dangerOf(context) : AppColors.danger,
       );
     }
     if (score <= 3) {
       return (
         .45,
-        'Fair',
+        appL10n.data('Fair'),
         context != null ? AppColors.warningOf(context) : AppColors.warning,
       );
     }
     if (score <= 4) {
       return (
         .7,
-        'Good',
+        appL10n.data('Good'),
         context != null ? AppColors.cyanOf(context) : AppColors.cyan,
       );
     }
     return (
       1,
-      'Strong',
+      appL10n.data('Strong'),
       context != null ? AppColors.successOf(context) : AppColors.success,
     );
   }
@@ -740,7 +740,7 @@ class AppMeter extends StatelessWidget {
             color: scheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(height),
           ),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Container(
             width: constraints.maxWidth * v,
             decoration: BoxDecoration(

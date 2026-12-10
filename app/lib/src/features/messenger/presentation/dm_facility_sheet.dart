@@ -524,7 +524,7 @@ class _BotList extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: FilledButton.tonalIcon(
             onPressed: onAdd,
             icon: const Icon(Icons.add_rounded),

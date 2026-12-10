@@ -538,7 +538,7 @@ class _AuthScreenState extends State<AuthScreen>
           if (!_config.signupClosed)
             SegmentedTabBar(
               controller: tabs,
-              labels: const ['Log in', 'Create account'],
+              labels: [appL10n.data('Log in'), appL10n.data('Create account')],
               icons: const [Icons.login_rounded, Icons.person_add_alt_rounded],
             ),
           const SizedBox(height: 20),
@@ -609,7 +609,7 @@ class _AuthScreenState extends State<AuthScreen>
           ),
           if (!_creating)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: _forgotPassword,
                 child: Text(context.l10n.forgotPassword),
@@ -617,7 +617,7 @@ class _AuthScreenState extends State<AuthScreen>
             )
           else
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: _verifyEmail,
                 child: Text(context.l10n.verifyEmail),

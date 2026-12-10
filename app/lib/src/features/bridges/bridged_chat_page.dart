@@ -970,9 +970,9 @@ class _AttachSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tiles = <(String, IconData, String)>[
-      if (photos) ('media', Icons.photo_library_rounded, 'Photo or video'),
-      if (files) ('file', Icons.insert_drive_file_rounded, 'File'),
-      if (poll) ('poll', Icons.poll_rounded, 'Poll'),
+      if (photos) ('media', Icons.photo_library_rounded, appL10n.data('Photo or video')),
+      if (files) ('file', Icons.insert_drive_file_rounded, appL10n.data('File')),
+      if (poll) ('poll', Icons.poll_rounded, appL10n.data('Poll')),
       for (final e in extra) ('plugin:${e.id}', _icon(e.icon), e.label),
     ];
     final scheme = Theme.of(context).colorScheme;

@@ -155,7 +155,7 @@ Widget _copyable(BuildContext context, String label, String value) {
     child: GlassSurface(
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -163,7 +163,7 @@ Widget _copyable(BuildContext context, String label, String value) {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AdminText(
                     label,
                     style: TextStyle(
                       fontSize: 12,
@@ -190,7 +190,7 @@ Widget _copyable(BuildContext context, String label, String value) {
                   await Clipboard.setData(ClipboardData(text: value));
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.copied)),
+                    SnackBar(content: AdminText(context.l10n.copied)),
                   );
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
@@ -227,18 +227,18 @@ class _HostAccessAdminState extends _FormState<_HostAccessAdmin> {
       final sure = await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(context.l10n.letAgentsUsePeopleSOwn),
-          content: Text(
+          title: AdminText(context.l10n.letAgentsUsePeopleSOwn),
+          content: AdminText(
             context.l10n.peopleCouldThenConnectTheirComputer,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(context.l10n.cancel),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(context.l10n.turnOn),
+              child: AdminText(context.l10n.turnOn),
             ),
           ],
         ),
@@ -334,7 +334,7 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
                   borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Text(
+                    child: AdminText(
                       context.l10n.talkingToAFakeGoogleDecillion,
                       style: const TextStyle(fontSize: 13),
                     ),
@@ -372,7 +372,7 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
                   : null,
             ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.icon(
                 onPressed: () => call('google', 'admin_set', {
                   'enabled': enabled,
@@ -380,7 +380,7 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
                   if (secret.text.isNotEmpty) 'client_secret': secret.text,
                 }, 'Saved').then((_) => secret.clear()),
                 icon: const Icon(Icons.save_rounded, size: 18),
-                label: Text(context.l10n.saveGoogle),
+                label: AdminText(context.l10n.saveGoogle),
               ),
             ),
           ],
@@ -462,7 +462,7 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
+        AdminText(
           context.l10n.peopleLinkTheirTelegramSlackTeams,
           style: TextStyle(
             fontSize: 13,
@@ -477,7 +477,7 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
           trailing: jsonMap(d['telegram'])['enabled'] == true
               ? const AdminStatusPill('live')
               : const AdminStatusPill('disabled'),
-          child: Text(
+          child: AdminText(
             jsonMap(d['telegram'])['enabled'] == true
                 ? context.l10n.theBotIsSetUpIn("${jsonMap(d['telegram'])['app_id']}")
                 : context.l10n.setDecillionTelegramBotTokenDecillion,
@@ -537,7 +537,7 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
                     '$base${endpoints[p.key] ?? ''}',
                   ),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: FilledButton.icon(
                     onPressed: () {
                       final body = <String, dynamic>{
@@ -555,7 +555,7 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
                       });
                     },
                     icon: const Icon(Icons.save_rounded, size: 18),
-                    label: Text(context.l10n.save2(p.value.$1)),
+                    label: AdminText(context.l10n.save2(p.value.$1)),
                   ),
                 ),
               ],
@@ -582,7 +582,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
   Future<void> _add(Map<String, dynamic> b) async {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(context.l10n.connectorHubsAreNotOnThis),
+      content: AdminText(context.l10n.connectorHubsAreNotOnThis),
     ));
   }
 
@@ -608,7 +608,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                     child: GlassSurface(
                       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 14),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -631,7 +631,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
+                                  AdminText(
                                     '${b['name']}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w800,
@@ -639,7 +639,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  Text(
+                                  AdminText(
                                     '${b['site']}',
                                     style: TextStyle(
                                       fontSize: 12,
@@ -650,7 +650,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                     ),
                                   ),
                                   const SizedBox(height: 6),
-                                  Text(
+                                  AdminText(
                                     '${b['description']}',
                                     style: TextStyle(
                                       fontSize: 13,
@@ -662,7 +662,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                   ),
                                   if ('${b['docs'] ?? ''}'.isNotEmpty) ...[
                                     const SizedBox(height: 4),
-                                    Text(
+                                    AdminText(
                                       'Docs: ${b['docs']}',
                                       style: TextStyle(
                                         fontSize: 11,
@@ -678,7 +678,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                             const SizedBox(width: 8),
                             FilledButton.tonal(
                               onPressed: () => _add(b),
-                              child: Text(context.l10n.add2),
+                              child: AdminText(context.l10n.add2),
                             ),
                           ],
                         ),
@@ -725,7 +725,7 @@ class _SsoAdminState extends _FormState<_SsoAdmin> {
           trailing: FilledButton.tonalIcon(
             onPressed: _edit,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: Text(context.l10n.add2),
+            label: AdminText(context.l10n.add2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -751,11 +751,11 @@ class _SsoAdminState extends _FormState<_SsoAdmin> {
                           ? Icons.verified_user_rounded
                           : Icons.pause_circle_outline_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${p['name']} (${p['slug']})',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         jsonStrings(p['domains']).join(', '),
                         if (p['required'] == true) 'required',
@@ -838,7 +838,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(
+        title: AdminText(
           widget.p.isEmpty ? context.l10n.addAProvider : context.l10n.edit2("${widget.p['name']}"),
         ),
         content: SizedBox(
@@ -885,7 +885,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, {
@@ -901,7 +901,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
               'required': required,
               'enabled': enabled,
             }),
-            child: Text(context.l10n.save),
+            child: AdminText(context.l10n.save),
           ),
         ],
       );
@@ -956,7 +956,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
     await showAppDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(context.l10n.scimToken),
+        title: AdminText(context.l10n.scimToken),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -972,7 +972,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.done),
+            child: AdminText(context.l10n.done),
           ),
         ],
       ),
@@ -1015,7 +1015,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
           trailing: OutlinedButton.icon(
             onPressed: _newToken,
             icon: const Icon(Icons.key_rounded, size: 18),
-            label: Text(context.l10n.newToken),
+            label: AdminText(context.l10n.newToken),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1044,7 +1044,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
           trailing: TextButton.icon(
             onPressed: _org,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: Text(context.l10n.add2),
+            label: AdminText(context.l10n.add2),
           ),
           child: orgs.isEmpty
               ? AdminEmptyState(
@@ -1062,11 +1062,11 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                           '${o['name'] ?? 'Org'}',
                           icon: Icons.apartment_rounded,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${o['name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(jsonStrings(o['domains']).join(', ')),
+                        subtitle: AdminText(jsonStrings(o['domains']).join(', ')),
                         onTap: () => _org(o),
                         trailing: IconButton(
                           tooltip: context.l10n.remove,
@@ -1109,7 +1109,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
               ),
               const SizedBox(height: 14),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: FilledButton.icon(
                   onPressed: () => call('enterprise', 'settings_set', {
                     'scim_admin_groups': _list(adminGroups.text),
@@ -1119,7 +1119,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                     'spiffe_required': spiffeRequired,
                   }, 'Saved'),
                   icon: const Icon(Icons.save_rounded, size: 18),
-                  label: Text(context.l10n.saveDirectorySettings),
+                  label: AdminText(context.l10n.saveDirectorySettings),
                 ),
               ),
             ],
@@ -1148,11 +1148,11 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                               ? Icons.person_rounded
                               : Icons.person_off_outlined,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${p['user_name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           [
                             p['email'],
                             jsonStrings(p['groups']).join(', '),
@@ -1165,20 +1165,20 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                                     context: context,
                                     builder: (context) => AlertDialog(
                                       title:
-                                          Text(context.l10n.offboard("${p['user_name']}")),
-                                      content: Text(
+                                          AdminText(context.l10n.offboard("${p['user_name']}")),
+                                      content: AdminText(
                                         context.l10n.disablesTheAccountNowEndsIts,
                                       ),
                                       actions: [
                                         TextButton(
                                           onPressed: () =>
                                               Navigator.pop(context, false),
-                                          child: Text(context.l10n.cancel),
+                                          child: AdminText(context.l10n.cancel),
                                         ),
                                         FilledButton(
                                           onPressed: () =>
                                               Navigator.pop(context, true),
-                                          child: Text(context.l10n.offboard2),
+                                          child: AdminText(context.l10n.offboard2),
                                         ),
                                       ],
                                     ),
@@ -1189,7 +1189,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                                     }, 'Offboarded');
                                   }
                                 },
-                                child: Text(context.l10n.offboard2),
+                                child: AdminText(context.l10n.offboard2),
                               )
                             : const AdminStatusPill('disabled'),
                       ),

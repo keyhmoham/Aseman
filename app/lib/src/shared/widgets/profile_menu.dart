@@ -128,18 +128,18 @@ class _DesktopAccountMenu extends StatelessWidget {
       (
         action: ProfileAction.wallet,
         icon: Icons.account_balance_wallet_rounded,
-        label: 'Wallet',
+        label: appL10n.data('Wallet'),
       ),
       (
         action: ProfileAction.developer,
         icon: Icons.api_rounded,
-        label: 'Developer API',
+        label: appL10n.data('Developer API'),
       ),
       if (showAdmin)
         (
           action: ProfileAction.admin,
           icon: Icons.admin_panel_settings_rounded,
-          label: 'Admin API',
+          label: appL10n.data('Admin API'),
         ),
     ];
     return Padding(
@@ -182,7 +182,7 @@ class _AccountShortcut extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           hoverColor: scheme.primary.withValues(alpha: .06),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 10, 8),
             child: Row(
               children: [
                 Container(
@@ -469,7 +469,7 @@ class _IdentityMasthead extends StatelessWidget {
       accent: scheme.primary,
       radius: AppShape.inner,
       wash: true,
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.md,
         AppSpacing.sm + 2,
         AppSpacing.sm,
@@ -619,7 +619,7 @@ class _WalletBalanceState extends State<_WalletBalance> {
               ),
               const SizedBox(width: 6),
               Text(
-                'credits',
+                context.l10n.data('credits'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

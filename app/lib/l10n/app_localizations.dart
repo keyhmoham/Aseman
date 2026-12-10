@@ -21126,6 +21126,936 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{pack} colour'**
   String packColour(Object pack);
+
+  /// No description provided for @adminApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin API'**
+  String get adminApi;
+
+  /// No description provided for @deleteForEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for everyone'**
+  String get deleteForEveryone;
+
+  /// No description provided for @edited2.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get edited2;
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @from2.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get from2;
+
+  /// No description provided for @hall.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall'**
+  String get hall;
+
+  /// No description provided for @hideForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for me'**
+  String get hideForMe;
+
+  /// No description provided for @keepFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep files'**
+  String get keepFiles;
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get page;
+
+  /// No description provided for @photoOrVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo or video'**
+  String get photoOrVideo;
+
+  /// No description provided for @poll.
+  ///
+  /// In en, this message translates to:
+  /// **'Poll'**
+  String get poll;
+
+  /// No description provided for @react2.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get react2;
+
+  /// No description provided for @savedToTheVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to the vault'**
+  String get savedToTheVault;
+
+  /// No description provided for @showOnScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on screen'**
+  String get showOnScreen;
+
+  /// No description provided for @thisActionCanRemoveOrDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'This action can remove or disable data.'**
+  String get thisActionCanRemoveOrDisable;
+
+  /// No description provided for @coding.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get coding;
+
+  /// No description provided for @coordination.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordination'**
+  String get coordination;
+
+  /// No description provided for @elpianReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Elpian report'**
+  String get elpianReport;
+
+  /// No description provided for @enterOrGenerateAPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter or generate a password'**
+  String get enterOrGenerateAPassword;
+
+  /// No description provided for @fair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get fair;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get good;
+
+  /// No description provided for @hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get hidden;
+
+  /// No description provided for @interrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupted'**
+  String get interrupted;
+
+  /// No description provided for @invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Invites'**
+  String get invites;
+
+  /// No description provided for @liveRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Live room'**
+  String get liveRoom;
+
+  /// No description provided for @monitoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring'**
+  String get monitoring;
+
+  /// No description provided for @strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strong;
+
+  /// No description provided for @tooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short'**
+  String get tooShort;
+
+  /// No description provided for @videoConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Video connected'**
+  String get videoConnected;
+
+  /// No description provided for @videoConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Video connecting…'**
+  String get videoConnecting;
+
+  /// No description provided for @voiceConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice connected'**
+  String get voiceConnected;
+
+  /// No description provided for @voiceConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice connecting…'**
+  String get voiceConnecting;
+
+  /// No description provided for @webReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Web report'**
+  String get webReport;
+
+  /// No description provided for @writing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get writing;
+
+  /// No description provided for @idle.
+  ///
+  /// In en, this message translates to:
+  /// **'idle'**
+  String get idle;
+
+  /// No description provided for @itIsTakingTooLongTo.
+  ///
+  /// In en, this message translates to:
+  /// **'it is taking too long to wake up'**
+  String get itIsTakingTooLongTo;
+
+  /// No description provided for @live3.
+  ///
+  /// In en, this message translates to:
+  /// **'live'**
+  String get live3;
+
+  /// No description provided for @couldNotRenameThread.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not rename: {e}'**
+  String couldNotRenameThread(Object e);
+
+  /// No description provided for @couldNotDeleteThread.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete: {e}'**
+  String couldNotDeleteThread(Object e);
+
+  /// No description provided for @countFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} found'**
+  String countFound(Object count);
+
+  /// No description provided for @n00000600.
+  ///
+  /// In en, this message translates to:
+  /// **'00:00 – 06:00'**
+  String get n00000600;
+
+  /// No description provided for @n100.
+  ///
+  /// In en, this message translates to:
+  /// **'100'**
+  String get n100;
+
+  /// No description provided for @n200.
+  ///
+  /// In en, this message translates to:
+  /// **'200'**
+  String get n200;
+
+  /// No description provided for @n22000800.
+  ///
+  /// In en, this message translates to:
+  /// **'22:00 – 08:00'**
+  String get n22000800;
+
+  /// No description provided for @n23000700.
+  ///
+  /// In en, this message translates to:
+  /// **'23:00 – 07:00'**
+  String get n23000700;
+
+  /// No description provided for @n25.
+  ///
+  /// In en, this message translates to:
+  /// **'25'**
+  String get n25;
+
+  /// No description provided for @n50.
+  ///
+  /// In en, this message translates to:
+  /// **'50'**
+  String get n50;
+
+  /// No description provided for @calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get calls;
+
+  /// No description provided for @directMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct messages'**
+  String get directMessages;
+
+  /// No description provided for @ethereum.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethereum'**
+  String get ethereum;
+
+  /// No description provided for @incomingCallAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call alerts'**
+  String get incomingCallAlerts;
+
+  /// No description provided for @javascript.
+  ///
+  /// In en, this message translates to:
+  /// **'JavaScript'**
+  String get javascript;
+
+  /// No description provided for @member2.
+  ///
+  /// In en, this message translates to:
+  /// **'MEMBER'**
+  String get member2;
+
+  /// No description provided for @messagesInProjectRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages in project rooms'**
+  String get messagesInProjectRooms;
+
+  /// No description provided for @paypal.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal'**
+  String get paypal;
+
+  /// No description provided for @projectInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Project invitations'**
+  String get projectInvitations;
+
+  /// No description provided for @quickjs.
+  ///
+  /// In en, this message translates to:
+  /// **'QuickJS'**
+  String get quickjs;
+
+  /// No description provided for @whoMayInviteYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may invite you'**
+  String get whoMayInviteYou;
+
+  /// No description provided for @whoMayMessageYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may message you'**
+  String get whoMayMessageYou;
+
+  /// No description provided for @whoMayVideoCallYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may video-call you'**
+  String get whoMayVideoCallYou;
+
+  /// No description provided for @whoMayVoiceCallYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may voice-call you'**
+  String get whoMayVoiceCallYou;
+
+  /// No description provided for @credits2.
+  ///
+  /// In en, this message translates to:
+  /// **'credits'**
+  String get credits2;
+
+  /// No description provided for @unreadAcrossYourChats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread across your chats} other{{count} unread across your chats}}'**
+  String unreadAcrossYourChats(num count);
+
+  /// No description provided for @roomsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ROOMS'**
+  String roomsTag(Object count);
+
+  /// No description provided for @newCountChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String newCountChip(Object count);
+
+  /// No description provided for @pendingCountChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending'**
+  String pendingCountChip(Object count);
+
+  /// No description provided for @pinned2.
+  ///
+  /// In en, this message translates to:
+  /// **'PINNED'**
+  String get pinned2;
+
+  /// No description provided for @recent.
+  ///
+  /// In en, this message translates to:
+  /// **'RECENT'**
+  String get recent;
+
+  /// No description provided for @room3.
+  ///
+  /// In en, this message translates to:
+  /// **'ROOM'**
+  String get room3;
+
+  /// No description provided for @agent3.
+  ///
+  /// In en, this message translates to:
+  /// **'AGENT'**
+  String get agent3;
+
+  /// No description provided for @credit.
+  ///
+  /// In en, this message translates to:
+  /// **'credit'**
+  String get credit;
+
+  /// No description provided for @newRepliesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new reply} other{{count} new replies}}'**
+  String newRepliesCount(num count);
+
+  /// No description provided for @postsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 post} other{{count} posts}}'**
+  String postsCountLabel(num count);
+
+  /// No description provided for @youColonText.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String youColonText(Object text);
+
+  /// No description provided for @working3.
+  ///
+  /// In en, this message translates to:
+  /// **'working'**
+  String get working3;
+
+  /// No description provided for @writing2.
+  ///
+  /// In en, this message translates to:
+  /// **'writing'**
+  String get writing2;
+
+  /// No description provided for @thingsNeedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'things need you'**
+  String get thingsNeedYou;
+
+  /// No description provided for @thingNeedsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'thing needs you'**
+  String get thingNeedsYou;
+
+  /// No description provided for @health2.
+  ///
+  /// In en, this message translates to:
+  /// **'health'**
+  String get health2;
+
+  /// No description provided for @deployCheckNeedsFixing.
+  ///
+  /// In en, this message translates to:
+  /// **'deploy check needs fixing'**
+  String get deployCheckNeedsFixing;
+
+  /// No description provided for @deployChecksNeedFixing.
+  ///
+  /// In en, this message translates to:
+  /// **'deploy checks need fixing'**
+  String get deployChecksNeedFixing;
+
+  /// No description provided for @payoutRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'payout request'**
+  String get payoutRequest;
+
+  /// No description provided for @payoutRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'payout requests'**
+  String get payoutRequests;
+
+  /// No description provided for @marketplaceListingWaitsForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'marketplace listing waits for review'**
+  String get marketplaceListingWaitsForReview;
+
+  /// No description provided for @marketplaceListingsWaitForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'marketplace listings wait for review'**
+  String get marketplaceListingsWaitForReview;
+
+  /// No description provided for @agentRunFailedRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'agent run failed recently'**
+  String get agentRunFailedRecently;
+
+  /// No description provided for @agentRunsFailedRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'agent runs failed recently'**
+  String get agentRunsFailedRecently;
+
+  /// No description provided for @deploymentChecksAreWorthALook.
+  ///
+  /// In en, this message translates to:
+  /// **'deployment checks are worth a look'**
+  String get deploymentChecksAreWorthALook;
+
+  /// No description provided for @deploymentCheckIsWorthALook.
+  ///
+  /// In en, this message translates to:
+  /// **'deployment check is worth a look'**
+  String get deploymentCheckIsWorthALook;
+
+  /// No description provided for @finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @payouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get payouts;
+
+  /// No description provided for @checks.
+  ///
+  /// In en, this message translates to:
+  /// **'checks'**
+  String get checks;
+
+  /// No description provided for @runs2.
+  ///
+  /// In en, this message translates to:
+  /// **'runs'**
+  String get runs2;
+
+  /// No description provided for @accounts2.
+  ///
+  /// In en, this message translates to:
+  /// **'accounts'**
+  String get accounts2;
+
+  /// No description provided for @projects3.
+  ///
+  /// In en, this message translates to:
+  /// **'projects'**
+  String get projects3;
+
+  /// No description provided for @agents3.
+  ///
+  /// In en, this message translates to:
+  /// **'agents'**
+  String get agents3;
+
+  /// No description provided for @agent4.
+  ///
+  /// In en, this message translates to:
+  /// **'agent'**
+  String get agent4;
+
+  /// No description provided for @platform3.
+  ///
+  /// In en, this message translates to:
+  /// **'platform'**
+  String get platform3;
+
+  /// No description provided for @app2.
+  ///
+  /// In en, this message translates to:
+  /// **'app'**
+  String get app2;
+
+  /// No description provided for @people3.
+  ///
+  /// In en, this message translates to:
+  /// **'people'**
+  String get people3;
+
+  /// No description provided for @collaboration.
+  ///
+  /// In en, this message translates to:
+  /// **'collaboration'**
+  String get collaboration;
+
+  /// No description provided for @research2.
+  ///
+  /// In en, this message translates to:
+  /// **'research'**
+  String get research2;
+
+  /// No description provided for @spent3.
+  ///
+  /// In en, this message translates to:
+  /// **'spent'**
+  String get spent3;
+
+  /// No description provided for @margin.
+  ///
+  /// In en, this message translates to:
+  /// **'margin'**
+  String get margin;
+
+  /// No description provided for @balanceMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'balance mismatch'**
+  String get balanceMismatch;
+
+  /// No description provided for @waiting3.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting'**
+  String get waiting3;
+
+  /// No description provided for @refunds.
+  ///
+  /// In en, this message translates to:
+  /// **'refunds'**
+  String get refunds;
+
+  /// No description provided for @refund2.
+  ///
+  /// In en, this message translates to:
+  /// **'refund'**
+  String get refund2;
+
+  /// No description provided for @credited.
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get credited;
+
+  /// No description provided for @request2.
+  ///
+  /// In en, this message translates to:
+  /// **'request'**
+  String get request2;
+
+  /// No description provided for @requests2.
+  ///
+  /// In en, this message translates to:
+  /// **'requests'**
+  String get requests2;
+
+  /// No description provided for @rejected2.
+  ///
+  /// In en, this message translates to:
+  /// **'rejected'**
+  String get rejected2;
+
+  /// No description provided for @bank2.
+  ///
+  /// In en, this message translates to:
+  /// **'bank'**
+  String get bank2;
+
+  /// No description provided for @externalLabel2.
+  ///
+  /// In en, this message translates to:
+  /// **'external'**
+  String get externalLabel2;
+
+  /// No description provided for @enabled2.
+  ///
+  /// In en, this message translates to:
+  /// **'enabled'**
+  String get enabled2;
+
+  /// No description provided for @partlyInEffectMemoriesAreLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly in effect: memories are learned but not recalled.'**
+  String get partlyInEffectMemoriesAreLearned;
+
+  /// No description provided for @checkNeedsFixing.
+  ///
+  /// In en, this message translates to:
+  /// **'check needs fixing'**
+  String get checkNeedsFixing;
+
+  /// No description provided for @checksNeedFixing.
+  ///
+  /// In en, this message translates to:
+  /// **'checks need fixing'**
+  String get checksNeedFixing;
+
+  /// No description provided for @reCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-check'**
+  String get reCheck;
+
+  /// No description provided for @healthy2.
+  ///
+  /// In en, this message translates to:
+  /// **'healthy'**
+  String get healthy2;
+
+  /// No description provided for @payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get payments;
+
+  /// No description provided for @unset.
+  ///
+  /// In en, this message translates to:
+  /// **'Unset'**
+  String get unset;
+
+  /// No description provided for @goroutines.
+  ///
+  /// In en, this message translates to:
+  /// **'goroutines'**
+  String get goroutines;
+
+  /// No description provided for @cores.
+  ///
+  /// In en, this message translates to:
+  /// **'cores'**
+  String get cores;
+
+  /// No description provided for @unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreachable'**
+  String get unreachable;
+
+  /// No description provided for @central.
+  ///
+  /// In en, this message translates to:
+  /// **'central'**
+  String get central;
+
+  /// No description provided for @lines.
+  ///
+  /// In en, this message translates to:
+  /// **'lines'**
+  String get lines;
+
+  /// No description provided for @machines.
+  ///
+  /// In en, this message translates to:
+  /// **'machines'**
+  String get machines;
+
+  /// No description provided for @orphan.
+  ///
+  /// In en, this message translates to:
+  /// **'orphan'**
+  String get orphan;
+
+  /// No description provided for @storage2.
+  ///
+  /// In en, this message translates to:
+  /// **'storage'**
+  String get storage2;
+
+  /// No description provided for @volumes2.
+  ///
+  /// In en, this message translates to:
+  /// **'volumes'**
+  String get volumes2;
+
+  /// No description provided for @min4.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get min4;
+
+  /// No description provided for @fix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix:'**
+  String get fix;
+
+  /// No description provided for @load.
+  ///
+  /// In en, this message translates to:
+  /// **'load'**
+  String get load;
+
+  /// No description provided for @issue.
+  ///
+  /// In en, this message translates to:
+  /// **'issue'**
+  String get issue;
+
+  /// No description provided for @issues.
+  ///
+  /// In en, this message translates to:
+  /// **'issues'**
+  String get issues;
+
+  /// No description provided for @auto.
+  ///
+  /// In en, this message translates to:
+  /// **'auto'**
+  String get auto;
+
+  /// No description provided for @hour2.
+  ///
+  /// In en, this message translates to:
+  /// **'hour'**
+  String get hour2;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get day;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
+
+  /// No description provided for @messagesCountPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}}'**
+  String messagesCountPlural(num count);
+
+  /// No description provided for @appsSitHereAsWidgetsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps sit here as widgets. Open one and it floats over the workspace.'**
+  String get appsSitHereAsWidgetsOpen;
+
+  /// No description provided for @appResultsOpenHereAsWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'App results open here as widgets. Ask an agent, or open an app from the library.'**
+  String get appResultsOpenHereAsWidgets;
+
+  /// No description provided for @moderator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get moderator;
+
+  /// No description provided for @guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get guest;
+
+  /// No description provided for @viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get viewer;
+
+  /// No description provided for @editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get editor;
+
+  /// No description provided for @modelPriceInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{input} in · {output} out / 1M'**
+  String modelPriceInOut(Object input, Object output);
+
+  /// No description provided for @modelPricePerMillionTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / 1M tokens'**
+  String modelPricePerMillionTokens(Object price);
+
+  /// No description provided for @pricePerImage.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / image'**
+  String pricePerImage(Object price);
+
+  /// No description provided for @embedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Embedding'**
+  String get embedding;
+
+  /// No description provided for @speech.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech'**
+  String get speech;
+
+  /// No description provided for @transcription.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcription'**
+  String get transcription;
+
+  /// No description provided for @rerank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rerank'**
+  String get rerank;
 }
 
 class _AppLocalizationsDelegate

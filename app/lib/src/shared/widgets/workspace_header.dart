@@ -158,7 +158,7 @@ class WorkspaceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     if (anchored && !compact) {
       return _AnchoredWorkspaceBar(
-        title: feed ? context.l10n.home : (room ?? 'Workspace'),
+        title: feed ? context.l10n.home : (room ?? appL10n.data('Workspace')),
         room: room,
         onOpenNotifications: onOpenNotifications,
         unreadNotifications: unreadNotifications,
@@ -330,7 +330,7 @@ class WorkspaceHeader extends StatelessWidget {
                               ),
                             );
                             return Tooltip(
-                              message: profileTooltip,
+                              message: context.l10n.data(profileTooltip),
                               child: InkWell(
                                 onTap: () => onOpenProfile!(context),
                                 customBorder: circular
@@ -495,7 +495,7 @@ class _AnchoredWorkspaceBar extends StatelessWidget {
                 if (onOpenProfile != null)
                   Builder(
                     builder: (context) => Tooltip(
-                      message: WorkspaceHeader.profileTooltip,
+                      message: context.l10n.data(WorkspaceHeader.profileTooltip),
                       child: InkWell(
                         onTap: () => onOpenProfile!(context),
                         customBorder: const CircleBorder(),
@@ -1050,8 +1050,8 @@ class _DockedHere extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: tileCorners,
             gradient: LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
+              begin: AlignmentDirectional.centerStart,
+              end: AlignmentDirectional.centerEnd,
               colors: [
                 accent.withValues(alpha: .18),
                 scheme.surfaceContainerHighest.withValues(alpha: .35),
@@ -1060,7 +1060,7 @@ class _DockedHere extends StatelessWidget {
             border: Border.all(color: accent.withValues(alpha: .35)),
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 14, 12),
             child: Row(
               children: [
                 SizedBox(
@@ -1219,8 +1219,8 @@ class _PortalTile extends StatelessWidget {
               ? BoxDecoration(
                   borderRadius: corners,
                   gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
                     colors: selected
                         ? [
                             accent.withValues(alpha: .18),

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
+import 'static_labels.dart';
 
 export '../../../l10n/app_localizations.dart';
 export 'static_labels.dart';
@@ -63,4 +64,33 @@ extension BuddyL10n on BuildContext {
 
   /// Whether the current locale reads right-to-left.
   bool get isRtl => Directionality.of(this) == TextDirection.rtl;
+}
+
+/// Looser lookup for display text that mixes data with a translatable phrase,
+/// such as "125 credits" or "1 waiting · bank": tries the whole string, then
+/// each " · " part, then a leading number followed by a known phrase. Anything
+/// unknown (names, ids, server text) comes back unchanged.
+extension LooseLabels on AppLocalizations {
+  static final _lead = RegExp(r'^([^\d\s]{0,3}\d[\d.,]*\s?[KMBkmb]?)\s+(.+)$');
+
+  String dataLoose(String s) {
+    final exact = data(s);
+    if (exact != s) return exact;
+    // "OWNER" and "owner" fall back to the "Owner" entry.
+    if (s.length > 1 && s != s.trim()) return s;
+    if (s.length > 1) {
+      final title = s[0].toUpperCase() + s.substring(1).toLowerCase();
+      if (title != s) {
+        final t = data(title);
+        if (t != title) return t;
+      }
+    }
+    if (s.contains(' · ')) return s.split(' · ').map(dataLoose).join(' · ');
+    final m = _lead.firstMatch(s);
+    if (m != null) {
+      final rest = data(m.group(2)!);
+      if (rest != m.group(2)) return '${m.group(1)} $rest';
+    }
+    return s;
+  }
 }

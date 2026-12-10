@@ -63,7 +63,7 @@ class DeskReportView extends StatelessWidget {
   Widget build(BuildContext context) {
     final elpian = window.isElpianReport;
     final title = window.label.isEmpty
-        ? (elpian ? 'Elpian report' : 'Web report')
+        ? (elpian ? appL10n.data('Elpian report') : appL10n.data('Web report'))
         : window.label;
     if (FrontendPresentation.isCompact(context)) {
       return CompactSummaryView(
@@ -117,17 +117,17 @@ class DeskKindPreview extends StatelessWidget {
     final (caption, icon) = pin.isAgui
         ? ('AG-UI', 'dashboard')
         : pin.isElpianReport
-            ? ('Elpian report', 'widgets')
+            ? (appL10n.data('Elpian report'), 'widgets')
             : pin.isHtmlReport
-                ? ('Web report', 'language')
+                ? (appL10n.data('Web report'), 'language')
                 : pin.isComputer
-                    ? ('Computer', 'computer')
+                    ? (appL10n.data('Computer'), 'computer')
                     : pin.isFile
-                        ? ('File', 'description')
-                        : ('Preview', 'language');
+                        ? (appL10n.data('File'), 'description')
+                        : (appL10n.data('Preview'), 'language');
     final title = pin.label.isEmpty
         ? (pin.isAgui
-            ? 'Visualization'
+            ? appL10n.data('Visualization')
             : pin.isElpianReport
                 ? 'Elpian report'
                 : pin.isHtmlReport

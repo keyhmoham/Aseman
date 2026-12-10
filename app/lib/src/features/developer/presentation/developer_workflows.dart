@@ -708,7 +708,7 @@ class _RunDialogState extends State<_RunDialog> {
                 children: [
                   for (final e in events)
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: SelectableText(
                         '${e['level']}  ${'${e['path'] ?? ''}'.isEmpty ? '' : '${e['path']}  '}${e['message']}',
                         style: TextStyle(

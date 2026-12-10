@@ -188,14 +188,14 @@ class _SocialFeedState extends State<_SocialFeed> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  workspace == context.l10n.home ? context.l10n.universalFeed : '$workspace feed',
+                  workspace == 'Home' ? context.l10n.universalFeed : '$workspace feed',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 Text(
-                  workspace == context.l10n.home
+                  workspace == 'Home'
                       ? context.l10n.publicPlatformPosts
                       : context.l10n.postsFromThisWorkspace,
                   style: const TextStyle(fontSize: 9),

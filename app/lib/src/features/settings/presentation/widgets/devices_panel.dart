@@ -229,7 +229,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
         if (others > 0) ...[
           const SizedBox(height: AppSpacing.md),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton(
               onPressed: _busy ? null : _confirmRevokeOthers,
               child: Text(context.l10n.signOutOtherDevices),

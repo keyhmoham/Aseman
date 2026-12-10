@@ -164,7 +164,7 @@ class _ExpandableState extends State<Expandable> {
           InkWell(
             onTap: () => setState(() => _open = !_open),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 14),
               child: Row(children: [
                 if (icon != null) ...[
                   Icon(icon, size: 20, color: p.scheme.primary),

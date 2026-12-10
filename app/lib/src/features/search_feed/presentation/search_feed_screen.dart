@@ -1057,10 +1057,11 @@ class HomeTabBar extends StatelessWidget {
                 padding: EdgeInsets.all(nav?.paddingV.clamp(3, 10) ?? 5),
                 child: Stack(
                   children: [
-                    AnimatedPositioned(
+                    // `start`, not `left`: the tabs run right to left in Persian.
+                    AnimatedPositionedDirectional(
                       duration: const Duration(milliseconds: 260),
                       curve: Curves.easeOutCubic,
-                      left: tabWidth * selectedIndex + 2,
+                      start: tabWidth * selectedIndex + 2,
                       width: tabWidth - 4,
                       top: 0,
                       bottom: 0,

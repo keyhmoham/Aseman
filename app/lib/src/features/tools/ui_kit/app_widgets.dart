@@ -336,7 +336,7 @@ class _KitKanbanState extends State<KitKanban> {
         decoration: BoxDecoration(
           color: s.surface,
           borderRadius: AppShape.borderRadius(context, 16),
-          border: color == null ? null : Border(left: BorderSide(color: color, width: 4)),
+          border: color == null ? null : BorderDirectional(start: BorderSide(color: color, width: 4)),
           boxShadow: feedback ? const [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6))] : null,
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [

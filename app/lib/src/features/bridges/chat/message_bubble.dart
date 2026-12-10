@@ -147,9 +147,12 @@ class BridgedBubble extends StatelessWidget {
       if (slots?.body != null) {
         children.add(_node(slots!.body!));
       } else if (caption) {
-        children.add(m.kind == 'emote'
-            ? Text('* ${m.sender.name} ${m.body}', style: text.copyWith(fontStyle: FontStyle.italic))
-            : NetworkMessageText(body: m.body, html: m.html, style: text, linkColor: mine ? fg : scheme.primary, onOpenLink: onOpenLink));
+        children.add(AutoDirection(
+          text: m.body,
+          child: m.kind == 'emote'
+              ? Text('* ${m.sender.name} ${m.body}', style: text.copyWith(fontStyle: FontStyle.italic))
+              : NetworkMessageText(body: m.body, html: m.html, style: text, linkColor: mine ? fg : scheme.primary, onOpenLink: onOpenLink),
+        ));
       }
       if (m.location.isNotEmpty && slots?.body == null) {
         children.add(Padding(padding: const EdgeInsets.only(top: 2), child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.place_rounded, size: 16, color: fg), const SizedBox(width: 4), Flexible(child: Text(m.location, style: text))])));
@@ -204,7 +207,7 @@ class BridgedBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: fg.withValues(alpha: .08),
             borderRadius: BorderRadius.circular(AppSpacing.xs),
-            border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+            border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             Text(target == null ? context.l10n.earlierMessage : (target.sender.me ? appL10n.data('You') : target.sender.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),

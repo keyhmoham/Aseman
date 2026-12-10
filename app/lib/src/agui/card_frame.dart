@@ -262,7 +262,7 @@ class _AgUiSkeletonState extends State<AgUiSkeleton>
     final scheme = Theme.of(context).colorScheme;
     Widget bar(double fraction) => FractionallySizedBox(
       widthFactor: fraction,
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Container(
         height: 10,
         decoration: BoxDecoration(

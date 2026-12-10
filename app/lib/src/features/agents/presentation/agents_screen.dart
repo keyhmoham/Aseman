@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/services/buddy_service.dart';
+import '../../../shared/widgets/scroll_header.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/avatar_editor.dart';
 import '../../../shared/widgets/bot_avatar.dart';
@@ -366,11 +367,11 @@ class _AgentsScreenState extends State<AgentsScreen> {
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width < Breakpoints.compact;
-    final body = _loading
-        ? const SkeletonList(item: SkeletonCard(mediaHeight: 0), spacing: 10)
-        : _error != null
-            ? Center(child: Text(_error!))
-            : TabBarView(children: [
+    // On a phone the store hands its header down: this page's own controls
+    // join it, and the lot scrolls with the lists.
+    final outer = widget.embedded ? ScrollHeaderScope.maybeOf(context) : null;
+    final scrolling = outer != null;
+    final pages = <Widget>[
                 _AgentsTab(
                   service: widget.dependencies.service,
                   onAvatar: _setAvatar,
@@ -386,10 +387,45 @@ class _AgentsScreenState extends State<AgentsScreen> {
                     tools: _tools,
                     onOpen: _openApp,
                     onEdit: _editTool),
-              ]);
+    ];
+    Widget body(BuildContext context) => _loading
+        ? scrollHeaderPage(
+            context,
+            const SkeletonList(item: SkeletonCard(mediaHeight: 0), spacing: 10),
+          )
+        : _error != null
+            ? scrollHeaderPage(context, Center(child: Text(_error!)))
+            : scrolling
+                ? SelectedTabPage(controller: DefaultTabController.of(context), pages: pages)
+                : TabBarView(children: pages);
     return DefaultTabController(
       length: 2,
-      child: widget.embedded
+      child: scrolling
+          ? ScrollHeaderScope(
+              header: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  outer,
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SegmentedTabBar(
+                          compact: true,
+                          alignment: AlignmentDirectional.centerStart,
+                          labels: [context.l10n.agents, context.l10n.apps],
+                          icons: [Icons.smart_toy_outlined, Icons.apps_outlined],
+                        ),
+                      ),
+                      ..._createActions,
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                ],
+              ),
+              child: Builder(builder: body),
+            )
+          : widget.embedded
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -398,7 +434,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
                     Expanded(
                       child: SegmentedTabBar(
                         compact: true,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         labels: [context.l10n.agents, context.l10n.apps],
                         icons: [Icons.smart_toy_outlined, Icons.apps_outlined],
                       ),
@@ -407,7 +443,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
                   ],
                 ),
                 const SizedBox(height: 6),
-                Expanded(child: body),
+                Expanded(child: Builder(builder: body)),
               ],
             )
           : PanelScaffold(
@@ -421,11 +457,11 @@ class _AgentsScreenState extends State<AgentsScreen> {
               ),
               toolbar: SegmentedTabBar(
                 compact: compact,
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 labels: [appL10n.data('Agents'), appL10n.data('Apps')],
                 icons: const [Icons.smart_toy_outlined, Icons.apps_outlined],
               ),
-              body: body,
+              body: Builder(builder: body),
             ),
     );
   }
@@ -451,10 +487,13 @@ class _AgentsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (agents.isEmpty) {
-      return PanelEmpty(
-        icon: Icons.smart_toy_outlined,
-        title: context.l10n.noAgentsYet2,
-        message: context.l10n.spinUpAnAssistantWithIts,
+      return scrollHeaderPage(
+        context,
+        PanelEmpty(
+          icon: Icons.smart_toy_outlined,
+          title: context.l10n.noAgentsYet2,
+          message: context.l10n.spinUpAnAssistantWithIts,
+        ),
       );
     }
     final running = agents.where((b) => b.status == 'running').length;
@@ -472,7 +511,7 @@ class _AgentsTab extends StatelessWidget {
             : (box.maxWidth - (columns - 1) * gap) / columns;
         return ListView(
           padding: const EdgeInsets.only(top: 4, bottom: 18),
-          children: [
+          children: withScrollHeader(context, [
             FleetMetricStrip(cells: [
               FleetMetric(
                   label: context.l10n.total,
@@ -507,7 +546,7 @@ class _AgentsTab extends StatelessWidget {
                   ),
               ],
             ),
-          ],
+          ]),
         );
       },
     );
@@ -531,10 +570,13 @@ class _ToolsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (tools.isEmpty) {
-      return PanelEmpty(
-        icon: Icons.apps_outlined,
-        title: context.l10n.noAppsYet,
-        message: context.l10n.buildABackendAndTheFrontend,
+      return scrollHeaderPage(
+        context,
+        PanelEmpty(
+          icon: Icons.apps_outlined,
+          title: context.l10n.noAppsYet,
+          message: context.l10n.buildABackendAndTheFrontend,
+        ),
       );
     }
     return LayoutBuilder(builder: (context, box) {
@@ -548,7 +590,7 @@ class _ToolsTab extends StatelessWidget {
       final width = (box.maxWidth - (columns - 1) * gap) / columns;
       return ListView(
         padding: const EdgeInsets.only(top: 4, bottom: 18),
-        children: [
+        children: withScrollHeader(context, [
           FleetMetricStrip(cells: [
             FleetMetric(
                 label: context.l10n.total,
@@ -582,7 +624,7 @@ class _ToolsTab extends StatelessWidget {
                 ),
               ),
           ]),
-        ],
+        ]),
       );
     });
   }

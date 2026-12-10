@@ -260,7 +260,7 @@ class _RoutinesPanelState extends State<RoutinesPanel> {
         ),
         const SizedBox(height: 14),
         SegmentedTabBar(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           compact: compact,
           width: 620,
           selectedIndex: _filter,

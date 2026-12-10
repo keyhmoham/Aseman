@@ -231,7 +231,7 @@ class _BlockView extends StatelessWidget {
           decoration: BoxDecoration(
             color: scheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(10),
-            border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+            border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -723,7 +723,7 @@ class _CalloutCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color.withValues(alpha: .08),
         borderRadius: BorderRadius.circular(12),
-        border: Border(left: BorderSide(color: color, width: 3)),
+        border: BorderDirectional(start: BorderSide(color: color, width: 3)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label,
@@ -888,7 +888,7 @@ class _ForwardedPost extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest.withValues(alpha: .55),
         borderRadius: BorderRadius.circular(14),
-        border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+        border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ForwardedTag(

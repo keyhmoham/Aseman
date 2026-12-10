@@ -8,6 +8,7 @@ import '../../../core/theme/default_theme_packs.dart';
 import '../../../core/theme/theme_pack.dart';
 import '../../../core/theme/theme_pack_controller.dart';
 import '../../../data/models/bot.dart';
+import '../../../shared/widgets/scroll_header.dart';
 import '../../../shared/widgets/panel_empty.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/sky_ui.dart';
@@ -119,7 +120,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
           AppSpacing.md,
           AppSpacing.xxl,
         ),
-        children: [
+        children: withScrollHeader(context, [
           _ThemeMasthead(
             onCreate: _openStudio,
             subtitle: context.l10n.colorsGlassShapesAndShellLayout,
@@ -215,7 +216,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
                 );
               },
             ),
-        ],
+        ]),
       ),
     );
     return body;

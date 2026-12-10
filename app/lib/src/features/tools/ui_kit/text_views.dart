@@ -174,7 +174,7 @@ class _KitMarkdownState extends State<KitMarkdown> {
         i--;
         blocks.add(Container(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-          decoration: BoxDecoration(color: s.surfaceContainerHigh, borderRadius: AppShape.borderRadius(context, 16), border: Border(left: BorderSide(color: s.primary, width: 3))),
+          decoration: BoxDecoration(color: s.surfaceContainerHigh, borderRadius: AppShape.borderRadius(context, 16), border: BorderDirectional(start: BorderSide(color: s.primary, width: 3))),
           child: rich(quote.join(' '), body.copyWith(color: s.onSurfaceVariant, fontStyle: FontStyle.italic)),
         ));
         continue;

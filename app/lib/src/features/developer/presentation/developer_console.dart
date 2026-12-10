@@ -388,7 +388,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: SegmentedTabBar(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     labels: [
                       for (final e in flat)
                         context.l10n.data(_sections[e.$1].pages[e.$2].label),

@@ -94,3 +94,45 @@ extension LooseLabels on AppLocalizations {
     return s;
   }
 }
+
+/// The reading direction of a piece of text, from its first strong character
+/// (the rule the Unicode bidi algorithm uses for a paragraph): Persian, Arabic
+/// and Hebrew letters give right-to-left, Latin and other letters give
+/// left-to-right. Digits, punctuation and emoji are neutral and skipped.
+/// Null when there is no letter at all.
+TextDirection? scriptDirectionOf(String text) {
+  for (final r in text.runes) {
+    if ((r >= 0x0590 && r <= 0x08FF) ||
+        (r >= 0xFB1D && r <= 0xFDFF) ||
+        (r >= 0xFE70 && r <= 0xFEFF)) {
+      return TextDirection.rtl;
+    }
+    // Latin, Greek, Cyrillic and the other left-to-right letters.
+    if ((r >= 0x41 && r <= 0x5A) ||
+        (r >= 0x61 && r <= 0x7A) ||
+        (r >= 0xC0 && r <= 0x24F) ||
+        (r >= 0x370 && r <= 0x58F) ||
+        (r >= 0x1E00 && r <= 0x1FFF)) {
+      return TextDirection.ltr;
+    }
+  }
+  return null;
+}
+
+/// Lays [child] out in the direction of [text] rather than the app's: an
+/// English message in the Persian app reads (and ends its punctuation) the
+/// English way, and a Persian one in the English app the Persian way. The
+/// surrounding layout still follows the app's direction.
+class AutoDirection extends StatelessWidget {
+  const AutoDirection({super.key, required this.text, required this.child});
+
+  final String text;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final want = scriptDirectionOf(text);
+    if (want == null || want == Directionality.of(context)) return child;
+    return Directionality(textDirection: want, child: child);
+  }
+}

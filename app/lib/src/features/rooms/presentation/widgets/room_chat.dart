@@ -1022,7 +1022,7 @@ class _RoomChatState extends State<RoomChat> {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
-        border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+        border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
       ),
       child: Row(
         children: [
@@ -1176,7 +1176,7 @@ class _RoomChatState extends State<RoomChat> {
       decoration: BoxDecoration(
         color: fg.withValues(alpha: .07),
         borderRadius: BorderRadius.circular(8),
-        border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+        border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1192,14 +1192,17 @@ class _RoomChatState extends State<RoomChat> {
                 color: scheme.primary,
               ),
             ),
-          Text(
-            original == null ? context.l10n.anEarlierMessage : _quoteText(original),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12,
-              fontStyle: original == null ? FontStyle.italic : FontStyle.normal,
-              color: fg.withValues(alpha: .75),
+          AutoDirection(
+            text: original == null ? '' : _quoteText(original),
+            child: Text(
+              original == null ? context.l10n.anEarlierMessage : _quoteText(original),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontStyle: original == null ? FontStyle.italic : FontStyle.normal,
+                color: fg.withValues(alpha: .75),
+              ),
             ),
           ),
         ],
@@ -2575,7 +2578,9 @@ class _RoomChatState extends State<RoomChat> {
                   ),
                 ),
               ),
-            if (m.body.trim().isNotEmpty) ..._agUiBody(context, m, deps, fg),
+            if (m.body.trim().isNotEmpty)
+              for (final w in _agUiBody(context, m, deps, fg))
+                AutoDirection(text: m.body, child: w),
             // A gateway proxy message gets an "open in webview" button
             // so the room's users can view the page served from the
             // sandbox behind it.

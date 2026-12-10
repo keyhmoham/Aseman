@@ -51,6 +51,13 @@ const SCENARIOS = [
   ['chat-dm', async (p) => (await tap(p, 'Chats')) && tap(p, 'Maya Chen', { contains: true })],
   ['chat-agent', async (p) => (await tap(p, 'Chats')) && tap(p, 'AlphaBot', { contains: true })],
   ['workspace', async (p) => (await tap(p, 'Chats')) && (await tap(p, 'Atlas Collective', { contains: true })) && (await tap(p, '\ngeneral\n', { contains: true })) && tap(p, 'Workspace', { contains: true })],
+  // Ad-hoc path: TAPS="You>Store" taps each label (contains-match with a leading '~') in turn.
+  ...(process.env.TAPS ? [[process.env.SCENARIO_NAME || 'custom', async (p) => {
+    for (const step of process.env.TAPS.split('>')) {
+      if (!(await tap(p, step.replace(/^~/, ''), { contains: step.startsWith('~') }))) return false;
+    }
+    return true;
+  }]] : []),
   ['notifications', (p) => tap(p, 'Notifications')],
   ['search', (p) => tap(p, 'Search')],
   ['new-post', (p) => tap(p, 'New post', { contains: true })],
@@ -93,7 +100,7 @@ async function switchFlow(page) {
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
-  const s = await L.start({ dir, port: Number(port), lang, size: { width: 1280, height: 800 } });
+  const s = await L.start({ dir, port: Number(port), lang, size: process.env.SIZE ? { width: +process.env.SIZE.split('x')[0], height: +process.env.SIZE.split('x')[1] } : { width: 1280, height: 800 } });
   const { page } = s;
   const seenLeft = new Set();
   const report = [];

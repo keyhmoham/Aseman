@@ -904,7 +904,7 @@ class _BlockCard extends StatelessWidget {
         return Container(
           padding: const EdgeInsetsDirectional.only(start: 12),
           decoration: BoxDecoration(
-            border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+            border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
           ),
           child: text(
             block.text,

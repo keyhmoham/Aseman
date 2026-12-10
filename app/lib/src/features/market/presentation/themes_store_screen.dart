@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_shape.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/default_theme_packs.dart';
 import '../../../core/theme/theme_pack.dart';
@@ -71,7 +72,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
     } catch (_) {}
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Applied “${pack.meta.name}”')),
+      SnackBar(content: Text(context.l10n.applied(pack.meta.name))),
     );
     setState(() {});
   }
@@ -89,13 +90,13 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Theme “${listing.name}” applied')),
+        SnackBar(content: Text(context.l10n.themeApplied(listing.name))),
       );
       setState(() {});
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not install theme: $e')),
+        SnackBar(content: Text(context.l10n.couldNotInstallTheme(e))),
       );
     }
   }
@@ -121,11 +122,11 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
         children: [
           _ThemeMasthead(
             onCreate: _openStudio,
-            subtitle: 'Colors, glass, shapes, and shell layout',
+            subtitle: context.l10n.colorsGlassShapesAndShellLayout,
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'Included with Decillion',
+            context.l10n.includedWithDecillion,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   letterSpacing: -.2,
@@ -133,7 +134,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Swipe the shelf. Applying one restyles the whole app.',
+            context.l10n.swipeTheShelfApplyingOneRestyles,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -162,7 +163,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'From the store',
+            context.l10n.fromTheStore,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   letterSpacing: -.2,
@@ -174,15 +175,15 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
           else if (_error != null)
             PanelEmpty(
               icon: Icons.error_outline_rounded,
-              title: 'Could not load themes',
-              message: '$_error — pull to retry',
+              title: context.l10n.couldNotLoadThemes,
+              message: context.l10n.pullToRetry('$_error'),
             )
           else if (_listings.isEmpty)
-            const PanelEmpty(
+            PanelEmpty(
               icon: Icons.storefront_outlined,
-              title: 'No published themes yet',
+              title: context.l10n.noPublishedThemesYet,
               message:
-                  'Create one in Theme Studio, or ask the Decillion assistant to design one.',
+                  context.l10n.createOneInThemeStudioOr,
             )
           else
             LayoutBuilder(
@@ -203,7 +204,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
                           name: listing.name,
                           description: listing.description,
                           colors: const [],
-                          price: listing.price <= 0 ? 'Free' : '${listing.price}',
+                          price: listing.price <= 0 ? context.l10n.free : '${listing.price}',
                           active: activeId != null &&
                               ThemePackScope.maybeOf(context)?.listingId ==
                                   listing.id,
@@ -261,7 +262,7 @@ class _ThemeMasthead extends StatelessWidget {
                   children: [
                     const EyebrowLabel('THEMES'),
                     Text(
-                      'Restyle the whole app',
+                      context.l10n.restyleTheWholeApp,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
@@ -278,7 +279,7 @@ class _ThemeMasthead extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: onCreate,
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Create'),
+                label: Text(context.l10n.create),
               ),
             ],
           ),
@@ -353,7 +354,7 @@ class _ThemePoster extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                child: Text(active ? 'Active' : 'Apply'),
+                child: Text(active ? context.l10n.active : context.l10n.apply),
               ),
             ],
           ),

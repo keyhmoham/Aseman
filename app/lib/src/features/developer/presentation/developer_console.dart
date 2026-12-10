@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_roles.dart';
@@ -173,8 +173,8 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
       _orgs.firstWhere((o) => '${o['id']}' == _org, orElse: () => const {});
 
   Future<void> _createOrg() async {
-    final name = await _ask(context, 'New organization', 'Name',
-        hint: 'Acme Labs', action: 'Create');
+    final name = await _ask(context, context.l10n.newOrganization, context.l10n.name,
+        hint: context.l10n.acmeLabs, action: context.l10n.create);
     if (name == null || name.trim().isEmpty) return;
     try {
       final r = await widget.service
@@ -251,8 +251,8 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
         items: [
           for (final o in _orgs)
             DropdownMenuItem(value: '${o['id']}', child: Text('${o['name']}')),
-          const DropdownMenuItem(
-              value: '+', child: Text('+ New organization')),
+          DropdownMenuItem(
+              value: '+', child: Text(context.l10n.newOrganization2)),
         ],
       ),
     );
@@ -274,18 +274,18 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                   children: [
                     Expanded(
                       child: Text(
-                        '${invite['invitedBy']} invited you to ${invite['name']} as ${invite['role']}.',
+                        context.l10n.invitedYouToAs("${invite['invitedBy']}", "${invite['name']}", "${invite['role']}"),
                         style: TextStyle(
                             fontSize: 13.5, color: scheme.onSurface),
                       ),
                     ),
                     TextButton(
                         onPressed: () => _respond(invite, false),
-                        child: const Text('Decline')),
+                        child: Text(context.l10n.decline)),
                     const SizedBox(width: AppSpacing.xs),
                     FilledButton(
                         onPressed: () => _respond(invite, true),
-                        child: const Text('Join')),
+                        child: Text(context.l10n.join)),
                   ],
                 ),
               ),
@@ -308,7 +308,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
             ? Center(
                 child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Text('Could not load: $_error',
+                    child: Text(context.l10n.couldNotLoad3('$_error'),
                         textAlign: TextAlign.center)))
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -334,7 +334,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 _orgPicker(),
                 if (Navigator.of(context).canPop())
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -366,15 +366,15 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                   children: [
                     if (Navigator.of(context).canPop())
                       IconButton(
-                        tooltip: 'Back',
+                        tooltip: context.l10n.back,
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: const Icon(Icons.arrow_back_rounded),
                       ),
-                    const Expanded(
+                    Expanded(
                       child: SkySectionHeader(
                         icon: Icons.api_rounded,
-                        title: 'Developer API',
-                        subtitle: 'Keys, models and the platform collection',
+                        title: context.l10n.developerApi,
+                        subtitle: context.l10n.keysModelsAndThePlatformCollection,
                         dense: true,
                       ),
                     ),
@@ -431,12 +431,12 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(12, 18, 12, 24),
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
                       child: SkySectionHeader(
                         icon: Icons.api_rounded,
-                        title: 'Developer API',
-                        subtitle: 'Build on this node',
+                        title: context.l10n.developerApi,
+                        subtitle: context.l10n.buildOnThisNode,
                         dense: true,
                       ),
                     ),
@@ -557,7 +557,7 @@ Future<String?> _ask(BuildContext context, String title, String label,
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
             child: Text(action)),
@@ -578,7 +578,7 @@ Future<bool> _confirm(BuildContext context, String title, String body,
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(action)),

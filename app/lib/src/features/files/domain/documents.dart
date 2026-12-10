@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:xml/xml.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// A run of text with its formatting.
 class DocRun {
@@ -81,14 +82,14 @@ Archive _zip(Uint8List bytes) {
   try {
     return ZipDecoder().decodeBytes(bytes);
   } catch (_) {
-    throw const DocumentUnreadable('This file is not a readable document.');
+    throw DocumentUnreadable(appL10n.thisFileIsNotAReadable);
   }
 }
 
 XmlDocument _xml(Archive zip, String name) {
   final file = zip.findFile(name);
   if (file == null) {
-    throw DocumentUnreadable('This document has no $name.');
+    throw DocumentUnreadable(appL10n.thisDocumentHasNo(name));
   }
   return XmlDocument.parse(utf8.decode(file.content, allowMalformed: true));
 }
@@ -270,7 +271,7 @@ List<Sheet> readXlsx(Uint8List bytes) {
   final listed = _xml(zip, 'xl/workbook.xml').findAllElements('sheet').toList();
   for (var i = 0; i < listed.length; i++) {
     final s = listed[i];
-    var target = rels[s.getAttribute('r:id')] ?? 'worksheets/sheet${i + 1}.xml';
+    var target = rels[s.getAttribute('r:id')] ?? appL10n.worksheetsSheetXml(i + 1);
     target = target.startsWith('/') ? target.substring(1) : 'xl/$target';
     final doc = _maybeXml(zip, target);
     if (doc == null) continue;
@@ -431,7 +432,7 @@ List<ArchiveItem> readArchive(Uint8List bytes, String name) {
         const GZipDecoder().decodeBytes(bytes),
       );
     } else {
-      throw const DocumentUnreadable('This archive cannot be listed here.');
+      throw DocumentUnreadable(appL10n.thisArchiveCannotBeListedHere);
     }
     return [
       for (final f in archive.files) ArchiveItem(f.name, f.size, !f.isFile),
@@ -439,6 +440,6 @@ List<ArchiveItem> readArchive(Uint8List bytes, String name) {
   } on DocumentUnreadable {
     rethrow;
   } catch (_) {
-    throw const DocumentUnreadable('This archive could not be read.');
+    throw DocumentUnreadable(appL10n.thisArchiveCouldNotBeRead);
   }
 }

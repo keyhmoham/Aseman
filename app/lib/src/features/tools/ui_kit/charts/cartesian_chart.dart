@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../elpian/core/lenient.dart';
 import '../palette.dart';
 import '../values.dart';
@@ -98,7 +99,7 @@ class ChartSpec {
       props = {
         ...props,
         'series': [
-          {'field': 'count', 'label': props['label'] ?? 'Count'}
+          {'field': 'count', 'label': props['label'] ?? appL10n.count}
         ]
       };
     }

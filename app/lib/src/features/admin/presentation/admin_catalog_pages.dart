@@ -32,7 +32,7 @@ Widget _buildAgentsPage(_AppPageContentState state) {
       children: [
         state._toolbar(
           Text(
-            '${bots.length} agents on this node',
+            state.context.l10n.agentsOnThisNode(bots.length),
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
           [
@@ -43,13 +43,13 @@ Widget _buildAgentsPage(_AppPageContentState state) {
                 const <String, dynamic>{},
               ),
               icon: const Icon(Icons.download_rounded, size: 18),
-              label: const Text('Import catalogue'),
+              label: Text(state.context.l10n.importCatalogue),
             ),
             FilledButton.icon(
               onPressed: () =>
                   state.widget.onAction('bots', 'bot_create', {'kind': 'agent'}),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add agent'),
+              label: Text(state.context.l10n.addAgent),
             ),
           ],
         ),
@@ -59,7 +59,7 @@ Widget _buildAgentsPage(_AppPageContentState state) {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'Marketplace',
+              title: state.context.l10n.marketplace,
               icon: Icons.storefront_rounded,
               child: AdminDonutPanel(
                 size: 132,
@@ -67,22 +67,22 @@ Widget _buildAgentsPage(_AppPageContentState state) {
                 caption: 'agents',
                 slices: [
                   AdminChartSlice(
-                    'Listed',
+                    state.context.l10n.listed,
                     count('approved').toDouble(),
                     AppColors.successOf(state.context),
                   ),
                   AdminChartSlice(
-                    'In review',
+                    state.context.l10n.inReview,
                     count('pending').toDouble(),
                     AppColors.warningOf(state.context),
                   ),
                   AdminChartSlice(
-                    'Denied',
+                    state.context.l10n.denied,
                     count('denied').toDouble(),
                     AppColors.dangerOf(state.context),
                   ),
                   AdminChartSlice(
-                    'Unlisted',
+                    state.context.l10n.unlisted,
                     count('unlisted').toDouble(),
                     palette.first,
                   ),
@@ -90,11 +90,11 @@ Widget _buildAgentsPage(_AppPageContentState state) {
               ),
             ),
             AdminSectionCard(
-              title: 'Backbone models',
+              title: state.context.l10n.backboneModels,
               icon: Icons.memory_rounded,
               child: AdminBarList(
                 maxItems: 4,
-                empty: 'No agents yet.',
+                empty: state.context.l10n.noAgentsYet,
                 items: [
                   for (final (i, e) in models.entries.indexed)
                     AdminChartSlice(
@@ -112,7 +112,7 @@ Widget _buildAgentsPage(_AppPageContentState state) {
         const SizedBox(height: 18),
         AdminSearchField(
           controller: state.search,
-          hint: 'Search agent name, @handle, owner, model, or fallbacks…',
+          hint: state.context.l10n.searchAgentNameHandleOwnerModel,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -120,28 +120,28 @@ Widget _buildAgentsPage(_AppPageContentState state) {
           selected: state.filter,
           onSelected: (v) => state.setState(() => state.filter = v),
           options: [
-            AdminFilterOption('all', 'All', count: bots.length),
+            AdminFilterOption('all', state.context.l10n.all, count: bots.length),
             AdminFilterOption(
               'pending',
-              'Review',
+              state.context.l10n.review,
               count: count('pending'),
               icon: Icons.rate_review_outlined,
             ),
             AdminFilterOption(
               'approved',
-              'Listed',
+              state.context.l10n.listed,
               count: count('approved'),
               icon: Icons.storefront_outlined,
             ),
             AdminFilterOption(
               'denied',
-              'Denied',
+              state.context.l10n.denied,
               count: count('denied'),
               icon: Icons.block_rounded,
             ),
             AdminFilterOption(
               'unlisted',
-              'Unlisted',
+              state.context.l10n.unlisted,
               count: count('unlisted'),
               icon: Icons.visibility_off_outlined,
             ),
@@ -150,15 +150,15 @@ Widget _buildAgentsPage(_AppPageContentState state) {
         const SizedBox(height: 14),
         AdminDataTable(
           empty: bots.isEmpty
-              ? 'No agents have been created on this node yet.'
-              : 'No agents match this search or filter.',
-          columns: const [
-            AdminTableColumn('Agent', width: 240),
-            AdminTableColumn('Owner', width: 140),
-            AdminTableColumn('Backbone', width: 200),
-            AdminTableColumn('Rate', width: 110, align: TextAlign.right),
-            AdminTableColumn('Listing', width: 120),
-            AdminTableColumn('Actions', width: 220, align: TextAlign.right),
+              ? state.context.l10n.noAgentsHaveBeenCreatedOn
+              : state.context.l10n.noAgentsMatchThisSearchOr,
+          columns: [
+            AdminTableColumn(state.context.l10n.agent, width: 240),
+            AdminTableColumn(state.context.l10n.owner, width: 140),
+            AdminTableColumn(state.context.l10n.backbone, width: 200),
+            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.listing, width: 120),
+            AdminTableColumn(state.context.l10n.actions, width: 220, align: TextAlign.right),
           ],
           rows: [for (final b in rows) state._agentRow(b, byBot['${b['id']}'])],
         ),
@@ -195,7 +195,7 @@ List<Widget> _buildAgentRow(
         spacing: 4,
         children: [
           IconButton(
-            tooltip: 'Edit agent',
+            tooltip: state.context.l10n.editAgent,
             onPressed: () => state.widget.onAction('bots', 'bot_edit', {
               'bot': b['id'],
               'name': b['name'],
@@ -211,7 +211,7 @@ List<Widget> _buildAgentRow(
           ),
           if (status == 'pending') ...[
             IconButton.filledTonal(
-              tooltip: 'Approve listing',
+              tooltip: state.context.l10n.approveListing,
               onPressed: () => state.widget.onDirectAction('market', 'approve', {
                 'listing': listing?['id'],
                 'bot': b['id'],
@@ -223,7 +223,7 @@ List<Widget> _buildAgentRow(
               ),
             ),
             IconButton(
-              tooltip: 'Deny listing',
+              tooltip: state.context.l10n.denyListing,
               onPressed: () => state.widget.onAction('market', 'deny', {
                 'listing': listing?['id'],
                 'bot': b['id'],
@@ -237,7 +237,7 @@ List<Widget> _buildAgentRow(
             ),
           ] else
             IconButton(
-              tooltip: status == 'unlisted' ? 'List in market' : 'Unlist',
+              tooltip: status == 'unlisted' ? state.context.l10n.listInMarket : state.context.l10n.unlist,
               onPressed: () => status == 'unlisted'
                   ? state.widget.onAction('market', 'publish', {
                       'bot': b['id'],
@@ -256,17 +256,17 @@ List<Widget> _buildAgentRow(
               ),
             ),
           AppPopupMenuButton<String>(
-            tooltip: 'More',
+            tooltip: state.context.l10n.more,
             onSelected: (_) => state.widget.onAction('bots', 'bot_delete', {
               'bot': b['id'],
               '_name': name,
             }),
-            itemBuilder: (_) => const [
+            itemBuilder: (_) => [
               PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
-                  leading: Icon(Icons.delete_outline_rounded),
-                  title: Text('Delete agent'),
+                  leading: const Icon(Icons.delete_outline_rounded),
+                  title: Text(state.context.l10n.deleteAgent),
                 ),
               ),
             ],
@@ -312,26 +312,26 @@ Widget _buildAppsPage(_AppPageContentState state) {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Apps',
+              label: state.context.l10n.apps,
               value: '${bots.length}',
               icon: Icons.apps_rounded,
             ),
             AdminStatCard(
-              label: 'From MCP servers',
+              label: state.context.l10n.fromMcpServers,
               value: '${bots.where(isServer).length}',
               icon: Icons.hub_rounded,
               tone: AppColors.cyanOf(state.context),
             ),
             AdminStatCard(
               label: directory['enabled'] == false
-                  ? 'MCP directory (off)'
-                  : 'From the MCP directory',
+                  ? state.context.l10n.mcpDirectoryOff
+                  : state.context.l10n.fromTheMcpDirectory,
               value: '${fromDirectory.length}',
               icon: Icons.travel_explore_rounded,
               tone: AppColors.cyanOf(state.context),
             ),
             AdminStatCard(
-              label: 'In the catalog',
+              label: state.context.l10n.inTheCatalog,
               value:
                   '${bots.where((b) => listedIds.contains('${b['id']}')).length}',
               icon: Icons.storefront_rounded,
@@ -347,7 +347,7 @@ Widget _buildAppsPage(_AppPageContentState state) {
         state._toolbar(
           AdminSearchField(
             controller: state.search,
-            hint: 'Search apps',
+            hint: state.context.l10n.searchApps,
             onChanged: (_) => state.setState(() {}),
           ),
           [
@@ -355,12 +355,12 @@ Widget _buildAppsPage(_AppPageContentState state) {
               onPressed: () =>
                   state.widget.onAction('tools', 'mcp_register', const {}),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add an app'),
+              label: Text(state.context.l10n.addAnApp),
             ),
           ],
         ),
         const SizedBox(height: 16),
-        state._appSection('Apps (${rows.length})', rows, listings, isServer),
+        state._appSection(state.context.l10n.apps2(rows.length), rows, listings, isServer),
       ],
     );
   }
@@ -378,10 +378,10 @@ Widget _buildAppSection(
       padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       child: rows.isEmpty
           ? AdminEmptyState(
-              'No apps',
+              state.context.l10n.noApps,
               state.search.text.isEmpty
-                  ? 'People add apps from the MCP directory in a room’s Apps; add one for everyone by its address.'
-                  : 'No apps match your search.',
+                  ? state.context.l10n.peopleAddAppsFromTheMcp
+                  : state.context.l10n.noAppsMatchYourSearch,
               icon: Icons.apps_outlined,
             )
           : Column(
@@ -414,7 +414,7 @@ Widget _buildAppSection(
                         ),
                         subtitle: Text(
                           [
-                            server ? 'MCP server' : 'app',
+                            server ? context.l10n.mcpServer : 'app',
                             '${b['url'] ?? _map(b['descriptor'])['url'] ?? ''}',
                             _perMinute(
                               b['per_minute'] ?? _map(b['cost'])['per_minute'],
@@ -428,7 +428,7 @@ Widget _buildAppSection(
                             listed ? 'listed' : '${b['status'] ?? 'unlisted'}',
                           ),
                           IconButton(
-                            tooltip: 'Edit',
+                            tooltip: context.l10n.edit,
                             onPressed: () => server
                                 ? state.widget.onAction('tools', 'mcp_update', {
                                     'bot': b['id'],
@@ -455,12 +455,12 @@ Widget _buildAppSection(
                           ),
                           if (server)
                             IconButton(
-                              tooltip: 'Sign-in client',
+                              tooltip: context.l10n.signInClient,
                               onPressed: () => state._mcpClient(b, name),
                               icon: const Icon(Icons.key_outlined, size: 18),
                             ),
                           IconButton(
-                            tooltip: listed ? 'Unlist' : 'List',
+                            tooltip: listed ? context.l10n.unlist : context.l10n.list,
                             onPressed: () => listed
                                 ? state.widget.onDirectAction('market', 'unpublish', {
                                     'listing': listing['id'],
@@ -479,7 +479,7 @@ Widget _buildAppSection(
                             ),
                           ),
                           IconButton(
-                            tooltip: 'Delete',
+                            tooltip: context.l10n.delete2,
                             onPressed: () => state.widget.onAction(
                               server ? 'tools' : 'bots',
                               server ? 'mcp_delete' : 'bot_delete',
@@ -535,7 +535,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: Text('Sign-in client for $name'),
+        title: Text(context.l10n.signInClientFor(name)),
         content: SizedBox(
           width: 520,
           child: SingleChildScrollView(
@@ -543,13 +543,13 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'For a provider that will not register Buddy by itself: create an OAuth client there, then save it here. People sign in with it; its secret stays on the node.',
+                Text(
+                  context.l10n.forAProviderThatWillNot,
                 ),
                 if (state.widget.oauthRedirectUri.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   AdminKeyValue(
-                    'Redirect address',
+                    context.l10n.redirectAddress,
                     state.widget.oauthRedirectUri,
                     mono: true,
                   ),
@@ -563,7 +563,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
                       labelText: labels[e.key],
                       hintText:
                           e.key == 'client_secret' && s['has_secret'] == true
-                          ? 'Saved. Type a new one to replace it'
+                          ? context.l10n.savedTypeANewOneTo
                           : null,
                       border: const OutlineInputBorder(),
                     ),
@@ -581,11 +581,11 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
                 'bot': server['id'],
                 'client_id': '',
               }),
-              child: const Text('Remove client'),
+              child: Text(context.l10n.removeClient),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, {
@@ -594,7 +594,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
                 if (e.key != 'client_secret' || e.value.text.trim().isNotEmpty)
                   e.key: e.value.text.trim(),
             }),
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -652,7 +652,7 @@ Widget _buildTalentPage(_AppPageContentState state) {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'Review status',
+              title: state.context.l10n.reviewStatus,
               icon: Icons.badge_rounded,
               child: AdminDonutPanel(
                 size: 132,
@@ -660,17 +660,17 @@ Widget _buildTalentPage(_AppPageContentState state) {
                 caption: 'people',
                 slices: [
                   AdminChartSlice(
-                    'Pending',
+                    state.context.l10n.pending,
                     count('pending').toDouble(),
                     AppColors.warningOf(state.context),
                   ),
                   AdminChartSlice(
-                    'Approved',
+                    state.context.l10n.approved,
                     count('approved').toDouble(),
                     AppColors.successOf(state.context),
                   ),
                   AdminChartSlice(
-                    'Denied',
+                    state.context.l10n.denied,
                     count('rejected').toDouble(),
                     AppColors.dangerOf(state.context),
                   ),
@@ -678,11 +678,11 @@ Widget _buildTalentPage(_AppPageContentState state) {
               ),
             ),
             AdminSectionCard(
-              title: 'Most offered skills',
+              title: state.context.l10n.mostOfferedSkills,
               icon: Icons.psychology_rounded,
               child: AdminBarList(
                 maxItems: 4,
-                empty: 'Nobody lists skills yet.',
+                empty: state.context.l10n.nobodyListsSkillsYet,
                 items: [
                   for (final e in skills.entries)
                     AdminChartSlice(
@@ -699,7 +699,7 @@ Widget _buildTalentPage(_AppPageContentState state) {
         const SizedBox(height: 18),
         AdminSearchField(
           controller: state.search,
-          hint: 'Search name, username, or skills',
+          hint: state.context.l10n.searchNameUsernameOrSkills,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -709,36 +709,36 @@ Widget _buildTalentPage(_AppPageContentState state) {
           options: [
             AdminFilterOption(
               'pending',
-              'Pending',
+              state.context.l10n.pending,
               count: count('pending'),
               icon: Icons.hourglass_empty_rounded,
             ),
             AdminFilterOption(
               'approved',
-              'Approved',
+              state.context.l10n.approved,
               count: count('approved'),
               icon: Icons.verified_outlined,
             ),
             AdminFilterOption(
               'rejected',
-              'Denied',
+              state.context.l10n.denied,
               count: count('rejected'),
               icon: Icons.block_rounded,
             ),
-            AdminFilterOption('all', 'All', count: all.length),
+            AdminFilterOption('all', state.context.l10n.all, count: all.length),
           ],
         ),
         const SizedBox(height: 14),
         AdminDataTable(
           empty: all.isEmpty
-              ? 'No hireable talent matches this status.'
-              : 'No people match your search.',
-          columns: const [
-            AdminTableColumn('Person', width: 230),
-            AdminTableColumn('Skills', width: 300),
-            AdminTableColumn('Rate', width: 110, align: TextAlign.right),
-            AdminTableColumn('Status', width: 110),
-            AdminTableColumn('Actions', width: 200, align: TextAlign.right),
+              ? state.context.l10n.noHireableTalentMatchesThisStatus
+              : state.context.l10n.noPeopleMatchYourSearch,
+          columns: [
+            AdminTableColumn(state.context.l10n.person, width: 230),
+            AdminTableColumn(state.context.l10n.skills, width: 300),
+            AdminTableColumn(state.context.l10n.rate, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.status, width: 110),
+            AdminTableColumn(state.context.l10n.actions, width: 200, align: TextAlign.right),
           ],
           rows: [
             for (final t in rows)
@@ -775,11 +775,11 @@ Widget _buildTalentPage(_AppPageContentState state) {
                               'profile': {'marketStatus': 'approved'},
                             }),
                         icon: const Icon(Icons.check_rounded, size: 18),
-                        label: const Text('Approve'),
+                        label: Text(state.context.l10n.approve),
                       ),
                     if ('${t['status']}' != 'rejected')
                       IconButton(
-                        tooltip: 'Deny',
+                        tooltip: state.context.l10n.deny,
                         onPressed: () =>
                             state.widget.onDirectAction('users', 'account_update', {
                               'account': t['id'],
@@ -829,9 +829,9 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
     String budget(Map<String, dynamic> r) {
       final amount = compactDecimal(_number(r['budget_amount']), decimals: 2);
       return switch ('${r['budget_type']}') {
-        'hourly' => '\$$amount / hour',
-        'monthly' => '\$$amount / month',
-        _ => '\$$amount fixed',
+        'hourly' => state.context.l10n.hour(amount),
+        'monthly' => state.context.l10n.month(amount),
+        _ => state.context.l10n.fixed(amount),
       };
     }
 
@@ -854,21 +854,21 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
           maxColumns: 3,
           children: [
             AdminStatCard(
-              label: 'Open requests',
+              label: state.context.l10n.openRequests,
               value: '${count('open')}',
-              hint: 'What partners read now',
+              hint: state.context.l10n.whatPartnersReadNow,
               icon: Icons.work_rounded,
               tone: AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Taken down',
+              label: state.context.l10n.takenDown,
               value: '${count('hidden')}',
-              hint: 'Removed by an admin',
+              hint: state.context.l10n.removedByAnAdmin,
               icon: Icons.visibility_off_rounded,
               tone: count('hidden') == 0 ? null : AppColors.warningOf(state.context),
             ),
             AdminStatCard(
-              label: 'Partner keys',
+              label: state.context.l10n.partnerKeys,
               value: '$activeKeys',
               hint: '${keys.length - activeKeys} revoked',
               icon: Icons.key_rounded,
@@ -879,7 +879,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
         state._toolbar(
           AdminSearchField(
             controller: state.search,
-            hint: 'Search title, category, company or poster',
+            hint: state.context.l10n.searchTitleCategoryCompanyOrPoster,
             onChanged: (_) => state.setState(() {}),
           ),
           const [],
@@ -891,24 +891,24 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
           options: [
             AdminFilterOption(
               'all',
-              'All',
+              state.context.l10n.all,
               count: all.where((r) => '${r['status']}' != 'deleted').length,
             ),
-            AdminFilterOption('open', 'Open', count: count('open')),
-            AdminFilterOption('closed', 'Closed', count: count('closed')),
-            AdminFilterOption('hidden', 'Taken down', count: count('hidden')),
-            AdminFilterOption('deleted', 'Deleted', count: count('deleted')),
+            AdminFilterOption('open', state.context.l10n.open, count: count('open')),
+            AdminFilterOption('closed', state.context.l10n.closed, count: count('closed')),
+            AdminFilterOption('hidden', state.context.l10n.takenDown, count: count('hidden')),
+            AdminFilterOption('deleted', state.context.l10n.deleted, count: count('deleted')),
           ],
         ),
         const SizedBox(height: 12),
         AdminSectionCard(
-          title: 'Requests',
+          title: state.context.l10n.requests,
           icon: Icons.work_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: rows.isEmpty
-              ? const AdminEmptyState(
-                  'No requests',
-                  'Jobs people post for talent show up here.',
+              ? AdminEmptyState(
+                  state.context.l10n.noRequests,
+                  state.context.l10n.jobsPeoplePostForTalentShow,
                   icon: Icons.work_outline_rounded,
                 )
               : Column(
@@ -946,17 +946,17 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                         ),
                         expandedCrossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AdminKeyValue('Company', '${r['company'] ?? '—'}'),
+                          AdminKeyValue(state.context.l10n.company, '${r['company'] ?? '—'}'),
                           if ('${r['timeline'] ?? ''}'.isNotEmpty)
                             AdminKeyValue(
-                              'Timeline',
+                              state.context.l10n.timeline,
                               _humanKey(
                                 '${r['timeline']}'.replaceAll('lt_', 'under '),
                               ).toLowerCase(),
                             ),
                           if (_stringList(r['skills']).isNotEmpty)
                             AdminKeyValue(
-                              'Skills',
+                              state.context.l10n.skills,
                               _stringList(r['skills']).join(', '),
                             ),
                           const SizedBox(height: 6),
@@ -981,7 +981,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                                         Icons.undo_rounded,
                                         size: 18,
                                       ),
-                                      label: const Text('Restore'),
+                                      label: Text(state.context.l10n.restore),
                                     )
                                   : OutlinedButton.icon(
                                       onPressed: () => setStatus(r, 'hidden'),
@@ -989,7 +989,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                                         Icons.visibility_off_outlined,
                                         size: 18,
                                       ),
-                                      label: const Text('Take down'),
+                                      label: Text(state.context.l10n.takeDown),
                                     ),
                             ),
                           ],
@@ -1000,10 +1000,10 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Partner keys',
+          title: state.context.l10n.partnerKeys,
           icon: Icons.key_rounded,
           subtitle:
-              'Partners read the open requests on the developer host: GET /v1/partner/talent-requests with Authorization: Bearer pk_live_….',
+              state.context.l10n.partnersReadTheOpenRequestsOn,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1013,13 +1013,13 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                 child: FilledButton.icon(
                   onPressed: state._createPartnerKey,
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('New partner key'),
+                  label: Text(state.context.l10n.newPartnerKey),
                 ),
               ),
               if (keys.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text('No partner keys yet.', style: state._muted()),
+                  child: Text(state.context.l10n.noPartnerKeysYet, style: state._muted()),
                 )
               else
                 for (final k in keys)
@@ -1040,7 +1040,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                       if ('${k['status']}' == 'active')
                         TextButton(
                           onPressed: () => state._revokePartnerKey(k),
-                          child: const Text('Revoke'),
+                          child: Text(state.context.l10n.revoke),
                         ),
                     ],
                   ),
@@ -1057,25 +1057,25 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: const Text('New partner key'),
+        title: Text(context.l10n.newPartnerKey),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Partner name',
-            hintText: 'Acme Recruiting',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: context.l10n.partnerName,
+            hintText: context.l10n.acmeRecruiting,
+            border: const OutlineInputBorder(),
           ),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('Create'),
+            child: Text(context.l10n.create),
           ),
         ],
       ),
@@ -1097,12 +1097,12 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: const Text('Copy the key now'),
+        title: Text(context.l10n.copyTheKeyNow),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'It is shown only this once. Give it to the partner; only its last four characters are kept.',
+            Text(
+              context.l10n.itIsShownOnlyThisOnce,
             ),
             const SizedBox(height: 12),
             SelectableText(
@@ -1115,11 +1115,11 @@ Future<void> _buildCreatePartnerKey(_AppPageContentState state) async {
           TextButton.icon(
             onPressed: () => Clipboard.setData(ClipboardData(text: secret)),
             icon: const Icon(Icons.copy_rounded, size: 18),
-            label: const Text('Copy'),
+            label: Text(context.l10n.copy),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+            child: Text(context.l10n.done),
           ),
         ],
       ),
@@ -1131,18 +1131,18 @@ Future<void> _buildRevokePartnerKey(_AppPageContentState state, Map<String, dyna
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_off_rounded),
-        title: Text('Revoke ${key['name']}?'),
-        content: const Text(
-          'The partner can no longer read requests with it. This cannot be undone.',
+        title: Text(context.l10n.revoke2("${key['name']}")),
+        content: Text(
+          context.l10n.thePartnerCanNoLongerRead,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Revoke'),
+            child: Text(context.l10n.revoke),
           ),
         ],
       ),

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app_dependencies.dart';
 import '../../../core/deferred/deferred_loader.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/halo_ring_cache.dart';
@@ -471,7 +472,7 @@ class _RailHeader extends StatelessWidget {
       child: Column(
         children: [
           IconButton(
-            tooltip: 'Search',
+            tooltip: context.l10n.search2,
             onPressed: onSearch,
             icon: const Icon(Icons.search_rounded),
           ),
@@ -531,7 +532,7 @@ class _RailFooter extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 14),
           child: Tooltip(
-            message: handle.isEmpty ? 'Account' : '@$handle',
+            message: handle.isEmpty ? context.l10n.account : '@$handle',
             child: InkWell(
               onTap: () =>
                   showProfileMenu(context, dependencies, anchor: context),

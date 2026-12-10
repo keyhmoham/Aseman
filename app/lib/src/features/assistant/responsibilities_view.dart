@@ -1,12 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import '../../shared/widgets/overlay_panels.dart';
 import 'package:flutter/services.dart';
 
 import '../../app_dependencies.dart';
-import 'assistant_common.dart';
+import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/glass_surface.dart';
+import '../../shared/widgets/overlay_panels.dart';
+import 'assistant_common.dart';
 
 /// Standing responsibilities: an instruction an agent runs, as the person,
 /// when an event from a service, an app, an API or the clock matches. The
@@ -91,10 +92,10 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
               const SizedBox(height: 12),
               _Copy('URL', '${out['url']}'),
               if ('${out['secret'] ?? ''}'.isNotEmpty) ...[
-                _Copy('Secret', '${out['secret']}'),
-                const Text(
-                  'The secret is shown only now.',
-                  style: TextStyle(fontSize: 12),
+                _Copy(context.l10n.secret, '${out['secret']}'),
+                Text(
+                  context.l10n.theSecretIsShownOnlyNow,
+                  style: const TextStyle(fontSize: 12),
                 ),
               ],
             ],
@@ -102,7 +103,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Done'),
+              child: Text(context.l10n.done),
             ),
           ],
         ),
@@ -147,7 +148,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
       if (r['events'] is List && (r['events'] as List).isNotEmpty)
         (r['events'] as List).join(', '),
       if ((r['interval_minutes'] as num? ?? 0) > 0)
-        'every ${r['interval_minutes']} min',
+        context.l10n.everyMin("${r['interval_minutes']}"),
     ];
     return filters.isEmpty ? label : '$label · ${filters.join(' · ')}';
   }
@@ -156,9 +157,8 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Text(
-        'Give an agent an area it owns: when a service, an app, an API or the clock says so, '
-        'it acts on your instruction, under the project\'s policy, and the outcome lands in your Tasks.',
+      Text(
+        context.l10n.giveAnAgentAnAreaIt,
       ),
       const SizedBox(height: 8),
       for (final r in rows)
@@ -187,19 +187,19 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
                 const SizedBox(height: 4),
                 Text('${r['instruction']}'),
                 Text(
-                  'Fired ${r['fired'] ?? 0} times${'${r['last_result'] ?? ''}'.isEmpty ? '' : ' · ${r['last_result']}'}',
+                  context.l10n.firedTimes("${r['fired'] ?? 0}", '${r['last_result'] ?? ''}'.isEmpty ? '' : ' · ${r['last_result']}'),
                   style: const TextStyle(fontSize: 12),
                 ),
                 Wrap(
                   children: [
                     TextButton(
                       onPressed: () =>
-                          _act(r, 'test', 'Fired with a sample event'),
-                      child: const Text('Test'),
+                          _act(r, 'test', context.l10n.firedWithASampleEvent),
+                      child: Text(context.l10n.test),
                     ),
                     TextButton(
-                      onPressed: () => _act(r, 'delete', 'Deleted'),
-                      child: const Text('Delete'),
+                      onPressed: () => _act(r, 'delete', context.l10n.deleted),
+                      child: Text(context.l10n.delete2),
                     ),
                   ],
                 ),
@@ -212,7 +212,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
         child: FilledButton.icon(
           onPressed: triggers.isEmpty ? null : _create,
           icon: const Icon(Icons.add_rounded),
-          label: const Text('New responsibility'),
+          label: Text(context.l10n.newResponsibility),
         ),
       ),
     ],
@@ -248,7 +248,7 @@ class _Copy extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: 'Copy',
+          tooltip: context.l10n.copy,
           icon: const Icon(Icons.copy_rounded, size: 18),
           onPressed: () => Clipboard.setData(ClipboardData(text: value)),
         ),
@@ -350,7 +350,7 @@ class _ResponsibilityDialogState extends State<_ResponsibilityDialog> {
         decoration: InputDecoration(
           labelText: label,
           helperText: widget.apps.isEmpty
-              ? 'Add an app to this project first.'
+              ? context.l10n.addAnAppToThisProject
               : null,
         ),
         items: [
@@ -382,7 +382,7 @@ class _ResponsibilityDialogState extends State<_ResponsibilityDialog> {
     }
     final s = spec;
     return AlertDialog(
-      title: const Text('New responsibility'),
+      title: Text(context.l10n.newResponsibility),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -391,12 +391,12 @@ class _ResponsibilityDialogState extends State<_ResponsibilityDialog> {
             children: [
               TextField(
                 controller: name,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: InputDecoration(labelText: context.l10n.name),
               ),
               DropdownButtonFormField<String>(
                 initialValue: trigger,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'When'),
+                decoration: InputDecoration(labelText: context.l10n.when),
                 items: [
                   for (final g in groups.entries) ...[
                     DropdownMenuItem<String>(
@@ -438,8 +438,8 @@ class _ResponsibilityDialogState extends State<_ResponsibilityDialog> {
                 controller: instruction,
                 minLines: 3,
                 maxLines: 6,
-                decoration: const InputDecoration(
-                  labelText: 'What the agent does',
+                decoration: InputDecoration(
+                  labelText: context.l10n.whatTheAgentDoes,
                 ),
               ),
               if (error.isNotEmpty)
@@ -459,9 +459,9 @@ class _ResponsibilityDialogState extends State<_ResponsibilityDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
-        FilledButton(onPressed: _submit, child: const Text('Create')),
+        FilledButton(onPressed: _submit, child: Text(context.l10n.create)),
       ],
     );
   }

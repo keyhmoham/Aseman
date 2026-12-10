@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_surfaces.dart';
@@ -167,7 +168,7 @@ class FloatingChatHeader extends StatelessWidget {
             children: [
               if (onRoom != null)
                 IconButton(
-                  tooltip: 'Library',
+                  tooltip: context.l10n.libraryLabel,
                   visualDensity: VisualDensity.compact,
                   onPressed: onRoom,
                   icon: const Icon(Icons.menu_rounded, size: 20),
@@ -185,7 +186,7 @@ class FloatingChatHeader extends StatelessWidget {
               ),
               if (onCustomize != null)
                 IconButton(
-                  tooltip: 'Customize avatar',
+                  tooltip: context.l10n.customizeAvatar,
                   visualDensity: VisualDensity.compact,
                   onPressed: onCustomize,
                   icon: const Icon(

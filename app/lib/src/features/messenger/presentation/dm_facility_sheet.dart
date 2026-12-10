@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../data/models/bot.dart';
@@ -49,7 +50,7 @@ Future<void> showDmFacilitySheet(
     panel,
     maxWidth: 560,
     maxHeight: 820,
-    barrierLabel: 'Close room',
+    barrierLabel: context.l10n.closeRoom,
   );
 }
 
@@ -150,7 +151,7 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not add agent: $e')),
+        SnackBar(content: Text(context.l10n.couldNotAddAgent(e))),
       );
     }
   }
@@ -170,8 +171,8 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
     if (_isPeerAgent(bot)) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('The other participant cannot be removed from this chat.'),
+        SnackBar(
+          content: Text(context.l10n.theOtherParticipantCannotBeRemoved),
         ),
       );
       return;
@@ -185,7 +186,7 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not remove: $e')),
+        SnackBar(content: Text(context.l10n.couldNotRemove2(e))),
       );
     }
   }
@@ -207,9 +208,9 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
       await showAppDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Nothing to add'),
-          content: const Text(
-            'No other agents are available. Create one in My bots or install from the market.',
+          title: Text(context.l10n.nothingToAdd),
+          content: Text(
+            context.l10n.noOtherAgentsAreAvailableCreate,
           ),
           actions: [
             TextButton(
@@ -230,11 +231,11 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
           height: 420,
           child: Column(
             children: [
-              const Padding(
-                padding: EdgeInsets.all(16),
+              Padding(
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Add agent',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                  context.l10n.addAgent,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
                 ),
               ),
               Expanded(
@@ -289,7 +290,7 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -331,14 +332,14 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
         return _BotList(
           bots: _agents,
           emptyIcon: Icons.smart_toy_outlined,
-          emptyTitle: 'No agents yet',
+          emptyTitle: context.l10n.noAgentsYet2,
           emptyMessage:
-              'Agents you add here are yours in this chat and use your personal sandbox.',
+              context.l10n.agentsYouAddHereAreYours,
           onAdd: _pickAgent,
           onRemove: _removeBot,
           canRemove: (b) => !_isPeerAgent(b),
           userId: widget.dependencies.sessionController.session?.accountId ?? '',
-          addLabel: 'Add agent',
+          addLabel: context.l10n.addAgent,
         );
       case 1:
         if (_loadingBots && _apps.isEmpty) {
@@ -347,12 +348,12 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
         return _BotList(
           bots: _apps,
           emptyIcon: Icons.extension_outlined,
-          emptyTitle: 'No apps yet',
+          emptyTitle: context.l10n.noAppsYet,
           emptyMessage:
-              'Apps you install here are scoped to this chat in your personal sandbox.',
+              context.l10n.appsYouInstallHereAreScoped,
           onAdd: _addApp,
           onRemove: _removeBot,
-          addLabel: 'Add app',
+          addLabel: context.l10n.addApp,
           onOpen: (bot) async {
             await connectMcpToolIfNeeded(
               context,
@@ -412,7 +413,7 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
                 path: entry.path,
               ),
               maxWidth: 920,
-              barrierLabel: 'Close file',
+              barrierLabel: context.l10n.closeFile,
             );
           },
         );
@@ -512,7 +513,7 @@ class _BotList extends StatelessWidget {
                 ),
                 trailing: removable
                     ? IconButton(
-                        tooltip: 'Remove',
+                        tooltip: context.l10n.remove,
                         onPressed: () => onRemove(bot),
                         icon: const Icon(Icons.remove_circle_outline),
                       )
@@ -663,10 +664,10 @@ class _MimeFilesState extends State<_MimeFiles> {
   Widget build(BuildContext context) {
     if (_loading) return const SkeletonList();
     if (_files.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.folder_outlined,
-        title: 'Nothing here yet',
-        message: 'Files shared in this chat show up in these tabs.',
+        title: context.l10n.nothingHereYet,
+        message: context.l10n.filesSharedInThisChatShow,
       );
     }
     return NotificationListener<ScrollNotification>(

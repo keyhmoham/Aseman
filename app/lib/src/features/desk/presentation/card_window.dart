@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../shared/widgets/glass_surface.dart';
@@ -211,7 +212,7 @@ class _CardWindowState extends State<CardWindow>
               if (widget.showPin)
                 WindowChromeButton(
                   overlayTooltip: widget.chromeOverlayTooltip,
-                  tooltip: widget.pinned ? 'Unpin' : 'Pin to the pinned desk',
+                  tooltip: widget.pinned ? context.l10n.unpin : context.l10n.pinToThePinnedDesk,
                   icon:
                       widget.pinned ? Icons.push_pin : Icons.push_pin_outlined,
                   selected: widget.pinned,
@@ -220,20 +221,20 @@ class _CardWindowState extends State<CardWindow>
               if (widget.onSwapCompact != null)
                 WindowChromeButton(
                   overlayTooltip: widget.chromeOverlayTooltip,
-                  tooltip: 'Compact widget',
+                  tooltip: context.l10n.compactWidget,
                   icon: Icons.widgets_outlined,
                   onPressed: widget.onSwapCompact,
                 ),
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: 'Minimize',
+                tooltip: context.l10n.minimize,
                 icon: Icons.minimize_rounded,
                 onPressed: widget.onMinimize,
               ),
               if (widget.showMaximize)
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: widget.maximized ? 'Restore' : 'Maximize',
+                tooltip: widget.maximized ? context.l10n.restore : context.l10n.maximize,
                 icon: widget.maximized
                     ? Icons.close_fullscreen_rounded
                     : Icons.open_in_full_rounded,

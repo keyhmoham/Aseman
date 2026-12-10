@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../domain/documents.dart';
 
 /// A text document as a page of paper: headings, paragraphs, lists and
@@ -46,7 +47,7 @@ class DocumentPageView extends StatelessWidget {
                     color: _ink,
                   ),
                   child: blocks.isEmpty
-                      ? const Text('This document is empty.')
+                      ? Text(context.l10n.thisDocumentIsEmpty)
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [for (final b in blocks) _block(b)],
@@ -195,7 +196,7 @@ class _SpreadsheetViewState extends State<SpreadsheetView> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     if (widget.sheets.isEmpty) {
-      return const Center(child: Text('This spreadsheet has no sheets.'));
+      return Center(child: Text(context.l10n.thisSpreadsheetHasNoSheets));
     }
     final sheet = widget.sheets[_sheet.clamp(0, widget.sheets.length - 1)];
     final rows = _even([
@@ -224,7 +225,7 @@ class _SpreadsheetViewState extends State<SpreadsheetView> {
       children: [
         Expanded(
           child: rows.isEmpty
-              ? const Center(child: Text('This sheet is empty.'))
+              ? Center(child: Text(context.l10n.thisSheetIsEmpty))
               : SingleChildScrollView(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -288,7 +289,7 @@ class _SpreadsheetViewState extends State<SpreadsheetView> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Text(
-                      'First $_maxRows of ${sheet.rows.length} rows',
+                      context.l10n.firstOfRows(_maxRows, sheet.rows.length),
                       style: TextStyle(
                         fontSize: 11,
                         color: scheme.onSurfaceVariant,
@@ -313,7 +314,7 @@ class SlidesView extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     if (slides.isEmpty) {
-      return const Center(child: Text('This presentation has no slides.'));
+      return Center(child: Text(context.l10n.thisPresentationHasNoSlides));
     }
     return ColoredBox(
       color: scheme.surfaceContainerLowest,
@@ -327,7 +328,7 @@ class SlidesView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Slide ${i + 1}',
+                context.l10n.slide(i + 1),
                 style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 6),
@@ -409,7 +410,7 @@ class ArchiveListView extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              '${items.length} entries in this archive',
+              context.l10n.entriesInThisArchive(items.length),
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
           );

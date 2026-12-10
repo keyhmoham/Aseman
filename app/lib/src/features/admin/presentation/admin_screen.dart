@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
@@ -760,12 +761,12 @@ class _AppScreenState extends State<AdminScreen> {
       final compact = width < Breakpoints.expanded;
       final actions = [
         IconButton(
-          tooltip: 'Search',
+          tooltip: context.l10n.search2,
           onPressed: openSearch,
           icon: const Icon(Icons.search_rounded),
         ),
         IconButton(
-          tooltip: 'Refresh',
+          tooltip: context.l10n.refresh,
           onPressed: current.standalone ? null : refresh,
           icon: const Icon(Icons.refresh_rounded),
         ),
@@ -833,7 +834,7 @@ class _AppScreenState extends State<AdminScreen> {
                   ...actions,
                   const SizedBox(width: 4),
                   IconButton.filledTonal(
-                    tooltip: 'Close admin console',
+                    tooltip: context.l10n.closeAdminConsole,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -933,7 +934,7 @@ class _AppScreenState extends State<AdminScreen> {
             actions: [
               ...actions,
               IconButton(
-                tooltip: 'Close admin console',
+                tooltip: context.l10n.closeAdminConsole,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -1000,12 +1001,12 @@ class _Navigation extends StatelessWidget {
     final list = ListView(
       padding: const EdgeInsets.fromLTRB(12, 18, 12, 24),
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
           child: SkySectionHeader(
             icon: Icons.admin_panel_settings_rounded,
             title: 'Buddy',
-            subtitle: 'Admin console',
+            subtitle: context.l10n.adminConsole,
             dense: true,
           ),
         ),

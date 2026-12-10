@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 
 import '../../data/models/bale_pay.dart';
 import '../../data/models/messenger.dart';
+import '../l10n/l10n.dart';
 import 'session_store.dart';
 import 'signing.dart';
 
@@ -129,7 +130,7 @@ class MessengerGateway implements MessengerApi {
   Future<Map<String, String>> buildProof() async {
     final s = _session();
     if (s == null || !s.isLoggedIn) {
-      throw const GatewayException('unauthenticated', 'Sign in first.', status: 401);
+      throw GatewayException('unauthenticated', appL10n.signInFirst, status: 401);
     }
     final signed = await RequestSigner(s.privateKey).signRequest(method: 'POST', path: '/v1/auth/whoami', body: '{}');
     return {
@@ -154,7 +155,7 @@ class MessengerGateway implements MessengerApi {
     _token = j['token'] as String?;
     _expires = DateTime.tryParse('${j['expires_at']}') ?? DateTime.now().add(const Duration(minutes: 20));
     if (_token == null || _token!.isEmpty) {
-      throw const GatewayException('invalid_proof', 'The server gave no session.', status: 502);
+      throw GatewayException('invalid_proof', appL10n.theServerGaveNoSession, status: 502);
     }
     return _token!;
   }
@@ -181,9 +182,9 @@ class MessengerGateway implements MessengerApi {
     try {
       resp = await http.Response.fromStream(await _http.send(req).timeout(const Duration(seconds: 70)));
     } on TimeoutException {
-      throw const GatewayException('timeout', 'The server did not answer in time.', status: 504);
+      throw GatewayException('timeout', appL10n.theServerDidNotAnswerIn2, status: 504);
     } on http.ClientException catch (e) {
-      throw GatewayException('network', 'Network error: ${e.message}');
+      throw GatewayException('network', appL10n.networkError(e.message));
     }
     Object? decoded;
     if (resp.body.isNotEmpty) {
@@ -199,7 +200,7 @@ class MessengerGateway implements MessengerApi {
         throw GatewayException('${e['code'] ?? 'error'}', '${e['message'] ?? resp.reasonPhrase ?? 'Error'}',
             status: resp.statusCode, source: '${e['source'] ?? ''}');
       }
-      throw GatewayException('error', resp.reasonPhrase ?? 'Error', status: resp.statusCode);
+      throw GatewayException('error', resp.reasonPhrase ?? appL10n.error, status: resp.statusCode);
     }
     return decoded;
   }
@@ -253,13 +254,13 @@ class MessengerGateway implements MessengerApi {
     final deadline = DateTime.now().add(const Duration(minutes: 30));
     var lost = 0;
     while (true) {
-      if (_left.contains(process)) throw const GatewayException('cancelled', 'The login was stopped.');
+      if (_left.contains(process)) throw GatewayException('cancelled', appL10n.theLoginWasStopped);
       try {
         final j = await _call('POST', '/logins/${Uri.encodeComponent(process)}/step',
             body: {'step_id': stepId, 'type': type, 'data': data, if (paste.isNotEmpty) 'paste': paste});
         lost = 0;
         if (j['pending'] == true) {
-          if (DateTime.now().isAfter(deadline)) throw const GatewayException('timeout', 'This took too long. Start again.', status: 504);
+          if (DateTime.now().isAfter(deadline)) throw GatewayException('timeout', appL10n.thisTookTooLongStartAgain, status: 504);
           continue;
         }
         return LoginStep.fromJson((j['step'] as Map).cast(), platform: '${j['platform']}');
@@ -366,7 +367,7 @@ class MessengerGateway implements MessengerApi {
     final token = await _ensureToken();
     final resp = await _http.get(_uri('/plugins/${Uri.encodeComponent(id)}/main.js'), headers: {'Authorization': 'Bearer $token'}).timeout(const Duration(seconds: 30));
     if (resp.statusCode != 200) {
-      throw GatewayException('plugin', 'The plugin $id could not be loaded.', status: resp.statusCode);
+      throw GatewayException('plugin', appL10n.thePluginCouldNotBeLoaded(id), status: resp.statusCode);
     }
     return resp.body;
   }
@@ -522,7 +523,7 @@ class MessengerGateway implements MessengerApi {
         j = jsonDecode(body);
       } catch (_) {}
       final e = j is Map ? j['error'] : null;
-      throw GatewayException(e is Map ? '${e['code']}' : 'error', e is Map ? '${e['message']}' : 'The stream was refused.', status: resp.statusCode);
+      throw GatewayException(e is Map ? '${e['code']}' : 'error', e is Map ? '${e['message']}' : appL10n.theStreamWasRefused, status: resp.statusCode);
     }
     var name = '';
     final data = StringBuffer();

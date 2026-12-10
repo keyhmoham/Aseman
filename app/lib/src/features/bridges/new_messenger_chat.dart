@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../data/models/messenger.dart';
 import '../../data/models/space.dart';
 import '../../shared/widgets/app_form.dart';
@@ -18,7 +19,7 @@ Future<ChatSummary?> promptNewMessengerChat(BuildContext context, AppDependencie
   if (!context.mounted) return null;
   final options = [for (final p in repo.platforms) if (p.startChat.supported && p.logins.isNotEmpty) p];
   if (options.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('None of your connected messengers can start a chat from here.')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.noneOfYourConnectedMessengersCan)));
     return null;
   }
   final pick = await showNewMessengerChatForm(context, options);
@@ -29,7 +30,7 @@ Future<ChatSummary?> promptNewMessengerChat(BuildContext context, AppDependencie
     final chat = repo.chat(id);
     if (chat == null) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The chat was made. It will appear in a moment.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.theChatWasMadeItWill)));
       }
       return null;
     }
@@ -88,14 +89,14 @@ class _NewMessengerChatFormState extends State<NewMessengerChatForm> {
     final info = _platform.startChat;
     return AppFormFrame(
       icon: Icons.chat_bubble_outline_rounded,
-      title: 'New messenger chat',
-      subtitle: 'Message someone on one of your connected messengers.',
-      submit: 'Start chat',
+      title: context.l10n.newMessengerChat,
+      subtitle: context.l10n.messageSomeoneOnOneOfYour,
+      submit: context.l10n.startChat,
       onSubmit: _who.text.trim().isEmpty ? null : _submit,
       children: [
         if (widget.platforms.length > 1)
           AppChoiceField<String>(
-            label: 'Messenger',
+            label: context.l10n.messenger,
             value: _platform.id,
             choices: [for (final p in widget.platforms) AppChoice(p.id, p.name)],
             onChanged: (v) => setState(() {
@@ -105,13 +106,13 @@ class _NewMessengerChatFormState extends State<NewMessengerChatForm> {
           ),
         if (_platform.logins.length > 1)
           AppChoiceField<String>(
-            label: 'Account',
+            label: context.l10n.account,
             value: _login,
             choices: [for (final l in _platform.logins) AppChoice(l.id, l.label)],
             onChanged: (v) => setState(() => _login = v),
           ),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          AppFieldLabel(info.hint.isEmpty ? 'Who?' : info.hint),
+          AppFieldLabel(info.hint.isEmpty ? context.l10n.who : info.hint),
           TextField(
             key: const ValueKey('new-chat-who'),
             controller: _who,

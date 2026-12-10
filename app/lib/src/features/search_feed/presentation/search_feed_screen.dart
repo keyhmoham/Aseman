@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
@@ -263,13 +264,13 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   );
 
   Future<void> _openComposer() async {
-    final body = await showPostEditor(context, hint: 'Share your analysis…');
+    final body = await showPostEditor(context, hint: context.l10n.shareYourAnalysis);
     if (body == null || body.trim().isEmpty) return;
     final id = await model.publish(body.trim());
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(id != null ? 'Post published' : 'Failed to publish'),
+        content: Text(id != null ? context.l10n.postPublished : context.l10n.failedToPublish),
       ),
     );
   }
@@ -308,8 +309,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
         heroTag: 'feed-composer',
         onPressed: _openComposer,
         icon: Icons.edit_rounded,
-        label: 'Post',
-        tooltip: 'New post',
+        label: context.l10n.post,
+        tooltip: context.l10n.newPost,
       ),
     ),
   );
@@ -364,8 +365,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
             children: [
               Text(
                 _buddyError == null
-                    ? 'Could not open Decillion assistant'
-                    : 'Could not open Decillion assistant: $_buddyError',
+                    ? context.l10n.couldNotOpenDecillionAssistant2
+                    : context.l10n.couldNotOpenDecillionAssistant3('$_buddyError'),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -377,7 +378,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                   });
                   unawaited(_loadBuddy());
                 },
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -795,7 +796,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       child: FilledButton.icon(
                         onPressed: _openComposer,
                         icon: const Icon(Icons.edit_rounded, size: 18),
-                        label: const Text('Post'),
+                        label: Text(context.l10n.post),
                         style: FilledButton.styleFrom(
                           backgroundColor:
                               Theme.of(context).colorScheme.onSurface,
@@ -812,11 +813,11 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
         ),
       ),
       if (posts.isEmpty)
-        const SliverFillRemaining(
+        SliverFillRemaining(
           hasScrollBody: false,
           child: _EmptyFeed(
             message:
-                'Nothing here yet — follow people or join spaces to fill your feed.',
+                context.l10n.nothingHereYetFollowPeopleOr,
           ),
         )
       else
@@ -1013,19 +1014,19 @@ class HomeTabBar extends StatelessWidget {
     final tabs = [for (final meta in metas) _specFor(meta)];
     if (tabs.isEmpty) {
       tabs.addAll([
-        const _HomeTabSpec(
+        _HomeTabSpec(
           FeatureSlots.homeChats,
-          'Chats',
+          context.l10n.chats,
           icon: Icons.forum_outlined,
           selectedIcon: Icons.forum_rounded,
         ),
-        const _HomeTabSpec(
+        _HomeTabSpec(
           FeatureSlots.homeExplore,
-          'Explore',
+          context.l10n.explore,
           icon: Icons.explore_outlined,
           selectedIcon: Icons.explore_rounded,
         ),
-        const _HomeTabSpec(FeatureSlots.homeYou, 'You', avatar: true),
+        _HomeTabSpec(FeatureSlots.homeYou, context.l10n.you, avatar: true),
       ]);
     }
     final selectedIndex = tabs
@@ -1251,7 +1252,7 @@ class _SearchBar extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Search people, agents, posts…',
+                        context.l10n.searchPeopleAgentsPosts,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1358,13 +1359,13 @@ class _EmptyFeed extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            message ?? 'No matching results',
+            message ?? context.l10n.noMatchingResults,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
           Text(
-            'Try a different search or tab',
+            context.l10n.tryADifferentSearchOrTab,
             style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
           ),
         ],

@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
-import '../../../core/theme/app_shape.dart';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/space.dart';
@@ -40,7 +41,7 @@ class FeedPinSource {
   final DeskPin pin;
 
   String get key => '$spaceId/$roomId/${pin.id}';
-  String get label => pin.label.isEmpty ? 'Window' : pin.label;
+  String get label => pin.label.isEmpty ? appL10n.window : pin.label;
 }
 
 /// One pinned window the person placed on the feed's center desk.
@@ -73,7 +74,7 @@ class FeedPlacement {
   final bool minimized;
 
   String get sourceKey => '$spaceId/$roomId/${pin.id}';
-  String get label => pin.label.isEmpty ? 'Window' : pin.label;
+  String get label => pin.label.isEmpty ? appL10n.window : pin.label;
   DeskWindow get window => pin.asWindow(id: id, rect: rect);
 
   static FeedPlacement? tryParse(Map<String, dynamic> json) {
@@ -219,7 +220,7 @@ class FeedCanvasController extends ChangeNotifier {
       _adoptPins();
     } catch (_) {
       if (gen != _catalogGen || _disposed) return;
-      error = 'Could not load spaces';
+      error = appL10n.couldNotLoadSpaces;
     } finally {
       if (gen == _catalogGen && !_disposed) {
         pinsLoading = false;
@@ -922,7 +923,7 @@ class _FeedCanvasState extends State<FeedCanvas> {
         maximized: maxed,
         movable: !maxed,
         showPin: false,
-        closeTooltip: 'Remove',
+        closeTooltip: context.l10n.remove,
         onRaise: () => c.raise(placed.id),
         onDragStart: () {
           c.raise(placed.id);
@@ -1028,12 +1029,12 @@ class _TaskbarActions extends StatelessWidget {
                   ? Icons.open_in_browser_rounded
                   : Icons.minimize_rounded,
             ),
-            title: Text(placement.minimized ? 'Restore' : 'Minimize'),
+            title: Text(placement.minimized ? context.l10n.restore : context.l10n.minimize),
             onTap: () => act(onToggle),
           ),
           ListTile(
             leading: const Icon(Icons.close_rounded),
-            title: const Text('Remove'),
+            title: Text(context.l10n.remove),
             onTap: () => act(onRemove),
           ),
         ],
@@ -1054,17 +1055,17 @@ class _EmptyDesk extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const PanelEmpty(
+              PanelEmpty(
                 icon: Icons.widgets_outlined,
-                title: 'Your desk',
+                title: context.l10n.yourDesk,
                 message:
-                    'Open the toolbox and place a pinned window from any space. Drag it anywhere on this desk.',
+                    context.l10n.openTheToolboxAndPlaceA,
               ),
               const SizedBox(height: 14),
               FilledButton.tonalIcon(
                 onPressed: onOpen,
                 icon: const Icon(Icons.handyman_rounded, size: 18),
-                label: const Text('Toolbox'),
+                label: Text(context.l10n.toolbox),
               ),
             ],
           ),
@@ -1105,7 +1106,7 @@ class _Taskbar extends StatelessWidget {
               _BarButton(
                 size: item,
                 icon: Icons.handyman_rounded,
-                tooltip: 'Toolbox',
+                tooltip: context.l10n.toolbox,
                 badge: controller.pins.length,
                 selected: controller.toolboxOpen,
                 onTap: () => controller.setToolboxOpen(!controller.toolboxOpen),
@@ -1120,7 +1121,7 @@ class _Taskbar extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
-                    'Placed windows show up here',
+                    context.l10n.placedWindowsShowUpHere,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -1377,14 +1378,14 @@ class _Toolbox extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Toolbox',
+                                    context.l10n.toolbox,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleLarge
                                         ?.copyWith(fontWeight: FontWeight.w800),
                                   ),
                                   Text(
-                                    'Pinned windows from every space and room',
+                                    context.l10n.pinnedWindowsFromEverySpaceAnd,
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(
                                           color: scheme.onSurfaceVariant,
@@ -1394,12 +1395,12 @@ class _Toolbox extends StatelessWidget {
                               ),
                             ),
                             IconButton(
-                              tooltip: 'Refresh',
+                              tooltip: context.l10n.refresh,
                               onPressed: controller.refreshCatalog,
                               icon: const Icon(Icons.refresh_rounded),
                             ),
                             IconButton(
-                              tooltip: 'Close',
+                              tooltip: context.l10n.close,
                               onPressed: () => controller.setToolboxOpen(false),
                               icon: const Icon(Icons.close_rounded),
                             ),
@@ -1412,10 +1413,10 @@ class _Toolbox extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                         child: TextField(
                           controller: search,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
-                            prefixIcon: Icon(Icons.search_rounded),
-                            hintText: 'Search pins and spaces',
+                            prefixIcon: const Icon(Icons.search_rounded),
+                            hintText: context.l10n.searchPinsAndSpaces,
                           ),
                         ),
                       ),
@@ -1424,8 +1425,8 @@ class _Toolbox extends StatelessWidget {
                             ? Center(
                                 child: Text(
                                   controller.pinsLoading
-                                      ? 'Loading pinned windows…'
-                                      : 'No spaces yet',
+                                      ? context.l10n.loadingPinnedWindows
+                                      : context.l10n.noSpacesYet,
                                   style: TextStyle(
                                     color: scheme.onSurfaceVariant,
                                   ),
@@ -1454,8 +1455,8 @@ class _Toolbox extends StatelessWidget {
                                         ),
                                         child: Text(
                                           controller.pinsLoading
-                                              ? 'Looking for pinned windows…'
-                                              : 'No pinned windows',
+                                              ? context.l10n.lookingForPinnedWindows
+                                              : context.l10n.noPinnedWindows,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall
@@ -1607,7 +1608,7 @@ class _SpaceHeader extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Open $name',
+            tooltip: context.l10n.open3(name),
             onPressed: onOpen,
             icon: const Icon(Icons.open_in_new_rounded, size: 18),
           ),
@@ -1678,10 +1679,10 @@ class _PinRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               placed
-                  ? TextButton(onPressed: onShow, child: const Text('Show'))
+                  ? TextButton(onPressed: onShow, child: Text(context.l10n.showLabel))
                   : FilledButton.tonal(
                       onPressed: onPlace,
-                      child: Text(mobile ? 'Add widget' : 'Place'),
+                      child: Text(mobile ? context.l10n.addWidget : context.l10n.place),
                     ),
             ],
           ),
@@ -1739,30 +1740,30 @@ class _WidgetActions extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: Text(
-              mobile ? 'Compact widget' : 'On your desk',
+              mobile ? context.l10n.compactWidget : context.l10n.onYourDesk,
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
           ),
           if (!mobile)
             ListTile(
               leading: const Icon(Icons.web_asset_rounded),
-              title: const Text('Window'),
+              title: Text(context.l10n.window),
               onTap: () => act(onWindow),
             ),
           if (!mobile)
             ListTile(
               leading: const Icon(Icons.open_in_full_rounded),
-              title: const Text('Maximize'),
+              title: Text(context.l10n.maximize),
               onTap: () => act(onMaximize),
             ),
           ListTile(
             leading: const Icon(Icons.minimize_rounded),
-            title: const Text('Minimize'),
+            title: Text(context.l10n.minimize),
             onTap: () => act(onMinimize),
           ),
           ListTile(
             leading: Icon(Icons.close_rounded, color: scheme.error),
-            title: Text('Remove', style: TextStyle(color: scheme.error)),
+            title: Text(context.l10n.remove, style: TextStyle(color: scheme.error)),
             onTap: () => act(onRemove),
           ),
         ],
@@ -1832,7 +1833,7 @@ class _FeedWindowSheet extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Minimize',
+                tooltip: context.l10n.minimize,
                 onPressed: () {
                   Navigator.of(context).maybePop();
                   onMinimize();
@@ -1840,7 +1841,7 @@ class _FeedWindowSheet extends StatelessWidget {
                 icon: const Icon(Icons.minimize_rounded),
               ),
               IconButton(
-                tooltip: 'Remove',
+                tooltip: context.l10n.remove,
                 onPressed: () {
                   Navigator.of(context).maybePop();
                   onRemove();

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import 'app_colors.dart';
 import 'app_shape.dart';
 import 'app_surfaces.dart';
@@ -39,21 +40,21 @@ enum ThemePartId {
       };
 
   String get label => switch (this) {
-        nav => 'Navigation',
-        topBar => 'Top bar',
-        feed => 'Feed',
-        chat => 'Chat',
-        desk => 'Desk',
-        admin => 'Admin',
-        market => 'Market',
-        auth => 'Auth',
-        settings => 'Settings',
-        selection => 'Selection',
-        identity => 'Identity marks',
-        halo => 'Avatar halos',
+        nav => appL10n.navigation,
+        topBar => appL10n.topBar,
+        feed => appL10n.feed,
+        chat => appL10n.chat,
+        desk => appL10n.desk,
+        admin => appL10n.admin,
+        market => appL10n.market,
+        auth => appL10n.auth,
+        settings => appL10n.settings,
+        selection => appL10n.selection,
+        identity => appL10n.identityMarks,
+        halo => appL10n.avatarHalos,
         fab => 'FABs',
-        links => 'Links',
-        bubbles => 'Chat bubbles',
+        links => appL10n.links,
+        bubbles => appL10n.chatBubbles,
       };
 
   static ThemePartId? tryParse(String raw) {
@@ -260,7 +261,7 @@ class ThemePack {
     return [
       ThemePaletteOption(
         id: 'default',
-        label: 'Default',
+        label: appL10n.defaultLabel,
         accent: accent,
         secondary: tokens.light.secondaryAccent,
         success: tokens.light.success,
@@ -431,7 +432,7 @@ class ThemePack {
     if (meta.name.trim().isEmpty) return 'meta.name required';
     final encoded = encode();
     if (encoded.length > themePackMaxBytes) {
-      return 'theme pack exceeds $themePackMaxBytes bytes';
+      return appL10n.themePackExceedsBytes(themePackMaxBytes);
     }
     return null;
   }
@@ -580,7 +581,7 @@ class ThemeTokens {
   final double navHeight;
 
   ThemeTokens overlayAccent(Color accent) => overlayPalette(
-        ThemePaletteOption(id: 'custom', label: 'Custom', accent: accent),
+        ThemePaletteOption(id: 'custom', label: appL10n.custom, accent: accent),
       );
 
   /// Applies a pack palette option (accent + optional secondary / status).

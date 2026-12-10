@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:record/record.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../assistant/dictation_button.dart' show wav;
 import '../voice_model.dart' show levelFromPcm16;
 import 'live_voice_model.dart';
@@ -48,7 +49,7 @@ class RecordLiveSession implements LiveRecordingSession {
     final recorder = AudioRecorder();
     try {
       if (!await recorder.hasPermission()) {
-        throw const LiveVoiceException('Allow microphone access to talk.');
+        throw LiveVoiceException(appL10n.allowMicrophoneAccessToTalk);
       }
       final pcm = await recorder.startStream(
         const RecordConfig(
@@ -86,7 +87,7 @@ class RecordLiveSession implements LiveRecordingSession {
   @override
   Future<Uint8List> cutChunk() async {
     final pcm = _pcm.takeBytes();
-    if (pcm.isEmpty) throw StateError('Nothing was recorded.');
+    if (pcm.isEmpty) throw StateError(appL10n.nothingWasRecorded);
     return wav(pcm, sampleRate);
   }
 

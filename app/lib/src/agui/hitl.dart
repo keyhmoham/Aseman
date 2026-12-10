@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../core/l10n/l10n.dart';
 import '../core/theme/app_shape.dart';
 import 'card_frame.dart';
 
@@ -153,7 +155,7 @@ class _AgUiReplyChipsState extends State<AgUiReplyChips> {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Suggested replies',
+      label: context.l10n.suggestedReplies,
       container: true,
       child: AgUiChoices(
         options: widget.replies,
@@ -247,7 +249,7 @@ class _AgUiQuestionState extends State<AgUiQuestion> {
     final answered = _answer != null;
     return AgUiCard(
       icon: Icons.help_outline_rounded,
-      title: widget.question.isEmpty ? 'A question' : widget.question,
+      title: widget.question.isEmpty ? context.l10n.aQuestion : widget.question,
       children: [
         if (widget.options.isNotEmpty)
           AgUiChoices(
@@ -267,8 +269,8 @@ class _AgUiQuestionState extends State<AgUiQuestion> {
                   decoration: _fieldLook(
                     context,
                     hint: widget.options.isEmpty
-                        ? 'Your answer'
-                        : 'Or write an answer',
+                        ? context.l10n.yourAnswer
+                        : context.l10n.orWriteAnAnswer,
                   ),
                   onSubmitted: _send,
                 ),
@@ -277,7 +279,7 @@ class _AgUiQuestionState extends State<AgUiQuestion> {
               ValueListenableBuilder<TextEditingValue>(
                 valueListenable: _ctrl,
                 builder: (_, value, __) => IconButton.filled(
-                  tooltip: 'Send answer',
+                  tooltip: context.l10n.sendAnswer,
                   onPressed: value.text.trim().isEmpty
                       ? null
                       : () => _send(_ctrl.text),
@@ -287,7 +289,7 @@ class _AgUiQuestionState extends State<AgUiQuestion> {
             ],
           ),
         if (widget.onReply == null && !answered)
-          const AgUiNote('Only people who can write here can answer.'),
+          AgUiNote(context.l10n.onlyPeopleWhoCanWriteHere),
         if (answered) AgUiAnswered(text: _answer!),
       ],
     );
@@ -326,7 +328,7 @@ class _AgUiChoicesCardState extends State<AgUiChoicesCard> {
   Widget build(BuildContext context) {
     return AgUiCard(
       icon: Icons.touch_app_outlined,
-      title: widget.label.isEmpty ? 'Choose one' : widget.label,
+      title: widget.label.isEmpty ? context.l10n.chooseOne : widget.label,
       children: [
         AgUiChoices(
           options: widget.options,
@@ -583,7 +585,7 @@ class _AgUiFormState extends State<AgUiForm> {
     final locked = _sent != null || widget.onReply == null;
     return AgUiCard(
       icon: Icons.edit_note_rounded,
-      title: widget.title.isEmpty ? 'A few details' : widget.title,
+      title: widget.title.isEmpty ? context.l10n.aFewDetails : widget.title,
       children: [
         for (final f in _fields)
           Column(
@@ -637,7 +639,7 @@ class _AgUiFormState extends State<AgUiForm> {
                   onChanged: locked
                       ? null
                       : (v) => setState(
-                          () => _picked[f.key] = v == true ? 'Yes' : '',
+                          () => _picked[f.key] = v == true ? context.l10n.yes : '',
                         ),
                 )
               else
@@ -661,7 +663,7 @@ class _AgUiFormState extends State<AgUiForm> {
             ],
           ),
         if (_sent != null)
-          const AgUiAnswered(prefix: 'Sent')
+          AgUiAnswered(prefix: context.l10n.sent)
         else
           Align(
             alignment: Alignment.centerLeft,

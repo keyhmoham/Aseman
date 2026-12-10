@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../agui/agui.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/services/buddy_service.dart';
 import '../files/presentation/html_preview/html_preview.dart';
@@ -179,13 +180,13 @@ class _AgentWebBlockState extends State<AgentWebBlock> {
           child: Row(children: [
             Icon(Icons.language_rounded, size: 18, color: scheme.primary),
             const SizedBox(width: 8),
-            const Expanded(child: Text('Web page', style: TextStyle(fontWeight: FontWeight.w700))),
+            Expanded(child: Text(context.l10n.webPage, style: const TextStyle(fontWeight: FontWeight.w700))),
             if (htmlPreviewSupported)
               TextButton.icon(
                 key: const ValueKey('web-run'),
                 onPressed: () => setState(() => _run = !_run),
                 icon: Icon(_run ? Icons.code_rounded : Icons.play_arrow_rounded, size: 18),
-                label: Text(_run ? 'Show code' : 'Run page'),
+                label: Text(_run ? context.l10n.showCode : context.l10n.runPage),
               ),
           ]),
         ),
@@ -196,7 +197,7 @@ class _AgentWebBlockState extends State<AgentWebBlock> {
         if (_run)
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Text('Runs with no network. Links open only when you tap them.', style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
+            child: Text(context.l10n.runsWithNoNetworkLinksOpen, style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
           ),
       ]),
     );
@@ -277,9 +278,9 @@ class _FileChipState extends State<_FileChip> {
   Future<String> _load() async {
     try {
       final f = await widget.host.service!.fetchFile(widget.id);
-      return f.name.isEmpty ? 'File' : f.name;
+      return f.name.isEmpty ? context.l10n.file : f.name;
     } catch (_) {
-      return 'File';
+      return context.l10n.file;
     }
   }
 
@@ -289,7 +290,7 @@ class _FileChipState extends State<_FileChip> {
       future: _name,
       builder: (context, snap) => ActionChip(
         avatar: const Icon(Icons.insert_drive_file_outlined, size: 16),
-        label: Text(snap.data ?? 'File…', overflow: TextOverflow.ellipsis),
+        label: Text(snap.data ?? context.l10n.file2, overflow: TextOverflow.ellipsis),
         onPressed: () => unawaited(widget.host.openLink(context, 'attachment://${widget.id}')),
       ),
     );

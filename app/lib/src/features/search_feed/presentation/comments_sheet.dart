@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
+import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../shared/widgets/avatar.dart';
@@ -13,7 +15,6 @@ import '../domain/feed_post.dart';
 import 'post_actions.dart';
 import 'rich_post_content.dart';
 import 'rich_post_parser.dart';
-import '../../../core/theme/theme_roles.dart';
 import 'share_post_sheet.dart' show SharePostPreview;
 
 /// Opens the comments of [post]: a centered modal on wide screens and a
@@ -221,7 +222,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _sending = false);
-      _snack('Could not post your comment: $e');
+      _snack(context.l10n.couldNotPostYourComment(e));
     }
   }
 
@@ -276,12 +277,12 @@ class _CommentsSheetState extends State<CommentsSheet> {
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: const Text('Delete this comment?'),
-        content: const Text('It is removed for everyone.'),
+        title: Text(context.l10n.deleteThisComment),
+        content: Text(context.l10n.itIsRemovedForEveryone),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -289,7 +290,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete2),
           ),
         ],
       ),
@@ -307,7 +308,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _deleting.remove(c.id));
-      _snack('Could not delete the comment: $e');
+      _snack(context.l10n.couldNotDeleteTheComment(e));
     }
   }
 
@@ -320,15 +321,15 @@ class _CommentsSheetState extends State<CommentsSheet> {
         reason: report.reason,
         note: report.note,
       );
-      _snack('Thanks — the admins will review this comment');
+      _snack(context.l10n.thanksTheAdminsWillReviewThis);
     } catch (e) {
-      _snack('Could not report the comment: $e');
+      _snack(context.l10n.couldNotReportTheComment(e));
     }
   }
 
   Future<void> _copy(SocialPost c) async {
     await Clipboard.setData(ClipboardData(text: markupPlainText(c.body)));
-    _snack('Comment copied');
+    _snack(context.l10n.commentCopied);
   }
 
   bool get _loaded => !_loading && _error == null;
@@ -356,9 +357,9 @@ class _CommentsSheetState extends State<CommentsSheet> {
     padding: EdgeInsets.fromLTRB(20, inSheet ? 4 : 12, 8, 4),
     child: Row(
       children: [
-        const Text(
-          'Comments',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+        Text(
+          context.l10n.comments,
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
         ),
         const SizedBox(width: 8),
         AnimatedSwitcher(
@@ -387,7 +388,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
         ),
         const Spacer(),
         IconButton(
-          tooltip: 'Close',
+          tooltip: context.l10n.close,
           onPressed: () => Navigator.pop(context),
           icon: const Icon(Icons.close_rounded),
         ),
@@ -415,12 +416,12 @@ class _CommentsSheetState extends State<CommentsSheet> {
           preview,
           _EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: 'Comments could not be loaded',
-            text: 'Check your connection and try again.',
+            title: context.l10n.commentsCouldNotBeLoaded,
+            text: context.l10n.checkYourConnectionAndTryAgain,
             action: FilledButton.tonalIcon(
               onPressed: _load,
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Retry'),
+              label: Text(context.l10n.retry),
             ),
           ),
         ],
@@ -432,11 +433,11 @@ class _CommentsSheetState extends State<CommentsSheet> {
           preview,
           _EmptyState(
             icon: Icons.forum_outlined,
-            title: 'No comments yet',
-            text: 'Start the conversation — be the first to reply.',
+            title: context.l10n.noCommentsYet,
+            text: context.l10n.startTheConversationBeTheFirst,
             action: TextButton(
               onPressed: _focus.requestFocus,
-              child: const Text('Write a comment'),
+              child: Text(context.l10n.writeAComment),
             ),
           ),
         ],
@@ -511,8 +512,8 @@ class _CommentsSheetState extends State<CommentsSheet> {
                 decoration: InputDecoration(
                   isDense: true,
                   hintText: _me.isEmpty
-                      ? 'Sign in to comment'
-                      : 'Add a comment…',
+                      ? context.l10n.signInToComment
+                      : context.l10n.addAComment,
                   filled: true,
                   fillColor: scheme.surfaceContainerHighest.withValues(
                     alpha: .6,
@@ -541,7 +542,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
               duration: const Duration(milliseconds: 160),
               scale: canSend || _sending ? 1 : .9,
               child: IconButton.filled(
-                tooltip: 'Post comment',
+                tooltip: context.l10n.postComment,
                 onPressed: canSend ? _send : null,
                 icon: _sending
                     ? const SizedBox(
@@ -565,7 +566,7 @@ String commentAuthorName(SocialPost c) => c.authorName.isNotEmpty
     ? c.authorName
     : c.authorHandle.isNotEmpty
     ? '@${c.authorHandle}'
-    : 'Member';
+    : appL10n.member;
 
 /// Up to two initials of [name] ("Ada Lovelace" → "AL", "@ada" → "A").
 String initialsOf(String name) {
@@ -686,10 +687,10 @@ class _CommentTile extends StatelessWidget {
                               ),
                               if (byPostAuthor) ...[
                                 const SizedBox(width: 6),
-                                _Badge('Author', scheme.primary),
+                                _Badge(context.l10n.author, scheme.primary),
                               ] else if (mine) ...[
                                 const SizedBox(width: 6),
-                                _Badge('You', scheme.tertiary),
+                                _Badge(context.l10n.you, scheme.tertiary),
                               ],
                               const SizedBox(width: 6),
                               Text(
@@ -717,15 +718,15 @@ class _CommentTile extends StatelessWidget {
                         icon: comment.likedByMe
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
-                        label: comment.likes > 0 ? '${comment.likes}' : 'Like',
-                        tooltip: comment.likedByMe ? 'Unlike' : 'Like',
+                        label: comment.likes > 0 ? '${comment.likes}' : context.l10n.like,
+                        tooltip: comment.likedByMe ? context.l10n.unlike : context.l10n.like,
                         color: comment.likedByMe ? scheme.primary : null,
                         onTap: onLike,
                       ),
                       _TextAction(
                         icon: Icons.reply_rounded,
-                        label: 'Reply',
-                        tooltip: 'Reply',
+                        label: context.l10n.reply,
+                        tooltip: context.l10n.reply,
                         onTap: onReply,
                       ),
                       const Spacer(),
@@ -742,7 +743,7 @@ class _CommentTile extends StatelessWidget {
   }
 
   Widget _menu(ColorScheme scheme) => AppPopupMenuButton<String>(
-    tooltip: 'Comment options',
+    tooltip: appL10n.commentOptions,
     enabled: !busy,
     iconSize: 18,
     icon: Icon(Icons.more_horiz_rounded, color: scheme.onSurfaceVariant),
@@ -753,12 +754,12 @@ class _CommentTile extends StatelessWidget {
       _ => null,
     },
     itemBuilder: (_) => [
-      const PopupMenuItem(
+      PopupMenuItem(
         value: 'copy',
         child: ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(Icons.copy_rounded),
-          title: Text('Copy text'),
+          leading: const Icon(Icons.copy_rounded),
+          title: Text(appL10n.copyText),
         ),
       ),
       PopupMenuItem(
@@ -770,7 +771,7 @@ class _CommentTile extends StatelessWidget {
             color: scheme.error,
           ),
           title: Text(
-            mine ? 'Delete comment' : 'Report comment',
+            mine ? appL10n.deleteComment : appL10n.reportComment,
             style: TextStyle(color: scheme.error),
           ),
         ),

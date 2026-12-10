@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_chrome.dart';
@@ -134,7 +135,7 @@ class BridgedBubble extends StatelessWidget {
       children.add(Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.block_rounded, size: 14, color: fg.withValues(alpha: .6)),
         const SizedBox(width: 6),
-        Flexible(child: Text('This message was deleted', style: text.copyWith(fontStyle: FontStyle.italic, color: fg.withValues(alpha: .6)))),
+        Flexible(child: Text(context.l10n.thisMessageWasDeleted, style: text.copyWith(fontStyle: FontStyle.italic, color: fg.withValues(alpha: .6)))),
       ]));
     } else {
       for (final n in slots?.above ?? const <Map<String, dynamic>>[]) {
@@ -206,8 +207,8 @@ class BridgedBubble extends StatelessWidget {
             border: Border(left: BorderSide(color: scheme.primary, width: 3)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(target == null ? 'Earlier message' : (target.sender.me ? 'You' : target.sender.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),
-            Text(target == null ? 'Not loaded' : previewOf(target), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg.withValues(alpha: .75), fontSize: 12.5)),
+            Text(target == null ? context.l10n.earlierMessage : (target.sender.me ? 'You' : target.sender.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),
+            Text(target == null ? context.l10n.notLoaded : previewOf(target), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg.withValues(alpha: .75), fontSize: 12.5)),
           ]),
         ),
       ),
@@ -219,7 +220,7 @@ class BridgedBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 2),
       child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
-        if (m.edited && !m.redacted) Text('edited · ', style: style),
+        if (m.edited && !m.redacted) Text(context.l10n.edited, style: style),
         Text(clock(m.at), style: style),
       ]),
     );

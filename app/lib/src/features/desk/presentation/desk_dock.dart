@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/design_language.dart';
 import '../../../core/theme/theme_chrome.dart';
@@ -54,7 +55,7 @@ class DeskDock extends StatelessWidget {
                 _DockButton(
                   size: item,
                   icon: Icons.space_dashboard_rounded,
-                  tooltip: 'Pinned desk',
+                  tooltip: context.l10n.pinnedDesk,
                   badge: controller.state.pins.length,
                   selected: controller.pinnedOpen,
                   onTap: () => controller.setPinnedOpen(!controller.pinnedOpen),
@@ -68,7 +69,7 @@ class DeskDock extends StatelessWidget {
                 if (tools.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text('Open apps show up here',
+                    child: Text(context.l10n.openAppsShowUpHere,
                         style: Theme.of(context)
                             .textTheme
                             .labelMedium
@@ -96,7 +97,7 @@ class DeskDock extends StatelessWidget {
                           child: _DockButton(
                             size: item,
                             icon: Icons.view_quilt_rounded,
-                            tooltip: 'Show all windows',
+                            tooltip: context.l10n.showAllWindows,
                             onTap: () => controller.focusOn(null),
                           ),
                         ),
@@ -209,7 +210,7 @@ class _DockToolState extends State<_DockTool> {
   bool _hover = false;
 
   Future<void> _menu(Offset at) async {
-    final windows = widget.count == 1 ? '1 window' : '${widget.count} windows';
+    final windows = widget.count == 1 ? context.l10n.n1Window : '${widget.count} windows';
     final choice = await showAppMenu<String>(
       context: context,
       position: RelativeRect.fromLTRB(at.dx, at.dy - 120, at.dx, at.dy),
@@ -222,8 +223,8 @@ class _DockToolState extends State<_DockTool> {
                 ? Icons.view_quilt_rounded
                 : Icons.filter_center_focus_rounded),
             title: Text(widget.selected
-                ? 'Show all windows'
-                : 'Show only ${widget.name}'),
+                ? context.l10n.showAllWindows
+                : context.l10n.showOnly(widget.name)),
           ),
         ),
         PopupMenuItem(
@@ -231,7 +232,7 @@ class _DockToolState extends State<_DockTool> {
           child: ListTile(
             dense: true,
             leading: const Icon(Icons.close_rounded),
-            title: Text('Close $windows'),
+            title: Text(context.l10n.close2(windows)),
           ),
         ),
       ],

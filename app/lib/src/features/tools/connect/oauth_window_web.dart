@@ -3,6 +3,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:flutter/widgets.dart';
+import '../../../core/l10n/l10n.dart';
 
 @JS('window')
 external JSObject get _window;
@@ -39,7 +40,7 @@ class OAuthWindow {
             .toJS);
     if (popup == null) {
       throw StateError(
-          'The browser blocked the sign-in window. Allow popups for this site and try again.');
+          appL10n.theBrowserBlockedTheSignIn);
     }
     return OAuthWindow._(popup);
   }
@@ -51,7 +52,7 @@ class OAuthWindow {
   /// sent the window back to (carrying the code, or an error).
   Future<String> signIn(BuildContext context, String authorizationUrl,
       {required String redirectUri, required String state}) {
-    if (_closed) return Future.error(StateError('Sign-in was cancelled.'));
+    if (_closed) return Future.error(StateError(context.l10n.signInWasCancelled));
     final done = Completer<String>();
     final storage = _window.getProperty<JSObject>('localStorage'.toJS);
     final key = 'buddy.oauth.$state';
@@ -69,7 +70,7 @@ class OAuthWindow {
       } catch (_) {}
       close();
       url == null
-          ? done.completeError(StateError(error ?? 'Sign-in was cancelled.'))
+          ? done.completeError(StateError(error ?? context.l10n.signInWasCancelled))
           : done.complete(url);
     }
 
@@ -101,7 +102,7 @@ class OAuthWindow {
       }
     });
     timeout = Timer(const Duration(minutes: 5),
-        () => finish(null, 'Sign-in took too long. Try again.'));
+        () => finish(null, context.l10n.signInTookTooLongTry));
     _popup
         .getProperty<JSObject>('location'.toJS)
         .setProperty('href'.toJS, authorizationUrl.toJS);

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_connect_dialog.dart';
@@ -112,10 +113,10 @@ class _McpLoginCardViewState extends State<McpLoginCardView> {
     final connected = _state == LoginCardState.connected;
     final open = _state == LoginCardState.open;
     final title = connected
-        ? 'Signed in to ${card.name}'
+        ? context.l10n.signedInTo(card.name)
         : open
-            ? '${card.name} needs no sign-in'
-            : 'Sign in to ${card.name}';
+            ? context.l10n.needsNoSignIn(card.name)
+            : context.l10n.signInTo2(card.name);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -140,13 +141,13 @@ class _McpLoginCardViewState extends State<McpLoginCardView> {
               child: CircularProgressIndicator(strokeWidth: 2))
         else if (connected)
           Row(children: [
-            Text('Connected',
+            Text(context.l10n.connected,
                 style: TextStyle(
                     fontWeight: FontWeight.w700, color: scheme.primary)),
             const SizedBox(width: 12),
             InkWell(
               onTap: _busy ? null : () => _signIn(reconnect: true),
-              child: Text('Use another account',
+              child: Text(context.l10n.useAnotherAccount,
                   style: TextStyle(
                       fontSize: 12,
                       color: scheme.primary,
@@ -155,7 +156,7 @@ class _McpLoginCardViewState extends State<McpLoginCardView> {
           ])
         else if (!open) ...[
           Text(
-              'You sign in at ${card.name}’s own website. Nothing you sign in with is shown to the agents or kept in the chat.',
+              context.l10n.youSignInAtSOwn(card.name),
               style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
           const SizedBox(height: 8),
           Wrap(spacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -167,10 +168,10 @@ class _McpLoginCardViewState extends State<McpLoginCardView> {
                       height: 14,
                       child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.login_rounded, size: 18),
-              label: Text(_busy ? 'Waiting for sign-in…' : 'Sign in'),
+              label: Text(_busy ? context.l10n.waitingForSignIn : context.l10n.signIn),
             ),
             if (card.glamaUrl.isNotEmpty)
-              ExternalLink(url: card.glamaUrl, label: 'View on Glama'),
+              ExternalLink(url: card.glamaUrl, label: context.l10n.viewOnGlama),
           ]),
         ],
         if (_problem != null) ...[

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
@@ -115,18 +116,18 @@ class _AccountHubContentState extends State<AccountHubContent> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsGroup(
-          caption: 'Identity',
+          caption: context.l10n.identity,
           dividerIndent: AppSpacing.md,
           children: [
             SettingsInfoRow(
-              label: 'Username',
+              label: context.l10n.username,
               value: '@${me['handle'] ?? '—'}',
             ),
-            SettingsInfoRow(label: 'Email', value: '${me['email'] ?? ''}'),
+            SettingsInfoRow(label: context.l10n.email, value: '${me['email'] ?? ''}'),
             SettingsInfoRow(
-              label: 'Email status',
+              label: context.l10n.emailStatus,
               trailing: SettingsPill(
-                verified ? 'Verified' : 'Not verified',
+                verified ? context.l10n.verified : context.l10n.notVerified,
                 icon: verified
                     ? Icons.check_circle_outline_rounded
                     : Icons.error_outline_rounded,
@@ -136,16 +137,16 @@ class _AccountHubContentState extends State<AccountHubContent> {
               ),
             ),
             if (providers.isNotEmpty)
-              SettingsInfoRow(label: 'Sign-in method', value: providers),
+              SettingsInfoRow(label: context.l10n.signInMethod, value: providers),
           ],
         ),
         SettingsGroup(
-          caption: 'Manage',
+          caption: context.l10n.manage,
           children: [
             if (!verified)
               QuietTile(
                 icon: Icons.mark_email_unread_outlined,
-                label: 'Send verification email',
+                label: context.l10n.sendVerificationEmail,
                 subtitle:
                     'Confirm that ${me['email'] ?? 'your email'} is yours',
                 onTap: () =>
@@ -153,8 +154,8 @@ class _AccountHubContentState extends State<AccountHubContent> {
               ),
             QuietTile(
               icon: Icons.person_outline,
-              label: 'Edit identity',
-              subtitle: 'Username and email',
+              label: context.l10n.editIdentity,
+              subtitle: context.l10n.usernameAndEmail,
               onTap: () => widget.onAction('auth', 'profile_update', {
                 '_mode': 'identity',
                 'handle': me['handle'],
@@ -163,7 +164,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
             ),
             QuietTile(
               icon: Icons.password_rounded,
-              label: 'Change password',
+              label: context.l10n.changePassword,
               onTap: () => widget.onAction('auth', 'profile_update', const {
                 '_mode': 'password',
               }),
@@ -172,33 +173,31 @@ class _AccountHubContentState extends State<AccountHubContent> {
         ),
         if (widget.notificationsSupported)
           SettingsGroup(
-            caption: 'Push notifications',
+            caption: context.l10n.pushNotifications,
             footer:
-                'Keeps project invitations, direct messages and agent events '
-                'in sync on this device.',
+                context.l10n.keepsProjectInvitationsDirectMessagesAnd,
             children: [
               QuietTile(
                 icon: Icons.notifications_active_outlined,
-                label: 'Enable on this device',
+                label: context.l10n.enableOnThisDevice,
                 onTap: () => widget.onNotifications(true),
               ),
               QuietTile(
                 icon: Icons.notifications_off_outlined,
-                label: 'Disable on this device',
+                label: context.l10n.disableOnThisDevice,
                 accent: scheme.onSurfaceVariant,
                 onTap: () => widget.onNotifications(false),
               ),
             ],
           ),
         SettingsGroup(
-          caption: 'Danger zone',
+          caption: context.l10n.dangerZone,
           footer:
-              'Permanently deletes your identity, projects owned only by '
-              'you, and wallet access.',
+              context.l10n.permanentlyDeletesYourIdentityProjectsOwned,
           children: [
             QuietTile(
               icon: Icons.delete_forever_outlined,
-              label: 'Delete account',
+              label: context.l10n.deleteAccount,
               danger: true,
               onTap: () => widget.onAction('auth', 'account_delete', {
                 'confirmation': 'DELETE',
@@ -240,7 +239,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
 
     final addCredits = action(
       Icons.add_card_rounded,
-      'Add credits',
+      context.l10n.addCredits,
       () => widget.onAction('finance', 'purchase_confirm', const {}),
       primary: !bale,
       key: const Key('wallet-add-credits'),
@@ -248,7 +247,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
     final payWithBale = bale
         ? action(
             Icons.payments_outlined,
-            'Buy with Bale',
+            context.l10n.buyWithBale,
             widget.onBalePay,
             primary: true,
             key: const Key('wallet-bale-pay'),
@@ -291,7 +290,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const EyebrowLabel('Available balance'),
+          EyebrowLabel(context.l10n.availableBalance),
           const SizedBox(height: AppSpacing.xs + 2),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -381,11 +380,11 @@ class _AccountHubContentState extends State<AccountHubContent> {
             ),
             child: Row(
               children: [
-                stat(Icons.lock_outline_rounded, 'Locked', locked),
+                stat(Icons.lock_outline_rounded, context.l10n.locked, locked),
                 divider,
-                stat(Icons.shopping_bag_outlined, 'Bought', bought),
+                stat(Icons.shopping_bag_outlined, context.l10n.bought, bought),
                 divider,
-                stat(Icons.local_fire_department_outlined, 'Spent', spent),
+                stat(Icons.local_fire_department_outlined, context.l10n.spent, spent),
               ],
             ),
           ),
@@ -432,15 +431,15 @@ class _AccountHubContentState extends State<AccountHubContent> {
         ),
         if (expiring.isNotEmpty)
           SettingsGroup(
-            caption: 'Credits that expire',
+            caption: context.l10n.creditsThatExpire,
             footer:
-                'Granted credits are used first and lapse on their date if any are left.',
+                context.l10n.grantedCreditsAreUsedFirstAnd,
             children: [
               for (final g in expiring)
                 QuietTile(
                   icon: Icons.hourglass_bottom_rounded,
                   label: '${g['base_description'] ?? 'Granted credits'}',
-                  subtitle: 'Expires ${_date(g['expires_at'])}',
+                  subtitle: context.l10n.expires2(_date(g['expires_at'])),
                   trailing: Text(
                     _signedCredits(g['amount']),
                     style: const TextStyle(fontWeight: FontWeight.w800),
@@ -452,11 +451,11 @@ class _AccountHubContentState extends State<AccountHubContent> {
           children: [
             QuietTile(
               icon: Icons.volunteer_activism_outlined,
-              label: 'Complimentary credits',
+              label: context.l10n.complimentaryCredits,
               subtitle: pending.isEmpty
-                  ? 'Ask the node admin for free credits'
-                  : 'Your request is waiting for review',
-              trailing: pending.isEmpty ? null : const SettingsPill('Pending'),
+                  ? context.l10n.askTheNodeAdminForFree
+                  : context.l10n.yourRequestIsWaitingForReview,
+              trailing: pending.isEmpty ? null : SettingsPill(context.l10n.pending),
               onTap: pending.isEmpty
                   ? () => widget.onAction('finance', 'credit_request', const {})
                   : null,
@@ -464,16 +463,16 @@ class _AccountHubContentState extends State<AccountHubContent> {
           ],
         ),
         SettingsGroup(
-          caption: 'Activity',
+          caption: context.l10n.activity,
           footer: activity.length > shown
-              ? 'Latest $shown of ${activity.length} entries.'
+              ? context.l10n.latestOfEntries(shown, activity.length)
               : null,
           children: activity.isEmpty
-              ? const [
+              ? [
                   SettingsEmpty(
                     icon: Icons.receipt_long_outlined,
-                    title: 'No wallet activity yet',
-                    message: 'Top-ups, grants and spending will appear here.',
+                    title: context.l10n.noWalletActivityYet,
+                    message: context.l10n.topUpsGrantsAndSpendingWill,
                   ),
                 ]
               : [
@@ -486,7 +485,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                           ? AppColors.successOf(context)
                           : null,
                       label: '${e['description'] ?? ''}'.isEmpty
-                          ? 'Wallet entry'
+                          ? context.l10n.walletEntry
                           : '${e['description']}',
                       subtitle: [
                         _date(e['created_at']),
@@ -506,7 +505,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
         ),
         if (purchases.isNotEmpty)
           SettingsGroup(
-            caption: 'Purchases',
+            caption: context.l10n.purchases,
             children: [
               for (final p in purchases)
                 QuietTile(
@@ -533,16 +532,15 @@ class _AccountHubContentState extends State<AccountHubContent> {
       (sum, row) => sum + _num(row['spent']),
     );
     return SettingsGroup(
-      caption: 'Usage by project',
+      caption: context.l10n.usageByProject,
       footer: usage.isEmpty
           ? null
-          : 'Total ${_credits(totalSpend)} (${_usd(totalSpend)}) across '
-                '${usage.length} projects.',
+          : context.l10n.totalAcrossProjects2(_credits(totalSpend), _usd(totalSpend), usage.length),
       children: usage.isEmpty
-          ? const [
+          ? [
               SettingsEmpty(
                 icon: Icons.query_stats_outlined,
-                title: 'No project usage yet',
+                title: context.l10n.noProjectUsageYet,
               ),
             ]
           : [
@@ -551,8 +549,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                   icon: Icons.folder_outlined,
                   label: '${p['space_name'] ?? p['name'] ?? 'Project'}',
                   subtitle:
-                      'Agent ${_credits(p['agent_time'])} · '
-                      'Models ${_credits(p['llm'])}',
+                      context.l10n.agentModels(_credits(p['agent_time']), _credits(p['llm'])),
                   trailing: Text(
                     _credits(p['spent']),
                     style: const TextStyle(fontWeight: FontWeight.w800),
@@ -570,9 +567,9 @@ class _AccountHubContentState extends State<AccountHubContent> {
     final response = _map(widget.results['spaces.invitations_list']);
     final rows = _maps(response['invitations']);
     if (rows.isEmpty)
-      return const AdminEmptyState(
-        'No invitations',
-        'New project invitations will appear here.',
+      return AdminEmptyState(
+        context.l10n.noInvitations,
+        context.l10n.newProjectInvitationsWillAppearHere,
         icon: Icons.mark_email_read_outlined,
       );
     return Column(
@@ -637,7 +634,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                           'invitation_decline',
                           {'invitation': invite['id']},
                         ),
-                        child: const Text('Decline'),
+                        child: Text(context.l10n.decline),
                       ),
                       FilledButton(
                         onPressed: () => widget.onAction(
@@ -645,7 +642,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                           'invitation_accept',
                           {'invitation': invite['id']},
                         ),
-                        child: const Text('Accept'),
+                        child: Text(context.l10n.accept),
                       ),
                     ],
                   ),
@@ -687,7 +684,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Available balance',
+                label: context.l10n.availableBalance,
                 value: _credits(balance),
                 hint: _usd(balance),
                 color: AppColors.primaryOf(context),
@@ -697,25 +694,25 @@ class _AccountHubContentState extends State<AccountHubContent> {
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Locked',
+                label: context.l10n.locked,
                 value: _credits(wallet['locked'] ?? account['locked']),
-                hint: 'Reserved for active work',
+                hint: context.l10n.reservedForActiveWork,
               ),
             ),
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Lifetime bought',
+                label: context.l10n.lifetimeBought,
                 value: _credits(account['bought']),
-                hint: '${purchases.length} credit packs',
+                hint: context.l10n.creditPacks(purchases.length),
               ),
             ),
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Lifetime spent',
+                label: context.l10n.lifetimeSpent,
                 value: _credits(account['spent']),
-                hint: 'Across projects',
+                hint: context.l10n.acrossProjects,
               ),
             ),
           ],
@@ -723,10 +720,10 @@ class _AccountHubContentState extends State<AccountHubContent> {
         if (active.isNotEmpty) ...[
           const SizedBox(height: 18),
           AdminSectionCard(
-            title: 'Credits that expire',
+            title: context.l10n.creditsThatExpire,
             icon: Icons.hourglass_bottom_rounded,
             subtitle:
-                'Granted credits are used first and lapse on their date if any are left.',
+                context.l10n.grantedCreditsAreUsedFirstAnd,
             child: Column(
               children: [
                 for (final g in active)
@@ -743,13 +740,13 @@ class _AccountHubContentState extends State<AccountHubContent> {
         const SizedBox(height: 18),
         Row(
           children: [
-            const Expanded(child: EyebrowLabel('Wallet activity')),
+            Expanded(child: EyebrowLabel(context.l10n.walletActivity)),
             if (widget.balePay.canBuy && widget.onBalePay != null) ...[
               FilledButton.icon(
                 key: const Key('wallet-bale-pay-wide'),
                 onPressed: widget.onBalePay,
                 icon: const Icon(Icons.payments_outlined, size: 17),
-                label: const Text('Buy with Bale'),
+                label: Text(context.l10n.buyWithBale),
               ),
               const SizedBox(width: 8),
             ],
@@ -757,18 +754,18 @@ class _AccountHubContentState extends State<AccountHubContent> {
               onPressed: () =>
                   widget.onAction('finance', 'purchase_confirm', const {}),
               icon: const Icon(Icons.add_card_rounded, size: 17),
-              label: const Text('Add credits'),
+              label: Text(context.l10n.addCredits),
             ),
           ],
         ),
         const SizedBox(height: 9),
         AdminDataTable(
-          empty: 'No wallet activity yet.',
-          columns: const [
-            AdminTableColumn('When', width: 170),
-            AdminTableColumn('Description', width: 340),
-            AdminTableColumn('Type', width: 130),
-            AdminTableColumn('Amount', width: 130, align: TextAlign.right),
+          empty: context.l10n.noWalletActivityYet2,
+          columns: [
+            AdminTableColumn(context.l10n.when, width: 170),
+            AdminTableColumn(context.l10n.description, width: 340),
+            AdminTableColumn(context.l10n.type, width: 130),
+            AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.right),
           ],
           rows: [
             for (final e in activity)
@@ -776,7 +773,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                 Text(_date(e['created_at'])),
                 Text(
                   '${e['description'] ?? ''}'.isEmpty
-                      ? 'Wallet entry'
+                      ? context.l10n.walletEntry
                       : '${e['description']}',
                 ),
                 AdminStatusPill(
@@ -801,7 +798,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const EyebrowLabel('Purchases'),
+                EyebrowLabel(context.l10n.purchases),
                 const SizedBox(height: AppSpacing.sm),
                 QuietList(
                   children: [
@@ -834,7 +831,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
         // Usage is melted into the wallet so spend and balance live together.
         if (widget.results.containsKey('usage.projects')) ...[
           const SizedBox(height: 28),
-          const EyebrowLabel('Usage'),
+          EyebrowLabel(context.l10n.usage),
           const SizedBox(height: 12),
           _usage(),
         ],
@@ -856,7 +853,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Total spend',
+                label: context.l10n.totalSpend,
                 value: _credits(total),
                 hint: _usd(total),
                 color: AppColors.primaryOf(context),
@@ -865,32 +862,32 @@ class _AccountHubContentState extends State<AccountHubContent> {
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Projects',
+                label: context.l10n.projects2,
                 value: '${rows.length}',
-                hint: 'With recorded usage',
+                hint: context.l10n.withRecordedUsage,
               ),
             ),
             SizedBox(
               width: 168,
               child: FleetMetric(
-                label: 'Events',
+                label: context.l10n.events,
                 value: '${response['events'] ?? response['event_count'] ?? 0}',
-                hint: 'Billable activity',
+                hint: context.l10n.billableActivity,
               ),
             ),
           ],
         ),
         const SizedBox(height: 18),
         AdminDataTable(
-          empty: 'No project usage yet.',
-          columns: const [
-            AdminTableColumn('Project', width: 260),
-            AdminTableColumn('Agent', width: 120, align: TextAlign.right),
-            AdminTableColumn('Compute', width: 120, align: TextAlign.right),
-            AdminTableColumn('Apps', width: 120, align: TextAlign.right),
-            AdminTableColumn('Models', width: 120, align: TextAlign.right),
-            AdminTableColumn('Total', width: 130, align: TextAlign.right),
-            AdminTableColumn('Details', width: 130, align: TextAlign.right),
+          empty: context.l10n.noProjectUsageYet2,
+          columns: [
+            AdminTableColumn(context.l10n.project, width: 260),
+            AdminTableColumn(context.l10n.agent, width: 120, align: TextAlign.right),
+            AdminTableColumn(context.l10n.compute, width: 120, align: TextAlign.right),
+            AdminTableColumn(context.l10n.apps, width: 120, align: TextAlign.right),
+            AdminTableColumn(context.l10n.models, width: 120, align: TextAlign.right),
+            AdminTableColumn(context.l10n.total, width: 130, align: TextAlign.right),
+            AdminTableColumn(context.l10n.details, width: 130, align: TextAlign.right),
           ],
           rows: [
             for (final p in rows)
@@ -909,7 +906,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                     'space': p['space_id'],
                     'limit': 500,
                   }),
-                  child: const Text('Open'),
+                  child: Text(context.l10n.open),
                 ),
               ],
           ],
@@ -926,10 +923,10 @@ class _AccountHubContentState extends State<AccountHubContent> {
         .where((r) => '${r['status']}' == 'pending')
         .toList();
     return AdminSectionCard(
-      title: 'Complimentary credits',
+      title: context.l10n.complimentaryCredits,
       subtitle: pending.isEmpty
-          ? 'Ask the node admin for free credits when you need them.'
-          : 'You have a request waiting for review.',
+          ? context.l10n.askTheNodeAdminForFree2
+          : context.l10n.youHaveARequestWaitingFor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -947,7 +944,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                         widget.onAction('finance', 'credit_request', const {}),
               icon: const Icon(Icons.volunteer_activism_outlined, size: 17),
               label: Text(
-                pending.isNotEmpty ? 'Request pending' : 'Apply for credits',
+                pending.isNotEmpty ? context.l10n.requestPending : context.l10n.applyForCredits,
               ),
             ),
           ),
@@ -963,17 +960,17 @@ class _AccountHubContentState extends State<AccountHubContent> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AdminSectionCard(
-          title: 'Sign-in identity',
+          title: context.l10n.signInIdentity,
           child: Column(
             children: [
-              AdminKeyValue('Username', '@${me['handle'] ?? '—'}'),
-              AdminKeyValue('Email', '${me['email'] ?? '—'}'),
+              AdminKeyValue(context.l10n.username, '@${me['handle'] ?? '—'}'),
+              AdminKeyValue(context.l10n.email, '${me['email'] ?? '—'}'),
               AdminKeyValue(
-                'Email status',
+                context.l10n.emailStatus,
                 me['email_verified'] == true ? 'Verified' : 'Not verified',
               ),
               AdminKeyValue(
-                'Authentication',
+                context.l10n.authentication,
                 _list(config['providers']).join(', '),
               ),
               if (me['email_verified'] != true)
@@ -982,7 +979,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                   child: TextButton(
                     onPressed: () =>
                         widget.onAction('auth', 'send_verification', const {}),
-                    child: const Text('Send verification email'),
+                    child: Text(context.l10n.sendVerificationEmail),
                   ),
                 ),
             ],
@@ -990,7 +987,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
         ),
         const SizedBox(height: 18),
         AdminSectionCard(
-          title: 'Profile and password',
+          title: context.l10n.profileAndPassword,
           child: Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -1002,7 +999,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                   'email': me['email'],
                 }),
                 icon: const Icon(Icons.person_outline, size: 17),
-                label: const Text('Edit identity'),
+                label: Text(context.l10n.editIdentity),
               ),
               OutlinedButton.icon(
                 onPressed: () => widget.onAction(
@@ -1011,7 +1008,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                   const {'_mode': 'password'},
                 ),
                 icon: const Icon(Icons.password_rounded, size: 17),
-                label: const Text('Change password'),
+                label: Text(context.l10n.changePassword),
               ),
             ],
           ),
@@ -1019,19 +1016,19 @@ class _AccountHubContentState extends State<AccountHubContent> {
         if (widget.notificationsSupported) ...[
           const SizedBox(height: 18),
           AdminSectionCard(
-            title: 'Notifications',
+            title: context.l10n.notifications,
             subtitle:
-                'Keep project invitations, direct messages and agent events in sync.',
+                context.l10n.keepProjectInvitationsDirectMessagesAnd,
             child: Wrap(
               spacing: 8,
               children: [
                 FilledButton.tonal(
                   onPressed: () => widget.onNotifications(true),
-                  child: const Text('Enable notifications'),
+                  child: Text(context.l10n.enableNotifications),
                 ),
                 OutlinedButton(
                   onPressed: () => widget.onNotifications(false),
-                  child: const Text('Disable'),
+                  child: Text(context.l10n.disable),
                 ),
               ],
             ),
@@ -1039,9 +1036,9 @@ class _AccountHubContentState extends State<AccountHubContent> {
         ],
         const SizedBox(height: 18),
         AdminSectionCard(
-          title: 'Danger zone',
+          title: context.l10n.dangerZone,
           subtitle:
-              'Permanently delete your identity, projects owned only by you, and wallet access.',
+              context.l10n.permanentlyDeleteYourIdentityProjectsOwned,
           child: Align(
             alignment: Alignment.centerLeft,
             child: FilledButton.icon(
@@ -1052,7 +1049,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                 'confirmation': 'DELETE',
               }),
               icon: const Icon(Icons.delete_forever_outlined),
-              label: const Text('Delete account'),
+              label: Text(context.l10n.deleteAccount),
             ),
           ),
         ),

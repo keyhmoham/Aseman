@@ -85,7 +85,7 @@ class _CenterDesk extends StatelessWidget {
             SizedBox(height: 150, child: _MachineFace(pointer: pointer)),
             const SizedBox(height: 8),
             Text(
-              room == null ? 'My desk' : '$room desk',
+              room == null ? context.l10n.myDesk : '$room desk',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: ThemeChrome.isPaper(context)
@@ -98,12 +98,12 @@ class _CenterDesk extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 360),
               child: Text(
                 free
-                    ? 'A free whiteboard: apps open here as draggable widgets. Add notes, shapes and arrows from the bar below, or ask an agent to lay it out.'
+                    ? context.l10n.aFreeWhiteboardAppsOpenHere
                     : widgets
                     ? (board
                           ? 'Apps sit here as widgets. Open one and it floats over the workspace.'
                           : 'App results open here as widgets. Ask an agent, or open an app from the library.')
-                    : 'App results open here as windows. Ask an agent, or open an app from the library.',
+                    : context.l10n.appResultsOpenHereAsWindows,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
               ),
@@ -308,10 +308,10 @@ class DeskSurfaceContent extends StatelessWidget {
           )
         : w.isComputer
         ? (FrontendPresentation.isCompact(context)
-              ? const CompactSummaryView(
+              ? CompactSummaryView(
                   summary: CompactSummary(
-                    title: 'Computer',
-                    caption: 'Tap to open',
+                    title: context.l10n.computer,
+                    caption: context.l10n.tapToOpen2,
                     icon: 'computer',
                   ),
                 )
@@ -375,11 +375,11 @@ class _WebPinPreview extends StatelessWidget {
           Icon(Icons.language_rounded, color: scheme.primary, size: 32),
           const SizedBox(height: 8),
           Text(
-            title.isEmpty ? 'Web page' : title,
+            title.isEmpty ? context.l10n.webPage : title,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           Text(
-            'An interactive page of the space',
+            context.l10n.anInteractivePageOfTheSpace,
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ],
@@ -445,11 +445,11 @@ class _AppPinPreview extends StatelessWidget {
           Icon(Icons.widgets_outlined, color: scheme.primary, size: 32),
           const SizedBox(height: 8),
           Text(
-            name.isEmpty ? 'This app' : name,
+            name.isEmpty ? context.l10n.thisApp : name,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           Text(
-            'Opens with its own interface',
+            context.l10n.opensWithItsOwnInterface,
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../data/models/space.dart';
@@ -29,7 +30,7 @@ class WidgetsLibraryPin {
   final String roomName;
   final DeskPin pin;
 
-  String get label => pin.label.isEmpty ? 'Window' : pin.label;
+  String get label => pin.label.isEmpty ? appL10n.window : pin.label;
 }
 
 /// Opens the widgets / windows library: a bottom sheet on phones, a
@@ -49,7 +50,7 @@ Future<void> showWidgetsLibrary(
     ),
     maxWidth: 980,
     maxHeight: 760,
-    barrierLabel: 'Close widgets library',
+    barrierLabel: context.l10n.closeWidgetsLibrary,
   );
 }
 
@@ -115,7 +116,7 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
       if (!mounted) return;
       setState(() {
         loading = false;
-        error = 'Could not load workspaces';
+        error = context.l10n.couldNotLoadWorkspaces;
       });
     }
   }
@@ -185,12 +186,12 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
             ),
             child: PanelHeader(
               icon: Icons.widgets_rounded,
-              title: 'Widgets & windows',
-              subtitle: 'Pinned widgets and windows from every workspace vault',
+              title: context.l10n.widgetsWindows,
+              subtitle: context.l10n.pinnedWidgetsAndWindowsFromEvery,
               onClose: () => Navigator.of(context).maybePop(),
               actions: [
                 IconButton(
-                  tooltip: 'Refresh',
+                  tooltip: context.l10n.refresh,
                   onPressed: loading ? null : _load,
                   icon: const Icon(Icons.refresh_rounded),
                 ),
@@ -208,7 +209,7 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
     if (error != null && spaces.isEmpty) {
       return PanelEmpty(
         icon: Icons.cloud_off_outlined,
-        title: 'Could not load',
+        title: context.l10n.couldNotLoad,
         message: error!,
       );
     }
@@ -216,10 +217,10 @@ class _WidgetsLibraryPanelState extends State<_WidgetsLibraryPanel>
       return const SkeletonList(itemCount: 6);
     }
     if (spaces.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.widgets_outlined,
-        title: 'No workspaces yet',
-        message: 'Join or create a workspace to pin widgets and windows.',
+        title: context.l10n.noWorkspacesYet,
+        message: context.l10n.joinOrCreateAWorkspaceTo,
       );
     }
     final controller = tabs;
@@ -277,10 +278,10 @@ class _SpacePinsGrid extends StatelessWidget {
     if (pins.isEmpty) {
       return PanelEmpty(
         icon: Icons.push_pin_outlined,
-        title: loading ? 'Loading pinned windows…' : 'Nothing pinned yet',
+        title: loading ? context.l10n.loadingPinnedWindows : context.l10n.nothingPinnedYet,
         message: loading
-            ? 'Looking through ${space.name}…'
-            : 'Pin a window from a desk in ${space.name} to keep it here.',
+            ? context.l10n.lookingThrough(space.name)
+            : context.l10n.pinAWindowFromADesk(space.name),
       );
     }
     return Column(
@@ -292,7 +293,7 @@ class _SpacePinsGrid extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${pins.length} pinned in ${space.name}',
+                  context.l10n.pinnedIn(pins.length, space.name),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -301,7 +302,7 @@ class _SpacePinsGrid extends StatelessWidget {
               TextButton.icon(
                 onPressed: onOpenSpace,
                 icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                label: const Text('Open workspace'),
+                label: Text(context.l10n.openWorkspace),
               ),
             ],
           ),

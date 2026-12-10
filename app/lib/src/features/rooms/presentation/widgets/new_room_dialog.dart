@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/theme_roles.dart';
 
 /// A room to create: its name and, optionally, what it is for with an icon
@@ -66,7 +67,7 @@ class _NewRoomDialogState extends State<NewRoomDialog> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return AlertDialog(
-      title: const Text('New room'),
+      title: Text(context.l10n.newRoom),
       content: SizedBox(
         width: 380,
         child: SingleChildScrollView(
@@ -75,16 +76,16 @@ class _NewRoomDialogState extends State<NewRoomDialog> {
               controller: name,
               autofocus: true,
               onSubmitted: (_) => _create(),
-              decoration: const InputDecoration(labelText: 'Room name'),
+              decoration: InputDecoration(labelText: context.l10n.roomName),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: purpose,
               minLines: 1,
               maxLines: 3,
-              decoration: const InputDecoration(
-                  labelText: 'What is it for? (optional)',
-                  hintText: 'e.g. Launch the spring sale'),
+              decoration: InputDecoration(
+                  labelText: context.l10n.whatIsItForOptional,
+                  hintText: context.l10n.eGLaunchTheSpringSale),
             ),
             const SizedBox(height: 12),
             Wrap(spacing: 4, runSpacing: 4, children: [
@@ -120,8 +121,8 @@ class _NewRoomDialogState extends State<NewRoomDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: _create, child: const Text('Create')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.cancel)),
+        FilledButton(onPressed: _create, child: Text(context.l10n.create)),
       ],
     );
   }

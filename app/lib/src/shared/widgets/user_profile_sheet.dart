@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_chrome.dart';
@@ -105,7 +106,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Account id copied')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.accountIdCopied)));
   }
 
   Future<void> _edit() async {
@@ -142,12 +143,12 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
       });
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Profile updated')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.profileUpdated)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Update failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.updateFailed(e))));
     }
   }
 
@@ -163,7 +164,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Publish failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.publishFailed(e))));
     }
     if (!mounted) return;
     setState(() => _publishing = false);
@@ -197,7 +198,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
             avatar: widget.dependencies.sessionController.avatar,
             initials: initials,
             radius: 34,
-            subject: 'profile picture',
+            subject: context.l10n.profilePicture,
             enabled: session?.isLoggedIn ?? false,
             identity: session?.accountId ?? '',
             onChanged: (id) async {
@@ -244,8 +245,8 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                       controller: composer,
                       minLines: 1,
                       maxLines: 4,
-                      decoration: const InputDecoration.collapsed(
-                        hintText: 'Share a thesis, chart or signal…',
+                      decoration: InputDecoration.collapsed(
+                        hintText: context.l10n.shareAThesisChartOrSignal,
                       ),
                     ),
                   ),
@@ -254,25 +255,25 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
               const SizedBox(height: AppSpacing.sm - 2),
               Row(
                 children: [
-                  if (!embedded) ...const [
+                  if (!embedded) ...[
                     _ProfileComposerAction(
                       icon: Icons.show_chart_rounded,
-                      label: 'Chart',
+                      label: context.l10n.chart,
                     ),
                     _ProfileComposerAction(
                       icon: Icons.image_outlined,
-                      label: 'Media',
+                      label: context.l10n.media,
                     ),
                     _ProfileComposerAction(
                       icon: Icons.tag_rounded,
-                      label: 'Ticker',
+                      label: context.l10n.ticker,
                     ),
                   ],
                   const Spacer(),
                   FilledButton.icon(
                     onPressed: _publishing ? null : _publish,
                     icon: const Icon(Icons.arrow_upward_rounded, size: 17),
-                    label: Text(_publishing ? 'Publishing…' : 'Publish'),
+                    label: Text(_publishing ? context.l10n.publishing : context.l10n.publish),
                   ),
                 ],
               ),
@@ -282,19 +283,19 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
         const SizedBox(height: AppSpacing.lg - 2),
         if (embedded)
           SettingsCaption(
-            'Your posts',
+            context.l10n.yourPosts,
             trailing: SoftMetaChip(label: '${_posts.length}'),
           )
         else
           SkySectionHeader(
             dense: true,
-            title: 'Signal stream',
-            subtitle: 'Your published posts',
+            title: context.l10n.signalStream,
+            subtitle: context.l10n.yourPublishedPosts,
             icon: Icons.sensors_rounded,
             actions: [
               SoftMetaChip(label: '${_posts.length}'),
               IconButton(
-                tooltip: 'Filter posts',
+                tooltip: context.l10n.filterPosts,
                 onPressed: () {},
                 icon: const Icon(Icons.tune_rounded, size: 19),
               ),
@@ -304,13 +305,13 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
         if (_loading)
           const SkeletonList(itemCount: 2, item: SkeletonPost())
         else if (_posts.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             child: PanelEmpty(
               compact: true,
               icon: Icons.edit_note_rounded,
-              title: 'No posts yet',
-              message: 'Publish your first signal above.',
+              title: context.l10n.noPostsYet,
+              message: context.l10n.publishYourFirstSignalAbove,
             ),
           )
         else
@@ -476,7 +477,7 @@ class _ProfileHeader extends StatelessWidget {
                               ),
                           const Spacer(),
                           IconButton.filledTonal(
-                            tooltip: 'Share profile',
+                            tooltip: context.l10n.shareProfile,
                             onPressed: onShare,
                             icon: const Icon(Icons.ios_share_rounded, size: 18),
                           ),
@@ -484,7 +485,7 @@ class _ProfileHeader extends StatelessWidget {
                           FilledButton.tonalIcon(
                             onPressed: onEdit,
                             icon: const Icon(Icons.edit_outlined, size: 17),
-                            label: const Text('Edit'),
+                            label: Text(context.l10n.edit),
                           ),
                         ],
                       ),
@@ -594,10 +595,10 @@ class _ProfileStats extends StatelessWidget {
       );
       final width = (box.maxWidth - gap * (columns - 1)) / columns;
       final items = [
-        ProfileStat('$posts', 'Posts'),
-        ProfileStat('$bots', 'Bots'),
-        ProfileStat('$balance', 'Credits'),
-        ProfileStat('$workspaces', 'Workspaces'),
+        ProfileStat('$posts', context.l10n.posts),
+        ProfileStat('$bots', context.l10n.bots),
+        ProfileStat('$balance', context.l10n.credits),
+        ProfileStat('$workspaces', context.l10n.workspaces),
       ];
       return Wrap(
         spacing: gap,
@@ -702,7 +703,7 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Edit profile'),
+      title: Text(context.l10n.editProfile),
       content: SizedBox(
         width: 400,
         child: Column(
@@ -711,13 +712,13 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
             TextField(
               controller: nameController,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Display name'),
+              decoration: InputDecoration(labelText: context.l10n.displayName),
             ),
             const SizedBox(height: AppSpacing.sm),
             TextField(
               controller: bioController,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Bio'),
+              decoration: InputDecoration(labelText: context.l10n.bio),
             ),
           ],
         ),
@@ -725,7 +726,7 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(
@@ -735,7 +736,7 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
               bioController.text.trim(),
             ),
           ),
-          child: const Text('Save'),
+          child: Text(context.l10n.save),
         ),
       ],
     );

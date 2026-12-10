@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../elpian/core/media_file.dart';
 import '../../../shared/widgets/audio_waveform.dart';
 import '../../../shared/widgets/skeleton.dart';
@@ -54,7 +55,7 @@ class _Transport extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          tooltip: playing ? 'Pause' : 'Play',
+          tooltip: playing ? context.l10n.pause : context.l10n.play,
           onPressed: onToggle,
           color: color,
           icon: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
@@ -158,7 +159,7 @@ class _VideoViewState extends State<_VideoView> {
       setState(() => _controller = c);
       if (widget.autoplay) unawaited(c.play());
     } catch (e) {
-      if (mounted) setState(() => _error = 'This video cannot be played here.');
+      if (mounted) setState(() => _error = context.l10n.thisVideoCannotBePlayedHere);
     }
   }
 
@@ -228,7 +229,7 @@ class _VideoViewState extends State<_VideoView> {
             onToggle: _toggle,
             onSeek: c.seekTo,
             trailing: IconButton(
-              tooltip: v.volume == 0 ? 'Unmute' : 'Mute',
+              tooltip: v.volume == 0 ? context.l10n.unmute : context.l10n.mute,
               color: Colors.white,
               onPressed: () => c.setVolume(v.volume == 0 ? 1 : 0),
               icon: Icon(
@@ -282,7 +283,7 @@ class _FileAudioPlayerState extends State<FileAudioPlayer> {
         ..add(_player.playerStateStream.listen((_) => _changed()));
       if (mounted) setState(() => _ready = true);
     } catch (_) {
-      if (mounted) setState(() => _error = 'This audio cannot be played here.');
+      if (mounted) setState(() => _error = context.l10n.thisAudioCannotBePlayedHere);
     }
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import 'sky_ui.dart';
 
@@ -46,7 +47,7 @@ class PanelHeader extends StatelessWidget {
         if (box.maxWidth >= 560 && onClose != null) ...[
           if (actions.isNotEmpty) const SizedBox(width: AppSpacing.xs),
           IconButton(
-            tooltip: 'Close',
+            tooltip: context.l10n.close,
             onPressed: onClose,
             style: IconButton.styleFrom(
               backgroundColor: Theme.of(context)

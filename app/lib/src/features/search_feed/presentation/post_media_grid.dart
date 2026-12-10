@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../data/models/uploaded_file.dart';
 import '../../../shared/widgets/network_content_image.dart';
@@ -89,7 +90,7 @@ class PostMediaGrid extends StatelessWidget {
             child: Center(child: PlayBadge(size: 58)));
     return Semantics(
       button: true,
-      label: file.isVideo ? 'Play video' : 'Open image',
+      label: file.isVideo ? context.l10n.playVideo : context.l10n.openImage,
       child: InkWell(
         // A video plays in the player (a desk window or a sheet); an
         // image opens full screen.

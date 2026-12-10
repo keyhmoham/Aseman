@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n.dart';
 
 /// A signed-in device session: bearer token plus this device's Ed25519
 /// signing key. Each device gets its own key and server-side metadata.
@@ -142,7 +143,7 @@ class DeviceSession {
     if (platform == 'macos') return 'Mac';
     if (platform == 'windows') return 'Windows';
     if (platform == 'linux') return 'Linux';
-    return current ? 'This device' : 'Signed-in device';
+    return current ? appL10n.thisDevice : appL10n.signedInDevice;
   }
 
   String get subtitle {
@@ -150,7 +151,7 @@ class DeviceSession {
     if (current) parts.add('This device');
     final when = lastSeenAt.isNotEmpty ? lastSeenAt : createdAt;
     if (when.isNotEmpty) parts.add(_relativeWhen(when));
-    return parts.isEmpty ? 'Signed in' : parts.join(' · ');
+    return parts.isEmpty ? appL10n.signedIn : parts.join(' · ');
   }
 
   static String _relativeWhen(String iso) {
@@ -161,7 +162,7 @@ class DeviceSession {
     if (sec < 3600) return 'Active ${sec ~/ 60} min ago';
     if (sec < 86400) return 'Active ${sec ~/ 3600} h ago';
     if (sec < 86400 * 7) return 'Active ${sec ~/ 86400} d ago';
-    return 'Seen ${t.year}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
+    return appL10n.seen2(t.year, t.month.toString().padLeft(2, '0'), t.day.toString().padLeft(2, '0'));
   }
 }
 

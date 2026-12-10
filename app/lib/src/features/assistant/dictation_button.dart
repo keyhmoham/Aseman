@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:record/record.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import 'assistant_common.dart';
 
 /// The composer's microphone. It records 16 kHz mono PCM, sends it as WAV to developer.dictate
@@ -52,8 +53,8 @@ class _DictationButtonState extends State<DictationButton> {
     try {
       if (!await _recorder.hasPermission()) {
         messenger?.showSnackBar(
-          const SnackBar(
-            content: Text('Allow the microphone for Buddy to dictate.'),
+          SnackBar(
+            content: Text(context.l10n.allowTheMicrophoneForBuddyTo),
           ),
         );
         return;
@@ -109,13 +110,13 @@ class _DictationButtonState extends State<DictationButton> {
     final style = widget.style;
     return switch (state) {
       _State.idle => IconButton(
-        tooltip: 'Dictate',
+        tooltip: context.l10n.dictate,
         style: style,
         onPressed: _start,
         icon: const Icon(Icons.mic_none_rounded, size: 20),
       ),
       _State.recording => IconButton(
-        tooltip: 'Stop and write it down',
+        tooltip: context.l10n.stopAndWriteItDown,
         style: style,
         onPressed: _stop,
         icon: Icon(Icons.stop_circle_rounded, size: 20, color: scheme.error),

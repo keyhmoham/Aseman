@@ -1,6 +1,7 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/halo_ring_cache.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../data/services/buddy_service.dart';
@@ -110,15 +111,15 @@ class _AvatarEditorState extends State<AvatarEditor> {
             ListTile(
               leading: const Icon(Icons.add_photo_alternate_outlined),
               title: Text(
-                _avatar.isEmpty ? 'Upload a picture' : 'Upload a new picture',
+                _avatar.isEmpty ? context.l10n.uploadAPicture : context.l10n.uploadANewPicture,
               ),
-              subtitle: const Text('PNG, JPEG, GIF or WebP, up to 5 MB'),
+              subtitle: Text(context.l10n.pngJpegGifOrWebpUp),
               onTap: () => Navigator.pop(context, 'upload'),
             ),
             if (_avatar.isNotEmpty)
               ListTile(
                 leading: const Icon(Icons.hide_image_outlined),
-                title: Text('Remove the ${widget.subject}'),
+                title: Text(context.l10n.removeThe(widget.subject)),
                 onTap: () => Navigator.pop(context, 'remove'),
               ),
             const SizedBox(height: 8),
@@ -136,7 +137,7 @@ class _AvatarEditorState extends State<AvatarEditor> {
     try {
       picked = await openFile(acceptedTypeGroups: _avatarTypes);
     } catch (e) {
-      _say('The picture could not be opened: $e');
+      _say(context.l10n.thePictureCouldNotBeOpened(e));
       return;
     }
     if (picked == null || !mounted) return;
@@ -145,7 +146,7 @@ class _AvatarEditorState extends State<AvatarEditor> {
       final bytes = await picked.readAsBytes();
       if (bytes.isEmpty) throw const FormatException('the file is empty');
       if (bytes.length > maxAvatarBytes) {
-        _say('${picked.name} is larger than 5 MB.');
+        _say(context.l10n.isLargerThan5Mb(picked.name));
         return;
       }
       final mime = picked.mimeType?.startsWith('image/') == true
@@ -158,7 +159,7 @@ class _AvatarEditorState extends State<AvatarEditor> {
       );
       await _save(id);
     } catch (e) {
-      _say('The ${widget.subject} could not be changed: $e');
+      _say(context.l10n.theCouldNotBeChanged(widget.subject, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -172,11 +173,11 @@ class _AvatarEditorState extends State<AvatarEditor> {
       setState(() => _avatar = fileId);
       _say(
         fileId.isEmpty
-            ? 'The ${widget.subject} was removed.'
-            : 'The ${widget.subject} was changed.',
+            ? context.l10n.theWasRemoved(widget.subject)
+            : context.l10n.theWasChanged(widget.subject),
       );
     } catch (e) {
-      _say('The ${widget.subject} could not be changed: $e');
+      _say(context.l10n.theCouldNotBeChanged(widget.subject, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -217,10 +218,10 @@ class _AvatarEditorState extends State<AvatarEditor> {
     final badge = (radius * .62).clamp(16, 26).toDouble();
     final badgeCorners = context.avatarBorderRadius(badge);
     return Tooltip(
-      message: 'Change the ${widget.subject}',
+      message: context.l10n.changeThe(widget.subject),
       child: Semantics(
         button: true,
-        label: 'Change the ${widget.subject}',
+        label: context.l10n.changeThe(widget.subject),
         child: InkWell(
           borderRadius: corners,
           onTap: _busy ? null : _change,

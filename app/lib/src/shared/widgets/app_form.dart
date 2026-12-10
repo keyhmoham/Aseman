@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_surfaces.dart';
 import '../../core/theme/theme_roles.dart';
 import 'app_inputs.dart';
@@ -115,7 +116,7 @@ class AppFormFrame extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
             TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel')),
+                child: Text(context.l10n.cancel)),
             const SizedBox(width: 8),
             // Long labels ("Request 2500 credits") shrink rather than
             // overflow on narrow phones with large text.
@@ -191,7 +192,7 @@ class _ConfirmState extends State<_Confirm> {
             AppConfirmCheck(
                 value: understood,
                 onChanged: (v) => setState(() => understood = v),
-                label: 'I understand this cannot be undone'),
+                label: context.l10n.iUnderstandThisCannotBeUndone),
         ],
       );
 }

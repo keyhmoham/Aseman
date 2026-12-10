@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_surfaces.dart';
@@ -671,7 +672,7 @@ Future<T?> showAppPicker<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Dismiss',
+    barrierLabel: context.l10n.dismiss,
     barrierColor: AppSurfaces.barrierOf(context),
     transitionDuration: Duration.zero,
     pageBuilder: (routeContext, __, ___) => CustomSingleChildLayout(
@@ -721,7 +722,7 @@ Future<T?> showAppMenu<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Dismiss',
+    barrierLabel: context.l10n.dismiss,
     barrierColor: Colors.transparent,
     transitionDuration: Duration.zero,
     pageBuilder: (routeContext, __, ___) => CustomSingleChildLayout(

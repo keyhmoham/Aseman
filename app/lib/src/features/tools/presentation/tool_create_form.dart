@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../domain/tool_models.dart';
@@ -123,7 +124,7 @@ class _ToolFormState extends State<_ToolForm> {
   Future<void> _upload(
       TextEditingController into, List<String> extensions) async {
     final file = await openFile(acceptedTypeGroups: [
-      XTypeGroup(label: 'Program', extensions: extensions),
+      XTypeGroup(label: context.l10n.program, extensions: extensions),
     ]);
     if (file == null) return;
     final text = await file.readAsString();
@@ -132,7 +133,7 @@ class _ToolFormState extends State<_ToolForm> {
 
   Future<void> _uploadBytecode() async {
     final file = await openFile(acceptedTypeGroups: [
-      const XTypeGroup(label: 'Elpian bytecode', extensions: ['bc']),
+      XTypeGroup(label: context.l10n.elpianBytecode, extensions: ['bc']),
     ]);
     if (file == null) return;
     final bytes = await file.readAsBytes();
@@ -148,7 +149,7 @@ class _ToolFormState extends State<_ToolForm> {
     if (initial != null && initial.mode != BackendMode.external) {
       // Its runtime cannot change; only its program can.
       if (runtime != ToolRuntime.docker && backendSource.text.trim().isEmpty) {
-        return 'Upload or write the backend program.';
+        return context.l10n.uploadOrWriteTheBackendProgram;
       }
       return _frontendProblem(initial);
     }
@@ -156,7 +157,7 @@ class _ToolFormState extends State<_ToolForm> {
       case BackendMode.external:
         final u = Uri.tryParse(url.text.trim());
         if (u == null || !u.hasScheme || u.host.isEmpty) {
-          return 'Enter the MCP server URL.';
+          return context.l10n.enterTheMcpServerUrl;
         }
       case BackendMode.managed:
       case BackendMode.installed:
@@ -167,7 +168,7 @@ class _ToolFormState extends State<_ToolForm> {
           if (!path.text.trim().startsWith('/'))
             return 'The MCP path starts with /.';
         } else if (backendSource.text.trim().isEmpty) {
-          return 'Upload or write the backend program.';
+          return context.l10n.uploadOrWriteTheBackendProgram;
         }
     }
     return _frontendProblem(initial);
@@ -184,7 +185,7 @@ class _ToolFormState extends State<_ToolForm> {
         if (frontendSource.text.trim().isEmpty &&
             frontendBytecode == null &&
             !kept) {
-          return 'Upload or write the frontend program.';
+          return context.l10n.uploadOrWriteTheFrontendProgram;
         }
       case FrontendMode.none:
     }
@@ -254,11 +255,11 @@ class _ToolFormState extends State<_ToolForm> {
   @override
   Widget build(BuildContext context) => AppFormFrame(
         icon: editing ? Icons.edit_outlined : Icons.widgets_outlined,
-        title: editing ? 'Edit app' : 'Create app',
+        title: editing ? context.l10n.editApp : context.l10n.createApp,
         subtitle: editing
-            ? 'Change its name, description, backend program or frontend. Where it runs stays as it is.'
-            : 'A backend whose microtools agents and people use, and a frontend people use it through.',
-        submit: editing ? 'Save changes' : 'Create',
+            ? context.l10n.changeItsNameDescriptionBackendProgram
+            : context.l10n.aBackendWhoseMicrotoolsAgentsAnd,
+        submit: editing ? context.l10n.saveChanges : context.l10n.create,
         onSubmit: () {
           final problem = _problem();
           if (problem != null) {
@@ -275,47 +276,47 @@ class _ToolFormState extends State<_ToolForm> {
           Navigator.pop(context, edit.isEmpty ? null : edit);
         },
         children: [
-          _field('Name', name, hint: 'e.g. Weather desk', autofocus: true),
-          _field('Description', description,
-              hint: 'What it does — agents read this too', maxLines: 2),
-          const _Section('Backend'),
+          _field(context.l10n.name, name, hint: context.l10n.eGWeatherDesk, autofocus: true),
+          _field(context.l10n.description, description,
+              hint: context.l10n.whatItDoesAgentsReadThis, maxLines: 2),
+          _Section(context.l10n.backend),
           if (editing)
             ..._editedBackendFields(context)
           else ...[
             AppSegmentedField<BackendMode>(
-              label: 'Where it runs',
+              label: context.l10n.whereItRuns,
               value: mode,
               onChanged: (v) => setState(() => mode = v),
-              choices: const [
-                AppChoice(BackendMode.external, 'External',
+              choices: [
+                AppChoice(BackendMode.external, context.l10n.externalLabel,
                     icon: Icons.public_rounded,
                     hint:
-                        'An MCP server you already run. Its tools become this app’s microtools.'),
-                AppChoice(BackendMode.managed, 'Managed',
+                        context.l10n.anMcpServerYouAlreadyRun),
+                AppChoice(BackendMode.managed, context.l10n.managed,
                     icon: Icons.cloud_outlined,
                     hint:
-                        'Runs on this node as a service of its own, for every space it is added to; it knows which person or agent asks, from which space and room.'),
-                AppChoice(BackendMode.installed, 'Installed',
+                        context.l10n.runsOnThisNodeAsA),
+                AppChoice(BackendMode.installed, context.l10n.installed,
                     icon: Icons.inventory_2_outlined,
                     hint:
-                        'Installed into the sandbox of each space that adds it, and serves only that space.'),
+                        context.l10n.installedIntoTheSandboxOfEach),
               ],
             ),
             ..._backendFields(context),
           ],
-          const _Section('Frontend'),
+          _Section(context.l10n.frontend),
           AppSegmentedField<FrontendMode>(
-            label: 'What people see',
+            label: context.l10n.whatPeopleSee,
             value: frontendMode,
             onChanged: (v) => setState(() => frontendMode = v),
-            choices: const [
-              AppChoice(FrontendMode.none, 'None',
+            choices: [
+              AppChoice(FrontendMode.none, context.l10n.none,
                   icon: Icons.block_rounded,
-                  hint: 'Only agents use it, through its microtools.'),
-              AppChoice(FrontendMode.static, 'Static',
+                  hint: context.l10n.onlyAgentsUseItThroughIts),
+              AppChoice(FrontendMode.static, context.l10n.staticLabel,
                   icon: Icons.phone_android_rounded,
                   hint:
-                      'Your program, on the Elpian VM or QuickJS. It calls microtools with askHost(\'tool.call\', [name, args]).'),
+                      context.l10n.yourProgramOnTheElpianVm),
             ],
           ),
           ..._frontendFields(context),
@@ -325,50 +326,50 @@ class _ToolFormState extends State<_ToolForm> {
   List<Widget> _backendFields(BuildContext context) {
     if (mode == BackendMode.external) {
       return [
-        _field('MCP server URL', url, hint: 'https://mcp.example.com/mcp'),
+        _field(context.l10n.mcpServerUrl, url, hint: 'https://mcp.example.com/mcp'),
         AppSwitchCard(
           icon: Icons.person_outline_rounded,
-          title: 'Each person signs in',
-          subtitle: 'Otherwise everyone uses the credential below.',
+          title: context.l10n.eachPersonSignsIn,
+          subtitle: context.l10n.otherwiseEveryoneUsesTheCredentialBelow,
           value: perPerson,
           onChanged: (v) => setState(() => perPerson = v),
         ),
-        if (!perPerson) _field('Access token (optional)', token, obscure: true),
+        if (!perPerson) _field(context.l10n.accessTokenOptional, token, obscure: true),
       ];
     }
     return [
       AppSegmentedField<ToolRuntime>(
-        label: 'Runtime',
+        label: context.l10n.runtime,
         value: runtime,
         onChanged: _setRuntime,
-        choices: const [
-          AppChoice(ToolRuntime.elpian, 'Elpian VM',
+        choices: [
+          AppChoice(ToolRuntime.elpian, context.l10n.elpianVm,
               hint:
-                  'Dart or the Elpian JS subset, compiled to Elpian bytecode.'),
-          AppChoice(ToolRuntime.quickjs, 'QuickJS', hint: 'Plain JavaScript.'),
-          AppChoice(ToolRuntime.docker, 'Docker',
-              hint: 'Your image, serving MCP on its port.'),
+                  context.l10n.dartOrTheElpianJsSubset),
+          AppChoice(ToolRuntime.quickjs, 'QuickJS', hint: context.l10n.plainJavascript),
+          AppChoice(ToolRuntime.docker, context.l10n.docker,
+              hint: context.l10n.yourImageServingMcpOnIts),
         ],
       ),
       if (runtime == ToolRuntime.elpian)
         AppSegmentedField<String>(
-          label: 'Language',
+          label: context.l10n.language,
           value: language,
           onChanged: _setLanguage,
-          choices: const [
-            AppChoice('dart', 'Dart'),
-            AppChoice('js', 'JavaScript'),
+          choices: [
+            AppChoice('dart', context.l10n.dart),
+            const AppChoice('js', 'JavaScript'),
           ],
         ),
       if (runtime == ToolRuntime.docker) ...[
-        _field('Image', image, hint: 'registry/image:tag'),
+        _field(context.l10n.image, image, hint: 'registry/image:tag'),
         Row(children: [
-          Expanded(child: _field('Port', port)),
+          Expanded(child: _field(context.l10n.port2, port)),
           const SizedBox(width: 12),
-          Expanded(flex: 2, child: _field('MCP path', path)),
+          Expanded(flex: 2, child: _field(context.l10n.mcpPath, path)),
         ]),
       ] else
-        _program('Backend program', backendSource,
+        _program(context.l10n.backendProgram, backendSource,
             onUpload: () => _upload(
                 backendSource,
                 runtime == ToolRuntime.elpian && language == 'dart'
@@ -376,17 +377,17 @@ class _ToolFormState extends State<_ToolForm> {
                     : ['js', 'mjs'])),
       if (mode == BackendMode.managed)
         AppChoiceField<int>(
-          label: 'Machine',
-          hint: 'What its service is given; bigger costs more per minute.',
+          label: context.l10n.machine,
+          hint: context.l10n.whatItsServiceIsGivenBigger,
           value: memory,
           onChanged: (v) => setState(() {
             memory = v;
             cpu = v >= 2048 ? 2 : 1;
           }),
-          choices: const [
-            AppChoice(256, 'Small · 256 MB'),
-            AppChoice(512, 'Standard · 512 MB'),
-            AppChoice(2048, 'Large · 2 GB'),
+          choices: [
+            AppChoice(256, context.l10n.small256Mb),
+            AppChoice(512, context.l10n.standard512Mb),
+            AppChoice(2048, context.l10n.large2Gb),
           ],
         ),
     ];
@@ -399,9 +400,9 @@ class _ToolFormState extends State<_ToolForm> {
     final t = widget.initial!;
     final scheme = Theme.of(context).colorScheme;
     final where = switch (t.mode) {
-      BackendMode.external => 'External MCP server',
-      BackendMode.managed => 'Managed · ${t.runtime?.label ?? ''}',
-      BackendMode.installed => 'Installed · ${t.runtime?.label ?? ''}',
+      BackendMode.external => context.l10n.externalMcpServer,
+      BackendMode.managed => context.l10n.managed2(t.runtime?.label ?? ''),
+      BackendMode.installed => context.l10n.installed3(t.runtime?.label ?? ''),
     };
     final docker = t.runtime == ToolRuntime.docker;
     return [
@@ -417,28 +418,27 @@ class _ToolFormState extends State<_ToolForm> {
           Expanded(
             child: Text(
               docker
-                  ? '$where — ${t.image}:${t.port}${t.path}. '
-                      'To run it elsewhere or from another image, create a new app.'
-                  : '$where. To run it elsewhere, create a new app.',
+                  ? context.l10n.toRunItElsewhereOrFrom(where, t.image, t.port, t.path)
+                  : context.l10n.toRunItElsewhereCreateA(where),
               style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
             ),
           ),
         ]),
       ),
       if (t.mode == BackendMode.external) ...[
-        _field('MCP server URL', url, hint: 'https://mcp.example.com/mcp'),
+        _field(context.l10n.mcpServerUrl, url, hint: 'https://mcp.example.com/mcp'),
         AppSwitchCard(
           icon: Icons.person_outline_rounded,
-          title: 'Each person signs in',
-          subtitle: 'Otherwise everyone uses the credential below.',
+          title: context.l10n.eachPersonSignsIn,
+          subtitle: context.l10n.otherwiseEveryoneUsesTheCredentialBelow,
           value: perPerson,
           onChanged: (v) => setState(() => perPerson = v),
         ),
         if (!perPerson)
-          _field('New access token (optional)', token,
-              hint: 'Leave blank to keep the current one', obscure: true),
+          _field(context.l10n.newAccessTokenOptional, token,
+              hint: context.l10n.leaveBlankToKeepTheCurrent, obscure: true),
       ] else if (!docker)
-        _program('Backend program', backendSource,
+        _program(context.l10n.backendProgram, backendSource,
             onUpload: () => _upload(
                 backendSource,
                 runtime == ToolRuntime.elpian && language == 'dart'
@@ -454,45 +454,45 @@ class _ToolFormState extends State<_ToolForm> {
       case FrontendMode.static:
         return [
           AppSegmentedField<ToolRuntime>(
-            label: 'Runtime',
+            label: context.l10n.runtime,
             value: frontendRuntime,
             onChanged: (v) => setState(() {
               frontendRuntime = v;
               frontendLanguage =
                   v == ToolRuntime.quickjs ? 'js' : frontendLanguage;
             }),
-            choices: const [
-              AppChoice(ToolRuntime.elpian, 'Elpian VM',
+            choices: [
+              AppChoice(ToolRuntime.elpian, context.l10n.elpianVm,
                   hint:
-                      'Compiled to bytecode by the node, or upload what elpian build produced.'),
+                      context.l10n.compiledToBytecodeByTheNode),
               AppChoice(ToolRuntime.quickjs, 'QuickJS',
-                  hint: 'Plain JavaScript.'),
+                  hint: context.l10n.plainJavascript),
             ],
           ),
           if (frontendRuntime == ToolRuntime.elpian) ...[
             AppSegmentedField<String>(
-              label: 'Language',
+              label: context.l10n.language,
               value: frontendLanguage,
               onChanged: (v) => setState(() => frontendLanguage = v),
-              choices: const [
-                AppChoice('dart', 'Dart'),
-                AppChoice('js', 'JavaScript'),
+              choices: [
+                AppChoice('dart', context.l10n.dart),
+                const AppChoice('js', 'JavaScript'),
               ],
             ),
             OutlinedButton.icon(
               onPressed: _uploadBytecode,
               icon: const Icon(Icons.memory_rounded, size: 18),
               label: Text(bytecodeName.isEmpty
-                  ? 'Upload compiled bytecode (.bc, optional)'
+                  ? context.l10n.uploadCompiledBytecodeBcOptional
                   : 'Bytecode: $bytecodeName'),
             ),
           ],
-          _program('Frontend program', frontendSource,
+          _program(context.l10n.frontendProgram, frontendSource,
               onUpload: () => _upload(frontendSource,
                   frontendLanguage == 'dart' ? ['dart'] : ['js', 'mjs']),
               example: frontendLanguage == 'js'
                   ? IconButton(
-                      tooltip: 'Use the dashboard example (charts, a table)',
+                      tooltip: context.l10n.useTheDashboardExampleChartsA,
                       onPressed: () => setState(() => frontendSource.text =
                           ToolTemplates.jsDashboardFrontend),
                       icon: const Icon(Icons.insights_rounded, size: 20),
@@ -512,7 +512,7 @@ class _ToolFormState extends State<_ToolForm> {
               TextButton.icon(
                 onPressed: onUpload,
                 icon: const Icon(Icons.upload_file_rounded, size: 18),
-                label: const Text('Upload'),
+                label: Text(context.l10n.upload),
               ),
             ])),
         TextField(

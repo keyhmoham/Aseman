@@ -77,12 +77,12 @@ class _SocialFeedState extends State<_SocialFeed> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Posted to this workspace')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.postedToThisWorkspace)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Post failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.postFailed(e))));
     } finally {
       if (mounted) setState(() => _publishing = false);
     }
@@ -91,7 +91,7 @@ class _SocialFeedState extends State<_SocialFeed> {
   Future<void> _openComposer() async {
     final md = await showPostEditor(
       context,
-      hint: 'Write to ${widget.workspace}…',
+      hint: context.l10n.writeTo(widget.workspace),
     );
     if (md == null || md.trim().isEmpty) return;
     await _publish(md);
@@ -188,16 +188,16 @@ class _SocialFeedState extends State<_SocialFeed> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  workspace == 'Home' ? 'Universal feed' : '$workspace feed',
+                  workspace == context.l10n.home ? context.l10n.universalFeed : '$workspace feed',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 Text(
-                  workspace == 'Home'
-                      ? 'Public platform posts'
-                      : 'Posts from this workspace',
+                  workspace == context.l10n.home
+                      ? context.l10n.publicPlatformPosts
+                      : context.l10n.postsFromThisWorkspace,
                   style: const TextStyle(fontSize: 9),
                 ),
               ],
@@ -216,7 +216,7 @@ class _SocialFeedState extends State<_SocialFeed> {
           padding: const EdgeInsets.all(28),
           child: Center(
             child: Text(
-              'No posts in this workspace yet.',
+              context.l10n.noPostsInThisWorkspaceYet,
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -309,7 +309,7 @@ class _SocialFeedState extends State<_SocialFeed> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              _publishing ? 'Publishing…' : 'Write a post for this workspace…',
+              _publishing ? context.l10n.publishing : context.l10n.writeAPostForThisWorkspace,
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,

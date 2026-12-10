@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
@@ -128,7 +129,7 @@ class _ChatsPageState extends State<ChatsPage> {
       child: split
           ? SplitPane(
               storageKey: 'chats.list',
-              sideLabel: 'chats list',
+              sideLabel: context.l10n.chatsList,
               sideLeading: true,
               collapsible: true,
               minSideWidth: 240,
@@ -163,7 +164,7 @@ class _ChatPlaceholder extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Select a chat',
+            context.l10n.selectAChat,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],

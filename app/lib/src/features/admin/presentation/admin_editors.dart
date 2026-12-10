@@ -88,7 +88,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
         : 0;
     if (modelId.isEmpty || inputUnits == null || outputUnits == null) {
       _say(
-        'Enter the provider model id and valid dollar prices (up to six decimals).',
+        context.l10n.enterTheProviderModelIdAnd,
       );
       return;
     }
@@ -101,7 +101,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
       if (raw.isEmpty) continue;
       final usd = double.tryParse(raw.replaceAll(',', ''));
       if (usd == null || usd < 0) {
-        _say('$quoted: a dollar amount, e.g. 0.04.');
+        _say(context.l10n.aDollarAmountEG0(quoted));
         return;
       }
       if (usd > 0) {
@@ -125,7 +125,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
     if (models.any(
       (m) => '${m['id']}' == modelId && '${m['id']}' != previousId,
     )) {
-      _say('$modelId is already listed.');
+      _say(context.l10n.isAlreadyListed(modelId));
       return;
     }
     // What an import recorded (source, tags, inputs) stays; a price typed by
@@ -179,7 +179,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
       if (mounted) Navigator.pop(context);
     } catch (error) {
       if (!mounted) return;
-      _say('Could not save model: $error');
+      _say(context.l10n.couldNotSaveModel(error));
       setState(() => saving = false);
     }
   }
@@ -227,7 +227,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
               children: [
                 Expanded(
                   child: Text(
-                    editing ? 'Edit model' : 'Add model',
+                    editing ? context.l10n.editModel : context.l10n.addModel,
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w900,
@@ -235,7 +235,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Close',
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close_rounded),
                 ),
@@ -245,8 +245,8 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
               const SizedBox(height: 4),
               Text(
                 previous['markup'] is num
-                    ? 'Imported from ${previous['source']} at its price +${compactDecimal(_number(previous['markup']))}%. Typing a price here sets it by hand.'
-                    : 'Imported from ${previous['source']}.',
+                    ? context.l10n.importedFromAtItsPriceTyping("${previous['source']}", compactDecimal(_number(previous['markup'])))
+                    : context.l10n.importedFrom("${previous['source']}"),
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -257,9 +257,9 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
             DropdownButtonFormField<String>(
               initialValue: providerId,
               isExpanded: true,
-              decoration: const InputDecoration(
-                labelText: 'Provider',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.l10n.provider,
+                border: const OutlineInputBorder(),
               ),
               items: [
                 for (final p in widget.providers)
@@ -278,32 +278,32 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
             const SizedBox(height: 14),
             TextField(
               controller: id,
-              decoration: const InputDecoration(
-                labelText: 'Model id',
+              decoration: InputDecoration(
+                labelText: context.l10n.modelId,
                 hintText: 'gpt-4.1',
-                helperText: 'Exactly as the provider names it.',
-                border: OutlineInputBorder(),
+                helperText: context.l10n.exactlyAsTheProviderNamesIt,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: name,
-              decoration: const InputDecoration(
-                labelText: 'Display name (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.displayNameOptional,
                 hintText: 'GPT-4.1',
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 18),
             AppChoiceField<String>(
-              label: 'What this model is for',
+              label: context.l10n.whatThisModelIsFor,
               value: purpose,
               onChanged: (value) => setState(() => purpose = value),
               choices: [
                 for (final (value, label) in _modelKinds)
                   AppChoice(
                     value,
-                    value == 'chat' ? 'Agent model' : label,
+                    value == 'chat' ? context.l10n.agentModel : label,
                     hint: _purposeHints[value],
                   ),
               ],
@@ -313,11 +313,11 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
               Row(
                 children: [
                   Expanded(
-                    child: _priceField(input, 'Input \$/1M tokens', '2.50'),
+                    child: _priceField(input, context.l10n.input1mTokens, '2.50'),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: _priceField(output, 'Output \$/1M tokens', '10.00'),
+                    child: _priceField(output, context.l10n.output1mTokens, '10.00'),
                   ),
                 ],
               ),
@@ -330,10 +330,10 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
             const SizedBox(height: 14),
             AppSwitchCard(
               icon: Icons.visibility_off_outlined,
-              title: disabled ? 'Disabled' : 'Offered',
+              title: disabled ? context.l10n.disabled : context.l10n.offered,
               subtitle: disabled
-                  ? 'Hidden from new agents, the pickers and the developer API. Agents already on it keep running.'
-                  : 'Offered for new agents, the pickers and the developer API.',
+                  ? context.l10n.hiddenFromNewAgentsThePickers
+                  : context.l10n.offeredForNewAgentsThePickers,
               value: disabled,
               onChanged: (v) => setState(() => disabled = v),
             ),
@@ -343,7 +343,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
               children: [
                 TextButton(
                   onPressed: saving ? null : () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton.icon(
@@ -355,7 +355,7 @@ class _ModelEditorDialogState extends State<_ModelEditorDialog> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.save_outlined, size: 18),
-                  label: Text(saving ? 'Saving…' : 'Save'),
+                  label: Text(saving ? context.l10n.saving : context.l10n.save),
                 ),
               ],
             ),
@@ -395,7 +395,7 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
     final v = double.tryParse(markup.text.trim().replaceFirst('%', ''));
     if (v == null || v < 0 || v > 1000) {
       setState(
-        () => error = 'Enter a markup between 0 and 1000 percent, e.g. 20.',
+        () => error = context.l10n.enterAMarkupBetween0And,
       );
       return;
     }
@@ -405,20 +405,20 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     icon: const Icon(Icons.download_rounded),
-    title: const Text('Import from Vercel'),
+    title: Text(context.l10n.importFromVercel),
     content: SizedBox(
       width: 440,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Brings Vercel AI Gateway\'s models in at Vercel\'s price plus your markup. Importing again updates them in place; prices you typed by hand stay.',
+          Text(
+            context.l10n.bringsVercelAiGatewaySModels,
           ),
           const SizedBox(height: 16),
           if (widget.providers.length > 1) ...[
             AppChoiceField<String>(
-              label: 'Into',
+              label: context.l10n.into,
               value: providerId,
               onChanged: (v) => setState(() => providerId = v),
               choices: [
@@ -438,7 +438,7 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             onSubmitted: (_) => submit(),
             decoration: InputDecoration(
-              labelText: 'Markup',
+              labelText: context.l10n.markup,
               suffixText: '%',
               hintText: '20',
               errorText: error,
@@ -451,9 +451,9 @@ class _ImportVercelDialogState extends State<_ImportVercelDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
+        child: Text(context.l10n.cancel),
       ),
-      FilledButton(onPressed: submit, child: const Text('Import')),
+      FilledButton(onPressed: submit, child: Text(context.l10n.importLabel)),
     ],
   );
 }
@@ -506,7 +506,7 @@ class _SaveBar extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: scheme.inversePrimary,
                     ),
-                    child: const Text('Reset'),
+                    child: Text(context.l10n.reset),
                   ),
                   const SizedBox(width: 4),
                   FilledButton.icon(
@@ -518,7 +518,7 @@ class _SaveBar extends StatelessWidget {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.save_rounded, size: 18),
-                    label: Text(busy ? 'Saving…' : 'Save'),
+                    label: Text(busy ? context.l10n.saving : context.l10n.save),
                   ),
                 ],
               ),
@@ -613,12 +613,12 @@ class _PricingEditorState extends State<_PricingEditor> {
   Widget rate(String key, String label, String hint, IconData icon) =>
       AppAmountField(
         label: label,
-        hint: '$hint · \$${(values[key]! * 60).toStringAsFixed(2)} an hour',
+        hint: context.l10n.anHour(hint, (values[key]! * 60).toStringAsFixed(2)),
         value: values[key]!,
         max: 1,
         step: .01,
         decimals: 4,
-        unit: '\$ / min',
+        unit: context.l10n.min,
         presets: const [.01, .02, .05, .1, .25],
         presetLabel: _usd,
         format: (v) => '${_usd(v)} / min',
@@ -633,8 +633,8 @@ class _PricingEditorState extends State<_PricingEditor> {
     decimals: 2,
     unit: 'credits',
     presets: const [0, .5, 1, 2],
-    presetLabel: (v) => v == 0 ? 'None' : compactDecimal(v),
-    format: (v) => v == 0 ? 'None' : '${compactDecimal(v)} cr / $unit / min',
+    presetLabel: (v) => v == 0 ? context.l10n.none : compactDecimal(v),
+    format: (v) => v == 0 ? context.l10n.none : context.l10n.crMin(compactDecimal(v), unit),
     onChanged: (v) => setState(() => values[key] = v),
   );
 
@@ -643,19 +643,19 @@ class _PricingEditorState extends State<_PricingEditor> {
     final palette = adminPalette(context);
     final hourly = [
       AdminChartSlice(
-        'Agent time',
+        context.l10n.agentTime,
         values['agent_per_minute']! * 60,
         palette[0],
         display: '\$${(values['agent_per_minute']! * 60).toStringAsFixed(2)}',
       ),
       AdminChartSlice(
-        'Project computer',
+        context.l10n.projectComputer,
         values['sandbox.per_minute']! * 60,
         palette[1],
         display: '\$${(values['sandbox.per_minute']! * 60).toStringAsFixed(2)}',
       ),
       AdminChartSlice(
-        'Apps',
+        context.l10n.apps,
         values['tool.per_minute']! * 60,
         palette[3],
         display: '\$${(values['tool.per_minute']! * 60).toStringAsFixed(2)}',
@@ -673,10 +673,10 @@ class _PricingEditorState extends State<_PricingEditor> {
             onReset: () => setState(() => values = _initial()),
           ),
           AdminSectionCard(
-            title: 'An hour of busy work costs a user',
+            title: context.l10n.anHourOfBusyWorkCosts,
             icon: Icons.schedule_rounded,
             subtitle:
-                'Agent time, its project computer and apps, before model tokens. Credits are shown at 100 per \$1.',
+                context.l10n.agentTimeItsProjectComputerAnd,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -695,29 +695,29 @@ class _PricingEditorState extends State<_PricingEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Base rates',
+            title: context.l10n.baseRates,
             icon: Icons.sell_rounded,
-            subtitle: 'What users pay per minute.',
+            subtitle: context.l10n.whatUsersPayPerMinute,
             child: Column(
               children: [
                 rate(
                   'agent_per_minute',
-                  'Agent time',
-                  'While an agent works',
+                  context.l10n.agentTime,
+                  context.l10n.whileAnAgentWorks,
                   Icons.smart_toy_outlined,
                 ),
                 const SizedBox(height: 22),
                 rate(
                   'sandbox.per_minute',
-                  'Project computer',
-                  'While the computer is awake',
+                  context.l10n.projectComputer,
+                  context.l10n.whileTheComputerIsAwake,
                   Icons.computer_outlined,
                 ),
                 const SizedBox(height: 22),
                 rate(
                   'tool.per_minute',
-                  'Apps',
-                  'While one runs',
+                  context.l10n.apps,
+                  context.l10n.whileOneRuns,
                   Icons.build_outlined,
                 ),
               ],
@@ -725,74 +725,74 @@ class _PricingEditorState extends State<_PricingEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Developer storage',
+            title: context.l10n.developerStorage,
             icon: Icons.cloud_outlined,
             subtitle:
-                'What a developer API organization pays for each GB it keeps in Storage, per month.',
+                context.l10n.whatADeveloperApiOrganizationPays,
             child: AppAmountField(
-              label: 'Storage',
+              label: context.l10n.storage,
               value: values['storage_gb_month']!,
               max: 1,
               step: .01,
               decimals: 3,
-              unit: '\$ / GB-month',
+              unit: context.l10n.gbMonth,
               presets: const [0, .02, .05, .1],
-              presetLabel: (v) => v == 0 ? 'Free' : _usd(v),
-              format: (v) => v == 0 ? 'Free' : '${_usd(v)} / GB-month',
+              presetLabel: (v) => v == 0 ? context.l10n.free : _usd(v),
+              format: (v) => v == 0 ? context.l10n.free : '${_usd(v)} / GB-month',
               onChanged: (v) => setState(() => values['storage_gb_month'] = v),
             ),
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Model tokens',
+            title: context.l10n.modelTokens,
             icon: Icons.memory_rounded,
-            subtitle: 'Input and output prices are set per model.',
+            subtitle: context.l10n.inputAndOutputPricesAreSet,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FilledButton.tonalIcon(
                 onPressed: widget.onModels,
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: const Text('Edit model prices'),
+                label: Text(context.l10n.editModelPrices),
               ),
             ),
           ),
           const SizedBox(height: 16),
           AppSwitchCard(
             icon: Icons.tune_rounded,
-            title: 'Per-resource rates',
+            title: context.l10n.perResourceRates,
             subtitle:
-                'Charge extra for each vCPU, GB of RAM and GB of disk. Off means flat pricing.',
+                context.l10n.chargeExtraForEachVcpuGb,
             value: advanced,
             onChanged: (v) => setState(() => advanced = v),
           ),
           if (advanced) ...[
             const SizedBox(height: 16),
             AdminSectionCard(
-              title: 'Project computer',
+              title: context.l10n.projectComputer,
               icon: Icons.computer_rounded,
-              subtitle: 'Extra credits per minute, per unit.',
+              subtitle: context.l10n.extraCreditsPerMinutePerUnit,
               child: Column(
                 children: [
                   resource('sandbox.cpu_per_min', 'vCPU', 'vCPU'),
                   const SizedBox(height: 20),
                   resource('sandbox.memory_per_gb_min', 'RAM', 'GB'),
                   const SizedBox(height: 20),
-                  resource('sandbox.disk_per_gb_min', 'Disk', 'GB'),
+                  resource('sandbox.disk_per_gb_min', context.l10n.disk, 'GB'),
                 ],
               ),
             ),
             const SizedBox(height: 16),
             AdminSectionCard(
-              title: 'Apps',
+              title: context.l10n.apps,
               icon: Icons.build_rounded,
-              subtitle: 'Extra credits per minute, per unit.',
+              subtitle: context.l10n.extraCreditsPerMinutePerUnit,
               child: Column(
                 children: [
                   resource('tool.cpu_per_min', 'vCPU', 'vCPU'),
                   const SizedBox(height: 20),
                   resource('tool.memory_per_gb_min', 'RAM', 'GB'),
                   const SizedBox(height: 20),
-                  resource('tool.disk_per_gb_min', 'Disk', 'GB'),
+                  resource('tool.disk_per_gb_min', context.l10n.disk, 'GB'),
                 ],
               ),
             ),
@@ -883,9 +883,9 @@ class _MachineEditorState extends State<_MachineEditor> {
       onChanged: (v) => setState(() => values[key] = v),
       choices: [
         if (auto)
-          const AppChoice<double?>(
+          AppChoice<double?>(
             null,
-            'Automatic',
+            context.l10n.automatic,
             icon: Icons.auto_mode_rounded,
           ),
         for (final o in all) AppChoice<double?>(o, _size(o, unit)),
@@ -915,7 +915,7 @@ class _MachineEditorState extends State<_MachineEditor> {
         children: [
           Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
           Text(
-            'reserve ${reserve == null ? 'auto' : _size(reserve, unit)} · billed ${_size(billed, unit)} · ceiling ${max == null ? 'auto' : _size(max, unit)}',
+            context.l10n.reserveBilledCeiling(reserve == null ? 'auto' : _size(reserve, unit), _size(billed, unit), max == null ? 'auto' : _size(max, unit)),
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
@@ -924,17 +924,17 @@ class _MachineEditorState extends State<_MachineEditor> {
             height: 14,
             slices: [
               AdminChartSlice(
-                'Reserve',
+                context.l10n.reserve,
                 reserve ?? billed * .25,
                 AppColors.successOf(context),
               ),
               AdminChartSlice(
-                'Billed',
+                context.l10n.billed,
                 billed - (reserve ?? billed * .25),
                 scheme.primary,
               ),
               AdminChartSlice(
-                'Burst',
+                context.l10n.burst,
                 (max ?? billed * 2) - billed,
                 AppColors.cyanOf(context),
               ),
@@ -961,10 +961,10 @@ class _MachineEditorState extends State<_MachineEditor> {
             onReset: () => setState(() => values = _initial()),
           ),
           AdminSectionCard(
-            title: 'At a glance',
+            title: context.l10n.atAGlance,
             icon: Icons.insights_rounded,
             subtitle:
-                'From the idle reserve, through the billed size, up to the burst ceiling.',
+                context.l10n.fromTheIdleReserveThroughThe,
             child: Column(
               children: [
                 range(
@@ -1014,9 +1014,9 @@ class _MachineEditorState extends State<_MachineEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Billed size',
+            title: context.l10n.billedSize,
             icon: Icons.developer_board_rounded,
-            subtitle: "What a project's computer is sold at and created with.",
+            subtitle: context.l10n.whatAProjectSComputerIs,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1033,7 +1033,7 @@ class _MachineEditorState extends State<_MachineEditor> {
                 ], 'GB'),
                 const SizedBox(height: 20),
                 AppAmountField(
-                  label: 'Disk',
+                  label: context.l10n.disk,
                   value: values['disk'] ?? 4,
                   min: 1,
                   max: 200,
@@ -1050,10 +1050,10 @@ class _MachineEditorState extends State<_MachineEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Idle reserve',
+            title: context.l10n.idleReserve,
             icon: Icons.bedtime_rounded,
             subtitle:
-                'The share guaranteed and billed while a computer is awake and quiet.',
+                context.l10n.theShareGuaranteedAndBilledWhile,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1077,9 +1077,9 @@ class _MachineEditorState extends State<_MachineEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Ceiling',
+            title: context.l10n.ceiling,
             icon: Icons.vertical_align_top_rounded,
-            subtitle: 'The most a busy computer can use.',
+            subtitle: context.l10n.theMostABusyComputerCan,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1103,15 +1103,15 @@ class _MachineEditorState extends State<_MachineEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Time limits',
+            title: context.l10n.timeLimits,
             icon: Icons.timer_outlined,
             subtitle:
-                'When an idle computer is stopped at the provider, the longest any computer may run, and how long one command may take.',
+                context.l10n.whenAnIdleComputerIsStopped,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppAmountField(
-                  label: 'Stop when idle for',
+                  label: context.l10n.stopWhenIdleFor,
                   value: values['provider_idle_min'] ?? 30,
                   min: 5,
                   max: 1440,
@@ -1129,7 +1129,7 @@ class _MachineEditorState extends State<_MachineEditor> {
                 ),
                 const SizedBox(height: 20),
                 AppAmountField(
-                  label: 'Longest run',
+                  label: context.l10n.longestRun,
                   value: values['max_lifetime_min'] ?? 480,
                   min: 30,
                   max: 1440,
@@ -1147,7 +1147,7 @@ class _MachineEditorState extends State<_MachineEditor> {
                 ),
                 const SizedBox(height: 20),
                 AppAmountField(
-                  label: 'One command may take',
+                  label: context.l10n.oneCommandMayTake,
                   value: values['command_timeout_sec'] ?? 300,
                   min: 10,
                   max: 3600,
@@ -1171,7 +1171,7 @@ class _MachineEditorState extends State<_MachineEditor> {
   static String _minutes(double v) => v >= 60 && v % 60 == 0
       ? '${(v / 60).round()} h'
       : v >= 60
-      ? '${(v / 60).floor()} h ${(v % 60).round()} min'
+      ? appL10n.hMin((v / 60).floor(), (v % 60).round())
       : '${v.round()} min';
 
   static String _seconds(double v) =>
@@ -1236,8 +1236,8 @@ class _PromptEditorState extends State<_PromptEditor> {
             dirty: controller.text != widget.value,
             busy: busy || over,
             message: over
-                ? 'Too long: shorten to $limit characters to save'
-                : 'You have unsaved changes',
+                ? context.l10n.tooLongShortenToCharactersTo(limit)
+                : context.l10n.youHaveUnsavedChanges,
             onReset: () => controller.text = widget.value,
             onSave: () async {
               setState(() => busy = true);
@@ -1253,25 +1253,25 @@ class _PromptEditorState extends State<_PromptEditor> {
             minTileWidth: 200,
             children: [
               AdminStatCard(
-                label: 'Length',
+                label: context.l10n.length,
                 value: '$length',
-                hint: 'of $limit characters',
+                hint: context.l10n.ofCharacters(limit),
                 icon: Icons.short_text_rounded,
                 progress: length / limit,
                 tone: over ? AppColors.dangerOf(context) : null,
               ),
               AdminStatCard(
-                label: 'Tokens per turn',
+                label: context.l10n.tokensPerTurn,
                 value: '≈$tokens',
-                hint: 'Paid on every agent turn',
+                hint: context.l10n.paidOnEveryAgentTurn,
                 icon: Icons.token_outlined,
                 tone: tokens > 1500 ? AppColors.warningOf(context) : AppColors.successOf(context),
               ),
               AdminStatCard(
-                label: 'Rules',
+                label: context.l10n.rules,
                 value:
                     '${controller.text.split('\n').where((l) => l.trim().isNotEmpty).length}',
-                hint: 'Non-empty lines',
+                hint: context.l10n.nonEmptyLines,
                 icon: Icons.rule_rounded,
                 tone: AppColors.cyanOf(context),
               ),
@@ -1279,14 +1279,14 @@ class _PromptEditorState extends State<_PromptEditor> {
           ),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Platform rules',
+            title: context.l10n.platformRules,
             icon: Icons.description_rounded,
             subtitle:
-                'Added to every agent’s instructions. Keep it short — every turn pays for these tokens. Blank means none.',
+                context.l10n.addedToEveryAgentSInstructions,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Quick add', style: _labelStyle(scheme)),
+                Text(context.l10n.quickAdd, style: _labelStyle(scheme)),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -1315,8 +1315,8 @@ class _PromptEditorState extends State<_PromptEditor> {
                   style: const TextStyle(height: 1.5),
                   decoration: InputDecoration(
                     hintText:
-                        "Always answer in the user's language. Never invent delivery dates.",
-                    errorText: over ? 'Over the $limit character limit' : null,
+                        context.l10n.alwaysAnswerInTheUserS2,
+                    errorText: over ? context.l10n.overTheCharacterLimit(limit) : null,
                     alignLabelWithHint: true,
                   ),
                 ),
@@ -1378,7 +1378,7 @@ class _DetailFrame extends StatelessWidget {
               surfaceTintColor: Colors.transparent,
               toolbarHeight: 72,
               leading: IconButton(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -1416,7 +1416,7 @@ class _DetailFrame extends StatelessWidget {
               ),
               actions: [
                 IconButton(
-                  tooltip: 'Refresh',
+                  tooltip: context.l10n.refresh,
                   onPressed: onRefresh,
                   icon: const Icon(Icons.refresh_rounded),
                 ),
@@ -1529,12 +1529,12 @@ class _UserDialogState extends State<_UserDialog> {
             });
           }
         },
-        itemBuilder: (_) => const [
+        itemBuilder: (_) => [
           PopupMenuItem(
             value: 'delete',
             child: ListTile(
-              leading: Icon(Icons.delete_outline_rounded),
-              title: Text('Delete user'),
+              leading: const Icon(Icons.delete_outline_rounded),
+              title: Text(context.l10n.deleteUser),
             ),
           ),
         ],
@@ -1561,29 +1561,29 @@ class _UserDialogState extends State<_UserDialog> {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Balance',
+              label: context.l10n.balance,
               value: _money(m['balance']),
               icon: Icons.account_balance_wallet_rounded,
               hint:
                   '${_credits(m['balance'])}${_number(m['locked']) > 0 ? ' · ${_credits(m['locked'])} locked' : ''}',
             ),
             AdminStatCard(
-              label: 'Bought',
+              label: context.l10n.bought,
               value: _money(m['bought']),
               icon: Icons.shopping_bag_rounded,
               tone: AppColors.successOf(context),
               hint:
-                  '${m['bought_count'] ?? 0} packs · ${_credits(m['bought'])}',
+                  context.l10n.packs("${m['bought_count'] ?? 0}", _credits(m['bought'])),
             ),
             AdminStatCard(
-              label: 'Added by admin',
+              label: context.l10n.addedByAdmin,
               value: _money(m['granted']),
               icon: Icons.card_giftcard_rounded,
               tone: AppColors.cyanOf(context),
               hint: _credits(m['granted']),
             ),
             AdminStatCard(
-              label: 'Spent',
+              label: context.l10n.spent,
               value: _money(m['spent']),
               icon: Icons.trending_down_rounded,
               tone: AppColors.warningOf(context),
@@ -1597,13 +1597,13 @@ class _UserDialogState extends State<_UserDialog> {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'What was spent on',
+              title: context.l10n.whatWasSpentOn,
               icon: Icons.donut_large_rounded,
               child: AdminDonutPanel(
                 size: 132,
                 center: _money(m['spent']),
                 caption: 'spent',
-                emptyLabel: 'Nothing spent',
+                emptyLabel: context.l10n.nothingSpent,
                 slices: [
                   for (final (i, row) in kinds.indexed)
                     AdminChartSlice(
@@ -1616,11 +1616,11 @@ class _UserDialogState extends State<_UserDialog> {
               ),
             ),
             AdminSectionCard(
-              title: 'Spent per project',
+              title: context.l10n.spentPerProject,
               icon: Icons.folder_rounded,
               child: AdminBarList(
                 maxItems: 5,
-                empty: 'No project spending yet.',
+                empty: context.l10n.noProjectSpendingYet,
                 items: [
                   for (final row in projects)
                     AdminChartSlice(
@@ -1641,13 +1641,13 @@ class _UserDialogState extends State<_UserDialog> {
   Widget _purchases() {
     final rows = _listOfMaps(finance['purchases']);
     return AdminDataTable(
-      empty: 'No purchases for this user.',
-      columns: const [
-        AdminTableColumn('Purchased', width: 160),
-        AdminTableColumn('Product', width: 220),
-        AdminTableColumn('Amount', width: 120, align: TextAlign.right),
-        AdminTableColumn('Status', width: 130),
-        AdminTableColumn('Transaction', width: 240),
+      empty: context.l10n.noPurchasesForThisUser,
+      columns: [
+        AdminTableColumn(context.l10n.purchased, width: 160),
+        AdminTableColumn(context.l10n.product, width: 220),
+        AdminTableColumn(context.l10n.amount, width: 120, align: TextAlign.right),
+        AdminTableColumn(context.l10n.status, width: 130),
+        AdminTableColumn(context.l10n.transaction, width: 240),
       ],
       rows: [
         for (final p in rows)
@@ -1668,13 +1668,13 @@ class _UserDialogState extends State<_UserDialog> {
   Widget _wallet() {
     final rows = _listOfMaps(finance['ledger'] ?? finance['entries']);
     return AdminDataTable(
-      empty: 'No wallet activity.',
-      columns: const [
-        AdminTableColumn('When', width: 160),
-        AdminTableColumn('Description', width: 320),
-        AdminTableColumn('Kind', width: 130),
-        AdminTableColumn('Amount', width: 130, align: TextAlign.right),
-        AdminTableColumn('Balance', width: 130, align: TextAlign.right),
+      empty: context.l10n.noWalletActivity,
+      columns: [
+        AdminTableColumn(context.l10n.when, width: 160),
+        AdminTableColumn(context.l10n.description, width: 320),
+        AdminTableColumn(context.l10n.kind, width: 130),
+        AdminTableColumn(context.l10n.amount, width: 130, align: TextAlign.right),
+        AdminTableColumn(context.l10n.balance, width: 130, align: TextAlign.right),
       ],
       rows: [
         for (final e in rows)
@@ -1706,26 +1706,26 @@ class _UserDialogState extends State<_UserDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AdminSectionCard(
-          title: 'Profile',
+          title: context.l10n.profile,
           icon: Icons.badge_rounded,
           trailing: FilledButton.tonalIcon(
             onPressed: widget.onEdit,
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: const Text('Edit'),
+            label: Text(context.l10n.edit),
           ),
           child: Column(
             children: [
-              AdminKeyValue('Name', name),
-              AdminKeyValue('Username', '@${a['handle']}'),
-              AdminKeyValue('Email', '${a['email'] ?? '—'}'),
+              AdminKeyValue(context.l10n.name, name),
+              AdminKeyValue(context.l10n.username, '@${a['handle']}'),
+              AdminKeyValue(context.l10n.email, '${a['email'] ?? '—'}'),
               AdminKeyValue(
-                'Role',
+                context.l10n.role,
                 a['is_admin'] == true || '${a['role']}' == 'admin'
                     ? 'Administrator'
                     : 'Member',
               ),
-              AdminKeyValue('Joined', _date(a['created_at'])),
-              AdminKeyValue('User id', '${a['id']}', mono: true),
+              AdminKeyValue(context.l10n.joined, _date(a['created_at'])),
+              AdminKeyValue(context.l10n.userId, '${a['id']}', mono: true),
             ],
           ),
         ),
@@ -1736,17 +1736,17 @@ class _UserDialogState extends State<_UserDialog> {
           children: [
             _ActionTile(
               icon: disabled ? Icons.lock_open_rounded : Icons.block_rounded,
-              title: disabled ? 'Allow sign-in' : 'Block sign-in',
+              title: disabled ? context.l10n.allowSignIn : context.l10n.blockSignIn,
               subtitle: disabled
-                  ? 'Currently blocked'
-                  : 'Data and wallet are kept',
+                  ? context.l10n.currentlyBlocked
+                  : context.l10n.dataAndWalletAreKept,
               tone: disabled ? AppColors.successOf(context) : AppColors.dangerOf(context),
               onTap: widget.onEdit,
             ),
             _ActionTile(
               icon: Icons.password_rounded,
-              title: 'Set new password',
-              subtitle: 'Replace their sign-in password',
+              title: context.l10n.setNewPassword,
+              subtitle: context.l10n.replaceTheirSignInPassword,
               onTap: () => widget.onAction('users', 'account_password', {
                 'account': a['id'],
                 '_name': name,
@@ -1754,8 +1754,8 @@ class _UserDialogState extends State<_UserDialog> {
             ),
             _ActionTile(
               icon: Icons.add_card_rounded,
-              title: 'Grant credits',
-              subtitle: 'Add credits to their wallet',
+              title: context.l10n.grantCredits,
+              subtitle: context.l10n.addCreditsToTheirWallet,
               tone: AppColors.successOf(context),
               onTap: () => widget.onAction('finance', 'wallet_mint', {
                 'target': a['id'],
@@ -1951,20 +1951,20 @@ class _ProjectDialogState extends State<_ProjectDialog> {
             });
           }
         },
-        itemBuilder: (_) => const [
+        itemBuilder: (_) => [
           PopupMenuItem(
             value: 'budget',
             child: ListTile(
-              leading: Icon(Icons.savings_outlined),
-              title: Text('Set budget'),
+              leading: const Icon(Icons.savings_outlined),
+              title: Text(context.l10n.setBudget),
             ),
           ),
-          PopupMenuDivider(),
+          const PopupMenuDivider(),
           PopupMenuItem(
             value: 'delete',
             child: ListTile(
-              leading: Icon(Icons.delete_outline_rounded),
-              title: Text('Delete project'),
+              leading: const Icon(Icons.delete_outline_rounded),
+              title: Text(context.l10n.deleteProject),
             ),
           ),
         ],
@@ -1988,7 +1988,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Machine',
+              label: context.l10n.machine,
               value: '${machine['state'] ?? 'none'}',
               hint: '${machine['provider'] ?? ''}',
               icon: Icons.computer_rounded,
@@ -1998,21 +1998,21 @@ class _ProjectDialogState extends State<_ProjectDialog> {
               ),
             ),
             AdminStatCard(
-              label: 'Agents',
+              label: context.l10n.agents,
               value: '${detail['agents'] ?? _list(detail['workers']).length}',
               icon: Icons.smart_toy_rounded,
               tone: AppColors.cyanOf(context),
             ),
             AdminStatCard(
-              label: 'Rooms',
+              label: context.l10n.rooms,
               value: '${_list(detail['rooms']).length}',
               icon: Icons.forum_rounded,
               tone: AppColors.successOf(context),
             ),
             AdminStatCard(
-              label: 'Budget',
+              label: context.l10n.budget,
               value: _number(cap) == 0 ? 'No limit' : _credits(cap),
-              hint: 'Spent ${_credits(spent)}',
+              hint: context.l10n.spent2(_credits(spent)),
               progress: _number(cap) == 0
                   ? null
                   : _number(spent) / _number(cap),
@@ -2023,14 +2023,14 @@ class _ProjectDialogState extends State<_ProjectDialog> {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Project',
+          title: context.l10n.project,
           icon: Icons.info_outline_rounded,
           child: Column(
             children: [
-              AdminKeyValue('Owner', _owner(detail)),
-              AdminKeyValue('Created', _date(detail['created_at'])),
-              AdminKeyValue('Updated', _date(detail['updated_at'])),
-              AdminKeyValue('Project id', '${detail['id']}', mono: true),
+              AdminKeyValue(context.l10n.owner, _owner(detail)),
+              AdminKeyValue(context.l10n.created, _date(detail['created_at'])),
+              AdminKeyValue(context.l10n.updated2, _date(detail['updated_at'])),
+              AdminKeyValue(context.l10n.projectId2, '${detail['id']}', mono: true),
             ],
           ),
         ),
@@ -2061,18 +2061,18 @@ class _ProjectDialogState extends State<_ProjectDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AdminSectionCard(
-          title: 'Computer',
+          title: context.l10n.computer,
           icon: Icons.computer_rounded,
           trailing: AdminStatusPill('${machine['state'] ?? 'none'}'),
           child: Column(
             children: [
               AdminKeyValue(
-                'Provider id',
+                context.l10n.providerId2,
                 '${machine['id'] ?? machine['sandbox_id'] ?? ''}',
                 mono: true,
               ),
-              AdminKeyValue('Started', _date(machine['started_at'])),
-              AdminKeyValue('Last active', _date(machine['last_active_at'])),
+              AdminKeyValue(context.l10n.started, _date(machine['started_at'])),
+              AdminKeyValue(context.l10n.lastActive, _date(machine['last_active_at'])),
             ],
           ),
         ),
@@ -2107,29 +2107,29 @@ class _ProjectDialogState extends State<_ProjectDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AdminSectionCard(
-          title: 'Budget and spend',
+          title: context.l10n.budgetAndSpend,
           icon: Icons.savings_rounded,
           trailing: FilledButton.tonalIcon(
             onPressed: () => _setBudget(id),
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: const Text('Set budget'),
+            label: Text(context.l10n.setBudget),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
               final gauge = AdminGauge(
                 value: limit == 0 ? 0 : used / limit,
-                label: limit == 0 ? 'no limit' : 'of budget',
+                label: limit == 0 ? context.l10n.noLimit : context.l10n.ofBudget,
                 display: limit == 0 ? '∞' : null,
               );
               final facts = Column(
                 children: [
                   AdminKeyValue(
-                    'Budget cap',
+                    context.l10n.budgetCap,
                     limit == 0 ? 'No limit' : _credits(cap),
                   ),
-                  AdminKeyValue('Spent', _credits(spent)),
+                  AdminKeyValue(context.l10n.spent, _credits(spent)),
                   AdminKeyValue(
-                    'Remaining',
+                    context.l10n.remaining,
                     limit == 0
                         ? '—'
                         : _credits(budget['remaining'] ?? (limit - used)),
@@ -2156,11 +2156,11 @@ class _ProjectDialogState extends State<_ProjectDialog> {
   }
 
   Widget _files() => AdminDataTable(
-    empty: 'No project files.',
-    columns: const [
-      AdminTableColumn('Path', width: 420),
-      AdminTableColumn('Size', width: 120, align: TextAlign.right),
-      AdminTableColumn('Modified', width: 160),
+    empty: context.l10n.noProjectFiles,
+    columns: [
+      AdminTableColumn(context.l10n.path, width: 420),
+      AdminTableColumn(context.l10n.size, width: 120, align: TextAlign.right),
+      AdminTableColumn(context.l10n.modified, width: 160),
     ],
     rows: [
       for (final f in files)
@@ -2227,9 +2227,9 @@ class _ProjectDialogState extends State<_ProjectDialog> {
       children: [
         heading('RUNS'),
         if (runs.isEmpty)
-          const AdminEmptyState(
-            'No runs',
-            'Agent work in this project shows up here.',
+          AdminEmptyState(
+            context.l10n.noRuns,
+            context.l10n.agentWorkInThisProjectShows,
             icon: Icons.receipt_long_outlined,
           )
         else
@@ -2245,8 +2245,8 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                 [
                   _stringList(run['agents']).isNotEmpty
                       ? _stringList(run['agents']).join(', ')
-                      : 'Run',
-                  if ('${run['actor'] ?? ''}'.isNotEmpty) 'by @${run['actor']}',
+                      : context.l10n.run,
+                  if ('${run['actor'] ?? ''}'.isNotEmpty) context.l10n.by("${run['actor']}"),
                 ].join(' · '),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
@@ -2260,11 +2260,11 @@ class _ProjectDialogState extends State<_ProjectDialog> {
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if ('${run['error'] ?? ''}'.isNotEmpty)
-                  AdminKeyValue('Error', '${run['error']}'),
+                  AdminKeyValue(context.l10n.error, '${run['error']}'),
                 if (_listOfMaps(run['spans']).isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'Where the time went',
+                    context.l10n.whereTheTimeWent,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -2305,15 +2305,15 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                   ),
               ],
             ),
-        heading('METERED USAGE'),
+        heading(context.l10n.meteredUsage),
         AdminDataTable(
-          empty: 'No metered usage.',
-          columns: const [
-            AdminTableColumn('Time', width: 150),
-            AdminTableColumn('Agent', width: 150),
-            AdminTableColumn('Model', width: 200),
-            AdminTableColumn('Usage', width: 320),
-            AdminTableColumn('Cost', width: 100, align: TextAlign.right),
+          empty: context.l10n.noMeteredUsage,
+          columns: [
+            AdminTableColumn(context.l10n.time, width: 150),
+            AdminTableColumn(context.l10n.agent, width: 150),
+            AdminTableColumn(context.l10n.model, width: 200),
+            AdminTableColumn(context.l10n.usage, width: 320),
+            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.right),
           ],
           rows: [
             for (final u in usage)
@@ -2327,7 +2327,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
                     if (_integer(u['decision_in']) +
                             _integer(u['decision_out']) >
                         0)
-                      'decisions ${_compact(u['decision_in'])} in / ${_compact(u['decision_out'])} out',
+                      context.l10n.decisionsInOut(_compact(u['decision_in']), _compact(u['decision_out'])),
                     if (_integer(u['image_count']) > 0)
                       '${_integer(u['image_count'])} image(s)${'${u['image_model'] ?? ''}'.isEmpty ? '' : ' with ${u['image_model']}'}',
                   ].join(' · '),
@@ -2340,21 +2340,21 @@ class _ProjectDialogState extends State<_ProjectDialog> {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
           child: Text(
-            'The agents\' memory is charged to the project in batches, apart from any one run.',
+            context.l10n.theAgentsMemoryIsChargedTo,
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ),
         AdminDataTable(
-          empty: 'No memory charges yet.',
-          columns: const [
-            AdminTableColumn('Time', width: 150),
-            AdminTableColumn('Tokens', width: 140, align: TextAlign.right),
+          empty: context.l10n.noMemoryChargesYet,
+          columns: [
+            AdminTableColumn(context.l10n.time, width: 150),
+            AdminTableColumn(context.l10n.tokens, width: 140, align: TextAlign.right),
             AdminTableColumn(
-              'Of which input',
+              context.l10n.ofWhichInput,
               width: 140,
               align: TextAlign.right,
             ),
-            AdminTableColumn('Cost', width: 100, align: TextAlign.right),
+            AdminTableColumn(context.l10n.cost, width: 100, align: TextAlign.right),
           ],
           rows: [
             for (final m in memory)
@@ -2376,11 +2376,11 @@ class _ProjectDialogState extends State<_ProjectDialog> {
       people.insert(0, {..._map(detail['owner']), 'role': 'owner'});
     }
     return AdminDataTable(
-      empty: 'No people attached to this project.',
-      columns: const [
-        AdminTableColumn('Person', width: 260),
-        AdminTableColumn('Role', width: 150),
-        AdminTableColumn('Joined', width: 160),
+      empty: context.l10n.noPeopleAttachedToThisProject,
+      columns: [
+        AdminTableColumn(context.l10n.person, width: 260),
+        AdminTableColumn(context.l10n.role, width: 150),
+        AdminTableColumn(context.l10n.joined, width: 160),
       ],
       rows: [
         for (final p in people)
@@ -2455,7 +2455,7 @@ class _RoleBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => admin
       ? _Tag(
-          'Admin',
+          context.l10n.admin,
           color: Theme.of(context).colorScheme.primary,
           icon: Icons.shield_rounded,
         )
@@ -2612,7 +2612,7 @@ String _modelPurpose(Map<String, dynamic> model) {
   for (final (capability, label) in _modelKinds.skip(1)) {
     if (capabilities.any((c) => c.contains(capability))) return label;
   }
-  return 'Agent';
+  return appL10n.agent;
 }
 
 /// A model's prices other than tokens, as the console edits them: the
@@ -2689,9 +2689,9 @@ String _uptime(dynamic value) {
   final hours = (seconds % 86400) ~/ 3600;
   final minutes = (seconds % 3600) ~/ 60;
   return days > 0
-      ? '${days}d ${hours}h'
+      ? appL10n.dH(days, hours)
       : hours > 0
-      ? '${hours}h ${minutes}m'
+      ? appL10n.hM(hours, minutes)
       : '${minutes}m';
 }
 
@@ -2754,7 +2754,7 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
         .toList();
     return AlertDialog(
       icon: const Icon(Icons.admin_panel_settings_rounded),
-      title: const Text('Choose the admins space'),
+      title: Text(context.l10n.chooseTheAdminsSpace),
       content: SizedBox(
         width: 440,
         height: 420,
@@ -2764,9 +2764,9 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
               controller: query,
               autofocus: true,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search_rounded),
-                hintText: 'Search title, id, or owner handle',
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search_rounded),
+                hintText: context.l10n.searchTitleIdOrOwnerHandle,
               ),
             ),
             const SizedBox(height: 8),
@@ -2775,8 +2775,8 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
                   ? Center(
                       child: Text(
                         widget.projects.isEmpty
-                            ? 'No projects created yet.'
-                            : 'No projects match.',
+                            ? context.l10n.noProjectsCreatedYet
+                            : context.l10n.noProjectsMatch,
                       ),
                     )
                   : ListView.builder(
@@ -2808,7 +2808,7 @@ class _AdminsSpacePickerState extends State<_AdminsSpacePicker> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
       ],
     );

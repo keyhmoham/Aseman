@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../data/models/uploaded_file.dart';
 import '../../../../data/services/buddy_service.dart';
@@ -93,13 +94,13 @@ class SharedFileViewer extends StatelessWidget {
         SnackBar(
           content: Text(
             saved.isEmpty
-                ? 'Downloaded ${file.name}'
-                : 'Downloaded ${file.name} → $saved',
+                ? context.l10n.downloaded(file.name)
+                : context.l10n.downloaded2(file.name, saved),
           ),
         ),
       );
     } catch (e) {
-      messenger?.showSnackBar(SnackBar(content: Text('Download failed: $e')));
+      messenger?.showSnackBar(SnackBar(content: Text(context.l10n.downloadFailed(e))));
     }
   }
 
@@ -122,7 +123,7 @@ class SharedFileViewer extends StatelessWidget {
           onClose: onClose,
           actions: [
             IconButton(
-              tooltip: 'Download',
+              tooltip: context.l10n.download,
               visualDensity: VisualDensity.compact,
               onPressed: () => _save(context),
               icon: const Icon(Icons.download_rounded, size: 19),
@@ -135,8 +136,8 @@ class SharedFileViewer extends StatelessWidget {
     final type = FileType.of(file.name);
     final name = file.name.isEmpty
         ? file.isVideo
-              ? 'Video'
-              : 'File'
+              ? context.l10n.video
+              : context.l10n.file
         : file.name;
     return Material(
       color: scheme.surface,
@@ -192,13 +193,13 @@ class SharedFileViewer extends StatelessWidget {
                   ),
                   if (download != null)
                     IconButton(
-                      tooltip: 'Download',
+                      tooltip: context.l10n.download,
                       onPressed: () => _save(context),
                       icon: const Icon(Icons.download_rounded, size: 20),
                     ),
                   if (onClose != null)
                     IconButton(
-                      tooltip: 'Close',
+                      tooltip: context.l10n.close,
                       onPressed: onClose,
                       icon: const Icon(Icons.close_rounded),
                     ),
@@ -290,7 +291,7 @@ class SharedFileViewer extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => _save(context),
               icon: const Icon(Icons.download_rounded),
-              label: const Text('Download'),
+              label: Text(context.l10n.download),
             ),
           ],
         ],
@@ -324,11 +325,11 @@ class _SharedFileWindowState extends State<SharedFileWindow> {
     future: _file,
     builder: (context, snap) {
       if (snap.hasError) {
-        return const Center(
+        return Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'This file is no longer available.',
+              context.l10n.thisFileIsNoLongerAvailable,
               textAlign: TextAlign.center,
             ),
           ),

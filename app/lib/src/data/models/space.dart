@@ -1,6 +1,7 @@
 /// A workspace (space) as returned by the Buddy spaces namespace.
 import 'dart:convert';
 
+import '../../core/l10n/l10n.dart';
 import 'agent_humanoid.dart';
 import 'uploaded_file.dart';
 
@@ -470,7 +471,7 @@ class ChatPeer {
       ? name
       : handle.isNotEmpty
       ? '@$handle'
-      : 'Conversation';
+      : appL10n.conversation;
 
   factory ChatPeer.fromJson(Map<String, dynamic> json) => ChatPeer(
     id: '${json['id'] ?? ''}',
@@ -579,7 +580,7 @@ class ChatSummary {
       saved || home || (direct && isPersonalSpaceName(spaceName));
 
   String get title => isBuddy
-      ? 'Decillion assistant'
+      ? appL10n.decillionAssistant
       : direct
       ? (peer?.displayName ?? 'Direct chat')
       : roomName;

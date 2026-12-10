@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../data/repositories/agent_overlay_repository.dart';
@@ -11,7 +12,7 @@ import 'reply_blocks.dart';
 
 /// The words the app uses wherever an agent's work appears next to a chat. They
 /// say the one thing that must never be in doubt: it stays with the person.
-String onlyYouNotice(String platformName) => 'Only visible to you — not sent to $platformName';
+String onlyYouNotice(String platformName) => appL10n.onlyVisibleToYouNotSent(platformName);
 
 /// Asks to let the person's agents read a chat. Returns true when allowed.
 Future<bool> showAgentConsent(BuildContext context, {required String platformName, required String chatTitle}) async {
@@ -20,16 +21,16 @@ Future<bool> showAgentConsent(BuildContext context, {required String platformNam
     Builder(
       builder: (ctx) => AppFormFrame(
         icon: Icons.lock_person_outlined,
-        title: 'Let your agents read this chat?',
-        subtitle: 'When you ask an agent about "$chatTitle", the messages you choose are sent to your Decillion to be read and answered.',
-        submit: 'Allow for this chat',
+        title: context.l10n.letYourAgentsReadThisChat,
+        subtitle: context.l10n.whenYouAskAnAgentAbout(chatTitle),
+        submit: context.l10n.allowForThisChat,
         onSubmit: () => Navigator.pop(ctx, true),
         children: [
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            _bullet(ctx, Icons.touch_app_outlined, 'Only when you ask. Agents do not read this chat on their own.'),
-            _bullet(ctx, Icons.visibility_off_outlined, 'What they write stays with you. It is never sent to $platformName or to anyone in this chat.'),
-            _bullet(ctx, Icons.send_outlined, 'Sending something is always your own, separate action.'),
-            _bullet(ctx, Icons.toggle_off_outlined, 'You can turn this off for this chat at any time.'),
+            _bullet(ctx, Icons.touch_app_outlined, context.l10n.onlyWhenYouAskAgentsDo),
+            _bullet(ctx, Icons.visibility_off_outlined, context.l10n.whatTheyWriteStaysWithYou(platformName)),
+            _bullet(ctx, Icons.send_outlined, context.l10n.sendingSomethingIsAlwaysYourOwn),
+            _bullet(ctx, Icons.toggle_off_outlined, context.l10n.youCanTurnThisOffFor),
           ]),
         ],
       ),
@@ -114,9 +115,9 @@ class _AskSheetState extends State<_AskSheet> {
   Widget build(BuildContext context) {
     return AppFormFrame(
       icon: Icons.auto_awesome_rounded,
-      title: 'Ask an agent',
+      title: context.l10n.askAnAgent,
       subtitle: onlyYouNotice(widget.platformName),
-      submit: 'Ask',
+      submit: context.l10n.ask,
       onSubmit: _text.text.trim().isEmpty ? null : _go,
       children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -129,20 +130,20 @@ class _AskSheetState extends State<_AskSheet> {
             for (final q in quickAsks) ActionChip(label: Text(q.$1), onPressed: () => setState(() => _text.text = q.$2)),
           ]),
           const SizedBox(height: 14),
-          const AppFieldLabel('What should it do?'),
-          TextField(controller: _text, minLines: 2, maxLines: 6, autofocus: true, textInputAction: TextInputAction.newline, decoration: const InputDecoration(hintText: 'Ask anything about this conversation')),
+          AppFieldLabel(context.l10n.whatShouldItDo),
+          TextField(controller: _text, minLines: 2, maxLines: 6, autofocus: true, textInputAction: TextInputAction.newline, decoration: InputDecoration(hintText: context.l10n.askAnythingAboutThisConversation)),
         ]),
         if (widget.agents.length > 1)
           AppChoiceField<String>(
-            label: 'Agent',
+            label: context.l10n.agent,
             value: _agent,
-            choices: [for (final a in widget.agents) AppChoice(a.id, a.kind == 'brain' ? 'Decillion (yours)' : a.name)],
+            choices: [for (final a in widget.agents) AppChoice(a.id, a.kind == 'brain' ? context.l10n.decillionYours : a.name)],
             onChanged: (v) => setState(() => _agent = v),
           ),
         AppSwitchCard(
           icon: Icons.computer_outlined,
-          title: 'Use my computer',
-          subtitle: 'Lets it run code and open files on your personal computer.',
+          title: context.l10n.useMyComputer,
+          subtitle: context.l10n.letsItRunCodeAndOpen,
           value: _computer,
           onChanged: (v) => setState(() => _computer = v),
         ),
@@ -205,9 +206,9 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
     final ok = await confirmAppAction(
       context,
       icon: Icons.send_rounded,
-      title: 'Send to ${widget.platformName} as you?',
-      message: 'This will be sent now, and the people in this chat will see it as your message:\n\n“$text”',
-      action: 'Send',
+      title: context.l10n.sendToAsYou(widget.platformName),
+      message: context.l10n.thisWillBeSentNowAnd(text),
+      action: context.l10n.send,
     );
     if (ok) await widget.onSendAsMe(text);
   }
@@ -232,16 +233,16 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
               Icon(Icons.auto_awesome_rounded, size: 15, color: scheme.primary),
               const SizedBox(width: 6),
               Expanded(child: Text(onlyYouNotice(widget.platformName), style: muted.copyWith(fontWeight: FontWeight.w600))),
-              if (e.working) IconButton(tooltip: 'Stop', visualDensity: VisualDensity.compact, onPressed: widget.onCancel, icon: const Icon(Icons.stop_circle_outlined, size: 20)),
+              if (e.working) IconButton(tooltip: context.l10n.stop, visualDensity: VisualDensity.compact, onPressed: widget.onCancel, icon: const Icon(Icons.stop_circle_outlined, size: 20)),
             ]),
             const SizedBox(height: AppSpacing.xs),
             Text('You asked${e.agentName.isEmpty ? '' : ' ${e.agentName}'}${e.about.isEmpty ? '' : ' · ${e.about}'}', style: muted),
             Text(e.instruction, style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: AppSpacing.xs),
-            if (e.working) Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text('Working…', style: muted)]),
+            if (e.working) Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text(context.l10n.working, style: muted)]),
             if (e.waitingForPerson) _question(context, e),
-            if (e.status == 'failed' || e.status == 'blocked') Text(e.error.isEmpty ? 'This did not finish.' : e.error, style: TextStyle(color: scheme.error)),
-            if (e.status == 'cancelled') Text('Stopped.', style: muted),
+            if (e.status == 'failed' || e.status == 'blocked') Text(e.error.isEmpty ? context.l10n.thisDidNotFinish : e.error, style: TextStyle(color: scheme.error)),
+            if (e.status == 'cancelled') Text(context.l10n.stopped2, style: muted),
             if (e.reply.isNotEmpty) ...[
               SelectionArea(child: AgentReplyView(key: ValueKey('reply-${e.runId}'), reply: e.reply, id: e.runId, host: widget.host, showReplies: widget.latest && e.finished, onFollowUp: widget.onFollowUp)),
               // What can be copied or sent is the reply's words: never its cards of JSON.
@@ -251,19 +252,19 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
                   OutlinedButton.icon(
                     onPressed: () => Clipboard.setData(ClipboardData(text: _text(e))),
                     icon: const Icon(Icons.copy_rounded, size: 16),
-                    label: const Text('Copy'),
+                    label: Text(context.l10n.copy),
                   ),
                   OutlinedButton.icon(
                     key: const ValueKey('use-as-draft'),
                     onPressed: () => widget.onUseAsDraft(_text(e)),
                     icon: const Icon(Icons.edit_note_rounded, size: 18),
-                    label: const Text('Use as draft'),
+                    label: Text(context.l10n.useAsDraft),
                   ),
                   FilledButton.tonalIcon(
                     key: const ValueKey('send-as-me'),
                     onPressed: () => _confirmSend(_text(e)),
                     icon: const Icon(Icons.send_rounded, size: 16),
-                    label: const Text('Send as me…'),
+                    label: Text(context.l10n.sendAsMe),
                   ),
                 ]),
               ],
@@ -287,9 +288,9 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
           Wrap(spacing: 8, children: [for (final o in e.options) ActionChip(label: Text(o), onPressed: () => widget.onAnswer(o))])
         else
           Row(children: [
-            Expanded(child: TextField(controller: _answer, decoration: const InputDecoration(isDense: true, hintText: 'Your answer'))),
+            Expanded(child: TextField(controller: _answer, decoration: InputDecoration(isDense: true, hintText: context.l10n.yourAnswer))),
             IconButton(
-              tooltip: 'Answer',
+              tooltip: context.l10n.answer3,
               onPressed: () {
                 final a = _answer.text.trim();
                 if (a.isNotEmpty) widget.onAnswer(a);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
 import 'app_brand.dart';
@@ -42,7 +43,7 @@ class FeaturePage extends StatelessWidget {
                 if (onBack != null)
                   IconButton(
                       onPressed: onBack,
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                       icon: const Icon(Icons.arrow_back_rounded))
                 else
                   const AppBrand(compact: true),
@@ -53,7 +54,7 @@ class FeaturePage extends StatelessWidget {
                 if (onBack != null) ...[
                   IconButton(
                       onPressed: onBack,
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                       icon: const Icon(Icons.arrow_back_rounded)),
                   const SizedBox(width: AppSpacing.xs),
                 ],

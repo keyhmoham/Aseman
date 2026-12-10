@@ -6,6 +6,7 @@ import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/l10n.dart';
 import 'palette.dart';
 import 'values.dart';
 
@@ -263,7 +264,7 @@ class CodeBlock extends StatelessWidget {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 iconSize: 16,
-                tooltip: 'Copy',
+                tooltip: context.l10n.copy,
                 icon: const Icon(Icons.copy_rounded),
                 onPressed: () => Clipboard.setData(ClipboardData(text: code)),
               ),

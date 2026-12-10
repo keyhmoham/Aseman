@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../data/models/app_notification.dart';
 import 'avatar.dart';
-import 'avatar_face.dart';
 import 'overlay_panels.dart';
 import 'panel_empty.dart';
 import 'segmented_tab_bar.dart';
@@ -48,7 +48,7 @@ Future<void> showNotificationsMenu(
       context: context,
       width: 400,
       edge: DockedEdge.leading,
-      barrierLabel: 'Close notifications',
+      barrierLabel: context.l10n.closeNotifications,
       builder: (panelContext) => _NotificationsBody(
         dependencies: dependencies,
         onSelect: (n) => Navigator.pop(panelContext, n),
@@ -175,10 +175,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
         padding: const EdgeInsets.fromLTRB(16, 16, 12, 8),
         child: SkySectionHeader(
           icon: Icons.notifications_none_rounded,
-          title: 'Notifications',
+          title: context.l10n.notifications,
           subtitle: tab == 0
-              ? 'Mentions, replies and updates'
-              : 'Project invitations waiting on you',
+              ? context.l10n.mentionsRepliesAndUpdates
+              : context.l10n.projectInvitationsWaitingOnYou,
           dense: true,
           actions: [
             if (tab == 0 && unread > 0)
@@ -220,19 +220,19 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
     List<AppNotification>? list,
   ) {
     if (failed) {
-      return const PanelEmpty(
+      return PanelEmpty(
           icon: Icons.cloud_off_outlined,
-          title: 'Could not load',
-          message: 'Notifications could not be loaded. Try again shortly.');
+          title: context.l10n.couldNotLoad,
+          message: context.l10n.notificationsCouldNotBeLoadedTry);
     }
     if (list == null) {
       return const SkeletonList(itemCount: 4);
     }
     if (list.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
           icon: Icons.notifications_none_outlined,
-          title: "You're all caught up",
-          message: 'New mentions, invites, and replies will show up here.');
+          title: context.l10n.youReAllCaughtUp,
+          message: context.l10n.newMentionsInvitesAndRepliesWill);
     }
     return ListView.separated(
       shrinkWrap: true,
@@ -247,10 +247,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
 
   Widget _invitesContent(BuildContext context) {
     if (invitesFailed) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.cloud_off_outlined,
-        title: 'Could not load',
-        message: 'Invitations could not be loaded. Try again shortly.',
+        title: context.l10n.couldNotLoad,
+        message: context.l10n.invitationsCouldNotBeLoadedTry,
       );
     }
     final rows = invites;
@@ -258,10 +258,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
       return const SkeletonList(itemCount: 3);
     }
     if (rows.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.mark_email_read_outlined,
-        title: 'No invitations',
-        message: 'New project invitations will appear here.',
+        title: context.l10n.noInvitations,
+        message: context.l10n.newProjectInvitationsWillAppearHere,
       );
     }
     return ListView.builder(
@@ -354,7 +354,7 @@ class _InviteTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Invited by @$handle · ${_date(invite['created_at'])}',
+                        context.l10n.invitedBy(handle, _date(invite['created_at'])),
                         style: TextStyle(
                           fontSize: 13,
                           color: scheme.onSurfaceVariant,
@@ -371,14 +371,14 @@ class _InviteTile extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: busy ? null : onDecline,
-                    child: const Text('Decline'),
+                    child: Text(context.l10n.decline),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: FilledButton(
                     onPressed: busy ? null : onAccept,
-                    child: const Text('Accept'),
+                    child: Text(context.l10n.accept),
                   ),
                 ),
               ],

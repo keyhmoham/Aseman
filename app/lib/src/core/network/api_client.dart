@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import 'session_store.dart';
 import 'signing.dart';
 
@@ -20,7 +21,7 @@ class ApiException implements Exception {
   bool get isNotFound => code == 'NOT_FOUND' || status == 404;
 
   @override
-  String toString() => 'ApiException($status, $code): $message';
+  String toString() => appL10n.apiexception(status, code, message);
 }
 
 /// Typed response envelope returned by every namespace/action call.
@@ -90,13 +91,13 @@ class BuddyApiClient {
           .post(uri, headers: headers, body: rawBody)
           .timeout(requestTimeout ?? timeout);
     } on TimeoutException {
-      throw const ApiException(
+      throw ApiException(
         'TIMEOUT',
-        'The server did not answer in time',
+        appL10n.theServerDidNotAnswerIn,
         status: 504,
       );
     } on http.ClientException catch (e) {
-      throw ApiException('NETWORK', 'Network error: ${e.message}', status: 0);
+      throw ApiException('NETWORK', appL10n.networkError(e.message), status: 0);
     }
     final decodedBody = resp.body.isEmpty ? null : _tryDecode(resp.body);
     final apiResp = ApiResponse(resp.statusCode, decodedBody);

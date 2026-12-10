@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../data/gadgets_api.dart';
@@ -132,31 +133,31 @@ class _FloatingGadgetState extends State<_FloatingGadget> {
         size.width - local.dx,
         size.height - local.dy,
       ),
-      items: const [
+      items: [
         PopupMenuItem(
           value: 'minimise',
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.minimize_rounded),
-            title: Text('Minimise'),
-            subtitle: Text('Reopen from Gadgets'),
+            leading: const Icon(Icons.minimize_rounded),
+            title: Text(context.l10n.minimise),
+            subtitle: Text(context.l10n.reopenFromGadgets),
           ),
         ),
         PopupMenuItem(
           value: 'page',
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.open_in_full_rounded),
-            title: Text('Open as page'),
+            leading: const Icon(Icons.open_in_full_rounded),
+            title: Text(context.l10n.openAsPage),
           ),
         ),
-        PopupMenuDivider(),
+        const PopupMenuDivider(),
         PopupMenuItem(
           value: 'close',
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.close_rounded),
-            title: Text('Close'),
+            leading: const Icon(Icons.close_rounded),
+            title: Text(context.l10n.close),
           ),
         ),
       ],
@@ -234,7 +235,7 @@ class _FloatingGadgetState extends State<_FloatingGadget> {
                               onPanEnd: (_) => _onDragEnd(),
                               onPanCancel: _onDragEnd,
                               child: Semantics(
-                                label: 'Move ${widget.gadget.name}',
+                                label: context.l10n.move(widget.gadget.name),
                                 button: true,
                                 child: AnimatedContainer(
                                   duration: const Duration(milliseconds: 120),

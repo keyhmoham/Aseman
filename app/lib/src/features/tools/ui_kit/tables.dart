@@ -2,12 +2,13 @@
 library;
 
 import 'dart:math' as math;
-import '../../../core/theme/app_shape.dart';
-import '../../../core/theme/theme_roles.dart';
 
 import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_shape.dart';
+import '../../../core/theme/theme_roles.dart';
 import 'charts/cartesian_chart.dart' show ChartSelect;
 import 'charts/chart_frame.dart';
 import 'data_widgets.dart';
@@ -46,7 +47,7 @@ class PivotTable extends StatelessWidget {
     final format = props['format'] == null ? (how == 'count' ? 'integer' : null) : '${props['format']}';
     final totals = asBool(props['totals'], true);
     final heat = asBool(props['heat'], true);
-    String keyOf(Map<String, dynamic> r, List<String> fs) => fs.isEmpty ? 'All' : fs.map((f) => asText(field(r, f))).join(' · ');
+    String keyOf(Map<String, dynamic> r, List<String> fs) => fs.isEmpty ? context.l10n.all : fs.map((f) => asText(field(r, f))).join(' · ');
     final rowKeys = <String>[], colKeys = <String>[];
     final cells = <String, List<double>>{};
     final rowAll = <String, List<double>>{}, colAll = <String, List<double>>{};
@@ -87,7 +88,7 @@ class PivotTable extends StatelessWidget {
     final header = [
       cell(rowFields.isEmpty ? '' : rowFields.join(' · '), style: head, right: false),
       for (final ck in showCols ? colKeys : const ['Value']) cell(showCols ? ck : (vf == null ? 'Count' : '${how[0].toUpperCase()}${how.substring(1)} of $vf'), style: head),
-      if (totals && showCols) cell('Total', style: head),
+      if (totals && showCols) cell(context.l10n.total, style: head),
     ];
     final body = [
       for (final rk in rowKeys)
@@ -105,7 +106,7 @@ class PivotTable extends StatelessWidget {
         ],
       if (totals && rowKeys.length > 1)
         [
-          cell('Total', style: head.copyWith(color: p.textPrimary), right: false),
+          cell(context.l10n.total, style: head.copyWith(color: p.textPrimary), right: false),
           for (final ck in colKeys) cell(formatValue(_aggregate(colAll[ck] ?? const [], how), format), style: num0.copyWith(fontWeight: FontWeight.w700)),
           if (showCols) cell(formatValue(_aggregate(all, how), format), style: num0.copyWith(fontWeight: FontWeight.w800)),
         ],

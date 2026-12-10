@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../data/services/buddy_service.dart';
 
 /// What a project's computer is doing, as people see it.
@@ -40,14 +41,14 @@ enum ComputerState {
   bool get off => this == none || this == asleep || this == failed;
 
   String get label => switch (this) {
-    none => 'Not started yet',
-    starting => 'Starting…',
-    awake => 'Awake',
-    asleep => 'Asleep',
-    failed => 'Stopped with an error',
-    waking => 'Waking up…',
-    sleeping => 'Going to sleep…',
-    replacing => 'Replacing…',
+    none => appL10n.notStartedYet,
+    starting => appL10n.starting,
+    awake => appL10n.awake,
+    asleep => appL10n.asleep,
+    failed => appL10n.stoppedWithAnError,
+    waking => appL10n.wakingUp,
+    sleeping => appL10n.goingToSleep,
+    replacing => appL10n.replacing,
   };
 }
 

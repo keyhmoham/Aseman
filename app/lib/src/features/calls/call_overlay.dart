@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/deferred/deferred_loader.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_chrome.dart';
@@ -13,7 +15,6 @@ import '../../shared/widgets/sky_ui.dart';
 import '../../shared/widgets/theme_slot_host.dart';
 import 'call_page.dart' deferred as call_page;
 import 'call_service.dart';
-import '../../core/deferred/deferred_loader.dart';
 
 /// The call screen, loaded when a call is first answered.
 final _callPage = DeferredLoader(() => call_page.loadLibrary());
@@ -79,7 +80,7 @@ class _CallOverlayState extends State<CallOverlay> {
       if (handle.isNotEmpty) return '@$handle';
     }
     final id = '${_ringing?['caller_id'] ?? ''}';
-    return id.isEmpty ? 'Incoming call' : id;
+    return id.isEmpty ? context.l10n.incomingCall : id;
   }
 
   Future<void> _decline() async {
@@ -124,7 +125,7 @@ class _CallOverlayState extends State<CallOverlay> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Could not answer: $e')));
+            .showSnackBar(SnackBar(content: Text(context.l10n.couldNotAnswer(e))));
       }
     } finally {
       if (mounted) setState(() => _opening = false);
@@ -196,8 +197,8 @@ class _CallOverlayState extends State<CallOverlay> {
                                     fontWeight: FontWeight.w800, fontSize: 15)),
                             Text(
                               video
-                                  ? 'Incoming video call'
-                                  : 'Incoming voice call',
+                                  ? context.l10n.incomingVideoCall
+                                  : context.l10n.incomingVoiceCall,
                               style: TextStyle(
                                   fontSize: 12,
                                   color: scheme.onSurfaceVariant),
@@ -206,7 +207,7 @@ class _CallOverlayState extends State<CallOverlay> {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Decline',
+                        tooltip: context.l10n.decline,
                         onPressed: _opening ? null : _decline,
                         style: IconButton.styleFrom(
                           backgroundColor: scheme.errorContainer,
@@ -216,7 +217,7 @@ class _CallOverlayState extends State<CallOverlay> {
                       ),
                       const SizedBox(width: 6),
                       IconButton(
-                        tooltip: 'Accept',
+                        tooltip: context.l10n.accept,
                         onPressed: _opening ? null : _accept,
                         style: IconButton.styleFrom(
                           backgroundColor: AppColors.successOf(context),

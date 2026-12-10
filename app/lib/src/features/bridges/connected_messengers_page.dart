@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/network/messenger_gateway.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -66,9 +67,9 @@ class _MessengersPanelState extends State<MessengersPanel> {
     final sure = await confirmAppAction(
       context,
       icon: Icons.link_off_rounded,
-      title: 'Disconnect ${l.label}?',
-      message: 'Its chats stop appearing in your Chats and ${p.name} will no longer be read or written from here. Nothing is deleted from ${p.name} itself.',
-      action: 'Disconnect',
+      title: context.l10n.disconnect(l.label),
+      message: context.l10n.itsChatsStopAppearingInYour(p.name, p.name),
+      action: context.l10n.disconnect2,
       destructive: true,
     );
     if (!sure || !mounted) return;
@@ -92,11 +93,11 @@ class _MessengersPanelState extends State<MessengersPanel> {
     if (repo.available == null) return const SettingsLoading();
     if (repo.available == false) {
       return SettingsCard(
-        caption: 'Messengers',
-        footer: 'Open /_buddy/v1/health on this address: it should answer {"status":"ok"}. If it shows the app\'s own page, this was deployed from app/Dockerfile (the app alone): build the Dockerfile in the repository root. Which networks are on is set with BUDDY_BRIDGES.',
+        caption: context.l10n.messengers,
+        footer: context.l10n.openBuddyV1HealthOnThis,
         child: Column(children: [
-          const SettingsEmpty(icon: Icons.cloud_off_rounded, title: 'The messenger gateway did not answer', message: 'Messengers need the Buddy container with its /_buddy/ route.'),
-          FilledButton.tonal(key: const ValueKey('retry-gateway'), onPressed: _load, child: const Text('Try again')),
+          SettingsEmpty(icon: Icons.cloud_off_rounded, title: context.l10n.theMessengerGatewayDidNotAnswer, message: context.l10n.messengersNeedTheBuddyContainerWith),
+          FilledButton.tonal(key: const ValueKey('retry-gateway'), onPressed: _load, child: Text(context.l10n.tryAgain)),
         ]),
       );
     }
@@ -106,8 +107,8 @@ class _MessengersPanelState extends State<MessengersPanel> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (connected.isNotEmpty)
         SettingsGroup(
-          caption: 'Your accounts',
-          footer: 'Their chats are in your Chats tab. Disconnecting deletes nothing from the messenger.',
+          caption: context.l10n.yourAccounts,
+          footer: context.l10n.theirChatsAreInYourChats,
           children: [
             for (final p in connected)
               for (final l in p.logins)
@@ -122,26 +123,26 @@ class _MessengersPanelState extends State<MessengersPanel> {
                     Text(loginStateLabel(l), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _stateColor(context, l))),
                   ]),
                   trailing: AppPopupMenuButton<String>(
-                    tooltip: 'Account',
+                    tooltip: context.l10n.account,
                     icon: const Icon(Icons.more_horiz_rounded),
                     onSelected: (v) {
                       if (v == 'disconnect') unawaited(_disconnect(p, l));
                       if (v == 'reconnect') unawaited(_connect(p));
                     },
                     itemBuilder: (_) => [
-                      if (l.needsAttention && p.canLogin) const PopupMenuItem(value: 'reconnect', child: Text('Sign in again')),
-                      const PopupMenuItem(value: 'disconnect', child: Text('Disconnect')),
+                      if (l.needsAttention && p.canLogin) PopupMenuItem(value: 'reconnect', child: Text(context.l10n.signInAgain)),
+                      PopupMenuItem(value: 'disconnect', child: Text(context.l10n.disconnect2)),
                     ],
                   ),
                 ),
           ],
         ),
       SettingsGroup(
-        caption: 'Add a messenger',
-        footer: connected.isEmpty ? 'Once connected, a messenger\'s chats appear in your Chats tab beside your agents, people and rooms.' : null,
+        caption: context.l10n.addAMessenger,
+        footer: connected.isEmpty ? context.l10n.onceConnectedAMessengerSChats : null,
         children: [
           if (connectable.isEmpty)
-            const SettingsEmpty(icon: Icons.forum_outlined, title: 'Nothing to connect yet', message: 'No messenger is turned on on this server.')
+            SettingsEmpty(icon: Icons.forum_outlined, title: context.l10n.nothingToConnectYet, message: context.l10n.noMessengerIsTurnedOnOn)
           else
             for (final p in connectable)
               NetworkTile(
@@ -153,14 +154,14 @@ class _MessengersPanelState extends State<MessengersPanel> {
                 trailing: FilledButton.tonal(
                   onPressed: () => _connect(p),
                   style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 2)),
-                  child: Text(p.logins.isEmpty ? 'Connect' : 'Add'),
+                  child: Text(p.logins.isEmpty ? context.l10n.connect : context.l10n.add2),
                 ),
               ),
         ],
       ),
       if (unavailable.isNotEmpty)
         SettingsGroup(
-          caption: 'Not available here',
+          caption: context.l10n.notAvailableHere,
           children: [
             for (final p in unavailable) NetworkTile(key: ValueKey('unavailable-${p.id}'), network: p.id, title: p.name, subtitle: _whyNot(p), dimmed: true),
           ],
@@ -171,11 +172,11 @@ class _MessengersPanelState extends State<MessengersPanel> {
   static String _whyNot(MessengerPlatform p) {
     if (p.state == 'unsupported') return p.reason;
     if (p.state == 'disabled') {
-      final needs = p.requires.isEmpty ? '' : ' (needs ${p.requires.join(', ')})';
-      return 'Not turned on on this server$needs.';
+      final needs = p.requires.isEmpty ? '' : appL10n.needs(p.requires.join(', '));
+      return appL10n.notTurnedOnOnThisServer(needs);
     }
     if (p.state == 'down') return 'Not responding right now.';
-    return p.error.isEmpty ? 'Not available.' : p.error;
+    return p.error.isEmpty ? appL10n.notAvailable : p.error;
   }
 }
 
@@ -192,7 +193,7 @@ class ConnectedMessengersPage extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xl),
             children: [
-              const SkySectionHeader(title: 'Messengers', subtitle: 'Connect your accounts. Their chats join your Chats tab.', icon: Icons.forum_outlined),
+              SkySectionHeader(title: context.l10n.messengers, subtitle: context.l10n.connectYourAccountsTheirChatsJoin, icon: Icons.forum_outlined),
               const SizedBox(height: AppSpacing.md),
               MessengersPanel(repo: repo, api: api, agents: agents),
             ],

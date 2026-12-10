@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/network/device_meta.dart';
 import '../../../../core/network/session_store.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -97,7 +98,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Couldn’t update devices: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldnTUpdateDevices(e))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -107,9 +108,9 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final ok = await confirmAppAction(
       context,
       icon: Icons.logout_rounded,
-      title: 'Sign out “${session.title}”?',
-      message: 'That device will need to sign in again.',
-      action: 'Sign out',
+      title: context.l10n.signOut2(session.title),
+      message: context.l10n.thatDeviceWillNeedToSign,
+      action: context.l10n.signOut,
       destructive: true,
     );
     if (ok) await _revoke(session: session.id);
@@ -119,10 +120,10 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final ok = await confirmAppAction(
       context,
       icon: Icons.devices_other_outlined,
-      title: 'Sign out every other device?',
+      title: context.l10n.signOutEveryOtherDevice,
       message:
-          'This device stays signed in. The others will need your password again.',
-      action: 'Sign out others',
+          context.l10n.thisDeviceStaysSignedInThe,
+      action: context.l10n.signOutOthers,
       destructive: true,
     );
     if (ok) await _revoke(others: true);
@@ -137,18 +138,17 @@ class _DevicesPanelState extends State<DevicesPanel> {
         children: [
           if (_error != null) SettingsError(_error!, onRetry: _load),
           SettingsGroup(
-            caption: _loading ? 'Signed in' : 'Signed in (${_sessions.length})',
-            footer: 'Each device has its own key. Signing one out does not '
-                'affect the others.',
+            caption: _loading ? context.l10n.signedIn : context.l10n.signedIn2(_sessions.length),
+            footer: context.l10n.eachDeviceHasItsOwnKey,
             children: _loading
                 ? const [SettingsLoading()]
                 : _sessions.isEmpty
-                ? const [
+                ? [
                     SettingsEmpty(
                       icon: Icons.devices_outlined,
-                      title: 'No active sessions',
+                      title: context.l10n.noActiveSessions,
                       message:
-                          'Sign in on a phone or browser and it will show up here.',
+                          context.l10n.signInOnAPhoneOr,
                     ),
                   ]
                 : [
@@ -165,8 +165,8 @@ class _DevicesPanelState extends State<DevicesPanel> {
               children: [
                 QuietTile(
                   icon: Icons.devices_other_outlined,
-                  label: 'Sign out other devices',
-                  subtitle: 'Keep only this device signed in',
+                  label: context.l10n.signOutOtherDevices,
+                  subtitle: context.l10n.keepOnlyThisDeviceSignedIn,
                   danger: true,
                   onTap: _busy ? null : _confirmRevokeOthers,
                 ),
@@ -191,7 +191,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
             child: Text(_error!, style: TextStyle(color: scheme.error)),
           ),
         if (!widget.embedded) ...[
-          SectionLabel('Signed in (${_sessions.length})'),
+          SectionLabel(context.l10n.signedIn2(_sessions.length)),
           const SizedBox(height: AppSpacing.sm),
         ],
         if (_loading)
@@ -204,7 +204,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
         else if (_sessions.isEmpty)
           SoftCard(
             child: Text(
-              'Sign in on a phone or browser and it will show up here.',
+              context.l10n.signInOnAPhoneOr,
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
           )
@@ -232,17 +232,17 @@ class _DevicesPanelState extends State<DevicesPanel> {
             alignment: Alignment.centerLeft,
             child: OutlinedButton(
               onPressed: _busy ? null : _confirmRevokeOthers,
-              child: const Text('Sign out other devices'),
+              child: Text(context.l10n.signOutOtherDevices),
             ),
           ),
         ],
       ],
     );
     return PanelScaffold(
-      header: const PanelHeader(
-        title: 'Devices',
+      header: PanelHeader(
+        title: context.l10n.devices,
         subtitle:
-            'Every place this account is signed in. Each device has its own key and look.',
+            context.l10n.everyPlaceThisAccountIsSigned,
         icon: Icons.devices_outlined,
       ),
       body: RefreshIndicator(
@@ -276,10 +276,10 @@ class _SessionTile extends StatelessWidget {
       label: session.title,
       subtitle: session.subtitle,
       trailing: session.current
-          ? SettingsPill('This device', color: scheme.primary)
+          ? SettingsPill(context.l10n.thisDevice, color: scheme.primary)
           : TextButton(
               onPressed: busy ? null : onSignOut,
-              child: Text('Sign out', style: TextStyle(color: danger)),
+              child: Text(context.l10n.signOut, style: TextStyle(color: danger)),
             ),
     );
   }
@@ -311,7 +311,7 @@ class _DeviceRow extends StatelessWidget {
       subtitle: Text(session.subtitle),
       trailing: session.current
           ? Chip(
-              label: const Text('This device'),
+              label: Text(context.l10n.thisDevice),
               visualDensity: VisualDensity.compact,
               backgroundColor: scheme.primaryContainer,
               labelStyle: TextStyle(
@@ -323,7 +323,7 @@ class _DeviceRow extends StatelessWidget {
             )
           : TextButton(
               onPressed: busy ? null : onSignOut,
-              child: Text('Sign out', style: TextStyle(color: scheme.error)),
+              child: Text(context.l10n.signOut, style: TextStyle(color: scheme.error)),
             ),
     );
   }

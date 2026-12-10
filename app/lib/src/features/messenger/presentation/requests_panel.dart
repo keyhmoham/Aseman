@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
@@ -72,7 +73,7 @@ class _RequestsPanelState extends State<RequestsPanel> {
       await widget.dependencies.service.respondToAsk(ask.id, body);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Answered')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.answered)));
       await _load();
     } catch (e) {
       if (!mounted) return;
@@ -90,12 +91,12 @@ class _RequestsPanelState extends State<RequestsPanel> {
       compact: compact,
       header: PanelHeader(
         icon: Icons.help_outline_rounded,
-        title: 'Requests',
-        subtitle: 'Questions people and agents are waiting on you for',
+        title: context.l10n.requests,
+        subtitle: context.l10n.questionsPeopleAndAgentsAreWaiting,
         onClose: () => Navigator.pop(context),
         actions: [
           IconButton(
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
               onPressed: _load,
               icon: const Icon(Icons.refresh_rounded)),
         ],
@@ -108,11 +109,11 @@ class _RequestsPanelState extends State<RequestsPanel> {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: scheme.onSurfaceVariant)))
               : _requests.isEmpty
-                  ? const PanelEmpty(
+                  ? PanelEmpty(
                       icon: Icons.inbox_outlined,
-                      title: 'No open requests',
+                      title: context.l10n.noOpenRequests,
                       message:
-                          'Questions people and agents ask you will land here.',
+                          context.l10n.questionsPeopleAndAgentsAskYou,
                     )
                   : ListView.separated(
                       padding: const EdgeInsets.only(bottom: 28),
@@ -238,7 +239,7 @@ class _PacketCard extends StatelessWidget {
                                 fontSize: 12, color: scheme.onSurfaceVariant)),
                     ]),
                     const SizedBox(height: 6),
-                    Text(packet.body.isEmpty ? '(no text)' : packet.body,
+                    Text(packet.body.isEmpty ? context.l10n.noText : packet.body,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -250,7 +251,7 @@ class _PacketCard extends StatelessWidget {
                       FilledButton.tonalIcon(
                           onPressed: onAnswer,
                           icon: const Icon(Icons.reply_rounded, size: 18),
-                          label: const Text('Answer')),
+                          label: Text(context.l10n.answer3)),
                     ],
                   ]),
             ),
@@ -282,8 +283,8 @@ class _ReplyFormState extends State<_ReplyForm> {
     final scheme = Theme.of(context).colorScheme;
     return AppFormFrame(
       icon: Icons.reply_rounded,
-      title: 'Answer the question',
-      submit: 'Reply',
+      title: context.l10n.answerTheQuestion,
+      submit: context.l10n.reply,
       onSubmit: controller.text.trim().isEmpty
           ? null
           : () => Navigator.pop(context, controller.text.trim()),
@@ -305,8 +306,8 @@ class _ReplyFormState extends State<_ReplyForm> {
           maxLines: 8,
           autofocus: true,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-              labelText: 'Your answer', alignLabelWithHint: true),
+          decoration: InputDecoration(
+              labelText: context.l10n.yourAnswer, alignLabelWithHint: true),
         ),
       ],
     );

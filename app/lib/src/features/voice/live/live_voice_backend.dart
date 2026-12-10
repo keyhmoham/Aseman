@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import 'live_speaker.dart';
 import 'live_voice_model.dart';
@@ -74,7 +75,7 @@ class ServiceLiveVoiceBackend implements LiveVoiceBackend {
   Future<SpeechClip> speak(String text) async {
     final out = await service.voiceSpeak(text);
     final audio = '${out['audio'] ?? ''}';
-    if (audio.isEmpty) throw const LiveVoiceException('No speech came back.');
+    if (audio.isEmpty) throw LiveVoiceException(appL10n.noSpeechCameBack);
     final mime = '${out['mime'] ?? ''}';
     return SpeechClip(
       base64Decode(audio),

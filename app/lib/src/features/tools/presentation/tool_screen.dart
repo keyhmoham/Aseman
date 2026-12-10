@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/bot.dart';
 import '../../../shared/widgets/status_tag.dart';
 import '../connect/mcp_connect_dialog.dart';
@@ -96,8 +97,8 @@ class _ToolScreenState extends State<ToolScreen> {
           if (_connected != null)
             IconButton(
               tooltip: _connected!
-                  ? 'Reconnect your account'
-                  : 'Connect your account',
+                  ? context.l10n.reconnectYourAccount
+                  : context.l10n.connectYourAccount,
               icon: Icon(
                   _connected! ? Icons.link_rounded : Icons.link_off_rounded),
               onPressed: _connect,

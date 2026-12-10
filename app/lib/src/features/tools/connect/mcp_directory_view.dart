@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_connect_dialog.dart';
@@ -18,7 +19,7 @@ String mcpInstallFailure(Object error) {
     return mcpSignInMessage(error);
   }
   if (RegExp(r'not as an MCP server').hasMatch(text)) {
-    return 'That app answered, but not as an MCP server. It may have moved: try another.';
+    return appL10n.thatAppAnsweredButNotAs;
   }
   return mcpSignInMessage(error);
 }
@@ -268,8 +269,8 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
     if (_enabled == false || (_enabled == null && _failed != null)) {
       return Text(
         _failed != null
-            ? 'The MCP directory could not be reached just now.'
-            : 'The MCP directory is not set up on this node yet. An administrator adds a Glama API key. You can still connect an app by its address below.',
+            ? context.l10n.theMcpDirectoryCouldNotBe
+            : context.l10n.theMcpDirectoryIsNotSet,
         style: TextStyle(color: scheme.onSurfaceVariant),
       );
     }
@@ -281,10 +282,10 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
         controller: _search,
         onChanged: _typed,
         textInputAction: TextInputAction.search,
-        decoration: const InputDecoration(
-          prefixIcon: Icon(Icons.search_rounded),
-          hintText: 'Search apps (GitHub, tickets, payments…)',
-          border: OutlineInputBorder(),
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search_rounded),
+          hintText: context.l10n.searchAppsGithubTicketsPayments,
+          border: const OutlineInputBorder(),
           isDense: true,
         ),
       ),
@@ -312,15 +313,15 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
         Row(children: [
           Expanded(
               child: Text(_failed!, style: TextStyle(color: scheme.error))),
-          TextButton(onPressed: _run, child: const Text('Try again')),
+          TextButton(onPressed: _run, child: Text(context.l10n.tryAgain)),
         ])
       else if (rows.isEmpty)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Text(
               _term.isEmpty
-                  ? 'Nothing is listed for this filter.'
-                  : 'No matching apps. Try a different word, or connect the app by its address below.',
+                  ? context.l10n.nothingIsListedForThisFilter
+                  : context.l10n.noMatchingAppsTryADifferent,
               style: TextStyle(color: scheme.onSurfaceVariant)),
         )
       else
@@ -334,7 +335,7 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
                     width: 16,
                     height: 16,
                     child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Show more'),
+                : Text(context.l10n.showMore),
           ),
         ),
       if (_message != null) ...[
@@ -370,7 +371,7 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
           Flexible(child: Text(c.name, overflow: TextOverflow.ellipsis)),
           if (c.boosted) ...[
             const SizedBox(width: 6),
-            Text('Promoted',
+            Text(context.l10n.promoted,
                 style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
           ],
         ]),
@@ -380,7 +381,7 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
           Wrap(spacing: 10, children: [
             Text(c.summary,
                 style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
-            ExternalLink(url: c.glamaUrl, label: 'View on Glama'),
+            ExternalLink(url: c.glamaUrl, label: context.l10n.viewOnGlama),
           ]),
         ]),
         trailing: _busy == c.key
@@ -389,11 +390,11 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
                 height: 18,
                 child: CircularProgressIndicator(strokeWidth: 2))
             : has
-                ? Text('Added',
+                ? Text(context.l10n.added2,
                     style: TextStyle(color: scheme.onSurfaceVariant))
                 : FilledButton.tonal(
                     onPressed: _busy != null ? null : () => _add(c),
-                    child: const Text('Add')),
+                    child: Text(context.l10n.add2)),
       ),
       if (open)
         Container(
@@ -407,8 +408,8 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
             Text(authSentence(c.auth)),
             if (tools.shown.isNotEmpty) ...[
               const SizedBox(height: 8),
-              const Text('What it can do',
-                  style: TextStyle(fontWeight: FontWeight.w700)),
+              Text(context.l10n.whatItCanDo,
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
               for (final t in tools.shown)
                 Text('${t.label}${t.description.isEmpty ? '' : ' — ${t.description}'}',
                     maxLines: 2,
@@ -416,20 +417,20 @@ class _McpDirectoryViewState extends State<McpDirectoryView> {
                     style: TextStyle(
                         fontSize: 12, color: scheme.onSurfaceVariant)),
               if (tools.more > 0)
-                Text('and ${tools.more} more',
+                Text(context.l10n.andMore(tools.more),
                     style: TextStyle(
                         fontSize: 12, color: scheme.onSurfaceVariant)),
             ],
             const SizedBox(height: 8),
             Wrap(spacing: 12, children: [
               if (c.qualityLabel.isNotEmpty)
-                Text('Tool quality ${c.qualityLabel}',
+                Text(context.l10n.toolQuality(c.qualityLabel),
                     style: TextStyle(
                         fontSize: 12, color: scheme.onSurfaceVariant)),
               if (detail.repository.isNotEmpty)
-                ExternalLink(url: detail.repository, label: 'Source'),
+                ExternalLink(url: detail.repository, label: context.l10n.source),
               if (detail.docs.isNotEmpty)
-                ExternalLink(url: detail.docs, label: 'Docs'),
+                ExternalLink(url: detail.docs, label: context.l10n.docs),
             ]),
           ]),
         ),

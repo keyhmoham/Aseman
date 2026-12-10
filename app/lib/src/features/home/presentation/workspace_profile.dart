@@ -7,7 +7,7 @@ void showAccountProfile(
   AppDependencies dependencies, {
   required String accountId,
   String handle = '',
-}) => _openEntityProfile(context, 'Users', handle, dependencies, '', accountId);
+}) => _openEntityProfile(context, context.l10n.users, handle, dependencies, '', accountId);
 
 void _openEntityProfile(
   BuildContext context,
@@ -18,7 +18,7 @@ void _openEntityProfile(
   String entityId = '',
 ]) {
   final profile = _EntityProfileScreen(
-    section: section == 'Spaces' ? 'Workspaces' : section,
+    section: section == context.l10n.spaces ? context.l10n.workspaces : section,
     title: title,
     dependencies: dependencies,
     spaceId: spaceId,
@@ -29,7 +29,7 @@ void _openEntityProfile(
     profile,
     maxWidth: 700,
     maxHeight: 760,
-    barrierLabel: 'Close profile',
+    barrierLabel: context.l10n.closeProfile,
   );
 }
 
@@ -145,7 +145,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             }
           } else if (mounted) {
             setState(() {
-              _error = 'Not found';
+              _error = context.l10n.notFound;
               _loading = false;
             });
           }
@@ -177,7 +177,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             }
           } else if (mounted) {
             setState(() {
-              _error = 'Not found';
+              _error = context.l10n.notFound;
               _loading = false;
             });
           }
@@ -206,7 +206,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             }
           } else if (mounted) {
             setState(() {
-              _error = 'Not found';
+              _error = context.l10n.notFound;
               _loading = false;
             });
           }
@@ -249,7 +249,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
           }
           if (mounted) {
             setState(() {
-              _error = 'Not found';
+              _error = context.l10n.notFound;
               _loading = false;
             });
           }
@@ -284,10 +284,10 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
         if (u == null) return;
         if (u.amFollowing) {
           await deps.service.unfollowUser(u.id);
-          _snack('Unfollowed @${u.handle}');
+          _snack(context.l10n.unfollowed(u.handle));
         } else {
           await deps.service.followUser(u.id);
-          _snack('Following @${u.handle}');
+          _snack(context.l10n.following(u.handle));
         }
         final updated = await deps.service.fetchUserProfile(u.id);
         if (mounted) setState(() => _user = updated);
@@ -297,13 +297,13 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
         final b = _bot;
         if (b == null) return;
         if (_inSpace) {
-          _snack('${b.name} is already in this workspace');
+          _snack(context.l10n.isAlreadyInThisWorkspace(b.name));
           return;
         }
         if (widget.spaceId.isNotEmpty) {
           await deps.service.addBotToSpace(widget.spaceId, b.id);
           if (mounted) setState(() => _inSpace = true);
-          _snack('Added ${b.name} to this workspace');
+          _snack(context.l10n.addedToThisWorkspace(b.name));
           if (b.kind == 'tool' && mounted) {
             await connectMcpToolIfNeeded(
               context,
@@ -318,9 +318,9 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             b.listing['listing_id'] as String? ?? '',
           );
           if (mounted) setState(() => _inSpace = true);
-          _snack('Installed ${b.name}');
+          _snack(context.l10n.installed2(b.name));
         } else {
-          _snack('Open a workspace to install ${b.name}');
+          _snack(context.l10n.openAWorkspaceToInstall(b.name));
         }
         return;
       }
@@ -328,7 +328,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
         final s = _space;
         if (s == null) return;
         if (s.amMember) {
-          _snack('You are already a member of ${s.name}');
+          _snack(context.l10n.youAreAlreadyAMemberOf(s.name));
           return;
         }
         await deps.service.joinSpace(s.id);
@@ -354,14 +354,14 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             ),
           );
         }
-        _snack('Joined ${s.name}');
+        _snack(context.l10n.joined2(s.name));
         return;
       }
       if (widget.section == 'Rooms') {
         final r = _room;
         if (r == null) return;
         if (r.amMember) {
-          _snack('You are already a member of ${r.name}');
+          _snack(context.l10n.youAreAlreadyAMemberOf(r.name));
           return;
         }
         if (r.spaceId.isNotEmpty) {
@@ -383,24 +383,24 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
               ),
             );
           }
-          _snack('Joined ${r.spaceName}');
+          _snack(context.l10n.joined3(r.spaceName));
         }
         return;
       }
     } catch (e) {
-      _snack('Action failed: $e');
+      _snack(context.l10n.actionFailed(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   String get singular => switch (widget.section) {
-    'Users' => 'Person',
-    'Agents' => 'Agent',
-    'Apps' => 'App',
-    'Workspaces' => 'Workspace',
-    'Rooms' => 'Room',
-    _ => 'Profile',
+    'Users' => context.l10n.person,
+    'Agents' => context.l10n.agent,
+    'Apps' => context.l10n.app,
+    'Workspaces' => context.l10n.workspace,
+    'Rooms' => context.l10n.room2,
+    _ => context.l10n.profile,
   };
 
   /// The picture of the person, agent, app or workspace shown.
@@ -429,14 +429,14 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
     if (b != null) {
       return [
         if (b.vmType.isNotEmpty) b.vmType.toUpperCase(),
-        if (b.ownerHandle.isNotEmpty) 'by @${b.ownerHandle}',
+        if (b.ownerHandle.isNotEmpty) context.l10n.by2(b.ownerHandle),
       ].join(' · ');
     }
     final s = _space;
     if (s != null) {
       return [
-        s.public ? 'Public' : 'Private',
-        if (s.ownerHandle.isNotEmpty) 'by @${s.ownerHandle}',
+        s.public ? context.l10n.public : context.l10n.private,
+        if (s.ownerHandle.isNotEmpty) context.l10n.by2(s.ownerHandle),
       ].join(' · ');
     }
     final r = _room;
@@ -531,8 +531,8 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
   Future<void> _share(BuildContext buttonContext) async {
     final u = _user;
     final text = u != null
-        ? '$_name (@${u.handle}) on Buddy'
-        : '$singular "$_name" on Buddy';
+        ? context.l10n.onBuddy(_name, u.handle)
+        : context.l10n.onBuddy2(singular, _name);
     final box = buttonContext.findRenderObject() as RenderBox?;
     final origin = box != null && box.hasSize
         ? box.localToGlobal(Offset.zero) & box.size
@@ -547,7 +547,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
       );
     } catch (_) {
       await Clipboard.setData(ClipboardData(text: text));
-      _snack('Sharing is not available here; the profile was copied');
+      _snack(context.l10n.sharingIsNotAvailableHereThe);
     }
   }
 
@@ -568,13 +568,13 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
             if (_loaded)
               Builder(
                 builder: (buttonContext) => IconButton(
-                  tooltip: 'Share profile',
+                  tooltip: context.l10n.shareProfile,
                   onPressed: () => _share(buttonContext),
                   icon: const Icon(Icons.ios_share_rounded, size: 19),
                 ),
               ),
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               onPressed: () => Navigator.pop(context),
               icon: const Icon(Icons.close_rounded),
             ),
@@ -774,7 +774,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
     String userId,
     bool following,
   ) {
-    final title = following ? 'Following' : 'Followers';
+    final title = following ? context.l10n.following2 : context.l10n.followers;
     showAppDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
@@ -808,7 +808,7 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
                         : list.isEmpty
                         ? Center(
                             child: Text(
-                              'None yet',
+                              context.l10n.noneYet,
                               style: TextStyle(
                                 color: Theme.of(
                                   context,
@@ -946,10 +946,10 @@ class _PersonProfileDetail extends StatelessWidget {
   final AppDependencies? dependencies;
   @override
   Widget build(BuildContext context) => _ProfileDetailCard(
-    'Recent posts',
+    context.l10n.recentPosts,
     Icons.dynamic_feed_rounded,
     posts.isEmpty
-        ? const _EmptyNote('No posts yet.')
+        ? _EmptyNote(context.l10n.noPostsYet2)
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -999,7 +999,7 @@ class _BotProfileDetail extends StatelessWidget {
     return Column(
       children: [
         _ProfileDetailCard(
-          'Runtime',
+          context.l10n.runtime,
           Icons.monitor_heart_rounded,
           Row(
             children: [
@@ -1007,29 +1007,29 @@ class _BotProfileDetail extends StatelessWidget {
                 'VM',
                 bot.vmType.isEmpty ? '—' : bot.vmType.toUpperCase(),
               ),
-              _ResourceCell('Frontend', bot.hasFrontend ? 'Elpian' : 'None'),
-              _ResourceCell('Image', bot.imageRef.isEmpty ? '—' : bot.imageRef),
+              _ResourceCell(context.l10n.frontend, bot.hasFrontend ? 'Elpian' : 'None'),
+              _ResourceCell(context.l10n.image, bot.imageRef.isEmpty ? '—' : bot.imageRef),
             ],
           ),
         ),
         if (cpu != null || ram != null || disk != null)
           _ProfileDetailCard(
-            'Resources',
+            context.l10n.resources,
             Icons.memory_rounded,
             Row(
               children: [
                 if (cpu != null) _ResourceCell('CPU', '$cpu vCPU'),
                 if (ram != null) _ResourceCell('RAM', '$ram MB'),
-                if (disk != null) _ResourceCell('Disk', '$disk MB'),
+                if (disk != null) _ResourceCell(context.l10n.disk, '$disk MB'),
               ],
             ),
           ),
         _ProfileDetailCard(
-          'Usage',
+          context.l10n.usage,
           Icons.analytics_rounded,
           Row(
             children: [
-              _ResourceCell('Tokens', '${bot.tokens}'),
+              _ResourceCell(context.l10n.tokens, '${bot.tokens}'),
               if (costPerMinute != null)
                 _ResourceCell('Cost/min', '$costPerMinute'),
             ],
@@ -1037,21 +1037,21 @@ class _BotProfileDetail extends StatelessWidget {
         ),
         if (bot.listing.isNotEmpty)
           _ProfileDetailCard(
-            'Marketplace',
+            context.l10n.marketplace,
             Icons.storefront_rounded,
             Row(
               children: [
                 _ResourceCell(
-                  'Price',
+                  context.l10n.price,
                   bot.price == 0 ? 'Free' : '${bot.price}',
                 ),
-                if (category.isNotEmpty) _ResourceCell('Category', category),
+                if (category.isNotEmpty) _ResourceCell(context.l10n.category, category),
               ],
             ),
           ),
         if (bot.entities.isNotEmpty)
           _ProfileDetailCard(
-            'Entities',
+            context.l10n.entities,
             Icons.folder_copy_rounded,
             Wrap(
               spacing: 7,
@@ -1063,7 +1063,7 @@ class _BotProfileDetail extends StatelessWidget {
           ),
         if (bot.ownerHandle.isNotEmpty)
           _ProfileDetailCard(
-            'Owner',
+            context.l10n.owner,
             Icons.person_outline_rounded,
             InkWell(
               onTap: deps == null || bot.ownerId.isEmpty
@@ -1098,10 +1098,10 @@ class _WorkspaceProfileDetail extends StatelessWidget {
     return Column(
       children: [
         _ProfileDetailCard(
-          'Rooms',
+          context.l10n.rooms,
           Icons.grid_view_rounded,
           space.rooms.isEmpty
-              ? const _EmptyNote('No rooms yet.')
+              ? _EmptyNote(context.l10n.noRoomsYet)
               : LayoutBuilder(
                   builder: (context, box) {
                     final columns = box.maxWidth < 420 ? 2 : 3;
@@ -1119,7 +1119,7 @@ class _WorkspaceProfileDetail extends StatelessWidget {
                             Icons.forum_outlined,
                             onTap: () => _openEntityProfile(
                               context,
-                              'Rooms',
+                              context.l10n.rooms,
                               r,
                               deps,
                               space.id,
@@ -1131,13 +1131,13 @@ class _WorkspaceProfileDetail extends StatelessWidget {
                 ),
         ),
         _ProfileDetailCard(
-          'Community',
+          context.l10n.community,
           Icons.groups_rounded,
           Row(
             children: [
-              _ResourceCell('Agents', '${space.agentCount}'),
-              _ResourceCell('Files', '${space.fileCount}'),
-              if (space.home) const _ResourceCell('Home', 'Yes'),
+              _ResourceCell(context.l10n.agents, '${space.agentCount}'),
+              _ResourceCell(context.l10n.files, '${space.fileCount}'),
+              if (space.home) _ResourceCell(context.l10n.home, 'Yes'),
             ],
           ),
         ),
@@ -1195,7 +1195,7 @@ class _RoomProfileDetail extends StatelessWidget {
     return Column(
       children: [
         _ProfileDetailCard(
-          'Workspace',
+          context.l10n.workspace,
           Icons.hub_rounded,
           Row(
             children: [
@@ -1205,7 +1205,7 @@ class _RoomProfileDetail extends StatelessWidget {
                       ? null
                       : () => _openEntityProfile(
                           context,
-                          'Workspaces',
+                          context.l10n.workspaces,
                           room.spaceName,
                           deps,
                           '',
@@ -1223,20 +1223,20 @@ class _RoomProfileDetail extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      const Text('Workspace', style: TextStyle(fontSize: 9)),
+                      Text(context.l10n.workspace, style: const TextStyle(fontSize: 9)),
                     ],
                   ),
                 ),
               ),
-              _ResourceCell('Files', '${room.fileCount}'),
+              _ResourceCell(context.l10n.files, '${room.fileCount}'),
             ],
           ),
         ),
         _ProfileDetailCard(
-          'Recent room activity',
+          context.l10n.recentRoomActivity,
           Icons.forum_outlined,
           room.recentMessages.isEmpty
-              ? const _EmptyNote('No messages yet.')
+              ? _EmptyNote(context.l10n.noMessagesYet2)
               : Column(
                   children: [
                     for (final m in room.recentMessages)

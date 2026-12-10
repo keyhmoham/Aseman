@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../models/messenger.dart';
 import '../services/buddy_service.dart';
 
@@ -214,7 +215,7 @@ class AgentChatController extends ChangeNotifier {
   final Map<String, Timer> _timers = {};
 
   /// One thread per chat, in the person's own workspace.
-  String get threadKey => 'messenger:$platform:$chatId';
+  String get threadKey => appL10n.messenger2(platform, chatId);
 
   Future<void> load() async {
     try {

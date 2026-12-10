@@ -2,12 +2,13 @@
 library;
 
 import 'dart:math' as math;
-import '../../../core/theme/app_shape.dart';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_shape.dart';
 import 'app_widgets.dart' show KitOn;
 import 'palette.dart';
 import 'qr_encoder.dart';
@@ -511,7 +512,7 @@ class _KitDiffViewState extends State<KitDiffView> {
               child: Row(children: [
                 Icon(Icons.unfold_more_rounded, size: 16, color: s.primary),
                 const SizedBox(width: 8),
-                Text('$count unchanged lines', style: theme.textTheme.labelMedium?.copyWith(color: s.primary)),
+                Text(context.l10n.unchangedLines(count), style: theme.textTheme.labelMedium?.copyWith(color: s.primary)),
               ]),
             ),
           ),
@@ -560,7 +561,7 @@ class KitQrCode extends StatelessWidget {
     try {
       qr = data.isEmpty ? null : QrCode.encode(data, ecc: QrEcc.parse(props['ecc']));
     } catch (e) {
-      error = 'Too long for a QR code';
+      error = context.l10n.tooLongForAQrCode;
     }
     final ink = p.parse(props['color']) ?? const Color(0xFF111111);
     final tile = Container(
@@ -569,11 +570,11 @@ class KitQrCode extends StatelessWidget {
       padding: EdgeInsets.all(size * 0.06),
       decoration: BoxDecoration(color: p.parse(props['background']) ?? Colors.white, borderRadius: BorderRadius.circular(size * 0.1)),
       child: qr == null
-          ? Center(child: Text(error ?? 'No data', textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: Colors.black54)))
+          ? Center(child: Text(error ?? context.l10n.noData, textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: Colors.black54)))
           : CustomPaint(painter: _QrPainter(qr, ink, asBool(props['rounded'], true))),
     );
     return Semantics(
-      label: 'QR code: $data',
+      label: context.l10n.qrCode(data),
       image: true,
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         tile,

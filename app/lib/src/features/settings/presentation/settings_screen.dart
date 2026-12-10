@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app_dependencies.dart';
-import '../../../core/layout/app_layout.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -122,7 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Local cache cleared')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.localCacheCleared)));
     } catch (_) {}
   }
 
@@ -215,19 +215,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await confirmAppAction(
       context,
       icon: Icons.cleaning_services_rounded,
-      title: 'Clear local cache?',
+      title: context.l10n.clearLocalCache,
       message:
-          'Saved drafts and cached data on this device are removed. You stay signed in.',
-      action: 'Clear cache',
+          context.l10n.savedDraftsAndCachedDataOn,
+      action: context.l10n.clearCache,
     );
     if (ok) await _clearCache();
   }
 
   static final _textSizes = <double, String>{
-    .85: 'Small',
-    1.0: 'Default',
-    1.15: 'Large',
-    1.3: 'Largest',
+    .85: appL10n.small,
+    1.0: appL10n.defaultLabel,
+    1.15: appL10n.large,
+    1.3: appL10n.largest,
   };
 
   // ---------------------------------------------------------------- build
@@ -273,7 +273,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   if (_refreshable.contains(_pane))
                     IconButton(
-                      tooltip: 'Refresh',
+                      tooltip: context.l10n.refresh,
                       onPressed: _refresh.refreshAll,
                       icon: const Icon(Icons.refresh_rounded),
                     ),
@@ -353,9 +353,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final settings = AppSettingsScope.of(context);
     final packName = (packs?.pack ?? DefaultThemePacks.kashi).meta.name;
     final mode = switch (settings.themeMode) {
-      ThemeMode.system => 'System',
-      ThemeMode.light => 'Light',
-      ThemeMode.dark => 'Dark',
+      ThemeMode.system => context.l10n.system,
+      ThemeMode.light => context.l10n.light,
+      ThemeMode.dark => context.l10n.dark,
     };
 
     Widget row(
@@ -387,7 +387,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   if (Navigator.of(context).canPop()) ...[
                     IconButton(
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                       onPressed: () => Navigator.of(context).maybePop(),
                       icon: const Icon(Icons.arrow_back_rounded),
                     ),
@@ -396,7 +396,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(width: AppSpacing.xs, height: 48),
                   Expanded(
                     child: Text(
-                      'Settings',
+                      context.l10n.settings,
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             fontWeight: FontWeight.w800,
@@ -419,105 +419,105 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   row(
                     _SettingsPane.account,
-                    'Account & sign-in',
+                    context.l10n.accountSignIn,
                     Icons.account_circle_outlined,
-                    subtitle: 'Email, password and identity',
+                    subtitle: context.l10n.emailPasswordAndIdentity,
                   ),
                   if (signedIn)
                     row(
                       _SettingsPane.profile,
-                      'Profile',
+                      context.l10n.profile,
                       Icons.person_outline,
-                      subtitle: 'Name, bio and links',
+                      subtitle: context.l10n.nameBioAndLinks,
                     ),
                   if (signedIn)
                     row(
                       _SettingsPane.wallet,
-                      'Wallet',
+                      context.l10n.wallet,
                       Icons.account_balance_wallet_outlined,
-                      subtitle: 'Balance and payments',
+                      subtitle: context.l10n.balanceAndPayments,
                     ),
                 ],
               ),
               SettingsGroup(
-                caption: 'Personalise',
+                caption: context.l10n.personalise,
                 children: [
                   row(
                     _SettingsPane.appearance,
-                    'Appearance',
+                    context.l10n.appearance,
                     Icons.palette_outlined,
                     subtitle: '$packName · $mode',
                   ),
                   row(
                     _SettingsPane.notifications,
-                    'Notifications',
+                    context.l10n.notifications,
                     Icons.notifications_none_rounded,
-                    subtitle: quietHours == 'Off'
-                        ? 'Quiet hours off'
-                        : 'Quiet $quietHours',
+                    subtitle: quietHours == context.l10n.off
+                        ? context.l10n.quietHoursOff
+                        : context.l10n.quiet(quietHours),
                   ),
                 ],
               ),
               SettingsGroup(
-                caption: 'Agents',
+                caption: context.l10n.agents,
                 children: [
                   row(
                     _SettingsPane.agents,
-                    'Agents & actions',
+                    context.l10n.agentsActions,
                     Icons.smart_toy_outlined,
-                    subtitle: 'Confirmations, currency, limits',
+                    subtitle: context.l10n.confirmationsCurrencyLimits,
                   ),
                   if (signedIn)
                     row(
                       _SettingsPane.approvals,
-                      'Approvals',
+                      context.l10n.approvals,
                       Icons.verified_user_outlined,
-                      subtitle: 'Pending permission requests',
+                      subtitle: context.l10n.pendingPermissionRequests,
                     ),
                   if (signedIn)
                     row(
                       _SettingsPane.connections,
-                      'Connections',
+                      context.l10n.connections,
                       Icons.hub_outlined,
-                      subtitle: 'Services, apps and wallets',
+                      subtitle: context.l10n.servicesAppsAndWallets,
                     ),
                   if (signedIn && widget.dependencies?.messengers != null)
                     row(
                       _SettingsPane.messengers,
-                      'Messengers',
+                      context.l10n.messengers,
                       Icons.forum_outlined,
-                      subtitle: 'WhatsApp, Telegram, Signal and more',
+                      subtitle: context.l10n.whatsappTelegramSignalAndMore,
                     ),
                   if (signedIn)
                     row(
                       _SettingsPane.assistant,
-                      'Setup',
+                      context.l10n.setup,
                       Icons.checklist_rounded,
-                      subtitle: 'Finish getting started',
+                      subtitle: context.l10n.finishGettingStarted,
                     ),
                 ],
               ),
               SettingsGroup(
-                caption: 'Privacy & data',
+                caption: context.l10n.privacyData,
                 children: [
                   row(
                     _SettingsPane.privacy,
-                    'Privacy & security',
+                    context.l10n.privacySecurity,
                     Icons.lock_outline_rounded,
-                    subtitle: 'Visibility, biometrics, analytics',
+                    subtitle: context.l10n.visibilityBiometricsAnalytics,
                   ),
                   if (signedIn)
                     row(
                       _SettingsPane.devices,
-                      'Devices',
+                      context.l10n.devices,
                       Icons.devices_outlined,
-                      subtitle: 'Where you are signed in',
+                      subtitle: context.l10n.whereYouAreSignedIn,
                     ),
                   row(
                     _SettingsPane.storage,
-                    'Storage & data',
+                    context.l10n.storageData,
                     Icons.storage_outlined,
-                    subtitle: 'Cache $_cacheSize · $mediaQuality media',
+                    subtitle: context.l10n.cacheMedia(_cacheSize, mediaQuality),
                   ),
                 ],
               ),
@@ -525,16 +525,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   row(
                     _SettingsPane.about,
-                    'About Buddy',
+                    context.l10n.aboutBuddy,
                     Icons.info_outline_rounded,
-                    subtitle: 'Pricing and how it works',
+                    subtitle: context.l10n.pricingAndHowItWorks,
                   ),
                   if (isAdmin)
                     row(
                       _SettingsPane.admin,
-                      'Admin console',
+                      context.l10n.adminConsole,
                       Icons.space_dashboard_outlined,
-                      subtitle: 'People, rooms, money and the node',
+                      subtitle: context.l10n.peopleRoomsMoneyAndTheNode,
                     ),
                 ],
               ),
@@ -564,7 +564,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Row(
               children: [
                 IconButton(
-                  tooltip: 'Back',
+                  tooltip: context.l10n.back,
                   onPressed: () => setState(() => _mobilePane = null),
                   icon: const Icon(Icons.arrow_back_rounded),
                 ),
@@ -659,12 +659,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               embedded: true,
             )
           else
-            const SettingsGroup(
+            SettingsGroup(
               children: [
                 SettingsEmpty(
                   icon: Icons.account_circle_outlined,
-                  title: 'Signed out',
-                  message: 'Sign in to manage your account.',
+                  title: context.l10n.signedOut,
+                  message: context.l10n.signInToManageYourAccount,
                 ),
               ],
             ),
@@ -687,26 +687,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: _LanguagePicker(settings: settings),
           ),
           SettingsCard(
-            caption: 'Mode',
+            caption: context.l10n.mode,
             child: SizedBox(
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
                 showSelectedIcon: false,
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: ThemeMode.system,
-                    icon: Icon(Icons.brightness_auto_outlined),
-                    label: Text('System'),
+                    icon: const Icon(Icons.brightness_auto_outlined),
+                    label: Text(context.l10n.system),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
-                    icon: Icon(Icons.light_mode_outlined),
-                    label: Text('Light'),
+                    icon: const Icon(Icons.light_mode_outlined),
+                    label: Text(context.l10n.light),
                   ),
                   ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: Icon(Icons.dark_mode_outlined),
-                    label: Text('Dark'),
+                    icon: const Icon(Icons.dark_mode_outlined),
+                    label: Text(context.l10n.dark),
                   ),
                 ],
                 selected: {settings.themeMode},
@@ -716,7 +716,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SettingsCard(
-            caption: 'Theme pack',
+            caption: context.l10n.themePack,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -744,7 +744,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: TextButton.icon(
                       onPressed: () => showBotsStore(context, deps),
                       icon: const Icon(Icons.storefront_outlined),
-                      label: const Text('Browse themes in Store'),
+                      label: Text(context.l10n.browseThemesInStore),
                     ),
                   ),
                 ],
@@ -770,12 +770,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SettingsCard(
-            caption: 'Text size',
+            caption: context.l10n.textSize,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'The quick brown fox jumps over the lazy dog.',
+                  context.l10n.theQuickBrownFoxJumpsOver2,
                   textScaler: TextScaler.linear(textSize),
                   style: TextStyle(height: 1.3, color: scheme.onSurfaceVariant),
                 ),
@@ -803,20 +803,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SettingsGroup(
-            caption: 'Motion & numbers',
+            caption: context.l10n.motionNumbers,
             children: [
               _SwitchTile(
                 icon: Icons.animation_rounded,
-                title: 'Reduce motion',
-                subtitle: 'Use simpler interface transitions',
+                title: context.l10n.reduceMotion,
+                subtitle: context.l10n.useSimplerInterfaceTransitions,
                 value: reducedMotion,
                 onChanged: (v) =>
                     _toggle((x) => reducedMotion = x, v, 'reducedMotion'),
               ),
               _SwitchTile(
                 icon: Icons.onetwothree_rounded,
-                title: 'Compact numbers',
-                subtitle: 'Show 1.2K instead of 1,200',
+                title: context.l10n.compactNumbers,
+                subtitle: context.l10n.show12kInsteadOf1,
                 value: compactNumbers,
                 onChanged: (v) =>
                     _toggle((x) => compactNumbers = x, v, 'compactNumbers'),
@@ -851,12 +851,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (deps == null) return const [];
         return [
           ConnectionsPanel(dependencies: deps, embedded: true),
-          const SettingsGroup(
+          SettingsGroup(
             children: [
               _SettingsTile(
                 icon: Icons.apps_outlined,
-                title: 'Connected apps',
-                subtitle: 'Services, apps and wallets',
+                title: context.l10n.connectedApps,
+                subtitle: context.l10n.servicesAppsAndWallets,
               ),
             ],
           ),
@@ -870,13 +870,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       case _SettingsPane.agents:
         return [
           SettingsGroup(
-            caption: 'Safety',
-            footer: 'Agents always ask first when a rule here says so.',
+            caption: context.l10n.safety,
+            footer: context.l10n.agentsAlwaysAskFirstWhenA,
             children: [
               _SwitchTile(
                 icon: Icons.fact_check_outlined,
-                title: 'Confirm sensitive actions',
-                subtitle: 'Ask before an agent takes a sensitive action',
+                title: context.l10n.confirmSensitiveActions,
+                subtitle: context.l10n.askBeforeAnAgentTakesA,
                 value: tradeConfirmations,
                 onChanged: (v) => _toggle(
                   (x) => tradeConfirmations = x,
@@ -886,8 +886,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               _SwitchTile(
                 icon: Icons.admin_panel_settings_outlined,
-                title: 'Approve new permissions',
-                subtitle: 'Ask before an agent gets a new capability',
+                title: context.l10n.approveNewPermissions,
+                subtitle: context.l10n.askBeforeAnAgentGetsA,
                 value: agentApprovals,
                 onChanged: (v) =>
                     _toggle((x) => agentApprovals = x, v, 'agentApprovals'),
@@ -895,42 +895,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           SettingsGroup(
-            caption: 'Defaults',
+            caption: context.l10n.defaults,
             children: [
               SettingsChoiceRow<String>(
                 icon: Icons.payments_outlined,
-                label: 'Currency',
+                label: context.l10n.currency,
                 value: currency,
-                choices: const [
-                  AppChoice('USD', 'USD \$'),
-                  AppChoice('EUR', 'EUR €'),
-                  AppChoice('GBP', 'GBP £'),
-                  AppChoice('JPY', 'JPY ¥'),
+                choices: [
+                  AppChoice('USD', context.l10n.usd),
+                  AppChoice('EUR', context.l10n.eur),
+                  AppChoice('GBP', context.l10n.gbp),
+                  AppChoice('JPY', context.l10n.jpy),
                 ],
                 onChanged: (v) => _choose((x) => currency = x, v, 'currency'),
               ),
               SettingsChoiceRow<String>(
                 icon: Icons.public,
-                label: 'Region',
+                label: context.l10n.region,
                 value: region,
-                choices: const [
-                  AppChoice('Global', 'Global', icon: Icons.public),
-                  AppChoice('US', 'United States'),
-                  AppChoice('EU', 'Europe'),
-                  AppChoice('Asia', 'Asia'),
-                  AppChoice('Other', 'Other'),
+                choices: [
+                  AppChoice('Global', context.l10n.global, icon: Icons.public),
+                  AppChoice('US', context.l10n.unitedStates),
+                  AppChoice('EU', context.l10n.europe),
+                  AppChoice('Asia', context.l10n.asia),
+                  AppChoice('Other', context.l10n.other),
                 ],
                 onChanged: (v) => _choose((x) => region = x, v, 'region'),
               ),
             ],
           ),
-          const SettingsGroup(
-            caption: 'Limits',
+          SettingsGroup(
+            caption: context.l10n.limits,
             children: [
               _SettingsTile(
                 icon: Icons.shield_outlined,
-                title: 'Agent limits',
-                subtitle: 'Spending caps and allowed action defaults',
+                title: context.l10n.agentLimits,
+                subtitle: context.l10n.spendingCapsAndAllowedActionDefaults,
               ),
             ],
           ),
@@ -941,20 +941,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (deps != null)
             NotifyPrefsPanel(dependencies: deps, embedded: true),
           SettingsGroup(
-            caption: 'Alerts',
+            caption: context.l10n.alerts,
             children: [
               _SwitchTile(
                 icon: Icons.notifications_active_outlined,
-                title: 'Agent and workspace alerts',
-                subtitle: 'Updates from agents and shared workspaces',
+                title: context.l10n.agentAndWorkspaceAlerts,
+                subtitle: context.l10n.updatesFromAgentsAndSharedWorkspaces,
                 value: priceAlerts,
                 onChanged: (v) =>
                     _toggle((x) => priceAlerts = x, v, 'priceAlerts'),
               ),
               _SwitchTile(
                 icon: Icons.forum_outlined,
-                title: 'Social and room activity',
-                subtitle: 'Replies, mentions and room messages',
+                title: context.l10n.socialAndRoomActivity,
+                subtitle: context.l10n.repliesMentionsAndRoomMessages,
                 value: socialNotifications,
                 onChanged: (v) => _toggle(
                   (x) => socialNotifications = x,
@@ -965,18 +965,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           SettingsGroup(
-            caption: 'Do not disturb',
-            footer: 'No notifications during these hours.',
+            caption: context.l10n.doNotDisturb,
+            footer: context.l10n.noNotificationsDuringTheseHours,
             children: [
               SettingsChoiceRow<String>(
                 icon: Icons.bedtime_outlined,
-                label: 'Quiet hours',
+                label: context.l10n.quietHours,
                 value: quietHours,
-                choices: const [
-                  AppChoice('Off', 'Off'),
-                  AppChoice('22:00–08:00', '22:00 – 08:00'),
-                  AppChoice('23:00–07:00', '23:00 – 07:00'),
-                  AppChoice('00:00–06:00', '00:00 – 06:00'),
+                choices: [
+                  AppChoice('Off', context.l10n.off),
+                  const AppChoice('22:00–08:00', '22:00 – 08:00'),
+                  const AppChoice('23:00–07:00', '23:00 – 07:00'),
+                  const AppChoice('00:00–06:00', '00:00 – 06:00'),
                 ],
                 onChanged: (v) =>
                     _choose((x) => quietHours = x, v, 'quietHours'),
@@ -990,35 +990,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (deps != null)
             PrivacySettingsPanel(dependencies: deps, embedded: true),
           SettingsGroup(
-            caption: 'Security',
+            caption: context.l10n.security,
             children: [
               _SwitchTile(
                 icon: Icons.fingerprint_rounded,
-                title: 'Biometric unlock',
-                subtitle: 'Use fingerprint or face to open Buddy',
+                title: context.l10n.biometricUnlock,
+                subtitle: context.l10n.useFingerprintOrFaceToOpen,
                 value: biometrics,
                 onChanged: (v) =>
                     _toggle((x) => biometrics = x, v, 'biometrics'),
               ),
-              const _SettingsTile(
+              _SettingsTile(
                 icon: Icons.key_outlined,
-                title: 'Passkeys and two-factor',
+                title: context.l10n.passkeysAndTwoFactor,
               ),
             ],
           ),
           SettingsGroup(
-            caption: 'Your data',
+            caption: context.l10n.yourData,
             children: [
               _SwitchTile(
                 icon: Icons.insights_rounded,
-                title: 'Share anonymous analytics',
-                subtitle: 'Helps improve Buddy. Never includes your content',
+                title: context.l10n.shareAnonymousAnalytics,
+                subtitle: context.l10n.helpsImproveBuddyNeverIncludesYour,
                 value: analytics,
                 onChanged: (v) => _toggle((x) => analytics = x, v, 'analytics'),
               ),
-              const _SettingsTile(
+              _SettingsTile(
                 icon: Icons.download_outlined,
-                title: 'Export your data',
+                title: context.l10n.exportYourData,
               ),
             ],
           ),
@@ -1031,31 +1031,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
       case _SettingsPane.storage:
         return [
           SettingsGroup(
-            caption: 'Media',
-            footer: 'Applies to photos and videos you upload.',
+            caption: context.l10n.media,
+            footer: context.l10n.appliesToPhotosAndVideosYou,
             children: [
               SettingsChoiceRow<String>(
                 icon: Icons.high_quality_outlined,
-                label: 'Upload quality',
+                label: context.l10n.uploadQuality,
                 value: mediaQuality,
-                choices: const [
+                choices: [
                   AppChoice(
                     'Automatic',
-                    'Automatic',
+                    context.l10n.automatic,
                     icon: Icons.auto_mode_rounded,
-                    hint: 'Balances quality and data use',
+                    hint: context.l10n.balancesQualityAndDataUse,
                   ),
                   AppChoice(
                     'Original',
-                    'Original',
+                    context.l10n.original,
                     icon: Icons.photo_size_select_actual_outlined,
-                    hint: 'Full size, uses the most data',
+                    hint: context.l10n.fullSizeUsesTheMostData,
                   ),
                   AppChoice(
                     'Data saver',
-                    'Data saver',
+                    context.l10n.dataSaver,
                     icon: Icons.data_saver_on_rounded,
-                    hint: 'Smaller files, faster uploads',
+                    hint: context.l10n.smallerFilesFasterUploads,
                   ),
                 ],
                 onChanged: (v) =>
@@ -1064,13 +1064,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           SettingsGroup(
-            caption: 'On this device',
-            footer: 'Clears saved drafts and cached data. You stay signed in.',
+            caption: context.l10n.onThisDevice,
+            footer: context.l10n.clearsSavedDraftsAndCachedData,
             children: [
               _SettingsTile(
                 icon: Icons.cleaning_services_outlined,
-                title: 'Clear local cache',
-                subtitle: 'Uses $_cacheSize',
+                title: context.l10n.clearLocalCache2,
+                subtitle: context.l10n.uses(_cacheSize),
                 onTap: _confirmClearCache,
               ),
             ],
@@ -1081,11 +1081,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final body = TextStyle(height: 1.5, color: scheme.onSurfaceVariant);
         return [
           SettingsCard(
-            caption: 'Pricing',
+            caption: context.l10n.pricing,
             child: Text(pricingBlurb, style: body),
           ),
           SettingsCard(
-            caption: 'How it works',
+            caption: context.l10n.howItWorks,
             child: Text(howItWorksBlurb, style: body),
           ),
         ];
@@ -1094,11 +1094,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (deps == null || !deps.sessionController.isAdmin) return const [];
         return [
           SettingsGroup(
-            footer: 'People, rooms, money and the node.',
+            footer: context.l10n.peopleRoomsMoneyAndTheNode2,
             children: [
               QuietTile(
                 icon: Icons.space_dashboard_outlined,
-                label: 'Open admin console',
+                label: context.l10n.openAdminConsole,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => AdminScreen(dependencies: deps),
@@ -1215,12 +1215,12 @@ class _SettingsNav extends StatelessWidget {
 
   /// The title a pane carries on its phone page.
   static String labelOf(_SettingsPane pane) => switch (pane) {
-    _SettingsPane.account => 'Account & sign-in',
-    _SettingsPane.agents => 'Agents & actions',
-    _SettingsPane.privacy => 'Privacy & security',
-    _SettingsPane.storage => 'Storage & data',
-    _SettingsPane.about => 'About Buddy',
-    _SettingsPane.admin => 'Admin console',
+    _SettingsPane.account => appL10n.accountSignIn,
+    _SettingsPane.agents => appL10n.agentsActions,
+    _SettingsPane.privacy => appL10n.privacySecurity,
+    _SettingsPane.storage => appL10n.storageData,
+    _SettingsPane.about => appL10n.aboutBuddy,
+    _SettingsPane.admin => appL10n.adminConsole,
     _ => _items.firstWhere((i) => i.pane == pane).label,
   };
 
@@ -1233,7 +1233,7 @@ class _SettingsNav extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
           child: Text(
-            'Settings',
+            context.l10n.settings,
             style: Theme.of(context).textTheme.titleLarge,
           ),
         ),
@@ -1253,7 +1253,7 @@ class _SettingsNav extends StatelessWidget {
             selectedTileColor: scheme.secondaryContainer,
             shape: const StadiumBorder(),
             leading: const Icon(Icons.space_dashboard_outlined),
-            title: const Text('Admin'),
+            title: Text(context.l10n.admin),
             onTap: () => onSelect(_SettingsPane.admin),
           ),
       ],
@@ -1303,7 +1303,7 @@ class _AccountCard extends StatelessWidget {
             avatar: dependencies!.sessionController.avatar,
             initials: initials,
             filled: true,
-            subject: 'profile picture',
+            subject: context.l10n.profilePicture,
             enabled: accountId.isNotEmpty,
             identity: accountId,
             onChanged: dependencies!.sessionController.setAvatar,
@@ -1323,7 +1323,7 @@ class _AccountCard extends StatelessWidget {
           ),
         ),
         Text(
-          accountId.isEmpty ? 'Signed out' : shortAccountId(accountId),
+          accountId.isEmpty ? context.l10n.signedOut : shortAccountId(accountId),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
@@ -1388,7 +1388,7 @@ class _SettingsTile extends StatelessWidget {
       subtitle: subtitle,
       onTap: onTap,
       trailing: onTap == null
-          ? SoftMetaChip(label: 'Soon', accent: scheme.onSurfaceVariant)
+          ? SoftMetaChip(label: context.l10n.soon, accent: scheme.onSurfaceVariant)
           : null,
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/space.dart';
@@ -84,13 +85,13 @@ class _MessageEditHistorySheetState extends State<_MessageEditHistorySheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Edit history',
+              Text(context.l10n.editHistory,
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                       color: scheme.onSurface)),
               const SizedBox(height: 4),
-              Text('Earlier wording of this message, newest change first.',
+              Text(context.l10n.earlierWordingOfThisMessageNewest,
                   style: TextStyle(
                       fontSize: 13, color: scheme.onSurfaceVariant)),
               const SizedBox(height: 16),
@@ -116,13 +117,13 @@ class _MessageEditHistorySheetState extends State<_MessageEditHistorySheet> {
           Icon(Icons.history_toggle_off_rounded,
               size: 36, color: scheme.onSurfaceVariant),
           const SizedBox(height: 10),
-          Text('Could not load edit history',
+          Text(context.l10n.couldNotLoadEditHistory,
               style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: scheme.onSurface)),
           const SizedBox(height: 6),
-          TextButton(onPressed: _load, child: const Text('Try again')),
+          TextButton(onPressed: _load, child: Text(context.l10n.tryAgain)),
         ]),
       );
     }
@@ -132,7 +133,7 @@ class _MessageEditHistorySheetState extends State<_MessageEditHistorySheet> {
       children: [
         _versionCard(
           scheme: scheme,
-          label: 'Current',
+          label: context.l10n.current,
           body: history.current.body.isEmpty
               ? widget.message.body
               : history.current.body,
@@ -147,7 +148,7 @@ class _MessageEditHistorySheetState extends State<_MessageEditHistorySheet> {
           const SizedBox(height: 10),
           _versionCard(
             scheme: scheme,
-            label: i == history.previous.length - 1 ? 'Original' : 'Earlier',
+            label: i == history.previous.length - 1 ? context.l10n.original : context.l10n.earlier,
             body: history.previous[i].body,
             at: history.previous[i].at,
             current: false,
@@ -158,7 +159,7 @@ class _MessageEditHistorySheetState extends State<_MessageEditHistorySheet> {
           Padding(
             padding: const EdgeInsets.only(top: 18),
             child: Text(
-              'No earlier wording is kept for this message yet.',
+              context.l10n.noEarlierWordingIsKeptFor,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
             ),

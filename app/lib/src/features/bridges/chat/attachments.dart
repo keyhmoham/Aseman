@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/messenger.dart';
 import '../../../shared/widgets/app_form.dart';
@@ -36,7 +37,7 @@ String mimeOfName(String name) => _extMime[name.contains('.') ? name.split('.').
 Future<PickedAttachment?> pickAttachment(AttachmentKind kind) async {
   final XFile? f = await openFile(acceptedTypeGroups: [
     if (kind == AttachmentKind.media)
-      const XTypeGroup(label: 'Photos and videos', extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'mp4', 'mov', 'webm'], mimeTypes: ['image/*', 'video/*'], uniformTypeIdentifiers: ['public.image', 'public.movie']),
+      XTypeGroup(label: appL10n.photosAndVideos, extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'mp4', 'mov', 'webm'], mimeTypes: ['image/*', 'video/*'], uniformTypeIdentifiers: ['public.image', 'public.movie']),
   ]);
   if (f == null) return null;
   final bytes = await f.readAsBytes();
@@ -50,7 +51,7 @@ String? attachmentProblem(PickedAttachment a, BridgedCaps caps, String platformN
   if (!caps.files) return '$platformName does not take files in this chat.';
   if (caps.maxFileBytes > 0 && a.bytes.length > caps.maxFileBytes) {
     final mb = (caps.maxFileBytes / (1 << 20)).toStringAsFixed(caps.maxFileBytes >= 10 << 20 ? 0 : 1);
-    return 'That file is too big for $platformName here (the limit is $mb MB).';
+    return appL10n.thatFileIsTooBigFor(platformName, mb);
   }
   if (a.bytes.isEmpty) return 'That file is empty.';
   return null;
@@ -102,29 +103,29 @@ class _PollFormState extends State<_PollForm> {
     final dup = _answers.length != _answers.toSet().length;
     return AppFormFrame(
       icon: Icons.poll_rounded,
-      title: 'New poll',
-      subtitle: 'People in the chat can vote from their own app.',
-      submit: 'Send poll',
+      title: context.l10n.newPoll,
+      subtitle: context.l10n.peopleInTheChatCanVote,
+      submit: context.l10n.sendPoll,
       onSubmit: _valid
           ? () => Navigator.pop(context, PollDraft(question: _question.text.trim(), answers: _answers, multiple: caps.pollMultipleOnly || _multiple, hidden: _hidden && caps.pollHiddenVotes))
           : null,
       children: [
-        TextField(key: const ValueKey('poll-question'), controller: _question, onChanged: (_) => setState(() {}), textCapitalization: TextCapitalization.sentences, maxLength: 255, decoration: const InputDecoration(labelText: 'Question')),
+        TextField(key: const ValueKey('poll-question'), controller: _question, onChanged: (_) => setState(() {}), textCapitalization: TextCapitalization.sentences, maxLength: 255, decoration: InputDecoration(labelText: context.l10n.question)),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (var i = 0; i < _options.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.xs),
               child: Row(children: [
-                Expanded(child: TextField(key: ValueKey('poll-option-$i'), controller: _options[i], onChanged: (_) => setState(() {}), maxLength: maxLen, buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null, decoration: InputDecoration(labelText: 'Option ${i + 1}'))),
-                if (_options.length > 2) IconButton(tooltip: 'Remove option ${i + 1}', icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _options.removeAt(i).dispose())),
+                Expanded(child: TextField(key: ValueKey('poll-option-$i'), controller: _options[i], onChanged: (_) => setState(() {}), maxLength: maxLen, buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null, decoration: InputDecoration(labelText: context.l10n.option(i + 1)))),
+                if (_options.length > 2) IconButton(tooltip: context.l10n.removeOption(i + 1), icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _options.removeAt(i).dispose())),
               ]),
             ),
-          if (dup) Text('Two options are the same.', style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
-          if (_options.length < _max) TextButton.icon(key: const ValueKey('poll-add'), onPressed: () => setState(() => _options.add(TextEditingController())), icon: const Icon(Icons.add_rounded), label: const Text('Add option')),
+          if (dup) Text(context.l10n.twoOptionsAreTheSame, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
+          if (_options.length < _max) TextButton.icon(key: const ValueKey('poll-add'), onPressed: () => setState(() => _options.add(TextEditingController())), icon: const Icon(Icons.add_rounded), label: Text(context.l10n.addOption)),
         ]),
         Column(children: [
-          if (!caps.pollMultipleOnly) SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Allow several answers'), value: _multiple, onChanged: (v) => setState(() => _multiple = v)),
-          if (caps.pollHiddenVotes) SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Hide results until the poll ends'), value: _hidden, onChanged: (v) => setState(() => _hidden = v)),
+          if (!caps.pollMultipleOnly) SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(context.l10n.allowSeveralAnswers), value: _multiple, onChanged: (v) => setState(() => _multiple = v)),
+          if (caps.pollHiddenVotes) SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(context.l10n.hideResultsUntilThePollEnds), value: _hidden, onChanged: (v) => setState(() => _hidden = v)),
         ]),
       ],
     );

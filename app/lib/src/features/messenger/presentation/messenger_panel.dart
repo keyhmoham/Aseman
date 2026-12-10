@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
@@ -23,8 +24,8 @@ import '../../../shared/widgets/sky_ui.dart';
 import '../../../shared/widgets/workspace_header.dart'
     show promptCreateWorkspace;
 import '../../bridges/bridged_summary.dart';
-import '../../bridges/network_mark.dart';
 import '../../bridges/groups/new_group_page.dart';
+import '../../bridges/network_mark.dart';
 import '../../bridges/new_messenger_chat.dart';
 import '../../search_feed/presentation/rich_post_parser.dart'
     show markupPreview;
@@ -40,7 +41,7 @@ Future<void> showMessenger(
   context,
   MessengerPanel(dependencies: dependencies),
   maxWidth: 760,
-  barrierLabel: 'Close messages',
+  barrierLabel: context.l10n.closeMessages,
 );
 
 /// Every conversation of the account in one place, like a messenger: direct
@@ -435,7 +436,7 @@ class _ChatListState extends State<_ChatList> {
             children: [
               ListTile(
                 leading: const Icon(Icons.mark_chat_read_outlined),
-                title: const Text('Mark as read'),
+                title: Text(context.l10n.markAsRead),
                 onTap: () => Navigator.pop(context, 'read'),
               ),
               const SizedBox(height: 8),
@@ -458,13 +459,13 @@ class _ChatListState extends State<_ChatList> {
               leading: Icon(
                 chat.pinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
               ),
-              title: Text(chat.pinned ? 'Unpin' : 'Pin to top'),
+              title: Text(chat.pinned ? context.l10n.unpin : context.l10n.pinToTop),
               onTap: () => Navigator.pop(context, 'pin'),
             ),
             if (chat.direct)
               ListTile(
                 leading: const Icon(Icons.delete_sweep_outlined),
-                title: const Text('Delete chat for me'),
+                title: Text(context.l10n.deleteChatForMe),
                 onTap: () => Navigator.pop(context, 'clear'),
               ),
             const SizedBox(height: 8),
@@ -490,7 +491,7 @@ class _ChatListState extends State<_ChatList> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not change it: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotChangeIt(e))));
     }
   }
 
@@ -509,7 +510,7 @@ class _ChatListState extends State<_ChatList> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not start chat: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotStartChat(e))));
     }
   }
 
@@ -549,37 +550,37 @@ class _ChatListState extends State<_ChatList> {
       ),
       items: [
         if (_hasMessengers)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'messenger',
             child: ListTile(
               dense: true,
-              leading: Icon(Icons.chat_bubble_outline_rounded),
-              title: Text('New messenger chat'),
+              leading: const Icon(Icons.chat_bubble_outline_rounded),
+              title: Text(context.l10n.newMessengerChat),
             ),
           ),
         if (_hasMessengers)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'group',
             child: ListTile(
               dense: true,
-              leading: Icon(Icons.group_add_rounded),
-              title: Text('New messenger group'),
+              leading: const Icon(Icons.group_add_rounded),
+              title: Text(context.l10n.newMessengerGroup),
             ),
           ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'space',
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.workspaces_outline),
-            title: Text('New space'),
+            leading: const Icon(Icons.workspaces_outline),
+            title: Text(context.l10n.newSpace),
           ),
         ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'chat',
           child: ListTile(
             dense: true,
-            leading: Icon(Icons.edit_square),
-            title: Text('New chat'),
+            leading: const Icon(Icons.edit_square),
+            title: Text(context.l10n.newChat),
           ),
         ),
       ],
@@ -737,7 +738,7 @@ class _ChatListState extends State<_ChatList> {
     if (_error != null) {
       return _Empty(
         icon: Icons.cloud_off_rounded,
-        title: 'Could not load chats',
+        title: context.l10n.couldNotLoadChats,
         body: _error!,
         expand: expand,
       );
@@ -745,13 +746,13 @@ class _ChatListState extends State<_ChatList> {
     return _Empty(
       icon: Icons.forum_outlined,
       title: _search.text.isNotEmpty
-          ? 'No matching chats'
+          ? context.l10n.noMatchingChats
           : _filter == _Filter.rooms
-          ? 'No rooms yet'
-          : 'No chats yet',
+          ? context.l10n.noRoomsYet2
+          : context.l10n.noChatsYet,
       body: _filter == _Filter.rooms
-          ? 'Projects you belong to show up here.'
-          : 'Start one with a person or an agent.',
+          ? context.l10n.projectsYouBelongToShowUp
+          : context.l10n.startOneWithAPersonOr,
       expand: expand,
     );
   }
@@ -815,12 +816,12 @@ class _ChatListState extends State<_ChatList> {
     final waiting = _loading || _error != null || shown.isEmpty;
     final unreadAll = _unread(null);
     final chrome = _MessengerChrome(
-      title: widget.embedded ? 'Chats' : 'Messages',
+      title: widget.embedded ? context.l10n.chats : context.l10n.messages,
       subtitle: unreadAll > 0
           ? (unreadAll == 1
               ? '1 unread across your chats'
               : '$unreadAll unread across your chats')
-          : 'People, agents & your rooms',
+          : context.l10n.peopleAgentsYourRooms,
       dense: dense,
       compact: compact,
       search: _search,
@@ -834,10 +835,10 @@ class _ChatListState extends State<_ChatList> {
         _label('Rooms', _unreadIn(_Filter.rooms)),
       ],
       filterNames: [
-        'All',
-        'Personal',
-        'Rooms',
-        if (_hasMessengers) 'Messengers',
+        context.l10n.all,
+        context.l10n.personal,
+        context.l10n.rooms,
+        if (_hasMessengers) context.l10n.messengers,
       ],
       filterCounts: [for (final f in _filters) _count(f)],
       agents: pageScroll ? _agentStatuses : const [],
@@ -1002,7 +1003,7 @@ class _SpaceEntry extends _ChatEntry {
     for (final room in rooms) {
       if (room.spaceName.isNotEmpty) return room.spaceName;
     }
-    return 'Space';
+    return appL10n.space;
   }
 
   int get unread => rooms.fold(0, (sum, room) => sum + room.unread);
@@ -1079,7 +1080,7 @@ class _SpaceChatTile extends StatelessWidget {
     if (space.working) return 'Agent is working…';
     if (space.typing) return 'typing…';
     final latest = space.latest;
-    final room = latest.roomName.isEmpty ? 'Room' : latest.roomName;
+    final room = latest.roomName.isEmpty ? appL10n.room2 : latest.roomName;
     final preview = _chatPreview(latest, me);
     if (preview.isEmpty) {
       return space.rooms.length == 1 ? room : '${space.rooms.length} rooms';
@@ -1171,8 +1172,8 @@ class _SpaceChatTile extends StatelessWidget {
                             size: dense ? 18 : 20,
                             color: scheme.onSurfaceVariant,
                             semanticLabel: expanded
-                                ? 'Hide rooms'
-                                : 'Show rooms',
+                                ? context.l10n.hideRooms
+                                : context.l10n.showRooms,
                           ),
                         ],
                       ),
@@ -1204,7 +1205,7 @@ class _SpaceChatTile extends StatelessWidget {
                           Icon(
                             Icons.push_pin_rounded,
                             size: 13,
-                            semanticLabel: 'Pinned',
+                            semanticLabel: context.l10n.pinned,
                             color: scheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 3),
@@ -1235,7 +1236,7 @@ class _SpaceChatTile extends StatelessWidget {
                     else if (_chatPreview(latest, me) == 'No messages yet')
                       // An empty room: the next step, not a dead end.
                       Text(
-                        'Say hi',
+                        context.l10n.sayHi,
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
@@ -1424,7 +1425,7 @@ class _ChatTile extends StatelessWidget {
                             Icon(
                               Icons.block_rounded,
                               size: 14,
-                              semanticLabel: 'Blocked',
+                              semanticLabel: context.l10n.blocked,
                               color: scheme.onSurfaceVariant,
                             ),
                           ],
@@ -1455,9 +1456,9 @@ class _ChatTile extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         chat.working
-                            ? 'Agent is working…'
+                            ? context.l10n.agentIsWorking
                             : chat.typing
-                            ? 'typing…'
+                            ? context.l10n.typing2
                             : _preview,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1484,7 +1485,7 @@ class _ChatTile extends StatelessWidget {
                           Icon(
                             Icons.push_pin_rounded,
                             size: 13,
-                            semanticLabel: 'Pinned',
+                            semanticLabel: context.l10n.pinned,
                             color: scheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 3),
@@ -1545,7 +1546,7 @@ String _chatPreview(ChatSummary chat, String me) {
       : '';
   if (text.isEmpty) {
     if (chat.isBuddy) return 'Notes & voice';
-    return chat.direct ? 'Say hello' : 'No messages yet';
+    return chat.direct ? appL10n.sayHello : appL10n.noMessagesYet;
   }
   if (chat.lastSenderId == me) return 'You: $text';
   if (!chat.direct && chat.lastSenderName.isNotEmpty) {
@@ -1790,14 +1791,14 @@ class _MessengerChrome extends StatelessWidget {
           Builder(
             builder: (fabContext) => SkyFab(
               mini: true,
-              tooltip: 'New',
+              tooltip: context.l10n.newLabel2,
               icon: Icons.edit_square,
               onPressed: () => onCompose(fabContext),
             ),
           ),
         if (onClose != null)
           IconButton.filledTonal(
-            tooltip: 'Close',
+            tooltip: context.l10n.close,
             onPressed: onClose,
             icon: const Icon(Icons.close_rounded),
           ),
@@ -1833,12 +1834,12 @@ class _SearchComposeBar extends StatelessWidget {
           child: SoftSearchField(
             controller: search,
             dense: dense,
-            hintText: 'Search chats',
+            hintText: context.l10n.searchChats,
             onChanged: (_) => onSearchChanged(),
             trailing: search.text.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: 'Clear',
+                    tooltip: context.l10n.clear,
                     visualDensity: VisualDensity.compact,
                     onPressed: onClearSearch,
                     icon: const Icon(Icons.close_rounded, size: 18),
@@ -1850,7 +1851,7 @@ class _SearchComposeBar extends StatelessWidget {
           Builder(
             builder: (fabContext) => SkyFab(
               mini: true,
-              tooltip: 'New',
+              tooltip: context.l10n.newLabel2,
               icon: Icons.add_rounded,
               onPressed: () => compose(fabContext),
             ),
@@ -1872,9 +1873,9 @@ class _RequestsBanner extends StatelessWidget {
       eyebrow: 'REQUESTS',
       accent: AppColors.warningOf(context),
       title: count == 1
-          ? '1 question is waiting'
-          : '$count questions are waiting',
-      subtitle: 'Tap to answer',
+          ? context.l10n.n1QuestionIsWaiting
+          : context.l10n.questionsAreWaiting(count),
+      subtitle: context.l10n.tapToAnswer,
       onTap: onTap,
       leading: Container(
         width: 34,
@@ -2028,16 +2029,16 @@ class _NewChatPageState extends State<_NewChatPage> {
               Row(
                 children: [
                   IconButton(
-                    tooltip: 'Back to chats',
+                    tooltip: context.l10n.backToChats,
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.arrow_back_rounded),
                   ),
                   const SizedBox(width: 6),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'New chat',
+                      context.l10n.newChat,
                       style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                          const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                     ),
                   ),
                 ],
@@ -2051,7 +2052,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                   _search(v);
                 },
                 decoration: InputDecoration(
-                  hintText: 'Search people and agents by @handle',
+                  hintText: context.l10n.searchPeopleAndAgentsByHandle,
                   prefixIcon: const Icon(Icons.person_search_rounded),
                   suffixIcon: _searching
                       ? const Padding(
@@ -2073,8 +2074,8 @@ class _NewChatPageState extends State<_NewChatPage> {
                     if (pastedId)
                       _PickTile(
                         icon: Icons.tag_rounded,
-                        title: 'Account $raw',
-                        subtitle: 'Start a chat with this account id',
+                        title: context.l10n.account2(raw),
+                        subtitle: context.l10n.startAChatWithThisAccount,
                         onTap: () => Navigator.of(context).pop(raw),
                       ),
                     for (final r in _results)
@@ -2082,7 +2083,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                         icon: Icons.person_outline_rounded,
                         title: '@${r.handle}',
                         avatar: r.avatar,
-                        subtitle: 'Person',
+                        subtitle: context.l10n.person,
                         onTap: () => Navigator.of(context).pop(r.id),
                       ),
                     for (final b in _foundAgents)
@@ -2093,7 +2094,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                         userId: widget.dependencies.sessionController
                                 .session?.accountId ??
                             '',
-                        subtitle: 'Agent',
+                        subtitle: context.l10n.agent,
                         onTap: () => Navigator.of(
                           context,
                         ).pop(b.accountId.isNotEmpty ? b.accountId : b.id),
@@ -2102,7 +2103,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(6, 14, 6, 6),
                         child: Text(
-                          'YOUR AGENTS',
+                          context.l10n.yourAgents,
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
@@ -2119,7 +2120,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                           userId: widget.dependencies.sessionController
                                   .session?.accountId ??
                               '',
-                          subtitle: 'Agent',
+                          subtitle: context.l10n.agent,
                           onTap: () => Navigator.of(
                             context,
                           ).pop(b.accountId.isNotEmpty ? b.accountId : b.id),
@@ -2133,7 +2134,7 @@ class _NewChatPageState extends State<_NewChatPage> {
                       Padding(
                         padding: const EdgeInsets.all(24),
                         child: Text(
-                          'Nobody found for "$raw".',
+                          context.l10n.nobodyFoundFor(raw),
                           textAlign: TextAlign.center,
                           style: TextStyle(color: scheme.onSurfaceVariant),
                         ),

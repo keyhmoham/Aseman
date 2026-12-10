@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 
 /// Where the provider sends the person back. The in-app web view stops at
@@ -42,7 +44,7 @@ class OAuthWindow {
                 _SignInPage(url: authorizationUrl, redirectUri: redirectUri)))
         : await _inBrowser(context, authorizationUrl);
     if (returned == null || returned.isEmpty) {
-      throw StateError('Sign-in was cancelled.');
+      throw StateError(context.l10n.signInWasCancelled);
     }
     return returned;
   }
@@ -57,25 +59,25 @@ Future<String?> _inBrowser(BuildContext context, String url) async {
   final pasted = await showAppDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Finish signing in'),
+      title: Text(context.l10n.finishSigningIn),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Text(
-            'Sign in in the browser. When it lands on a page that says it is finishing sign-in, copy that page\'s address and paste it here.'),
+        Text(
+            context.l10n.signInInTheBrowserWhen),
         const SizedBox(height: 12),
         TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(
-                labelText: 'Address after signing in',
-                border: OutlineInputBorder())),
+            decoration: InputDecoration(
+                labelText: context.l10n.addressAfterSigningIn,
+                border: const OutlineInputBorder())),
       ]),
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Continue')),
+            child: Text(context.l10n.continueLabel2)),
       ],
     ),
   );
@@ -115,9 +117,9 @@ class _SignInPageState extends State<_SignInPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: const Text('Sign in'),
+          title: Text(context.l10n.signIn),
           leading: IconButton(
-              tooltip: 'Cancel',
+              tooltip: context.l10n.cancel,
               onPressed: () => Navigator.of(context).pop(),
               icon: const Icon(Icons.close_rounded)),
           bottom: _loading

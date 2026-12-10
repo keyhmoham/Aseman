@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../agui/agui.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../../shared/widgets/panel_header.dart';
@@ -31,8 +32,8 @@ class RoomWorkNeeds extends StatelessWidget {
             ? _notice(context,
                 icon: Icons.pause_circle_outline,
                 color: AppColors.warningOf(context),
-                text: '${work.interrupted!.botName} was interrupted',
-                action: 'Retry',
+                text: context.l10n.wasInterrupted(work.interrupted!.botName),
+                action: context.l10n.retry,
                 onAction: () => work.resume(work.interrupted!),
                 onDismiss: () => work.dismiss(work.interrupted!.runId))
             : work.failure != null
@@ -40,11 +41,11 @@ class RoomWorkNeeds extends StatelessWidget {
                     icon: Icons.error_outline,
                     color: Theme.of(context).colorScheme.error,
                     text: work.failure!.error.isEmpty
-                        ? '${work.failure!.botName} couldn’t finish'
-                        : '${work.failure!.botName} couldn’t finish: ${work.failure!.error}',
+                        ? context.l10n.couldnTFinish(work.failure!.botName)
+                        : context.l10n.couldnTFinish2(work.failure!.botName, work.failure!.error),
                     action: work.failure!.prompt.trim().isEmpty
                         ? null
-                        : 'Run again',
+                        : context.l10n.runAgain,
                     onAction: () => onRunAgain(work.failure!),
                     onDismiss: () => work.dismiss(work.failure!.runId))
                 : null;
@@ -56,7 +57,7 @@ class RoomWorkNeeds extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final options = [
       ...q.options,
-      if (q.options.isEmpty && q.approval) ...['Yes, go ahead', 'No'],
+      if (q.options.isEmpty && q.approval) ...[context.l10n.yesGoAhead, context.l10n.no],
     ];
     return Material(
       color: scheme.surfaceContainerHighest,
@@ -78,8 +79,8 @@ class RoomWorkNeeds extends StatelessWidget {
               Expanded(
                 child: Text(
                     q.approval
-                        ? '${q.agent} needs your go-ahead'
-                        : 'Answer ${q.agent}',
+                        ? context.l10n.needsYourGoAhead(q.agent)
+                        : context.l10n.answer(q.agent),
                     style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -104,8 +105,8 @@ class RoomWorkNeeds extends StatelessWidget {
                       padding: EdgeInsets.zero),
                   onPressed: () => onAnswer(q,
                       'Use reasonable placeholders for now and carry on; I will fill them in later.'),
-                  child: const Text('Use placeholders for now',
-                      style: TextStyle(fontSize: 12)),
+                  child: Text(context.l10n.usePlaceholdersForNow,
+                      style: const TextStyle(fontSize: 12)),
                 ),
               ),
           ],
@@ -135,7 +136,7 @@ class RoomWorkNeeds extends StatelessWidget {
             onPressed: onAction,
             child: Text(action)),
       IconButton(
-          tooltip: 'Dismiss',
+          tooltip: context.l10n.dismiss,
           visualDensity: VisualDensity.compact,
           iconSize: 16,
           onPressed: onDismiss,
@@ -153,7 +154,7 @@ Future<void> showRoomWork(BuildContext context, RoomWorkController work,
       context,
       RoomWorkPanel(work: work, onRunAgain: onRunAgain),
       maxWidth: 520,
-      barrierLabel: 'Close work',
+      barrierLabel: context.l10n.closeWork,
     );
 
 class RoomWorkPanel extends StatelessWidget {
@@ -181,8 +182,8 @@ class RoomWorkPanel extends StatelessWidget {
           return PanelScaffold(
             header: PanelHeader(
               icon: Icons.work_history_outlined,
-              title: 'Work',
-              subtitle: 'What the room’s agents are doing, and what they did.',
+              title: context.l10n.work,
+              subtitle: context.l10n.whatTheRoomSAgentsAre,
               onClose: () => Navigator.of(context).maybePop(),
             ),
             body: ListView(
@@ -192,7 +193,7 @@ class RoomWorkPanel extends StatelessWidget {
                     Padding(
                         padding: const EdgeInsets.all(32),
                         child: Center(
-                            child: Text('No agent has worked in this room yet.',
+                            child: Text(context.l10n.noAgentHasWorkedInThis,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: scheme.onSurfaceVariant)))),
@@ -227,9 +228,9 @@ class RoomWorkPanel extends StatelessWidget {
           overflow: TextOverflow.ellipsis),
       trailing: switch (r.status) {
         'queued' => TextButton(
-            onPressed: () => work.stop(r), child: const Text('Remove')),
+            onPressed: () => work.stop(r), child: Text(context.l10n.remove)),
         'blocked' => TextButton(
-            onPressed: () => work.resume(r), child: const Text('Retry')),
+            onPressed: () => work.resume(r), child: Text(context.l10n.retry)),
         _ => null,
       },
     );
@@ -269,7 +270,7 @@ class RoomWorkPanel extends StatelessWidget {
                 Navigator.of(context).pop();
                 onRunAgain!(e);
               },
-              child: const Text('Run again'))
+              child: Text(context.l10n.runAgain))
           : null,
     );
   }
@@ -284,7 +285,7 @@ class RoomWorkPanel extends StatelessWidget {
     if (d.inMinutes < 1) return 'just now';
     if (d.inHours < 1) return '${d.inMinutes} min ago';
     if (d.inDays < 1) return '${d.inHours} h ago';
-    return '${d.inDays} d ago';
+    return appL10n.dAgo(d.inDays);
   }
 }
 
@@ -293,7 +294,7 @@ String formatWorkDuration(Duration d) {
   if (d.inSeconds < 60) return '${d.inSeconds.clamp(0, 59)} s';
   if (d.inMinutes < 60) {
     final s = d.inSeconds % 60;
-    return s == 0 ? '${d.inMinutes} min' : '${d.inMinutes} min $s s';
+    return s == 0 ? '${d.inMinutes} min' : appL10n.minS(d.inMinutes, s);
   }
   return '${d.inHours} h ${d.inMinutes % 60} min';
 }

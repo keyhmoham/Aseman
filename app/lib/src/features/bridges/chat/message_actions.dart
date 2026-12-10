@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/messenger.dart';
 import '../../../shared/widgets/overlay_panels.dart';
@@ -78,7 +79,7 @@ class _ActionsSheet extends StatelessWidget {
                 for (final e in reactions)
                   Semantics(
                     button: true,
-                    label: mine.contains(e) ? 'Remove reaction $e' : 'React $e',
+                    label: mine.contains(e) ? context.l10n.removeReaction(e) : context.l10n.react(e),
                     child: InkResponse(
                       key: ValueKey('react-$e'),
                       radius: 26,
@@ -95,13 +96,13 @@ class _ActionsSheet extends StatelessWidget {
               ]),
             ),
           const Divider(height: 1),
-          if (reply) tile(Icons.reply_rounded, 'Reply', MessageActionKind.reply, key: const ValueKey('act-reply')),
-          if (copy) tile(Icons.copy_rounded, 'Copy', MessageActionKind.copy, key: const ValueKey('act-copy')),
-          if (edit) tile(Icons.edit_rounded, 'Edit', MessageActionKind.edit, key: const ValueKey('act-edit')),
-          tile(Icons.check_circle_outline_rounded, 'Select', MessageActionKind.select, key: const ValueKey('act-select')),
-          if (askAgent) tile(Icons.auto_awesome_rounded, 'Ask an agent about this', MessageActionKind.askAgent, subtitle: 'Only you see the answer', key: const ValueKey('ask-about-this')),
-          tile(Icons.info_outline_rounded, 'Details', MessageActionKind.details, key: const ValueKey('act-details')),
-          if (delete) tile(Icons.delete_outline_rounded, 'Delete', MessageActionKind.delete, color: scheme.error, key: const ValueKey('act-delete')),
+          if (reply) tile(Icons.reply_rounded, context.l10n.reply, MessageActionKind.reply, key: const ValueKey('act-reply')),
+          if (copy) tile(Icons.copy_rounded, context.l10n.copy, MessageActionKind.copy, key: const ValueKey('act-copy')),
+          if (edit) tile(Icons.edit_rounded, context.l10n.edit, MessageActionKind.edit, key: const ValueKey('act-edit')),
+          tile(Icons.check_circle_outline_rounded, context.l10n.select, MessageActionKind.select, key: const ValueKey('act-select')),
+          if (askAgent) tile(Icons.auto_awesome_rounded, context.l10n.askAnAgentAboutThis, MessageActionKind.askAgent, subtitle: context.l10n.onlyYouSeeTheAnswer, key: const ValueKey('ask-about-this')),
+          tile(Icons.info_outline_rounded, context.l10n.details, MessageActionKind.details, key: const ValueKey('act-details')),
+          if (delete) tile(Icons.delete_outline_rounded, context.l10n.delete2, MessageActionKind.delete, color: scheme.error, key: const ValueKey('act-delete')),
         ]),
       ),
     );
@@ -115,7 +116,7 @@ Future<void> showMessageDetails(BuildContext context, BridgedMessage m, String p
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, AppSpacing.lg),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text('Message details', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+            Text(context.l10n.messageDetails, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: AppSpacing.sm),
             _row(context, 'From', m.sender.me ? 'You' : (m.sender.name.isEmpty ? m.sender.id : m.sender.name)),
             _row(context, 'Sent', '${dayLabel(m.at)} · ${clock(m.at)}'),
@@ -124,7 +125,7 @@ Future<void> showMessageDetails(BuildContext context, BridgedMessage m, String p
             if (m.media != null && humanSize(m.media!.size).isNotEmpty) _row(context, 'Size', humanSize(m.media!.size)),
             if (m.reactions.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text('Reactions', style: Theme.of(context).textTheme.labelLarge),
+              Text(context.l10n.reactions, style: Theme.of(context).textTheme.labelLarge),
               for (final r in m.reactions) _reactionRow(context, r),
             ],
           ]),
@@ -147,7 +148,7 @@ Widget _reactionRow(BuildContext context, BridgedReaction r) {
   final scheme = Theme.of(context).colorScheme;
   final String who;
   if (r.by.isEmpty) {
-    who = r.mine && r.count == 1 ? 'You' : '${r.count} ${r.count == 1 ? 'person' : 'people'}${r.mine ? ', including you' : ''}';
+    who = r.mine && r.count == 1 ? context.l10n.you : '${r.count} ${r.count == 1 ? 'person' : 'people'}${r.mine ? ', including you' : ''}';
   } else {
     who = r.by.join(', ') + (r.count > r.by.length ? ' and ${r.count - r.by.length} more' : '');
   }

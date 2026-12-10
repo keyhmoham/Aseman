@@ -4,13 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../data/models/agent_humanoid.dart';
 import '../../shared/widgets/avatar.dart';
-import '../../shared/widgets/avatar_face.dart';
 import '../../shared/widgets/overlay_panels.dart';
 
 /// Persisted look of an AI agent avatar (Buddy or any other agent DM).
@@ -79,7 +79,7 @@ class BrainAvatarPrefs {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? skinKey
-          : 'buddy.brain.by.$userId.avatar.skin';
+          : appL10n.buddyBrainByAvatarSkin(userId);
     }
     return userId.isEmpty
         ? 'buddy.agent.$agentId.avatar.skin'
@@ -90,7 +90,7 @@ class BrainAvatarPrefs {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? hairKey
-          : 'buddy.brain.by.$userId.avatar.hair';
+          : appL10n.buddyBrainByAvatarHair(userId);
     }
     return userId.isEmpty
         ? 'buddy.agent.$agentId.avatar.hair'
@@ -101,7 +101,7 @@ class BrainAvatarPrefs {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? accentKey
-          : 'buddy.brain.by.$userId.avatar.accent';
+          : appL10n.buddyBrainByAvatarAccent(userId);
     }
     return userId.isEmpty
         ? 'buddy.agent.$agentId.avatar.accent'
@@ -1084,7 +1084,7 @@ Future<BrainAvatarPrefs?> showBrainAvatarSettings(
   return showDockedPanel<BrainAvatarPrefs>(
     context: context,
     width: 420,
-    barrierLabel: 'Close avatar',
+    barrierLabel: context.l10n.closeAvatar,
     builder: (_) => sheet,
   );
 }
@@ -1142,15 +1142,15 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                       children: [
                         Text(
                           prefs.agentId.isEmpty
-                              ? '3D companion look'
-                              : '3D agent look',
+                              ? context.l10n.n3dCompanionLook
+                              : context.l10n.n3dAgentLook,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         Text(
                           prefs.agentId.isEmpty
-                              ? 'Soft clay style — kept on this device.'
-                              : 'Personal 3D look — only you see this.',
+                              ? context.l10n.softClayStyleKeptOnThis
+                              : context.l10n.personal3dLookOnlyYouSee,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: scheme.onSurfaceVariant),
                         ),
@@ -1160,7 +1160,7 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                 ],
               ),
               const SizedBox(height: 18),
-              Text('Skin', style: Theme.of(context).textTheme.labelLarge),
+              Text(context.l10n.skin, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -1176,7 +1176,7 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                 ],
               ),
               const SizedBox(height: 16),
-              Text('Hair', style: Theme.of(context).textTheme.labelLarge),
+              Text(context.l10n.hair, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -1193,7 +1193,7 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                 ],
               ),
               const SizedBox(height: 16),
-              Text('Accent', style: Theme.of(context).textTheme.labelLarge),
+              Text(context.l10n.accent, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -1204,7 +1204,7 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                       selected: color == null
                           ? prefs.accentArgb == null
                           : prefs.accentArgb == color.toARGB32(),
-                      label: color == null ? 'App' : null,
+                      label: color == null ? context.l10n.app : null,
                       onTap: () => setState(() {
                         prefs = color == null
                             ? prefs.copyWith(clearAccent: true)
@@ -1219,7 +1219,7 @@ class _AvatarSettingsSheetState extends State<_AvatarSettingsSheet> {
                   await prefs.save();
                   if (context.mounted) Navigator.pop(context, prefs);
                 },
-                child: const Text('Save'),
+                child: Text(context.l10n.save),
               ),
     ];
     return Material(

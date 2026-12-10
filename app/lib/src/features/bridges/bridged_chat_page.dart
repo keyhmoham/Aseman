@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/network/messenger_gateway.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_chrome.dart';
@@ -120,7 +121,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     for (final p in widget.repo.platforms) {
       if (p.id == chat?.platform) return p.name;
     }
-    return chat?.platform ?? 'the chat';
+    return chat?.platform ?? context.l10n.theChat;
   }
 
   @override
@@ -224,7 +225,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
         await launchUrl(u, mode: LaunchMode.externalApplication);
       }
     } catch (_) {
-      _snack('Could not open that link.');
+      _snack(context.l10n.couldNotOpenThatLink);
     }
   }
 
@@ -317,7 +318,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     try {
       f = await (widget.pickFile ?? pickAttachment)(kind);
     } catch (e) {
-      _snack('Could not read that file.');
+      _snack(context.l10n.couldNotReadThatFile);
       return;
     }
     if (f == null || !mounted) return;
@@ -398,9 +399,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     final ok = await confirmAppAction(
       context,
       icon: Icons.delete_outline_rounded,
-      title: list.length == 1 ? 'Delete this message?' : 'Delete ${list.length} messages?',
-      message: 'It is removed for everyone in the chat on $_platformName.',
-      action: 'Delete',
+      title: list.length == 1 ? context.l10n.deleteThisMessage : context.l10n.deleteMessages(list.length),
+      message: context.l10n.itIsRemovedForEveryoneIn2(_platformName),
+      action: context.l10n.delete2,
       // One message is one tap to confirm; several ask for the tick.
       destructive: list.length > 1,
     );
@@ -423,7 +424,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
   Future<void> _copy(List<BridgedMessage> list) async {
     final text = list.length == 1 ? _textOf(list.single) : list.map((m) => '${m.sender.me ? 'You' : m.sender.name}: ${_textOf(m)}').join('\n');
     await Clipboard.setData(ClipboardData(text: text));
-    _snack('Copied');
+    _snack(context.l10n.copied);
   }
 
   Future<void> _actions(BridgedMessage m) async {
@@ -480,7 +481,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
           await _openUrl(url);
         case PluginCopy(:final text, :final toast):
           await Clipboard.setData(ClipboardData(text: text));
-          _snack(toast.isEmpty ? 'Copied' : toast);
+          _snack(toast.isEmpty ? context.l10n.copied : toast);
         case PluginDialog():
           if (chat.caps.poll) await _newPoll();
         case PluginReact(:final message, :final key):
@@ -538,7 +539,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     final agent = _agent;
     if (chat == null || agent == null || text.trim().isEmpty) return;
     if (!chat.agentAccess) {
-      _snack('Your agents can no longer read this chat.');
+      _snack(context.l10n.yourAgentsCanNoLongerRead);
       return;
     }
     final shown = agentContextFor(chat, _platformName, widget.repo.messagesOf(chat.id));
@@ -554,7 +555,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     if (agent == null || build == null || !agent.hasDesk) return;
     await Navigator.of(context).push<void>(MaterialPageRoute(
       builder: (ctx) => Scaffold(
-        appBar: AppBar(title: Text('Agent desk · ${chat.title}'), bottom: PreferredSize(preferredSize: const Size.fromHeight(24), child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(onlyYouNotice(_platformName), style: Theme.of(ctx).textTheme.labelSmall)))),
+        appBar: AppBar(title: Text(context.l10n.agentDesk(chat.title)), bottom: PreferredSize(preferredSize: const Size.fromHeight(24), child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(onlyYouNotice(_platformName), style: Theme.of(ctx).textTheme.labelSmall)))),
         body: build(ctx, agent.spaceId, agent.roomId, chat.title),
       ),
     ));
@@ -564,7 +565,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     final chat = _chat;
     if (chat == null) return;
     await widget.repo.setAgentAccess(chat.id, false);
-    if (mounted) _snack('Your agents can no longer read this chat.');
+    if (mounted) _snack(context.l10n.yourAgentsCanNoLongerRead);
   }
 
   Future<void> _sendAsMe(String text) async {
@@ -637,7 +638,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
   Widget build(BuildContext context) {
     final chat = _chat;
     if (chat == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('This chat is not available.')));
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(context.l10n.thisChatIsNotAvailable)));
     }
     final msgs = widget.repo.messagesOf(chat.id);
     _prefetch(msgs, chat);
@@ -673,13 +674,13 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
                       child: AnimatedScale(
                         scale: _showJump ? 1 : 0,
                         duration: const Duration(milliseconds: 160),
-                        child: FloatingActionButton.small(key: const ValueKey('jump-bottom'), tooltip: 'Latest messages', onPressed: _toBottom, child: const Icon(Icons.keyboard_arrow_down_rounded)),
+                        child: FloatingActionButton.small(key: const ValueKey('jump-bottom'), tooltip: context.l10n.latestMessages, onPressed: _toBottom, child: const Icon(Icons.keyboard_arrow_down_rounded)),
                       ),
                     ),
                   ]),
                 ),
-                if (chat.request) const _Notice(icon: Icons.mark_email_unread_outlined, text: 'This is a message request. Nothing is sent until you reply.'),
-                if (chat.blocked) const _Notice(icon: Icons.block_rounded, text: 'You blocked this chat.'),
+                if (chat.request) _Notice(icon: Icons.mark_email_unread_outlined, text: context.l10n.thisIsAMessageRequestNothing),
+                if (chat.blocked) _Notice(icon: Icons.block_rounded, text: context.l10n.youBlockedThisChat),
                 if (_searching) _searchBar(scheme) else if (!chat.blocked) _composerBar(chat),
               ]),
             ),
@@ -707,14 +708,14 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       return FloatingChatPill(
         height: height,
         child: Row(children: [
-          IconButton(tooltip: 'Clear selection', icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
+          IconButton(tooltip: context.l10n.clearSelection, icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
           Expanded(child: Text('${_selected.length} selected', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: -.2))),
-          IconButton(key: const ValueKey('select-copy'), tooltip: 'Copy', icon: const Icon(Icons.copy_rounded), onPressed: () async {
+          IconButton(key: const ValueKey('select-copy'), tooltip: context.l10n.copy, icon: const Icon(Icons.copy_rounded), onPressed: () async {
             await _copy(picked);
             if (mounted) setState(_selected.clear);
           }),
-          if (_agent != null) IconButton(key: const ValueKey('select-ask'), tooltip: 'Ask an agent about these', icon: const Icon(Icons.auto_awesome_rounded), onPressed: () => unawaited(_ask(only: {..._selected}))),
-          if (canDelete) IconButton(key: const ValueKey('select-delete'), tooltip: 'Delete', icon: Icon(Icons.delete_outline_rounded, color: scheme.error), onPressed: () async {
+          if (_agent != null) IconButton(key: const ValueKey('select-ask'), tooltip: context.l10n.askAnAgentAboutThese, icon: const Icon(Icons.auto_awesome_rounded), onPressed: () => unawaited(_ask(only: {..._selected}))),
+          if (canDelete) IconButton(key: const ValueKey('select-delete'), tooltip: context.l10n.delete2, icon: Icon(Icons.delete_outline_rounded, color: scheme.error), onPressed: () async {
             await _delete(picked);
             if (mounted) setState(_selected.clear);
           }),
@@ -725,18 +726,18 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       return FloatingChatPill(
         height: height,
         child: Row(children: [
-          IconButton(tooltip: 'Close search', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => setState(() {
+          IconButton(tooltip: context.l10n.closeSearch, icon: const Icon(Icons.arrow_back_rounded), onPressed: () => setState(() {
                 _searching = false;
                 _hits = const [];
                 _query.clear();
               })),
-          Expanded(child: TextField(key: const ValueKey('search-field'), controller: _query, autofocus: true, onChanged: _search, textInputAction: TextInputAction.search, decoration: const InputDecoration(hintText: 'Search this chat', border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, filled: false))),
+          Expanded(child: TextField(key: const ValueKey('search-field'), controller: _query, autofocus: true, onChanged: _search, textInputAction: TextInputAction.search, decoration: InputDecoration(hintText: context.l10n.searchThisChat, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, filled: false))),
         ]),
       );
     }
     final typing = widget.repo.typingIn(chat.id);
     final subtitle = typing.isNotEmpty
-        ? '${typing.join(', ')} ${typing.length == 1 ? 'is' : 'are'} typing…'
+        ? context.l10n.typing(typing.join(', '), typing.length == 1 ? 'is' : 'are')
         : (chat.kind != 'dm' && chat.members > 0 ? '${chat.members} members · $_platformName' : _platformName);
     final api = widget.api;
     final summary = summaryOfBridged(chat, imageUrl: api.mediaUrlNow(chat.avatar) ?? '');
@@ -754,12 +755,12 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       // A group's name opens the group: who is in it, and what can be changed.
       onTap: chat.kind == 'dm' ? null : () => unawaited(_openGroup(chat)),
       avatarBuilder: (size) => ChatAvatar(chat: summary, radius: size / 2),
-      leading: canBack ? IconButton(tooltip: 'Back', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => Navigator.of(context).maybePop()) : null,
+      leading: canBack ? IconButton(tooltip: context.l10n.back, icon: const Icon(Icons.arrow_back_rounded), onPressed: () => Navigator.of(context).maybePop()) : null,
       actions: [
-        IconButton(key: const ValueKey('search'), tooltip: 'Search', icon: const Icon(Icons.search_rounded), onPressed: () => setState(() => _searching = true)),
+        IconButton(key: const ValueKey('search'), tooltip: context.l10n.search2, icon: const Icon(Icons.search_rounded), onPressed: () => setState(() => _searching = true)),
         if (_agent != null)
           PopupMenuButton<String>(
-            tooltip: 'Agents',
+            tooltip: context.l10n.agents,
             icon: Icon(chat.agentAccess ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined),
             onSelected: (v) {
               if (v == 'revoke') unawaited(_revoke());
@@ -767,10 +768,10 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
               if (v == 'desk') unawaited(_openDesk(chat));
             },
             itemBuilder: (_) => [
-              PopupMenuItem(enabled: false, child: Text(chat.agentAccess ? 'Your agents may read this chat' : 'Agents have no access to this chat')),
-              if (widget.deskBuilder != null && (_agent?.hasDesk ?? false)) const PopupMenuItem(value: 'desk', child: Text('Agent desk')),
-              if (chat.agentAccess) const PopupMenuItem(value: 'revoke', child: Text('Stop agents reading this chat')),
-              if (_agent?.exchanges.isNotEmpty ?? false) const PopupMenuItem(value: 'clear', child: Text('Clear what I asked agents here')),
+              PopupMenuItem(enabled: false, child: Text(chat.agentAccess ? context.l10n.yourAgentsMayReadThisChat : context.l10n.agentsHaveNoAccessToThis)),
+              if (widget.deskBuilder != null && (_agent?.hasDesk ?? false)) PopupMenuItem(value: 'desk', child: Text(context.l10n.agentDesk2)),
+              if (chat.agentAccess) PopupMenuItem(value: 'revoke', child: Text(context.l10n.stopAgentsReadingThisChat)),
+              if (_agent?.exchanges.isNotEmpty ?? false) PopupMenuItem(value: 'clear', child: Text(context.l10n.clearWhatIAskedAgentsHere)),
             ],
           ),
       ],
@@ -786,9 +787,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(err == null ? Icons.chat_bubble_outline_rounded : Icons.cloud_off_rounded, size: 44, color: scheme.outline),
             const SizedBox(height: AppSpacing.sm),
-            Text(err ?? 'No messages yet', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
-            if (err == null) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Say hello on $_platformName.', style: TextStyle(color: scheme.onSurfaceVariant))),
-            if (err != null) TextButton(onPressed: () => unawaited(widget.repo.openChat(chat.id)), child: const Text('Try again')),
+            Text(err ?? context.l10n.noMessagesYet, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            if (err == null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(context.l10n.sayHelloOn(_platformName), style: TextStyle(color: scheme.onSurfaceVariant))),
+            if (err != null) TextButton(onPressed: () => unawaited(widget.repo.openChat(chat.id)), child: Text(context.l10n.tryAgain)),
           ]),
         ),
       );
@@ -866,9 +867,9 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: Row(children: [
-              Expanded(child: Text(_query.text.trim().isEmpty ? 'Type to search' : (_hits.isEmpty ? 'No matches in the loaded messages' : '${_hit + 1} of ${_hits.length}'), key: const ValueKey('search-count'), style: TextStyle(color: scheme.onSurfaceVariant))),
-              IconButton(tooltip: 'Older match', icon: const Icon(Icons.keyboard_arrow_up_rounded), onPressed: _hits.length > 1 ? () => _step(1) : null),
-              IconButton(tooltip: 'Newer match', icon: const Icon(Icons.keyboard_arrow_down_rounded), onPressed: _hits.length > 1 ? () => _step(-1) : null),
+              Expanded(child: Text(_query.text.trim().isEmpty ? context.l10n.typeToSearch : (_hits.isEmpty ? 'No matches in the loaded messages' : '${_hit + 1} of ${_hits.length}'), key: const ValueKey('search-count'), style: TextStyle(color: scheme.onSurfaceVariant))),
+              IconButton(tooltip: context.l10n.olderMatch, icon: const Icon(Icons.keyboard_arrow_up_rounded), onPressed: _hits.length > 1 ? () => _step(1) : null),
+              IconButton(tooltip: context.l10n.newerMatch, icon: const Icon(Icons.keyboard_arrow_down_rounded), onPressed: _hits.length > 1 ? () => _step(-1) : null),
             ]),
           ),
         ),
@@ -941,7 +942,7 @@ class _UnreadDivider extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs, horizontal: AppSpacing.md),
       child: Row(children: [
         Expanded(child: Divider(color: s.primary.withValues(alpha: .5))),
-        Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm), child: Text(count == 1 ? '1 unread message' : '$count unread messages', style: TextStyle(color: s.primary, fontSize: 12, fontWeight: FontWeight.w700))),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm), child: Text(count == 1 ? context.l10n.n1UnreadMessage : context.l10n.unreadMessages(count), style: TextStyle(color: s.primary, fontSize: 12, fontWeight: FontWeight.w700))),
         Expanded(child: Divider(color: s.primary.withValues(alpha: .5))),
       ]),
     );
@@ -979,9 +980,9 @@ class _AttachSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.md),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Send to $platformName', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          Text(context.l10n.sendTo(platformName), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: AppSpacing.sm),
-          if (tiles.isEmpty) Text('This chat takes text only.', style: TextStyle(color: scheme.onSurfaceVariant)),
+          if (tiles.isEmpty) Text(context.l10n.thisChatTakesTextOnly, style: TextStyle(color: scheme.onSurfaceVariant)),
           Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
             for (final t in tiles)
               SizedBox(

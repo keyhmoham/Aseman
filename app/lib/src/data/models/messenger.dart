@@ -3,6 +3,8 @@
 /// [BridgedCaps], a platform's flows), never a different type.
 library;
 
+import '../../core/l10n/l10n.dart';
+
 int _int(Object? v) => v is num ? v.toInt() : int.tryParse('$v') ?? 0;
 bool _bool(Object? v) => v == true;
 String _str(Object? v) => v is String ? v : (v == null ? '' : '$v');
@@ -24,7 +26,7 @@ class GatewayException implements Exception {
   bool get isUnavailable => status == 0 || status == 404 || status >= 502;
 
   @override
-  String toString() => 'GatewayException($status, $code): $message';
+  String toString() => appL10n.gatewayexception(status, code, message);
 }
 
 // ── platforms and logins ─────────────────────────────────────────────────────
@@ -594,7 +596,7 @@ class BridgedChat {
         id: _str(j['id']),
         platform: _str(j['platform']),
         loginId: _str(j['login_id']),
-        title: _str(j['title']).isEmpty ? 'Chat' : _str(j['title']),
+        title: _str(j['title']).isEmpty ? appL10n.chat : _str(j['title']),
         kind: _str(j['kind']),
         avatar: _str(j['avatar']),
         workspace: _str(j['workspace']),

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/deferred/deferred_loader.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import '../../computer/preview_view.dart';
 import '../../desk/presentation/desk_controller.dart';
-import '../../../core/deferred/deferred_loader.dart';
 import '../../tools/elpian_app/elpian_app_view.dart' deferred as elpian_app;
-
 import '../data/gadgets_api.dart';
 import 'gadgets_controller.dart';
 
@@ -38,7 +38,7 @@ class GadgetView extends StatelessWidget {
     final space = gadget.appWide ? spaceId : gadget.spaceId;
     if (!gadget.isApp) {
       return Center(
-        child: Text('This gadget has no App UI preview.',
+        child: Text(context.l10n.thisGadgetHasNoAppUi,
             style: Theme.of(context).textTheme.bodyMedium),
       );
     }

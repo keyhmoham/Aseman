@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_roles.dart';
@@ -14,12 +15,12 @@ import '../../../shared/widgets/segmented_tab_bar.dart';
 import '../../../shared/widgets/skeleton.dart';
 import 'admin_widgets.dart';
 
-part 'admin_editors.dart';
-part 'admin_people_pages.dart';
-part 'admin_catalog_pages.dart';
-part 'admin_finance_pages.dart';
 part 'admin_ai_pages.dart';
+part 'admin_catalog_pages.dart';
+part 'admin_editors.dart';
+part 'admin_finance_pages.dart';
 part 'admin_ops_pages.dart';
+part 'admin_people_pages.dart';
 
 typedef AdminAction =
     Future<void> Function(
@@ -254,9 +255,9 @@ class _AppPageContentState extends State<AdminPageContent> {
     'Settings · Agentic engine' => _agenticEngine(),
     'Settings · Agent instructions' => _agentInstructions(),
     'Settings · Categories' => _categories(),
-    _ => const AdminEmptyState(
-      'Page unavailable',
-      'This admin route has no visual definition.',
+    _ => AdminEmptyState(
+      context.l10n.pageUnavailable,
+      context.l10n.thisAdminRouteHasNoVisual,
     ),
   };
 
@@ -429,7 +430,7 @@ class _AppPageContentState extends State<AdminPageContent> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
@@ -465,7 +466,7 @@ class _AppPageContentState extends State<AdminPageContent> {
     settings: _map(widget.results['settings.get']),
     onSave: (pricing) =>
         widget.onDirectAction('settings', 'update', {'pricing': pricing}),
-    onModels: () => widget.onNavigate('Models'),
+    onModels: () => widget.onNavigate(context.l10n.models),
   );
 
   Widget _machine() => _MachineEditor(
@@ -484,9 +485,8 @@ class _AppPageContentState extends State<AdminPageContent> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'What every agent on this node runs on. Their memory, rooms and '
-          'work stay as they are; each agent moves on its next turn.',
+        Text(
+          context.l10n.whatEveryAgentOnThisNode,
         ),
         const SizedBox(height: 16),
         Wrap(

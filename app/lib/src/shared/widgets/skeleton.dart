@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_shape.dart';
 
 /// Shimmering placeholders shown in place of content that is still loading.
@@ -63,9 +64,9 @@ class _SkeletonState extends State<Skeleton>
         Color.lerp(base, Colors.white,
             scheme.brightness == Brightness.dark ? .1 : .6)!;
     final scoped = _SkeletonScope(base: base, child: widget.child);
-    if (!_animate) return Semantics(label: 'Loading', child: scoped);
+    if (!_animate) return Semantics(label: context.l10n.loading, child: scoped);
     return Semantics(
-      label: 'Loading',
+      label: context.l10n.loading,
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) => ShaderMask(

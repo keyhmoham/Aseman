@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -104,8 +105,8 @@ class _BalePayPanelState extends State<BalePayPanel> {
       setState(() {
         _choosing = null;
         _error = switch (e.code) {
-          'rate_limited' => 'Too many attempts. Wait a minute and try again.',
-          'payments_disabled' => 'Bale payments are turned off on this server.',
+          'rate_limited' => context.l10n.tooManyAttemptsWaitAMinute,
+          'payments_disabled' => context.l10n.balePaymentsAreTurnedOffOn,
           _ => e.message,
         };
       });
@@ -113,7 +114,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
       if (!mounted) return;
       setState(() {
         _choosing = null;
-        _error = 'Could not start the payment. Check your connection and try again.';
+        _error = context.l10n.couldNotStartThePaymentCheck;
       });
     }
   }
@@ -172,7 +173,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
     setState(() => _opened = ok);
     if (!ok) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(content: Text('Could not open Bale. Copy the code and send it to the bot.')),
+        SnackBar(content: Text(context.l10n.couldNotOpenBaleCopyThe)),
       );
     }
   }
@@ -203,8 +204,8 @@ class _BalePayPanelState extends State<BalePayPanel> {
       compact: compact,
       header: PanelHeader(
         icon: Icons.account_balance_wallet_outlined,
-        title: 'Buy credits with Bale',
-        subtitle: 'Pay in Bale and the credits land in your wallet',
+        title: context.l10n.buyCreditsWithBale,
+        subtitle: context.l10n.payInBaleAndTheCredits,
         onClose: () => Navigator.pop(context),
       ),
       body: ListView(
@@ -219,7 +220,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
   List<Widget> _packs(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return [
-      const EyebrowLabel('Choose a pack'),
+      EyebrowLabel(context.l10n.chooseAPack),
       const SizedBox(height: AppSpacing.sm),
       QuietList(
         children: [
@@ -308,7 +309,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
                   Text(line, style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
                   const SizedBox(height: AppSpacing.xs + 2),
                   Text(
-                    '${groupDigits(p.credits)} credits · ${groupDigits(p.priceToman)} toman',
+                    context.l10n.creditsToman(groupDigits(p.credits), groupDigits(p.priceToman)),
                     style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
                   ),
                 ],
@@ -327,7 +328,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
       ],
       if (_status == BalePayStatus.pending) ...[
         const SizedBox(height: AppSpacing.md),
-        const EyebrowLabel('Your code'),
+        EyebrowLabel(context.l10n.yourCode),
         const SizedBox(height: AppSpacing.xs + 2),
         SoftCard(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm + 2),
@@ -341,8 +342,8 @@ class _BalePayPanelState extends State<BalePayPanel> {
                 ),
               ),
               IconButton(
-                tooltip: 'Copy code',
-                onPressed: () => _copy(c.code, 'Code'),
+                tooltip: context.l10n.copyCode,
+                onPressed: () => _copy(c.code, context.l10n.code),
                 icon: const Icon(Icons.copy_rounded),
               ),
             ],
@@ -359,28 +360,28 @@ class _BalePayPanelState extends State<BalePayPanel> {
           key: const Key('bale-open'),
           onPressed: _open,
           icon: const Icon(Icons.open_in_new_rounded, size: 18),
-          label: Text(_opened ? 'Open Bale again' : 'Open Bale'),
+          label: Text(_opened ? context.l10n.openBaleAgain : context.l10n.openBale),
         ),
         if (c.botUrl.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xs + 2),
           OutlinedButton.icon(
-            onPressed: () => _copy(c.botUrl, 'Link'),
+            onPressed: () => _copy(c.botUrl, context.l10n.link2),
             icon: const Icon(Icons.link_rounded, size: 18),
-            label: const Text('Copy bot link'),
+            label: Text(context.l10n.copyBotLink),
           ),
         ],
       ],
       if (done || expired) ...[
         const SizedBox(height: AppSpacing.md),
         if (done)
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done'))
+          FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.done))
         else ...[
-          FilledButton(onPressed: _again, child: const Text('Start again')),
+          FilledButton(onPressed: _again, child: Text(context.l10n.startAgain)),
         ],
       ] else ...[
         const SizedBox(height: AppSpacing.md),
         Text(
-          'You can close this: once Bale confirms the payment the credits are added to your wallet on their own.',
+          context.l10n.youCanCloseThisOnceBale,
           style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant, height: 1.4),
         ),
       ],

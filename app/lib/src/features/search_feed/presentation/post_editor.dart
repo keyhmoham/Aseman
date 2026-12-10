@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/theme_roles.dart';
 import '../../../core/theme/app_shape.dart';
+import '../../../core/theme/theme_roles.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import 'markup_document.dart';
 import 'rich_post_content.dart';
@@ -39,9 +40,9 @@ Future<String?> showMessageDesigner(
 }) => showMarkupEditor(
   context,
   initial: initial,
-  hint: hint ?? 'Write your message…',
-  title: 'Design a message',
-  publishLabel: 'Send to chat',
+  hint: hint ?? context.l10n.writeYourMessage,
+  title: context.l10n.designAMessage,
+  publishLabel: context.l10n.sendToChat,
   publishIcon: Icons.send_rounded,
 );
 
@@ -328,7 +329,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
                                       bottom: 6,
                                     ),
                                     child: Text(
-                                      'LIVE PREVIEW',
+                                      context.l10n.livePreview,
                                       style: TextStyle(
                                         fontSize: 10.5,
                                         letterSpacing: 1,
@@ -375,21 +376,21 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
           ButtonSegment(
             value: _Mode.design,
             icon: const Icon(Icons.dashboard_customize_outlined, size: 17),
-            tooltip: 'Design',
-            label: narrow ? null : const Text('Design'),
+            tooltip: context.l10n.design,
+            label: narrow ? null : Text(context.l10n.design),
           ),
           if (!wide)
             ButtonSegment(
               value: _Mode.preview,
               icon: const Icon(Icons.visibility_outlined, size: 17),
-              tooltip: 'Preview',
-              label: narrow ? null : const Text('Preview'),
+              tooltip: context.l10n.preview,
+              label: narrow ? null : Text(context.l10n.preview),
             ),
           ButtonSegment(
             value: _Mode.markdown,
             icon: const Icon(Icons.code_rounded, size: 17),
-            tooltip: 'Markdown',
-            label: wide ? const Text('Markdown') : null,
+            tooltip: context.l10n.markdown,
+            label: wide ? Text(context.l10n.markdown) : null,
           ),
         ],
         selected: {wide && _mode == _Mode.preview ? _Mode.design : _mode},
@@ -401,7 +402,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
       ),
       const SizedBox(width: 4),
       IconButton(
-        tooltip: 'Close',
+        tooltip: context.l10n.close,
         onPressed: () => Navigator.pop(context),
         icon: const Icon(Icons.close_rounded),
       ),
@@ -457,9 +458,9 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
     textAlignVertical: TextAlignVertical.top,
     style: const TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.5),
     decoration: InputDecoration(
-      hintText: 'Markdown, for those who prefer writing it…',
+      hintText: context.l10n.markdownForThoseWhoPreferWriting,
       helperText:
-          'Switch back to Design to edit each element with its own controls.',
+          context.l10n.switchBackToDesignToEdit,
       filled: true,
       fillColor: scheme.surfaceContainerHighest.withValues(alpha: .4),
     ),
@@ -488,7 +489,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
           ),
           const SizedBox(width: 8),
           Text(
-            _tooLong ? '${length - max} over the limit' : '$length / $max',
+            _tooLong ? context.l10n.overTheLimit(length - max) : '$length / $max',
             style: TextStyle(
               fontSize: 11.5,
               color: _tooLong ? scheme.error : scheme.onSurfaceVariant,
@@ -504,7 +505,7 @@ class _MarkupDesignerState extends State<MarkupDesigner> {
         if (!narrow) ...[
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           const SizedBox(width: 8),
         ],
@@ -548,7 +549,7 @@ class _Palette extends StatelessWidget {
       children: [
         for (final k in kinds)
           Tooltip(
-            message: 'Add ${k.label.toLowerCase()}',
+            message: context.l10n.add(k.label.toLowerCase()),
             child: Material(
               color: scheme.surfaceContainerHighest.withValues(alpha: .6),
               shape: const StadiumBorder(),
@@ -616,34 +617,34 @@ class _FormatBar extends StatelessWidget {
           children: [
             button(
               Icons.format_bold_rounded,
-              'Bold (Ctrl+B)',
+              context.l10n.boldCtrlB,
               () => controller.toggleWrap('**', '**'),
             ),
             button(
               Icons.format_italic_rounded,
-              'Italic (Ctrl+I)',
+              context.l10n.italicCtrlI,
               () => controller.toggleWrap('*', '*'),
             ),
             button(
               Icons.format_strikethrough_rounded,
-              'Strikethrough',
+              context.l10n.strikethrough,
               () => controller.toggleWrap('~~', '~~'),
             ),
             button(
               Icons.code_rounded,
-              'Inline code',
+              context.l10n.inlineCode,
               () => controller.toggleWrap('`', '`', placeholder: 'code'),
             ),
-            button(Icons.link_rounded, 'Link', onLink),
+            button(Icons.link_rounded, context.l10n.link2, onLink),
             button(
               Icons.alternate_email_rounded,
-              'Mention',
+              context.l10n.mention,
               () => controller.insert('@'),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
-                'Select text, then format it',
+                context.l10n.selectTextThenFormatIt,
                 style: TextStyle(
                   fontSize: 11.5,
                   color: scheme.onSurfaceVariant,
@@ -828,7 +829,7 @@ class _BlockCard extends StatelessWidget {
               for (final l in designCodeLanguages)
                 DropdownMenuItem(
                   value: l,
-                  child: Text(l.isEmpty ? 'Plain text' : l),
+                  child: Text(l.isEmpty ? context.l10n.plainText : l),
                 ),
             ],
             onChanged: (v) {
@@ -880,13 +881,13 @@ class _BlockCard extends StatelessWidget {
       case DesignKind.paragraph:
         return text(
           block.text,
-          hint: hint ?? 'Write something…',
+          hint: hint ?? context.l10n.writeSomething,
           autofocus: autofocus,
         );
       case DesignKind.heading:
         return text(
           block.text,
-          hint: 'Heading',
+          hint: context.l10n.heading,
           autofocus: autofocus,
           maxLines: 2,
           style: TextStyle(
@@ -907,7 +908,7 @@ class _BlockCard extends StatelessWidget {
           ),
           child: text(
             block.text,
-            hint: 'A quote worth sharing',
+            hint: context.l10n.aQuoteWorthSharing,
             autofocus: autofocus,
             style: TextStyle(
               fontSize: 15,
@@ -951,7 +952,7 @@ class _BlockCard extends StatelessWidget {
               decoration: plain(
                 block.kind == DesignKind.code
                     ? '// Paste or write code'
-                    : 'Markup',
+                    : context.l10n.markup,
               ),
             ),
           ),
@@ -1032,43 +1033,43 @@ class _BlockMenu extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         IconButton(
-          tooltip: 'Remove block',
+          tooltip: context.l10n.removeBlock,
           visualDensity: VisualDensity.compact,
           iconSize: 18,
           onPressed: onRemove,
           icon: Icon(Icons.delete_outline_rounded, color: scheme.outline),
         ),
         AppPopupMenuButton<VoidCallback>(
-          tooltip: 'Block actions',
+          tooltip: context.l10n.blockActions,
           icon: Icon(Icons.more_vert_rounded, size: 18, color: scheme.outline),
           onSelected: (on) => on(),
           itemBuilder: (_) => [
             item(
               Icons.arrow_upward_rounded,
-              'Move up',
+              context.l10n.moveUp,
               () => onMove(-1),
               enabled: !first,
             ),
             item(
               Icons.arrow_downward_rounded,
-              'Move down',
+              context.l10n.moveDown,
               () => onMove(1),
               enabled: !last,
             ),
-            item(Icons.copy_all_rounded, 'Duplicate', onDuplicate),
+            item(Icons.copy_all_rounded, context.l10n.duplicate, onDuplicate),
             if (turnInto.isNotEmpty) ...[
               const PopupMenuDivider(),
               for (final k in turnInto)
                 item(
                   k.icon,
-                  'Turn into ${k.label.toLowerCase()}',
+                  context.l10n.turnInto(k.label.toLowerCase()),
                   () => onConvert(k),
                 ),
             ],
             const PopupMenuDivider(),
             item(
               Icons.delete_outline_rounded,
-              'Remove',
+              context.l10n.remove,
               onRemove,
               color: scheme.error,
             ),
@@ -1201,12 +1202,12 @@ class _ListEditorState extends State<_ListEditor> {
                     textCapitalization: TextCapitalization.sentences,
                     onSubmitted: (_) => _addAfter(i),
                     style: const TextStyle(fontSize: 15, height: 1.4),
-                    decoration: widget.decoration('List item'),
+                    decoration: widget.decoration(context.l10n.listItem),
                   ),
                 ),
               ),
               IconButton(
-                tooltip: 'Remove item',
+                tooltip: context.l10n.removeItem,
                 visualDensity: VisualDensity.compact,
                 iconSize: 16,
                 onPressed: () => _remove(i),
@@ -1219,7 +1220,7 @@ class _ListEditorState extends State<_ListEditor> {
           child: TextButton.icon(
             onPressed: () => _addAfter(items.length - 1),
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Add item'),
+            label: Text(context.l10n.addItem),
           ),
         ),
       ],
@@ -1246,7 +1247,7 @@ class _TableEditor extends StatelessWidget {
   void _addColumn() {
     for (final (i, row) in block.cells.indexed) {
       row.add(
-        TextEditingController(text: i == 0 ? 'Column ${row.length + 1}' : '')
+        TextEditingController(text: i == 0 ? appL10n.column(row.length + 1) : '')
           ..addListener(onChanged),
       );
     }
@@ -1328,7 +1329,7 @@ class _TableEditor extends StatelessWidget {
                                       enabledBorder: InputBorder.none,
                                       focusedBorder: InputBorder.none,
                                       filled: false,
-                                      hintText: r == 0 ? 'Header' : '—',
+                                      hintText: r == 0 ? context.l10n.header : '—',
                                     ),
                                   ),
                                 ),
@@ -1336,7 +1337,7 @@ class _TableEditor extends StatelessWidget {
                                   InkWell(
                                     onTap: () => _removeColumn(c),
                                     child: Tooltip(
-                                      message: 'Remove column',
+                                      message: context.l10n.removeColumn,
                                       child: Icon(
                                         Icons.close_rounded,
                                         size: 14,
@@ -1352,7 +1353,7 @@ class _TableEditor extends StatelessWidget {
                           child: r == 0 || block.cells.length <= 2
                               ? null
                               : IconButton(
-                                  tooltip: 'Remove row',
+                                  tooltip: context.l10n.removeRow,
                                   visualDensity: VisualDensity.compact,
                                   iconSize: 16,
                                   onPressed: () => _removeRow(r),
@@ -1376,12 +1377,12 @@ class _TableEditor extends StatelessWidget {
             TextButton.icon(
               onPressed: _addRow,
               icon: const Icon(Icons.table_rows_outlined, size: 18),
-              label: const Text('Add row'),
+              label: Text(context.l10n.addRow),
             ),
             TextButton.icon(
               onPressed: _addColumn,
               icon: const Icon(Icons.view_column_outlined, size: 18),
-              label: const Text('Add column'),
+              label: Text(context.l10n.addColumn),
             ),
           ],
         ),
@@ -1398,7 +1399,7 @@ class _ChartEditor extends StatelessWidget {
 
   void _add() {
     block.points.add((
-      TextEditingController(text: 'Item ${block.points.length + 1}')
+      TextEditingController(text: appL10n.item(block.points.length + 1))
         ..addListener(onChanged),
       TextEditingController(text: '10')..addListener(onChanged),
     ));
@@ -1429,7 +1430,7 @@ class _ChartEditor extends StatelessWidget {
                   flex: 3,
                   child: TextField(
                     controller: label,
-                    decoration: dense.copyWith(labelText: 'Label'),
+                    decoration: dense.copyWith(labelText: context.l10n.label),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1445,17 +1446,17 @@ class _ChartEditor extends StatelessWidget {
                       FilteringTextInputFormatter.allow(RegExp(r'[-0-9.]')),
                     ],
                     decoration: dense.copyWith(
-                      labelText: 'Value',
+                      labelText: context.l10n.value,
                       errorText:
                           value.text.trim().isEmpty ||
                               num.tryParse(value.text.trim()) != null
                           ? null
-                          : 'Not a number',
+                          : context.l10n.notANumber,
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Remove point',
+                  tooltip: context.l10n.removePoint,
                   visualDensity: VisualDensity.compact,
                   iconSize: 18,
                   onPressed: block.points.length <= 1 ? null : () => _remove(i),
@@ -1470,7 +1471,7 @@ class _ChartEditor extends StatelessWidget {
         TextButton.icon(
           onPressed: _add,
           icon: const Icon(Icons.add_rounded, size: 18),
-          label: const Text('Add point'),
+          label: Text(context.l10n.addPoint),
         ),
         const SizedBox(height: 4),
         RichPostContent(block.toMarkup()),
@@ -1501,9 +1502,9 @@ class _MediaEditor extends StatelessWidget {
             prefixIcon: Icon(block.kind.icon, size: 18),
             labelText: '${block.kind.label} address',
             hintText: 'https://…',
-            errorText: url.isEmpty || valid ? null : 'Enter a full web address',
+            errorText: url.isEmpty || valid ? null : context.l10n.enterAFullWebAddress,
             suffixIcon: IconButton(
-              tooltip: 'Paste',
+              tooltip: context.l10n.paste,
               icon: const Icon(Icons.content_paste_rounded, size: 18),
               onPressed: () async {
                 final data = await Clipboard.getData(Clipboard.kTextPlain);
@@ -1518,8 +1519,7 @@ class _MediaEditor extends StatelessWidget {
           RichPostContent(block.toMarkup())
         else
           Text(
-            'Paste a web address. On publish it is saved on Buddy and '
-            'readers load it from here, not the original link.',
+            context.l10n.pasteAWebAddressOnPublish,
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -1545,9 +1545,9 @@ class _CardEditor extends StatelessWidget {
   Widget build(BuildContext context) {
     final hint = switch (block.cardKind) {
       'user' => '@handle',
-      'agent' => 'Agent name',
-      'tool' => 'App name',
-      _ => 'Workspace name',
+      'agent' => context.l10n.agentName,
+      'tool' => context.l10n.appName,
+      _ => context.l10n.workspaceName,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1575,7 +1575,7 @@ class _CardEditor extends StatelessWidget {
           autofocus: autofocus,
           decoration: InputDecoration(
             isDense: true,
-            labelText: 'About',
+            labelText: context.l10n.about2,
             hintText: hint,
           ),
         ),
@@ -1615,7 +1615,7 @@ class _Preview extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Your design shows here as you build it.',
+                    context.l10n.yourDesignShowsHereAsYou,
                     style: TextStyle(
                       fontSize: 12,
                       color: scheme.onSurfaceVariant,
@@ -1666,7 +1666,7 @@ class _LinkDialogState extends State<_LinkDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     icon: const Icon(Icons.link_rounded),
-    title: const Text('Add a link'),
+    title: Text(context.l10n.addALink),
     content: SizedBox(
       width: 380,
       child: Column(
@@ -1674,9 +1674,9 @@ class _LinkDialogState extends State<_LinkDialog> {
         children: [
           TextField(
             controller: _label,
-            decoration: const InputDecoration(
-              labelText: 'Text',
-              hintText: 'What readers see',
+            decoration: InputDecoration(
+              labelText: context.l10n.text,
+              hintText: context.l10n.whatReadersSee,
             ),
           ),
           const SizedBox(height: 10),
@@ -1685,8 +1685,8 @@ class _LinkDialogState extends State<_LinkDialog> {
             autofocus: true,
             keyboardType: TextInputType.url,
             onSubmitted: (_) => _done(),
-            decoration: const InputDecoration(
-              labelText: 'Address',
+            decoration: InputDecoration(
+              labelText: context.l10n.address,
               hintText: 'https://…',
             ),
           ),
@@ -1696,9 +1696,9 @@ class _LinkDialogState extends State<_LinkDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
+        child: Text(context.l10n.cancel),
       ),
-      FilledButton(onPressed: _done, child: const Text('Add link')),
+      FilledButton(onPressed: _done, child: Text(context.l10n.addLink)),
     ],
   );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/notifications/push_notification_service.dart';
 import '../../../data/models/bale_pay.dart';
@@ -177,12 +178,12 @@ class _AccountPanelState extends State<AccountPanel> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(changed
-              ? 'Notifications ${enabled ? 'enabled' : 'disabled'}'
-              : 'Notification permission was not granted')));
+              ? context.l10n.notifications2(enabled ? 'enabled' : 'disabled')
+              : context.l10n.notificationPermissionWasNotGranted)));
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Notification update failed: $error')));
+            SnackBar(content: Text(context.l10n.notificationUpdateFailed(error))));
       }
     }
   }
@@ -220,7 +221,7 @@ class _AccountPanelState extends State<AccountPanel> {
         actions: [
           IconButton(
               onPressed: load,
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
               icon: const Icon(Icons.refresh_rounded))
         ],
       ),

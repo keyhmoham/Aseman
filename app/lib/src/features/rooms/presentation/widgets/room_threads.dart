@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/space.dart';
@@ -80,7 +81,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _error = 'Could not load threads: $e';
+          _error = context.l10n.couldNotLoadThreads(e);
         });
       }
     }
@@ -97,7 +98,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = 'Could not open a thread: $e';
+          _error = context.l10n.couldNotOpenAThread(e);
         });
       }
     }
@@ -122,17 +123,16 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: Text('Delete “${thread.title}”?'),
-        content: const Text(
-            'Its messages are deleted for everyone, and the agents forget '
-            'this conversation. The room and its other threads stay.'),
+        title: Text(context.l10n.delete4(thread.title)),
+        content: Text(
+            context.l10n.itsMessagesAreDeletedForEveryone),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete')),
+              child: Text(context.l10n.delete2)),
         ],
       ),
     );
@@ -168,12 +168,12 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Threads',
-                          style: TextStyle(
+                      Text(context.l10n.threads,
+                          style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 2),
                       Text(
-                          'Each thread has its own history and agent context.',
+                          context.l10n.eachThreadHasItsOwnHistory,
                           style: TextStyle(
                               fontSize: 12, color: scheme.onSurfaceVariant)),
                     ]),
@@ -181,7 +181,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
               FilledButton.tonalIcon(
                 onPressed: _busy || _loading ? null : _create,
                 icon: const Icon(Icons.add_comment_outlined, size: 18),
-                label: const Text('New thread'),
+                label: Text(context.l10n.newThread),
               ),
             ]),
           ),
@@ -203,7 +203,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
                       if (main != null)
                         _tile(main,
                             icon: Icons.forum_rounded,
-                            subtitle: 'The room\'s main conversation'),
+                            subtitle: context.l10n.theRoomSMainConversation),
                       if (_threads.isNotEmpty) const Divider(height: 12),
                       for (final t in _threads)
                         _tile(t, icon: Icons.chat_bubble_outline_rounded),
@@ -211,9 +211,7 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                           child: Text(
-                              'No other threads yet. Open one to start a '
-                              'separate conversation without the room\'s '
-                              'history.',
+                              context.l10n.noOtherThreadsYetOpenOne,
                               style: TextStyle(
                                   fontSize: 12,
                                   color: scheme.onSurfaceVariant)),
@@ -247,25 +245,25 @@ class _RoomThreadsPanelState extends State<RoomThreadsPanel> {
       trailing: t.isMain
           ? (selected ? const Icon(Icons.check_rounded) : null)
           : AppPopupMenuButton<String>(
-              tooltip: 'Thread options',
+              tooltip: context.l10n.threadOptions,
               icon: const Icon(Icons.more_vert_rounded),
               onSelected: (v) {
                 if (v == 'rename') _rename(t);
                 if (v == 'delete') _delete(t);
               },
-              itemBuilder: (_) => const [
+              itemBuilder: (_) => [
                 PopupMenuItem(
                     value: 'rename',
                     child: ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: Icon(Icons.edit_outlined),
-                        title: Text('Rename'))),
+                        leading: const Icon(Icons.edit_outlined),
+                        title: Text(context.l10n.rename))),
                 PopupMenuItem(
                     value: 'delete',
                     child: ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: Icon(Icons.delete_outline_rounded),
-                        title: Text('Delete thread'))),
+                        leading: const Icon(Icons.delete_outline_rounded),
+                        title: Text(context.l10n.deleteThread))),
               ],
             ),
       onTap: () => Navigator.of(context).pop(t),
@@ -293,21 +291,21 @@ class _ThreadTitleDialogState extends State<_ThreadTitleDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Rename thread'),
+        title: Text(context.l10n.renameThread),
         content: TextField(
           controller: _title,
           autofocus: true,
           maxLength: 60,
-          decoration: const InputDecoration(labelText: 'Title'),
+          decoration: InputDecoration(labelText: context.l10n.title),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(context, _title.text),
-              child: const Text('Save')),
+              child: Text(context.l10n.save)),
         ],
       );
 }

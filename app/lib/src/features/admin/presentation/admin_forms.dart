@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/backend_action_ui.dart';
@@ -35,40 +36,40 @@ Future<Map<String, dynamic>?> showAdminActionForm(
         icon: Icons.person_remove_rounded,
         title: 'Delete ${name.isEmpty ? 'this user' : name}?',
         message:
-            'The account, its sign-in and its profile are removed. Projects it owns lose their owner. This cannot be undone.',
-        submit: 'Delete user',
+            context.l10n.theAccountItsSignInAnd,
+        submit: context.l10n.deleteUser,
         destructive: true),
     'spaces.space_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.folder_delete_rounded,
         title: 'Delete ${name.isEmpty ? 'this project' : name}?',
         message:
-            'Its rooms, files, machine and volume are removed for everyone in it. This cannot be undone.',
-        submit: 'Delete project',
+            context.l10n.itsRoomsFilesMachineAndVolume,
+        submit: context.l10n.deleteProject,
         destructive: true),
     'bots.bot_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.delete_forever_rounded,
         title: 'Delete ${name.isEmpty ? 'this agent' : name}?',
         message:
-            'Projects using it lose it and its marketplace listing is removed. This cannot be undone.',
-        submit: 'Delete agent',
+            context.l10n.projectsUsingItLoseItAnd,
+        submit: context.l10n.deleteAgent,
         destructive: true),
     'tools.mcp_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.delete_forever_rounded,
         title: 'Delete ${name.isEmpty ? 'this app' : name}?',
         message:
-            'Projects that added it can no longer call it. This cannot be undone.',
-        submit: 'Delete',
+            context.l10n.projectsThatAddedItCanNo,
+        submit: context.l10n.delete2,
         destructive: true),
     'bots.agent_import_samples' => _ConfirmForm(
         initial: body,
         icon: Icons.download_rounded,
-        title: 'Import agency agents?',
+        title: context.l10n.importAgencyAgents,
         message:
-            'Adds the Agency Agents catalogue (hundreds of specialists with their skills) to this node. Existing agents are left as they are.',
-        submit: 'Import'),
+            context.l10n.addsTheAgencyAgentsCatalogueHundreds,
+        submit: context.l10n.importLabel),
     'spaces.computer' => _computerForm(body),
     'finance.wallet_mint' => _GrantForm(initial: body),
     'finance.budget_set' => _BudgetForm(initial: body),
@@ -97,43 +98,43 @@ Future<Map<String, dynamic>?> showAdminActionForm(
 
 /// What to tell the operator after an action succeeds.
 String adminActionDone(String namespace, String action) =>
-    const {
-      'users.account_update': 'User updated',
-      'users.account_password': 'Password changed',
-      'users.account_delete': 'User deleted',
-      'finance.wallet_mint': 'Credits granted',
-      'finance.budget_set': 'Budget saved',
-      'finance.purchases_label': 'Purchases relabelled',
-      'finance.payout_resolve': 'Payout resolved',
-      'spaces.space_delete': 'Project deleted',
-      'spaces.computer': 'Computer updated',
-      'users.admin_chat_report_resolve': 'Report updated',
-      'talent.admin_request_status': 'Request updated',
-      'talent.partner_key_create': 'Partner key created',
-      'talent.partner_key_revoke': 'Partner key revoked',
-      'spaces.admin_terminate_sandbox': 'Machine terminated',
-      'bots.bot_create': 'Agent created',
-      'bots.bot_edit': 'Agent saved',
-      'bots.bot_delete': 'Agent deleted',
-      'bots.agent_import_samples': 'Agency agents imported',
-      'tools.mcp_register': 'Server added',
-      'tools.mcp_update': 'Server saved',
-      'tools.mcp_delete': 'Deleted',
-      'tools.mcp_oauth_set': 'Sign-in client saved',
-      'market.publish': 'Listed in the market',
-      'market.approve': 'Listing approved',
-      'market.deny': 'Listing denied',
-      'market.unpublish': 'Removed from the market',
-      'llm.llm_provider_set': 'Models saved',
-      'llm.llm_decision_set': 'Decision model saved',
-      'llm.llm_memory_set': 'Memory models saved',
-      'llm.llm_image_set': 'Image model saved',
-      'llm.llm_voice_set': 'Voice model saved',
-      'admin.plugins_load': 'Module loaded',
-      'admin.plugins_unload': 'Module unloaded',
-      'admin.plugins_stop': 'Module stopped',
-      'admin.plugins_set_active': 'Active adapter switched',
-      'settings.update': 'Settings saved',
+    {
+      'users.account_update': appL10n.userUpdated,
+      'users.account_password': appL10n.passwordChanged,
+      'users.account_delete': appL10n.userDeleted,
+      'finance.wallet_mint': appL10n.creditsGranted,
+      'finance.budget_set': appL10n.budgetSaved,
+      'finance.purchases_label': appL10n.purchasesRelabelled,
+      'finance.payout_resolve': appL10n.payoutResolved,
+      'spaces.space_delete': appL10n.projectDeleted,
+      'spaces.computer': appL10n.computerUpdated,
+      'users.admin_chat_report_resolve': appL10n.reportUpdated,
+      'talent.admin_request_status': appL10n.requestUpdated,
+      'talent.partner_key_create': appL10n.partnerKeyCreated,
+      'talent.partner_key_revoke': appL10n.partnerKeyRevoked,
+      'spaces.admin_terminate_sandbox': appL10n.machineTerminated,
+      'bots.bot_create': appL10n.agentCreated,
+      'bots.bot_edit': appL10n.agentSaved,
+      'bots.bot_delete': appL10n.agentDeleted,
+      'bots.agent_import_samples': appL10n.agencyAgentsImported,
+      'tools.mcp_register': appL10n.serverAdded,
+      'tools.mcp_update': appL10n.serverSaved,
+      'tools.mcp_delete': appL10n.deleted,
+      'tools.mcp_oauth_set': appL10n.signInClientSaved,
+      'market.publish': appL10n.listedInTheMarket,
+      'market.approve': appL10n.listingApproved,
+      'market.deny': appL10n.listingDenied,
+      'market.unpublish': appL10n.removedFromTheMarket,
+      'llm.llm_provider_set': appL10n.modelsSaved,
+      'llm.llm_decision_set': appL10n.decisionModelSaved,
+      'llm.llm_memory_set': appL10n.memoryModelsSaved,
+      'llm.llm_image_set': appL10n.imageModelSaved,
+      'llm.llm_voice_set': appL10n.voiceModelSaved,
+      'admin.plugins_load': appL10n.moduleLoaded,
+      'admin.plugins_unload': appL10n.moduleUnloaded,
+      'admin.plugins_stop': appL10n.moduleStopped,
+      'admin.plugins_set_active': appL10n.activeAdapterSwitched,
+      'settings.update': appL10n.settingsSaved,
     }['$namespace.$action'] ??
     'Done';
 
@@ -182,7 +183,7 @@ Widget _computerForm(Map<String, dynamic> body) {
       icon: icon,
       title: title,
       message: message,
-      submit: op == 'status' ? 'Check' : 'Continue',
+      submit: op == 'status' ? appL10n.check : appL10n.continueLabel2,
       destructive: destructive,
       needsCheck: false);
 }
@@ -238,7 +239,7 @@ class _ConfirmFormState extends State<_ConfirmForm> {
             AppConfirmCheck(
                 value: understood,
                 onChanged: (v) => setState(() => understood = v),
-                label: 'I understand this cannot be undone'),
+                label: context.l10n.iUnderstandThisCannotBeUndone),
         ],
       );
 }
@@ -325,8 +326,8 @@ class _UserFormState extends State<_UserForm> {
       formKey: formKey,
       icon: Icons.manage_accounts_rounded,
       title: 'Edit ${name.isEmpty ? '@${handle.text}' : name.join(' ')}',
-      subtitle: 'Identity, role and access. Only what you change is saved.',
-      submit: 'Save changes',
+      subtitle: context.l10n.identityRoleAndAccessOnlyWhat,
+      submit: context.l10n.saveChanges,
       onSubmit: submit,
       children: [
         Row(children: [
@@ -334,83 +335,83 @@ class _UserFormState extends State<_UserForm> {
               child: TextFormField(
                   controller: first,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(labelText: 'First name'))),
+                  decoration: InputDecoration(labelText: context.l10n.firstName))),
           const SizedBox(width: 12),
           Expanded(
               child: TextFormField(
                   controller: last,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(labelText: 'Last name'))),
+                  decoration: InputDecoration(labelText: context.l10n.lastName))),
         ]),
         Column(children: [
           TextFormField(
             controller: handle,
-            decoration: const InputDecoration(
-                labelText: 'Username',
-                prefixIcon: Icon(Icons.alternate_email_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.username,
+                prefixIcon: const Icon(Icons.alternate_email_rounded)),
             validator: (v) =>
-                (v ?? '').trim().isEmpty ? 'A username is required' : null,
+                (v ?? '').trim().isEmpty ? context.l10n.aUsernameIsRequired : null,
           ),
           const SizedBox(height: 12),
           TextFormField(
             controller: email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.mail_outline_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.email,
+                prefixIcon: const Icon(Icons.mail_outline_rounded)),
             validator: (v) {
               final t = (v ?? '').trim();
               return t.isNotEmpty && !RegExp(r'^\S+@\S+\.\S+$').hasMatch(t)
-                  ? 'Enter a valid email address'
+                  ? context.l10n.enterAValidEmailAddress
                   : null;
             },
           ),
         ]),
         AppSegmentedField<String>(
-          label: 'Role',
+          label: context.l10n.role,
           value: role,
           onChanged: (v) => setState(() => role = v),
-          choices: const [
-            AppChoice('user', 'Member',
+          choices: [
+            AppChoice('user', context.l10n.member,
                 icon: Icons.person_outline_rounded,
-                hint: 'Uses the platform; no access to this console.'),
-            AppChoice('admin', 'Administrator',
+                hint: context.l10n.usesThePlatformNoAccessTo),
+            AppChoice('admin', context.l10n.administrator,
                 icon: Icons.admin_panel_settings_outlined,
                 hint:
-                    'Full access to this console, every project and the node’s money.'),
+                    context.l10n.fullAccessToThisConsoleEvery),
           ],
         ),
         AppSegmentedField<String>(
-          label: 'Access',
+          label: context.l10n.access,
           value: status,
           onChanged: (v) => setState(() => status = v),
-          choices: const [
-            AppChoice('active', 'Can sign in', icon: Icons.lock_open_rounded),
-            AppChoice('disabled', 'Blocked',
+          choices: [
+            AppChoice('active', context.l10n.canSignIn, icon: Icons.lock_open_rounded),
+            AppChoice('disabled', context.l10n.blocked,
                 icon: Icons.block_rounded,
-                hint: 'Sign-in is refused; their data and wallet are kept.'),
+                hint: context.l10n.signInIsRefusedTheirData),
           ],
         ),
         Column(children: [
           AppSwitchCard(
             icon: Icons.badge_outlined,
-            title: 'Listed for hire',
-            subtitle: 'Shown in the talent directory once approved.',
+            title: context.l10n.listedForHire,
+            subtitle: context.l10n.shownInTheTalentDirectoryOnce,
             value: hireable,
             onChanged: (v) => setState(() => hireable = v),
           ),
           if (hireable) ...[
             const SizedBox(height: 14),
             AppSegmentedField<String>(
-              label: 'Talent review',
+              label: context.l10n.talentReview,
               value: market,
               onChanged: (v) => setState(() => market = v),
-              choices: const [
-                AppChoice('pending', 'Pending',
+              choices: [
+                AppChoice('pending', context.l10n.pending,
                     icon: Icons.hourglass_empty_rounded),
-                AppChoice('approved', 'Approved',
+                AppChoice('approved', context.l10n.approved,
                     icon: Icons.verified_outlined),
-                AppChoice('rejected', 'Denied', icon: Icons.block_rounded),
+                AppChoice('rejected', context.l10n.denied, icon: Icons.block_rounded),
               ],
             ),
           ],
@@ -443,10 +444,10 @@ class _PasswordFormState extends State<_PasswordForm> {
     return AppFormFrame(
       formKey: formKey,
       icon: Icons.password_rounded,
-      title: 'Set a new password',
+      title: context.l10n.setANewPassword,
       subtitle:
           '${name.isEmpty ? 'The user' : name} signs in with it from now on. Share it with them over a private channel.',
-      submit: 'Set password',
+      submit: context.l10n.setPassword,
       onSubmit: () {
         if (!(formKey.currentState?.validate() ?? false)) return;
         Navigator.pop(context,
@@ -492,10 +493,10 @@ class _GrantFormState extends State<_GrantForm> {
     final name = '${widget.initial['_name'] ?? ''}';
     return AppFormFrame(
       icon: Icons.add_card_rounded,
-      title: 'Grant credits',
+      title: context.l10n.grantCredits,
       subtitle:
           'Added to ${name.isEmpty ? 'this wallet' : '$name’s wallet'} right away. 100 credits = \$1.',
-      submit: 'Grant ${compactDecimal(credits)} credits',
+      submit: context.l10n.grantCredits2(compactDecimal(credits)),
       onSubmit: credits <= 0 || (reason == 'Other' && note.text.trim().isEmpty)
           ? null
           : () {
@@ -515,8 +516,8 @@ class _GrantFormState extends State<_GrantForm> {
             },
       children: [
         AppAmountField(
-          label: 'Amount',
-          hint: '≈ ${formatLedgerUsd(creditsToLedger(credits))} of usage',
+          label: context.l10n.amount,
+          hint: context.l10n.ofUsage(formatLedgerUsd(creditsToLedger(credits))),
           value: credits,
           min: 0,
           max: 10000,
@@ -529,8 +530,8 @@ class _GrantFormState extends State<_GrantForm> {
           onChanged: (v) => setState(() => credits = v),
         ),
         AppChoiceField<String>(
-          label: 'Reason',
-          hint: 'Shown on the user’s wallet activity.',
+          label: context.l10n.reason,
+          hint: context.l10n.shownOnTheUserSWallet,
           choices: reasons,
           value: reason,
           onChanged: (v) => setState(() => reason = v),
@@ -540,12 +541,12 @@ class _GrantFormState extends State<_GrantForm> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
               labelText:
-                  reason == 'Other' ? 'Describe the reason' : 'Note (optional)',
+                  reason == context.l10n.other ? context.l10n.describeTheReason : context.l10n.noteOptional,
               prefixIcon: const Icon(Icons.notes_rounded)),
         ),
         AppExpiryField(
-          label: 'Expires',
-          hint: 'Unused granted credits disappear after this date.',
+          label: context.l10n.expires,
+          hint: context.l10n.unusedGrantedCreditsDisappearAfterThis,
           value: expires,
           onChanged: (v) => setState(() => expires = v),
         ),
@@ -571,19 +572,19 @@ class _BudgetFormState extends State<_BudgetForm> {
     final scheme = Theme.of(context).colorScheme;
     return AppFormFrame(
       icon: Icons.savings_outlined,
-      title: 'Project budget',
+      title: context.l10n.projectBudget,
       subtitle:
-          'Work stops when the project has spent this much. Set no limit to let it run on its owner’s wallet alone.',
-      submit: credits == 0 ? 'Remove limit' : 'Save budget',
+          context.l10n.workStopsWhenTheProjectHas,
+      submit: credits == 0 ? context.l10n.removeLimit : context.l10n.saveBudget,
       onSubmit: () => Navigator.pop(context, {
         'space': widget.initial['space'],
         'cap': creditsToLedger(credits),
       }),
       children: [
         AppAmountField(
-          label: 'Spending limit',
+          label: context.l10n.spendingLimit,
           hint: credits == 0
-              ? 'No limit'
+              ? context.l10n.noLimit2
               : '≈ ${formatLedgerUsd(creditsToLedger(credits))}',
           value: credits,
           max: 50000,
@@ -591,16 +592,16 @@ class _BudgetFormState extends State<_BudgetForm> {
           decimals: 0,
           unit: 'credits',
           presets: const [0, 1000, 5000, 10000, 25000, 50000],
-          presetLabel: (v) => v == 0 ? 'No limit' : compactDecimal(v),
-          format: (v) => v == 0 ? 'No limit' : '${compactDecimal(v)} credits',
+          presetLabel: (v) => v == 0 ? context.l10n.noLimit2 : compactDecimal(v),
+          format: (v) => v == 0 ? context.l10n.noLimit2 : '${compactDecimal(v)} credits',
           onChanged: (v) => setState(() => credits = v),
         ),
         if (spent > 0)
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            AppFieldLabel('Spent so far',
+            AppFieldLabel(context.l10n.spentSoFar,
                 hint: credits == 0
                     ? '${compactDecimal(spent)} credits'
-                    : '${compactDecimal(spent)} of ${compactDecimal(credits)} credits'),
+                    : context.l10n.ofCredits(compactDecimal(spent), compactDecimal(credits))),
             AppMeter(
                 value: credits == 0 ? 0 : spent / credits,
                 color: credits > 0 && spent >= credits
@@ -652,9 +653,9 @@ class _PayoutFormState extends State<_PayoutForm> {
       title: '${amount == null ? 'Payout' : formatLedgerUsd(_num(amount))}'
           '${name.isEmpty ? '' : ' to @$name'}',
       subtitle: paid
-          ? 'Pay the creator outside Buddy first, then record the transfer here.'
-          : 'The reserved amount goes back to the creator’s wallet.',
-      submit: paid ? 'Mark paid' : 'Reject and return funds',
+          ? context.l10n.payTheCreatorOutsideBuddyFirst
+          : context.l10n.theReservedAmountGoesBackTo,
+      submit: paid ? context.l10n.markPaid : context.l10n.rejectAndReturnFunds,
       onSubmit: paid && reference.text.trim().isEmpty
           ? null
           : () => Navigator.pop(context, {
@@ -670,28 +671,28 @@ class _PayoutFormState extends State<_PayoutForm> {
               }),
       children: [
         AppSegmentedField<String>(
-          label: 'Outcome',
+          label: context.l10n.outcome,
           value: status,
           onChanged: (v) => setState(() => status = v),
-          choices: const [
-            AppChoice('paid', 'Paid', icon: Icons.check_circle_outline),
-            AppChoice('rejected', 'Rejected', icon: Icons.undo_rounded),
+          choices: [
+            AppChoice('paid', context.l10n.paid, icon: Icons.check_circle_outline),
+            AppChoice('rejected', context.l10n.rejected, icon: Icons.undo_rounded),
           ],
         ),
         if (paid)
           TextField(
             controller: reference,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-                labelText: 'Transfer reference',
+            decoration: InputDecoration(
+                labelText: context.l10n.transferReference,
                 helperText:
-                    'The confirmation number from your bank or payment provider.',
-                prefixIcon: Icon(Icons.receipt_long_outlined)),
+                    context.l10n.theConfirmationNumberFromYourBank,
+                prefixIcon: const Icon(Icons.receipt_long_outlined)),
           )
         else ...[
           AppChoiceField<String>(
-            label: 'Why',
-            hint: 'The creator sees this reason.',
+            label: context.l10n.why,
+            hint: context.l10n.theCreatorSeesThisReason,
             choices: reasons,
             value: reason,
             onChanged: (v) => setState(() => reason = v),
@@ -701,7 +702,7 @@ class _PayoutFormState extends State<_PayoutForm> {
             minLines: 2,
             maxLines: 4,
             decoration: InputDecoration(
-                labelText: reason == 'Other' ? 'Reason' : 'Note (optional)',
+                labelText: reason == context.l10n.other ? context.l10n.reason : context.l10n.noteOptional,
                 alignLabelWithHint: true),
           ),
         ],
@@ -837,29 +838,29 @@ class _AgentFormState extends State<_AgentForm> {
     return AppFormFrame(
       formKey: formKey,
       icon: agent ? Icons.smart_toy_outlined : Icons.build_outlined,
-      title: widget.editing ? 'Edit $noun' : 'New $noun',
+      title: widget.editing ? context.l10n.edit4(noun) : context.l10n.newLabel(noun),
       subtitle: agent
-          ? 'Its name, how it works, the model it thinks with and what it costs per minute.'
-          : 'Its name and what it costs per minute of use.',
-      submit: widget.editing ? 'Save' : 'Create $noun',
+          ? context.l10n.itsNameHowItWorksThe
+          : context.l10n.itsNameAndWhatItCosts,
+      submit: widget.editing ? context.l10n.save : context.l10n.create2(noun),
       onSubmit: submit,
       children: [
         TextFormField(
           controller: name,
           decoration: InputDecoration(
-              labelText: 'Name',
+              labelText: context.l10n.name,
               prefixIcon: const Icon(Icons.label_outline_rounded),
-              hintText: agent ? 'Research analyst' : null),
-          validator: (v) => (v ?? '').trim().isEmpty ? 'Give it a name' : null,
+              hintText: agent ? context.l10n.researchAnalyst : null),
+          validator: (v) => (v ?? '').trim().isEmpty ? context.l10n.giveItAName : null,
         ),
         if (!widget.editing)
           TextFormField(
             controller: description,
             minLines: 2,
             maxLines: 4,
-            decoration: const InputDecoration(
-                labelText: 'Short description',
-                hintText: 'What people hire it for',
+            decoration: InputDecoration(
+                labelText: context.l10n.shortDescription,
+                hintText: context.l10n.whatPeopleHireItFor,
                 alignLabelWithHint: true),
           ),
         if (agent)
@@ -869,11 +870,11 @@ class _AgentFormState extends State<_AgentForm> {
             maxLines: 10,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-                labelText: 'Instructions',
+                labelText: context.l10n.instructions,
                 hintText:
-                    'You are a careful research analyst. Cite every source…',
+                    context.l10n.youAreACarefulResearchAnalyst,
                 helperText:
-                    '${instructions.text.length} characters · its system prompt',
+                    context.l10n.charactersItsSystemPrompt(instructions.text.length),
                 alignLabelWithHint: true),
           ),
         if (agent)
@@ -881,13 +882,13 @@ class _AgentFormState extends State<_AgentForm> {
               ? const SkeletonField()
               : providers.isEmpty
                   ? Text(
-                      'No LLM provider is enabled yet. Add one under AI › Providers, then pick the model here.',
+                      context.l10n.noLlmProviderIsEnabledYet,
                       style: TextStyle(color: scheme.onSurfaceVariant))
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                           AppChoiceField<String>(
-                            label: 'Provider',
+                            label: context.l10n.provider,
                             value: provider,
                             onChanged: (v) => setState(() {
                               provider = v;
@@ -901,14 +902,14 @@ class _AgentFormState extends State<_AgentForm> {
                           ),
                           const SizedBox(height: 18),
                           AppChoiceField<String>(
-                            label: 'Model',
+                            label: context.l10n.model,
                             hint: provider.isEmpty
-                                ? 'Pick a provider first, or keep the platform default.'
+                                ? context.l10n.pickAProviderFirstOrKeep
                                 : null,
                             value: model,
                             onChanged: (v) => setState(() => model = v),
                             choices: [
-                              const AppChoice('', 'Platform default',
+                              AppChoice('', context.l10n.platformDefault,
                                   icon: Icons.auto_mode_rounded),
                               for (final m in models)
                                 AppChoice(
@@ -920,19 +921,19 @@ class _AgentFormState extends State<_AgentForm> {
                           ),
                         ]),
         AppAmountField(
-          label: 'Price per minute',
+          label: context.l10n.pricePerMinute,
           hint: rate == 0
-              ? 'Uses the platform’s ${agent ? 'agent' : 'app'} rate from Settings › Pricing.'
-              : '${compactDecimal(rate * 100)} credits a minute, on top of model tokens.',
+              ? context.l10n.usesThePlatformSRateFrom(agent ? 'agent' : 'app')
+              : context.l10n.creditsAMinuteOnTopOf(compactDecimal(rate * 100)),
           value: rate,
           max: 1,
           step: .01,
           unit: '\$',
           presets: const [0, .02, .05, .1, .25],
           presetLabel: (v) =>
-              v == 0 ? 'Platform rate' : '\$${v.toStringAsFixed(2)}',
+              v == 0 ? context.l10n.platformRate : '\$${v.toStringAsFixed(2)}',
           format: (v) =>
-              v == 0 ? 'Platform rate' : '\$${compactDecimal(v)} / min',
+              v == 0 ? context.l10n.platformRate : context.l10n.min2(compactDecimal(v)),
           onChanged: (v) => setState(() => rate = v),
         ),
       ],
@@ -980,10 +981,10 @@ class _PublishFormState extends State<_PublishForm> {
     final type = '${widget.initial['type'] ?? 'agent'}';
     return AppFormFrame(
       icon: Icons.storefront_outlined,
-      title: 'List in the market',
+      title: context.l10n.listInTheMarket,
       subtitle:
-          'How this $type appears to people browsing, and what it costs to add.',
-      submit: 'Publish',
+          context.l10n.howThisAppearsToPeopleBrowsing(type),
+      submit: context.l10n.publish,
       onSubmit: name.text.trim().isEmpty
           ? null
           : () => Navigator.pop(context, {
@@ -999,43 +1000,43 @@ class _PublishFormState extends State<_PublishForm> {
         TextField(
           controller: name,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-              labelText: 'Listing title',
-              prefixIcon: Icon(Icons.label_outline_rounded)),
+          decoration: InputDecoration(
+              labelText: context.l10n.listingTitle,
+              prefixIcon: const Icon(Icons.label_outline_rounded)),
         ),
         TextField(
           controller: description,
           minLines: 3,
           maxLines: 6,
-          decoration: const InputDecoration(
-              labelText: 'Description',
-              hintText: 'What it does and who it is for',
+          decoration: InputDecoration(
+              labelText: context.l10n.description,
+              hintText: context.l10n.whatItDoesAndWhoIt,
               alignLabelWithHint: true),
         ),
         if (categories.isNotEmpty)
           AppChoiceField<String>(
-            label: 'Category',
+            label: context.l10n.category,
             value: category,
             onChanged: (v) => setState(() => category = v),
             choices: [
-              const AppChoice('', 'None'),
+              AppChoice('', context.l10n.none),
               for (final c in categories)
                 AppChoice(c, '${c[0].toUpperCase()}${c.substring(1)}'),
             ],
           ),
         AppAmountField(
-          label: 'Price',
+          label: context.l10n.price,
           hint: price == 0
-              ? 'Free to add; usage is still billed per minute.'
-              : '≈ ${formatLedgerUsd(creditsToLedger(price))}, paid once when added.',
+              ? context.l10n.freeToAddUsageIsStill
+              : context.l10n.paidOnceWhenAdded(formatLedgerUsd(creditsToLedger(price))),
           value: price,
           max: 5000,
           step: 10,
           decimals: 0,
           unit: 'credits',
           presets: const [0, 50, 100, 500, 1000],
-          presetLabel: (v) => v == 0 ? 'Free' : compactDecimal(v),
-          format: (v) => v == 0 ? 'Free' : '${compactDecimal(v)} credits',
+          presetLabel: (v) => v == 0 ? context.l10n.free : compactDecimal(v),
+          format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} credits',
           onChanged: (v) => setState(() => price = v),
         ),
       ],
@@ -1067,8 +1068,8 @@ class _DenyFormState extends State<_DenyForm> {
       icon: Icons.block_rounded,
       destructive: true,
       title: 'Deny ${name.isEmpty ? 'this listing' : name}?',
-      subtitle: 'The owner sees why and can fix it and submit again.',
-      submit: 'Deny listing',
+      subtitle: context.l10n.theOwnerSeesWhyAndCan,
+      submit: context.l10n.denyListing,
       onSubmit: reason == 'Other' && note.text.trim().isEmpty
           ? null
           : () => Navigator.pop(context, {
@@ -1080,16 +1081,16 @@ class _DenyFormState extends State<_DenyForm> {
               }),
       children: [
         AppChoiceField<String>(
-          label: 'Reason',
+          label: context.l10n.reason,
           value: reason,
           onChanged: (v) => setState(() => reason = v),
-          choices: const [
-            AppChoice('Description is unclear', 'Unclear description'),
-            AppChoice('Does not work as described', 'Does not work'),
-            AppChoice('Price is not justified', 'Price too high'),
-            AppChoice('Violates the content policy', 'Policy violation'),
-            AppChoice('Duplicates an existing listing', 'Duplicate'),
-            AppChoice('Other', 'Other'),
+          choices: [
+            AppChoice('Description is unclear', context.l10n.unclearDescription),
+            AppChoice('Does not work as described', context.l10n.doesNotWork),
+            AppChoice('Price is not justified', context.l10n.priceTooHigh),
+            AppChoice('Violates the content policy', context.l10n.policyViolation),
+            AppChoice('Duplicates an existing listing', context.l10n.duplicate),
+            AppChoice('Other', context.l10n.other),
           ],
         ),
         TextField(
@@ -1098,9 +1099,9 @@ class _DenyFormState extends State<_DenyForm> {
           maxLines: 4,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
-              labelText: reason == 'Other'
-                  ? 'Reason'
-                  : 'Advice for the owner (optional)',
+              labelText: reason == context.l10n.other
+                  ? context.l10n.reason
+                  : context.l10n.adviceForTheOwnerOptional,
               alignLabelWithHint: true),
         ),
       ],
@@ -1158,36 +1159,36 @@ class _McpFormState extends State<_McpForm> {
       formKey: formKey,
       icon: Icons.hub_outlined,
       title: widget.editing
-          ? 'Edit ${name.text.isEmpty ? 'app' : name.text}'
-          : 'Add an app',
+          ? context.l10n.edit5(name.text.isEmpty ? 'app' : name.text)
+          : context.l10n.addAnApp,
       subtitle:
-          'An app served by an MCP server. With shared credentials the node checks that it answers before saving.',
-      submit: widget.editing ? 'Save' : 'Add app',
+          context.l10n.anAppServedByAnMcp,
+      submit: widget.editing ? context.l10n.save : context.l10n.addApp,
       onSubmit: submit,
       children: [
         if (!widget.editing)
           TextFormField(
             controller: name,
-            decoration: const InputDecoration(
-                labelText: 'Name',
-                hintText: 'Market data',
-                prefixIcon: Icon(Icons.label_outline_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.name,
+                hintText: context.l10n.marketData,
+                prefixIcon: const Icon(Icons.label_outline_rounded)),
             validator: (v) =>
-                (v ?? '').trim().isEmpty ? 'Give it a name' : null,
+                (v ?? '').trim().isEmpty ? context.l10n.giveItAName : null,
           ),
         TextFormField(
           controller: url,
           keyboardType: TextInputType.url,
-          decoration: const InputDecoration(
-              labelText: 'Server URL',
+          decoration: InputDecoration(
+              labelText: context.l10n.serverUrl,
               hintText: 'https://mcp.example.com/sse',
-              prefixIcon: Icon(Icons.link_rounded)),
+              prefixIcon: const Icon(Icons.link_rounded)),
           validator: (v) {
             final uri = Uri.tryParse((v ?? '').trim());
             return uri == null ||
                     !(uri.scheme == 'https' || uri.scheme == 'http') ||
                     uri.host.isEmpty
-                ? 'Enter the full http(s) address'
+                ? context.l10n.enterTheFullHttpSAddress
                 : null;
           },
         ),
@@ -1195,14 +1196,14 @@ class _McpFormState extends State<_McpForm> {
           label: 'Sign-in',
           value: auth,
           onChanged: (v) => setState(() => auth = v),
-          choices: const [
-            AppChoice('', 'Shared key',
+          choices: [
+            AppChoice('', context.l10n.sharedKey,
                 icon: Icons.key_rounded,
-                hint: 'Everyone uses the credentials you enter here.'),
-            AppChoice('user', 'Each person',
+                hint: context.l10n.everyoneUsesTheCredentialsYouEnter),
+            AppChoice('user', context.l10n.eachPerson,
                 icon: Icons.person_pin_outlined,
                 hint:
-                    'People connect their own account the first time they use it.'),
+                    context.l10n.peopleConnectTheirOwnAccountThe),
           ],
         ),
         if (auth.isEmpty) ...[
@@ -1210,10 +1211,10 @@ class _McpFormState extends State<_McpForm> {
             controller: token,
             obscureText: obscure,
             decoration: InputDecoration(
-                labelText: widget.editing ? 'New access token' : 'Access token',
+                labelText: widget.editing ? context.l10n.newAccessToken : context.l10n.accessToken,
                 helperText: widget.editing
-                    ? 'Leave empty to keep the current one.'
-                    : 'Sent as a bearer token. Optional for open servers.',
+                    ? context.l10n.leaveEmptyToKeepTheCurrent
+                    : context.l10n.sentAsABearerTokenOptional,
                 prefixIcon: const Icon(Icons.vpn_key_outlined),
                 suffixIcon: IconButton(
                     onPressed: () => setState(() => obscure = !obscure),
@@ -1222,10 +1223,10 @@ class _McpFormState extends State<_McpForm> {
                         : Icons.visibility_off_outlined))),
           ),
           AppPairsEditor(
-            label: 'Extra headers',
-            hint: 'For servers that expect their own key header.',
-            keyHint: 'Header',
-            valueHint: 'Value',
+            label: context.l10n.extraHeaders,
+            hint: context.l10n.forServersThatExpectTheirOwn,
+            keyHint: context.l10n.header,
+            valueHint: context.l10n.value,
             obscureValues: true,
             initial: const {},
             onChanged: (v) => headers = v,
@@ -1234,8 +1235,8 @@ class _McpFormState extends State<_McpForm> {
         if (!widget.editing)
           AppSwitchCard(
             icon: Icons.public_rounded,
-            title: 'List in the catalog',
-            subtitle: 'Every project on this node can add it.',
+            title: context.l10n.listInTheCatalog,
+            subtitle: context.l10n.everyProjectOnThisNodeCan,
             value: listed,
             onChanged: (v) => setState(() => listed = v),
           ),

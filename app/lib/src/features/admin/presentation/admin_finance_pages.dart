@@ -39,31 +39,31 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
           maxColumns: 4,
           children: [
             AdminStatCard(
-              label: 'Organizations',
+              label: state.context.l10n.organizations,
               value: '${_integer(totals['orgs'])}',
               hint:
-                  '${_integer(totals['active'])} active in ${window == 0 ? 30 : window} days',
+                  state.context.l10n.activeInDays(_integer(totals['active']), window == 0 ? 30 : window),
               icon: Icons.apartment_rounded,
             ),
             AdminStatCard(
-              label: 'Spend',
+              label: state.context.l10n.spend,
               value: _money(totals['spend']),
               hint: '${_compact(totals['requests'])} requests',
               icon: Icons.payments_rounded,
               tone: AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Errors',
+              label: state.context.l10n.errors,
               value: _compact(totals['errors']),
-              hint: 'Failed requests',
+              hint: state.context.l10n.failedRequests,
               icon: Icons.error_outline_rounded,
               tone: _integer(totals['errors']) == 0 ? null : AppColors.warningOf(state.context),
             ),
             AdminStatCard(
-              label: 'Held in balances',
+              label: state.context.l10n.heldInBalances,
               value: _money(totals['balances']),
               hint:
-                  '${_integer(totals['keys'])} keys · ${_integer(totals['running'])} computers running · ${_bytes(totals['bytes'])} stored',
+                  state.context.l10n.keysComputersRunningStored(_integer(totals['keys']), _integer(totals['running']), _bytes(totals['bytes'])),
               icon: Icons.account_balance_wallet_rounded,
             ),
           ],
@@ -72,26 +72,26 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
         state._toolbar(
           AdminSearchField(
             controller: state.search,
-            hint: 'Search organization or owner',
+            hint: state.context.l10n.searchOrganizationOrOwner,
             onChanged: (_) => state.setState(() {}),
           ),
           const [],
         ),
         const SizedBox(height: 12),
         AdminDataTable(
-          empty: 'No organization uses the developer API yet.',
-          columns: const [
-            AdminTableColumn('Organization', width: 240),
-            AdminTableColumn('Balance', width: 110, align: TextAlign.right),
-            AdminTableColumn('Spend', width: 110, align: TextAlign.right),
-            AdminTableColumn('Requests', width: 110, align: TextAlign.right),
+          empty: state.context.l10n.noOrganizationUsesTheDeveloperApi,
+          columns: [
+            AdminTableColumn(state.context.l10n.organization, width: 240),
+            AdminTableColumn(state.context.l10n.balance, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.spend, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.requests, width: 110, align: TextAlign.right),
             AdminTableColumn(
-              'Keys · people',
+              state.context.l10n.keysPeople,
               width: 130,
               align: TextAlign.right,
             ),
-            AdminTableColumn('Last request', width: 150),
-            AdminTableColumn('', width: 90, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.lastRequest, width: 150),
+            const AdminTableColumn('', width: 90, align: TextAlign.right),
           ],
           rows: [
             for (final o in shown)
@@ -113,7 +113,7 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
                 Text(_date(o['lastAt'])),
                 TextButton(
                   onPressed: () => state._showDeveloperOrg(o),
-                  child: const Text('Open'),
+                  child: Text(state.context.l10n.open),
                 ),
               ],
           ],
@@ -122,7 +122,7 @@ Widget _buildDeveloperPage(_AppPageContentState state) {
         state._developerPlatforms(),
         const SizedBox(height: 18),
         AdminSectionCard(
-          title: 'Latest requests',
+          title: state.context.l10n.latestRequests,
           icon: Icons.receipt_long_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: state._developerLogs(logs, withOrg: true),
@@ -136,22 +136,22 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
       _map(state.widget.results['developer.admin_platforms'])['platforms'],
     );
     return AdminSectionCard(
-      title: 'Platforms',
+      title: state.context.l10n.platforms,
       icon: Icons.layers_rounded,
       subtitle:
-          'Isolated by default. Bridging lets that platform and main Buddy see each other; platforms never see each other.',
+          state.context.l10n.isolatedByDefaultBridgingLetsThat,
       child: platforms.isEmpty
-          ? const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('No platforms yet.'),
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(state.context.l10n.noPlatformsYet),
             )
           : AdminDataTable(
-              empty: 'No platforms yet.',
-              columns: const [
-                AdminTableColumn('Platform', width: 220),
-                AdminTableColumn('Slug', width: 140),
-                AdminTableColumn('Main Buddy', width: 160),
-                AdminTableColumn('', width: 140, align: TextAlign.right),
+              empty: state.context.l10n.noPlatformsYet,
+              columns: [
+                AdminTableColumn(state.context.l10n.platform, width: 220),
+                AdminTableColumn(state.context.l10n.slug, width: 140),
+                AdminTableColumn(state.context.l10n.mainBuddy, width: 160),
+                const AdminTableColumn('', width: 140, align: TextAlign.right),
               ],
               rows: [
                 for (final p in platforms)
@@ -159,7 +159,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
                     Text('${p['name']}'),
                     Text('${p['slug']}',
                         style: const TextStyle(fontFamily: 'monospace')),
-                    Text(p['mainAccess'] == true ? 'Bridged' : 'Isolated'),
+                    Text(p['mainAccess'] == true ? state.context.l10n.bridged : state.context.l10n.isolated),
                     TextButton(
                       onPressed: () async {
                         await state.widget.onDirectAction(
@@ -173,8 +173,8 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
                         await state.widget.onRefresh();
                       },
                       child: Text(p['mainAccess'] == true
-                          ? 'Isolate'
-                          : 'Bridge to Buddy'),
+                          ? state.context.l10n.isolate
+                          : state.context.l10n.bridgeToBuddy),
                     ),
                   ],
               ],
@@ -187,15 +187,15 @@ Widget _buildDeveloperLogs(
     List<Map<String, dynamic>> logs, {
     bool withOrg = false,
   }) => AdminDataTable(
-    empty: 'No requests yet.',
+    empty: state.context.l10n.noRequestsYet,
     columns: [
-      const AdminTableColumn('Time', width: 150),
-      if (withOrg) const AdminTableColumn('Organization', width: 160),
-      const AdminTableColumn('Request', width: 260),
-      const AdminTableColumn('Model', width: 200),
-      const AdminTableColumn('Status', width: 90),
-      const AdminTableColumn('Tokens', width: 120, align: TextAlign.right),
-      const AdminTableColumn('Cost', width: 90, align: TextAlign.right),
+      AdminTableColumn(state.context.l10n.time, width: 150),
+      if (withOrg) AdminTableColumn(state.context.l10n.organization, width: 160),
+      AdminTableColumn(state.context.l10n.request, width: 260),
+      AdminTableColumn(state.context.l10n.model, width: 200),
+      AdminTableColumn(state.context.l10n.status, width: 90),
+      AdminTableColumn(state.context.l10n.tokens, width: 120, align: TextAlign.right),
+      AdminTableColumn(state.context.l10n.cost, width: 90, align: TextAlign.right),
     ],
     rows: [
       for (final l in logs)
@@ -261,7 +261,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -272,52 +272,52 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                 maxColumns: 4,
                 children: [
                   AdminStatCard(
-                    label: 'Balance',
+                    label: context.l10n.balance,
                     value: _money(_map(d['org'])['balance']),
-                    hint: '${_money(d['held'])} held for running work',
+                    hint: context.l10n.heldForRunningWork(_money(d['held'])),
                     icon: Icons.account_balance_wallet_rounded,
                   ),
                   AdminStatCard(
-                    label: 'Spend',
+                    label: context.l10n.spend,
                     value: _money(total['spend']),
                     hint:
-                        '${_compact(total['requests'])} requests · ${_compact(total['errors'])} failed',
+                        context.l10n.requestsFailed(_compact(total['requests']), _compact(total['errors'])),
                     icon: Icons.payments_rounded,
                   ),
                   AdminStatCard(
-                    label: 'Monthly cap',
+                    label: context.l10n.monthlyCap,
                     value: _number(settings['accountMonthlyCap']) > 0
                         ? _money(settings['accountMonthlyCap'])
                         : 'None',
-                    hint: '${_money(settings['spentMonth'])} this month',
+                    hint: context.l10n.thisMonth(_money(settings['spentMonth'])),
                     icon: Icons.savings_rounded,
                   ),
                   AdminStatCard(
-                    label: 'Storage',
+                    label: context.l10n.storage,
                     value: _bytes(storage['usedBytes']),
                     hint:
-                        '${_integer(storage['files'])} files · ${_money(storage['perMonth'])} a month',
+                        context.l10n.filesAMonth(_integer(storage['files']), _money(storage['perMonth'])),
                     icon: Icons.cloud_rounded,
                   ),
                 ],
               ),
-              state._heading('Keys'),
+              state._heading(context.l10n.keys),
               AdminDataTable(
-                empty: 'No keys.',
-                columns: const [
-                  AdminTableColumn('Key', width: 240),
-                  AdminTableColumn('Status', width: 100),
+                empty: context.l10n.noKeys,
+                columns: [
+                  AdminTableColumn(context.l10n.key, width: 240),
+                  AdminTableColumn(context.l10n.status, width: 100),
                   AdminTableColumn(
-                    'This month',
+                    context.l10n.thisMonth2,
                     width: 120,
                     align: TextAlign.right,
                   ),
                   AdminTableColumn(
-                    'Requests',
+                    context.l10n.requests,
                     width: 100,
                     align: TextAlign.right,
                   ),
-                  AdminTableColumn('Last used', width: 150),
+                  AdminTableColumn(context.l10n.lastUsed, width: 150),
                 ],
                 rows: [
                   for (final k in _listOfMaps(d['keyList']))
@@ -333,13 +333,13 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                     ],
                 ],
               ),
-              state._heading('People'),
+              state._heading(context.l10n.people),
               AdminDataTable(
-                empty: 'No members.',
-                columns: const [
-                  AdminTableColumn('Person', width: 240),
-                  AdminTableColumn('Role', width: 120),
-                  AdminTableColumn('Status', width: 120),
+                empty: context.l10n.noMembers,
+                columns: [
+                  AdminTableColumn(context.l10n.person, width: 240),
+                  AdminTableColumn(context.l10n.role, width: 120),
+                  AdminTableColumn(context.l10n.status, width: 120),
                 ],
                 rows: [
                   for (final m in _listOfMaps(d['members']))
@@ -354,15 +354,15 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                 ],
               ),
               if (_listOfMaps(d['computerList']).isNotEmpty) ...[
-                state._heading('Computers'),
+                state._heading(context.l10n.computers),
                 AdminDataTable(
-                  empty: 'No computers.',
-                  columns: const [
-                    AdminTableColumn('Computer', width: 240),
-                    AdminTableColumn('Status', width: 120),
-                    AdminTableColumn('Size', width: 160),
+                  empty: context.l10n.noComputers,
+                  columns: [
+                    AdminTableColumn(context.l10n.computer, width: 240),
+                    AdminTableColumn(context.l10n.status, width: 120),
+                    AdminTableColumn(context.l10n.size, width: 160),
                     AdminTableColumn(
-                      'Minutes',
+                      context.l10n.minutes,
                       width: 100,
                       align: TextAlign.right,
                     ),
@@ -383,7 +383,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                   ],
                 ),
               ],
-              state._heading('Requests'),
+              state._heading(context.l10n.requests),
               state._developerLogs(_listOfMaps(d['logs'])),
             ],
           ),
@@ -403,25 +403,25 @@ Widget _buildFinancePage(_AppPageContentState state) {
     final palette = adminPalette(state.context);
     final components = [
       AdminChartSlice(
-        'LLM tokens',
+        state.context.l10n.llmTokens,
         _number(charged['llm']),
         palette[0],
         display: _money(charged['llm']),
       ),
       AdminChartSlice(
-        'Computers',
+        state.context.l10n.computers,
         _number(charged['compute']),
         palette[1],
         display: _money(charged['compute']),
       ),
       AdminChartSlice(
-        'Agent time',
+        state.context.l10n.agentTime,
         _number(charged['agent_time']),
         palette[2],
         display: _money(charged['agent_time']),
       ),
       AdminChartSlice(
-        'Apps',
+        state.context.l10n.apps,
         _number(charged['tools']),
         palette[3],
         display: _money(charged['tools']),
@@ -429,13 +429,13 @@ Widget _buildFinancePage(_AppPageContentState state) {
     ];
     final destinations = [
       AdminChartSlice(
-        'Creators',
+        state.context.l10n.creators,
         _number(paid['creators']),
         palette[4],
         display: _money(paid['creators']),
       ),
       AdminChartSlice(
-        'Platform',
+        state.context.l10n.platform,
         _number(o['kept']),
         AppColors.successOf(state.context),
         display: _money(o['kept']),
@@ -456,17 +456,17 @@ Widget _buildFinancePage(_AppPageContentState state) {
               ? state.filter
               : 'all',
           onSelected: state._setPeriod,
-          options: const [
+          options: [
             AdminFilterOption(
               '7d',
-              'Last 7 days',
+              state.context.l10n.last7Days,
               icon: Icons.date_range_rounded,
             ),
-            AdminFilterOption('30d', 'Last 30 days'),
-            AdminFilterOption('90d', 'Last 90 days'),
+            AdminFilterOption('30d', state.context.l10n.last30Days),
+            AdminFilterOption('90d', state.context.l10n.last90Days),
             AdminFilterOption(
               'all',
-              'All time',
+              state.context.l10n.allTime,
               icon: Icons.all_inclusive_rounded,
             ),
           ],
@@ -475,30 +475,30 @@ Widget _buildFinancePage(_AppPageContentState state) {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Income',
+              label: state.context.l10n.income,
               value: _money(income['credits_sold']),
               hint:
-                  'Credit packs sold · ${_integer(income['purchases'])} purchases',
+                  state.context.l10n.creditPacksSoldPurchases(_integer(income['purchases'])),
               icon: Icons.south_west_rounded,
               tone: AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Customer spend',
+              label: state.context.l10n.customerSpend,
               value: _money(charged['total']),
-              hint: '${_credits(charged['total'])} used on work',
+              hint: state.context.l10n.usedOnWork(_credits(charged['total'])),
               icon: Icons.query_stats_rounded,
             ),
             AdminStatCard(
-              label: 'Paid to creators',
+              label: state.context.l10n.paidToCreators,
               value: _money(paid['creators']),
-              hint: "Earned by people's agents and tools",
+              hint: state.context.l10n.earnedByPeopleSAgentsAnd,
               icon: Icons.people_alt_rounded,
               tone: palette[4],
             ),
             AdminStatCard(
-              label: 'Net revenue',
+              label: state.context.l10n.netRevenue,
               value: _money(o['kept']),
-              hint: 'Kept by the platform, before provider bills',
+              hint: state.context.l10n.keptByThePlatformBeforeProvider,
               icon: Icons.account_balance_rounded,
               progress: _number(charged['total']) <= 0
                   ? null
@@ -515,7 +515,7 @@ Widget _buildFinancePage(_AppPageContentState state) {
           minTileWidth: 360,
           children: [
             AdminSectionCard(
-              title: 'What customers spent it on',
+              title: state.context.l10n.whatCustomersSpentItOn,
               icon: Icons.donut_large_rounded,
               child: AdminDonutPanel(
                 center: _money(charged['total']),
@@ -524,21 +524,21 @@ Widget _buildFinancePage(_AppPageContentState state) {
               ),
             ),
             AdminSectionCard(
-              title: 'Where it ended up',
+              title: state.context.l10n.whereItEndedUp,
               icon: Icons.call_split_rounded,
               child: Column(
                 children: [
                   AdminStackedBar(slices: destinations, height: 22),
                   const SizedBox(height: 14),
-                  AdminKeyValue('Platform LLM', _money(paid['platform_llm'])),
+                  AdminKeyValue(state.context.l10n.platformLlm, _money(paid['platform_llm'])),
                   AdminKeyValue(
-                    'Platform compute',
+                    state.context.l10n.platformCompute,
                     _money(paid['platform_compute']),
                   ),
-                  AdminKeyValue('Platform bots', _money(paid['platform_bots'])),
+                  AdminKeyValue(state.context.l10n.platformBots, _money(paid['platform_bots'])),
                   const Divider(height: 22),
                   AdminKeyValue(
-                    'Unspent credits users hold',
+                    state.context.l10n.unspentCreditsUsersHold,
                     _money(o['held_by_users']),
                   ),
                 ],
@@ -548,7 +548,7 @@ Widget _buildFinancePage(_AppPageContentState state) {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Computers: provider bill vs what you charged',
+          title: state.context.l10n.computersProviderBillVsWhatYou,
           icon: Icons.compare_arrows_rounded,
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -558,13 +558,13 @@ Widget _buildFinancePage(_AppPageContentState state) {
                   AdminBarList(
                     items: [
                       AdminChartSlice(
-                        'Customers charged',
+                        context.l10n.customersCharged,
                         billed,
                         AppColors.successOf(context),
                         display: _money(billed),
                       ),
                       AdminChartSlice(
-                        'Provider billed',
+                        context.l10n.providerBilled,
                         bill,
                         AppColors.warningOf(context),
                         display: _money(bill),
@@ -602,10 +602,10 @@ Widget _buildFinancePage(_AppPageContentState state) {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Ledger check',
+          title: state.context.l10n.ledgerCheck,
           icon: balanced ? Icons.verified_rounded : Icons.report_rounded,
           trailing: IconButton.filledTonal(
-            tooltip: 'Reconcile wallets',
+            tooltip: state.context.l10n.reconcileWallets,
             onPressed: state.widget.onRefresh,
             icon: const Icon(Icons.sync_rounded, size: 19),
           ),
@@ -619,8 +619,8 @@ Widget _buildFinancePage(_AppPageContentState state) {
                   Expanded(
                     child: Text(
                       balanced
-                          ? 'Balanced — ${_integer(reconcile['checked'])} wallets checked'
-                          : '${issues.length} reconciliation ${issues.length == 1 ? 'issue' : 'issues'} in ${_integer(reconcile['checked'])} wallets',
+                          ? state.context.l10n.balancedWalletsChecked(_integer(reconcile['checked']))
+                          : state.context.l10n.reconciliationInWallets(issues.length, issues.length == 1 ? 'issue' : 'issues', _integer(reconcile['checked'])),
                     ),
                   ),
                 ],
@@ -705,28 +705,28 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Charged',
+              label: state.context.l10n.charged,
               value: _money(_sum(charged, 'amount')),
-              hint: '${charged.length} live purchases',
+              hint: state.context.l10n.livePurchases(charged.length),
               icon: Icons.paid_rounded,
               tone: AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Sandbox',
+              label: state.context.l10n.sandbox,
               value: _money(_sum(sandbox, 'amount')),
-              hint: '${sandbox.length} test transactions',
+              hint: state.context.l10n.testTransactions(sandbox.length),
               icon: Icons.science_rounded,
               tone: AppColors.cyanOf(state.context),
             ),
             AdminStatCard(
-              label: 'Pending',
+              label: state.context.l10n.pending,
               value: _money(_sum(pending, 'amount')),
               hint: '${pending.length} waiting',
               icon: Icons.hourglass_top_rounded,
               tone: pending.isEmpty ? null : AppColors.warningOf(state.context),
             ),
             AdminStatCard(
-              label: 'Reversed',
+              label: state.context.l10n.reversed,
               value: _money(_sum(reversed, 'amount')),
               hint: '${reversed.length} refunds',
               icon: Icons.undo_rounded,
@@ -736,28 +736,28 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Purchases by outcome',
+          title: state.context.l10n.purchasesByOutcome,
           icon: Icons.stacked_bar_chart_rounded,
           child: AdminStackedBar(
             height: 20,
             slices: [
               AdminChartSlice(
-                'Live',
+                state.context.l10n.live2,
                 charged.length.toDouble(),
                 AppColors.successOf(state.context),
               ),
               AdminChartSlice(
-                'Sandbox',
+                state.context.l10n.sandbox,
                 sandbox.length.toDouble(),
                 AppColors.cyanOf(state.context),
               ),
               AdminChartSlice(
-                'Pending',
+                state.context.l10n.pending,
                 pending.length.toDouble(),
                 AppColors.warningOf(state.context),
               ),
               AdminChartSlice(
-                'Reversed',
+                state.context.l10n.reversed,
                 reversed.length.toDouble(),
                 AppColors.dangerOf(state.context),
               ),
@@ -767,7 +767,7 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
         const SizedBox(height: 18),
         AdminSearchField(
           controller: state.search,
-          hint: 'Search email, product, or status',
+          hint: state.context.l10n.searchEmailProductOrStatus,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -775,11 +775,11 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
           selected: state.filter,
           onSelected: (v) => state.setState(() => state.filter = v),
           options: [
-            AdminFilterOption('all', 'All', count: all.length),
-            AdminFilterOption('live', 'Live', count: charged.length),
-            AdminFilterOption('sandbox', 'Sandbox', count: sandbox.length),
-            AdminFilterOption('pending', 'Pending', count: pending.length),
-            AdminFilterOption('reversed', 'Reversed', count: reversed.length),
+            AdminFilterOption('all', state.context.l10n.all, count: all.length),
+            AdminFilterOption('live', state.context.l10n.live2, count: charged.length),
+            AdminFilterOption('sandbox', state.context.l10n.sandbox, count: sandbox.length),
+            AdminFilterOption('pending', state.context.l10n.pending, count: pending.length),
+            AdminFilterOption('reversed', state.context.l10n.reversed, count: reversed.length),
           ],
         ),
         AnimatedSize(
@@ -812,19 +812,19 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
                       ),
                       TextButton(
                         onPressed: () => state.setState(state.selected.clear),
-                        child: const Text('Clear'),
+                        child: Text(state.context.l10n.clear),
                       ),
                       if (selectedLive > 0)
                         OutlinedButton(
                           onPressed: () => state._labelPurchases(selectedRows, true),
-                          child: Text('Mark sandbox ($selectedLive)'),
+                          child: Text(state.context.l10n.markSandbox(selectedLive)),
                         ),
                       if (selectedLive > 0 && selectedSandbox > 0)
                         const SizedBox(width: 8),
                       if (selectedSandbox > 0)
                         FilledButton(
                           onPressed: () => state._labelPurchases(selectedRows, false),
-                          child: Text('Mark live ($selectedSandbox)'),
+                          child: Text(state.context.l10n.markLive(selectedSandbox)),
                         ),
                     ],
                   ),
@@ -833,21 +833,21 @@ Widget _buildPurchasesPage(_AppPageContentState state) {
         const SizedBox(height: 14),
         AdminDataTable(
           empty: all.isEmpty
-              ? 'Credit pack sales will appear here after the first top-up.'
-              : 'No purchases match.',
+              ? state.context.l10n.creditPackSalesWillAppearHere
+              : state.context.l10n.noPurchasesMatch,
           selected: (index) => state.selected.contains(_rowId(rows[index])),
           onRowTap: (index) => state.setState(() {
             final id = _rowId(rows[index]);
             state.selected.contains(id) ? state.selected.remove(id) : state.selected.add(id);
           }),
-          columns: const [
-            AdminTableColumn('', width: 48),
-            AdminTableColumn('Customer', width: 240),
-            AdminTableColumn('Product', width: 180),
-            AdminTableColumn('Amount', width: 110, align: TextAlign.right),
-            AdminTableColumn('Status', width: 170),
-            AdminTableColumn('Purchased', width: 150),
-            AdminTableColumn('Transaction', width: 170),
+          columns: [
+            const AdminTableColumn('', width: 48),
+            AdminTableColumn(state.context.l10n.customer, width: 240),
+            AdminTableColumn(state.context.l10n.product, width: 180),
+            AdminTableColumn(state.context.l10n.amount, width: 110, align: TextAlign.right),
+            AdminTableColumn(state.context.l10n.status, width: 170),
+            AdminTableColumn(state.context.l10n.purchased, width: 150),
+            AdminTableColumn(state.context.l10n.transaction, width: 170),
           ],
           rows: [
             for (final p in rows)
@@ -924,7 +924,7 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
           maxColumns: 3,
           children: [
             AdminStatCard(
-              label: 'Waiting to pay',
+              label: state.context.l10n.waitingToPay,
               value: _money(_sum(pending, 'amount')),
               hint:
                   '${pending.length} ${pending.length == 1 ? 'request' : 'requests'}',
@@ -932,14 +932,14 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
               tone: pending.isEmpty ? null : AppColors.warningOf(state.context),
             ),
             AdminStatCard(
-              label: 'Marked paid',
+              label: state.context.l10n.markedPaid,
               value: _money(_sum(paid, 'amount')),
-              hint: 'This queue only — already resolved',
+              hint: state.context.l10n.thisQueueOnlyAlreadyResolved,
               icon: Icons.price_check_rounded,
               tone: AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Returned',
+              label: state.context.l10n.returned,
               value: _money(_sum(rejected, 'amount')),
               hint: '${rejected.length} rejected',
               icon: Icons.undo_rounded,
@@ -949,15 +949,15 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Queue',
+          title: state.context.l10n.queue,
           icon: Icons.payments_rounded,
           subtitle:
-              'Pay creators externally, then record the provider confirmation here.',
+              state.context.l10n.payCreatorsExternallyThenRecordThe,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: ordered.isEmpty
-              ? const AdminEmptyState(
-                  'No payouts',
-                  'Creator withdrawal requests will appear here.',
+              ? AdminEmptyState(
+                  state.context.l10n.noPayouts,
+                  state.context.l10n.creatorWithdrawalRequestsWillAppearHere,
                   icon: Icons.payments_outlined,
                 )
               : Column(
@@ -1002,12 +1002,12 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                             ),
                           if (p['destination'] is String)
                             AdminKeyValue(
-                              'Destination',
+                              state.context.l10n.destination,
                               '${p['destination']}',
                               mono: true,
                             ),
                           AdminKeyValue(
-                            'Request id',
+                            state.context.l10n.requestId,
                             '${p['id'] ?? p['request_id']}',
                             mono: true,
                           ),
@@ -1025,7 +1025,7 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                                     Icons.undo_rounded,
                                     size: 18,
                                   ),
-                                  label: const Text('Reject and return funds'),
+                                  label: Text(state.context.l10n.rejectAndReturnFunds),
                                 ),
                                 FilledButton.icon(
                                   onPressed: () => state._resolvePayout(p, 'paid'),
@@ -1033,7 +1033,7 @@ Widget _buildPayoutsPage(_AppPageContentState state) {
                                     Icons.price_check_rounded,
                                     size: 18,
                                   ),
-                                  label: const Text('Mark paid'),
+                                  label: Text(state.context.l10n.markPaid),
                                 ),
                               ],
                             ),

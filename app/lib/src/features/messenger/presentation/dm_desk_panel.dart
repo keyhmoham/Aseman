@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../elpian/core/media.dart' show ElpianMediaScope;
 import '../../computer/computer_view.dart';
 import '../../computer/preview_view.dart';
@@ -66,17 +67,17 @@ class DmDeskPanel extends StatelessWidget {
     if (p.isWeb) {
       return CompactSummaryView(
         summary: CompactSummary(
-          title: p.label.isEmpty ? 'Web page' : p.label,
-          caption: 'Preview',
+          title: p.label.isEmpty ? appL10n.webPage : p.label,
+          caption: appL10n.preview,
           icon: 'language',
         ),
       );
     }
     if (p.isComputer) {
-      return const CompactSummaryView(
+      return CompactSummaryView(
         summary: CompactSummary(
-          title: 'Computer',
-          caption: 'Your personal sandbox',
+          title: appL10n.computer,
+          caption: appL10n.yourPersonalSandbox,
           icon: 'computer',
         ),
       );
@@ -84,8 +85,8 @@ class DmDeskPanel extends StatelessWidget {
     if (p.isFile) {
       return CompactSummaryView(
         summary: CompactSummary(
-          title: p.label.isEmpty ? 'File' : p.label,
-          caption: 'File',
+          title: p.label.isEmpty ? appL10n.file : p.label,
+          caption: appL10n.file,
           icon: 'description',
         ),
       );
@@ -115,8 +116,7 @@ class DmDeskPanel extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'App results and your computer open here. '
-              'This desk is yours in this chat.',
+              context.l10n.appResultsAndYourComputerOpen,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
             ),
@@ -265,10 +265,10 @@ class _DmWindowContent extends StatelessWidget {
     final w = window;
     if (w.isComputer) {
       if (FrontendPresentation.isCompact(context)) {
-        return const CompactSummaryView(
+        return CompactSummaryView(
           summary: CompactSummary(
-            title: 'Computer',
-            caption: 'Tap to open',
+            title: context.l10n.computer,
+            caption: context.l10n.tapToOpen2,
             icon: 'computer',
           ),
         );
@@ -292,8 +292,8 @@ class _DmWindowContent extends StatelessWidget {
       if (FrontendPresentation.isCompact(context)) {
         return CompactSummaryView(
           summary: CompactSummary(
-            title: w.label.isEmpty ? 'File' : w.label,
-            caption: 'Tap to open',
+            title: w.label.isEmpty ? context.l10n.file : w.label,
+            caption: context.l10n.tapToOpen2,
             icon: 'description',
           ),
         );
@@ -317,8 +317,8 @@ class _DmWindowContent extends StatelessWidget {
       if (FrontendPresentation.isCompact(context)) {
         return CompactSummaryView(
           summary: CompactSummary(
-            title: w.label.isEmpty ? 'Web page' : w.label,
-            caption: 'Tap to open',
+            title: w.label.isEmpty ? context.l10n.webPage : w.label,
+            caption: context.l10n.tapToOpen2,
             icon: 'language',
           ),
         );

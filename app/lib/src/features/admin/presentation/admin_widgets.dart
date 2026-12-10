@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
@@ -479,7 +480,7 @@ class AdminSearchField extends StatelessWidget {
             suffixIcon: controller.text.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: 'Clear',
+                    tooltip: context.l10n.clear,
                     onPressed: () {
                       controller.clear();
                       onChanged?.call('');
@@ -761,7 +762,7 @@ class AdminLiveChart extends StatelessWidget {
           width: double.infinity,
           child: samples.isEmpty
               ? Center(
-                  child: Text('Waiting for samples…',
+                  child: Text(context.l10n.waitingForSamples,
                       style: TextStyle(color: scheme.onSurfaceVariant)))
               : CustomPaint(
                   painter: _LineChartPainter(

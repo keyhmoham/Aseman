@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/l10n/l10n.dart';
 import 'live_recording_session.dart';
 import 'live_speaker.dart';
 import 'live_vad.dart';
@@ -78,7 +79,7 @@ class LiveVoiceController extends ChangeNotifier {
       fetch: backend.speak,
       player: player ?? JustAudioClipPlayer(),
       onFailure: (_) => _notify(
-        notice: 'Couldn’t play the spoken answer. Its text is on screen.',
+        notice: appL10n.couldnTPlayTheSpokenAnswer,
       ),
     );
   }
@@ -236,7 +237,7 @@ class LiveVoiceController extends ChangeNotifier {
     } catch (_) {
       _notify(
         confirming: false,
-        notice: 'Couldn’t ${approve ? 'confirm' : 'cancel'} that. Try again.',
+        notice: appL10n.couldnTThatTryAgain(approve ? 'confirm' : 'cancel'),
       );
     }
   }
@@ -261,7 +262,7 @@ class LiveVoiceController extends ChangeNotifier {
       _session = session;
     } catch (e) {
       if (turn != _turn) return;
-      _fail(e is LiveVoiceException ? e.message : 'Couldn’t start listening.');
+      _fail(e is LiveVoiceException ? e.message : appL10n.couldnTStartListening);
     }
   }
 
@@ -311,7 +312,7 @@ class LiveVoiceController extends ChangeNotifier {
 
   Future<void> _handle(String text) async {
     if (_proposal != null && isBareYesNo(text)) {
-      _notify(notice: 'Tap Confirm on the screen to go ahead.');
+      _notify(notice: appL10n.tapConfirmOnTheScreenTo);
       await _listen();
       return;
     }
@@ -325,7 +326,7 @@ class LiveVoiceController extends ChangeNotifier {
       final note = await backend.sendNote(text);
       if (turn == _turn && _active) _note = note;
     } catch (_) {
-      if (turn == _turn) _fail('Couldn’t send that. Tap to try again.');
+      if (turn == _turn) _fail(appL10n.couldnTSendThatTapTo);
     }
   }
 
@@ -388,7 +389,7 @@ class LiveVoiceController extends ChangeNotifier {
 
   void _giveUpIfLate() {
     if (_now().difference(_since) > timing.giveUp) {
-      _fail('No answer came. Tap to try again.');
+      _fail(appL10n.noAnswerCameTapToTry);
     }
   }
 

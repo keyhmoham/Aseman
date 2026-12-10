@@ -7,6 +7,8 @@
 /// each server's listing ([glamaCredit], [GlamaConnector.glamaUrl]).
 library;
 
+import '../../../core/l10n/l10n.dart';
+
 /// The credit Glama's licence asks every screen showing its data to carry.
 const glamaCredit = (text: 'MCP data from Glama', url: 'https://glama.ai');
 
@@ -15,20 +17,20 @@ String _text(Object? v) => v == null ? '' : '$v'.trim();
 /// What a server expects of the person: nothing, a key, a login, or a
 /// sign-in at its own provider.
 String authLabel(String auth) => switch (auth) {
-      'oauth2' => 'Sign in',
-      'api_key' => 'API key',
-      'basic' => 'Login',
-      'none' => 'Open',
+      'oauth2' => appL10n.signIn,
+      'api_key' => appL10n.apiKey,
+      'basic' => appL10n.login,
+      'none' => appL10n.open,
       _ => '',
     };
 
 /// The same, as a sentence for a server's detail.
 String authSentence(String auth) => switch (auth) {
-      'oauth2' => 'You sign in with your own account at the app’s own website.',
-      'api_key' => 'It needs an API key from the app. You paste it once.',
+      'oauth2' => appL10n.youSignInWithYourOwn,
+      'api_key' => appL10n.itNeedsAnApiKeyFrom,
       'basic' =>
-        'It needs a username and password from the app. You enter them once.',
-      'none' => 'No sign-in: it works as soon as it is added.',
+        appL10n.itNeedsAUsernameAndPassword,
+      'none' => appL10n.noSignInItWorksAs,
       _ => '',
     };
 
@@ -104,7 +106,7 @@ class GlamaConnector {
     final parts = <String>[
       if (toolCount > 0) '$toolCount tool${toolCount == 1 ? '' : 's'}',
       if (authLabel(auth).isNotEmpty) authLabel(auth),
-      if (healthy == false) 'Not answering lately',
+      if (healthy == false) appL10n.notAnsweringLately,
     ];
     return parts.join(' · ');
   }
@@ -163,10 +165,10 @@ List<({String id, String label, List<String> attributes})> authFilters(
   String short(GlamaFilter a) {
     final key = a.key.substring('auth:'.length);
     return switch (key) {
-      'none' => 'No sign-in',
-      'oauth2' => 'Sign in',
-      'api_key' => 'API key',
-      'basic' => 'Login',
+      'none' => appL10n.noSignIn,
+      'oauth2' => appL10n.signIn,
+      'api_key' => appL10n.apiKey,
+      'basic' => appL10n.login,
       _ => a.name.isEmpty ? key : a.name,
     };
   }

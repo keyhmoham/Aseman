@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
@@ -30,7 +31,7 @@ class SetupPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LoadedPanel(
-    title: 'Setup',
+    title: context.l10n.setup,
     embedded: embedded,
     load: () async => jsonMap(
       await dependencies.service.invokeAction(
@@ -55,12 +56,12 @@ class SetupPanel extends StatelessWidget {
           ),
         ),
         PanelSection(
-          title: '$ready of ${required.length} ready',
+          title: context.l10n.ofReady(ready, required.length),
           children: [for (final i in required) _SetupTile(item: i)],
         ),
         if (optional.isNotEmpty)
           PanelSection(
-            title: 'Optional',
+            title: context.l10n.optional,
             children: [for (final i in optional) _SetupTile(item: i)],
           ),
         const SizedBox(height: 32),
@@ -90,7 +91,7 @@ class SetupPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  done ? 'All set' : '$ready of ${required.length} ready',
+                  done ? context.l10n.allSet : context.l10n.ofReady(ready, required.length),
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -100,8 +101,8 @@ class SetupPanel extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   done
-                      ? 'Everything your assistant depends on is working.'
-                      : 'Finish these so your assistant can do its job.',
+                      ? context.l10n.everythingYourAssistantDependsOnIs
+                      : context.l10n.finishTheseSoYourAssistantCan,
                   style: TextStyle(color: scheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -117,19 +118,19 @@ class SetupPanel extends StatelessWidget {
           ),
         ),
         SettingsGroup(
-          caption: 'Required',
+          caption: context.l10n.requiredLabel,
           children: required.isEmpty
-              ? const [
+              ? [
                   SettingsEmpty(
                     icon: Icons.checklist_rounded,
-                    title: 'Nothing to set up',
+                    title: context.l10n.nothingToSetUp,
                   ),
                 ]
               : [for (final i in required) _SetupTile(item: i, quiet: true)],
         ),
         if (optional.isNotEmpty)
           SettingsGroup(
-            caption: 'Optional',
+            caption: context.l10n.optional,
             children: [
               for (final i in optional) _SetupTile(item: i, quiet: true),
             ],

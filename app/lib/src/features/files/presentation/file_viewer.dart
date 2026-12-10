@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/skeleton.dart';
@@ -111,16 +112,16 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
       final discard = await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
-          title: const Text('Discard your changes?'),
-          content: Text('$_name has changes that are not saved.'),
+          title: Text(context.l10n.discardYourChanges),
+          content: Text(context.l10n.hasChangesThatAreNotSaved(_name)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialog, false),
-              child: const Text('Keep editing'),
+              child: Text(context.l10n.keepEditing),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(dialog, true),
-              child: const Text('Discard'),
+              child: Text(context.l10n.discard),
             ),
           ],
         ),
@@ -238,7 +239,7 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
             child: _error != null
                 ? _Message(
                     icon: Icons.error_outline_rounded,
-                    title: 'Could not open $_name',
+                    title: context.l10n.couldNotOpen3(_name),
                     detail: '$_error',
                     onRetry: _load,
                   )
@@ -343,10 +344,10 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
           if (bytes != null && _editor != null) ...[
             Text(
               _saving
-                  ? 'Saving…'
+                  ? context.l10n.saving
                   : _dirty
-                  ? 'Unsaved'
-                  : 'Saved',
+                  ? context.l10n.unsaved
+                  : context.l10n.saved,
               style: TextStyle(
                 fontSize: 11,
                 color: _dirty ? scheme.primary : scheme.onSurfaceVariant,
@@ -358,10 +359,10 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
               style: FilledButton.styleFrom(
                 visualDensity: VisualDensity.compact,
               ),
-              child: const Text('Save'),
+              child: Text(context.l10n.save),
             ),
             IconButton(
-              tooltip: 'Stop editing',
+              tooltip: context.l10n.stopEditing,
               visualDensity: VisualDensity.compact,
               onPressed: _stopEditing,
               icon: const Icon(Icons.done_rounded, size: 19),
@@ -372,7 +373,7 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
                 _textual.contains(kind) &&
                 kind != FileKind.svg)
               IconButton(
-                tooltip: 'Edit',
+                tooltip: context.l10n.edit,
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _edit(bytes),
                 icon: const Icon(Icons.edit_outlined, size: 18),
@@ -381,16 +382,16 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
               SegmentedButton<bool>(
                 showSelectedIcon: false,
                 style: const ButtonStyle(visualDensity: VisualDensity.compact),
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: false,
-                    tooltip: 'Preview',
-                    icon: Icon(Icons.visibility_outlined, size: 16),
+                    tooltip: context.l10n.preview,
+                    icon: const Icon(Icons.visibility_outlined, size: 16),
                   ),
                   ButtonSegment(
                     value: true,
-                    tooltip: 'Source',
-                    icon: Icon(Icons.code_rounded, size: 16),
+                    tooltip: context.l10n.source,
+                    icon: const Icon(Icons.code_rounded, size: 16),
                   ),
                 ],
                 selected: {_source},
@@ -398,20 +399,20 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
               ),
             if (bytes != null && _textual.contains(kind))
               IconButton(
-                tooltip: 'Copy',
+                tooltip: context.l10n.copy,
                 visualDensity: VisualDensity.compact,
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: _text(bytes)));
                   if (context.mounted) {
                     ScaffoldMessenger.maybeOf(
                       context,
-                    )?.showSnackBar(SnackBar(content: Text('Copied $_name')));
+                    )?.showSnackBar(SnackBar(content: Text(context.l10n.copied2(_name))));
                   }
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
               ),
             IconButton(
-              tooltip: 'Reload',
+              tooltip: context.l10n.reload,
               visualDensity: VisualDensity.compact,
               onPressed: _load,
               icon: const Icon(Icons.refresh_rounded, size: 19),
@@ -420,7 +421,7 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
           ...widget.actions,
           if (widget.onClose != null)
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               visualDensity: VisualDensity.compact,
               onPressed: widget.onClose,
               icon: const Icon(Icons.close_rounded, size: 19),
@@ -459,16 +460,16 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
                   child: SvgPicture.memory(
                     bytes,
                     errorBuilder: (_, __, ___) =>
-                        const Text('This picture could not be drawn.'),
+                        Text(context.l10n.thisPictureCouldNotBeDrawn),
                   ),
                 ),
         FileKind.image => _Zoomable(
           child: Image.memory(
             bytes,
             gaplessPlayback: true,
-            errorBuilder: (_, __, ___) => const _Message(
+            errorBuilder: (_, __, ___) => _Message(
               icon: Icons.broken_image_outlined,
-              title: 'This picture could not be shown',
+              title: context.l10n.thisPictureCouldNotBeShown,
             ),
           ),
         ),
@@ -512,7 +513,7 @@ class _WorkspaceFileViewerState extends State<WorkspaceFileViewer> {
     } on DocumentUnreadable catch (e) {
       return _Message(
         icon: _type.icon,
-        title: 'Cannot show $_name',
+        title: context.l10n.cannotShow(_name),
         detail: e.message,
       );
     } catch (_) {
@@ -602,18 +603,18 @@ class _ZoomableState extends State<_Zoomable> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: 'Zoom out',
+                  tooltip: context.l10n.zoomOut,
                   onPressed: () => _zoom(1 / 1.4),
                   icon: const Icon(Icons.zoom_out_rounded, size: 19),
                 ),
                 IconButton(
-                  tooltip: 'Fit',
+                  tooltip: context.l10n.fit,
                   onPressed: () =>
                       setState(() => _transform.value = Matrix4.identity()),
                   icon: const Icon(Icons.fit_screen_rounded, size: 19),
                 ),
                 IconButton(
-                  tooltip: 'Zoom in',
+                  tooltip: context.l10n.zoomIn,
                   onPressed: () => _zoom(1.4),
                   icon: const Icon(Icons.zoom_in_rounded, size: 19),
                 ),
@@ -682,7 +683,7 @@ class _PdfViewState extends State<_PdfView> {
               },
               errorBannerBuilder: (context, error, stack, ref) => _Message(
                 icon: Icons.picture_as_pdf_outlined,
-                title: 'This PDF could not be opened',
+                title: context.l10n.thisPdfCouldNotBeOpened,
                 detail: '$error',
               ),
             ),
@@ -702,7 +703,7 @@ class _PdfViewState extends State<_PdfView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      tooltip: 'Previous page',
+                      tooltip: context.l10n.previousPage,
                       onPressed: _page <= 1
                           ? null
                           : () => _controller.goToPage(pageNumber: _page - 1),
@@ -716,7 +717,7 @@ class _PdfViewState extends State<_PdfView> {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Next page',
+                      tooltip: context.l10n.nextPage,
                       onPressed: _page >= _pages
                           ? null
                           : () => _controller.goToPage(pageNumber: _page + 1),
@@ -724,12 +725,12 @@ class _PdfViewState extends State<_PdfView> {
                     ),
                     const SizedBox(width: 4),
                     IconButton(
-                      tooltip: 'Zoom out',
+                      tooltip: context.l10n.zoomOut,
                       onPressed: () => _controller.zoomDown(),
                       icon: const Icon(Icons.zoom_out_rounded, size: 19),
                     ),
                     IconButton(
-                      tooltip: 'Zoom in',
+                      tooltip: context.l10n.zoomIn,
                       onPressed: () => _controller.zoomUp(),
                       icon: const Icon(Icons.zoom_in_rounded, size: 19),
                     ),
@@ -794,12 +795,12 @@ class _FontPreviewState extends State<_FontPreview> {
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: Text(
-              'The quick brown fox jumps over the lazy dog 0123456789',
+              context.l10n.theQuickBrownFoxJumpsOver,
               style: TextStyle(fontFamily: family, fontSize: size),
             ),
           ),
         Text(
-          'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n!@#\$%^&*()[]{}<>?',
+          context.l10n.abcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqr,
           style: TextStyle(fontFamily: family, fontSize: 22, height: 1.5),
         ),
       ],
@@ -910,7 +911,7 @@ class _Message extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded, size: 18),
-                label: const Text('Try again'),
+                label: Text(context.l10n.tryAgain),
               ),
             ],
           ],

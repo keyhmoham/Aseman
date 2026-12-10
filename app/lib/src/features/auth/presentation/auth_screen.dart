@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
 import '../../../core/auth/federated_sign_in.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/session_controller.dart';
 import '../../../core/platform/platform_mode.dart';
 import '../../../core/settings/app_settings.dart';
@@ -195,7 +196,7 @@ class _AuthScreenState extends State<AuthScreen>
         await completeSso(widget.dependencies, Uri.base);
         return;
       } catch (e) {
-        _snack('Single sign-on failed: $e');
+        _snack(context.l10n.singleSignOnFailed(e));
       }
     }
     final providers = await ssoProviders(widget.dependencies);
@@ -209,8 +210,8 @@ class _AuthScreenState extends State<AuthScreen>
 
   Future<void> _sso() async {
     final email = await _textDialog(
-      title: 'Continue with single sign-on',
-      label: 'Work email',
+      title: context.l10n.continueWithSingleSignOn,
+      label: context.l10n.workEmail,
     );
     if (email == null || email.trim().isEmpty || !mounted) return;
     try {
@@ -253,7 +254,7 @@ class _AuthScreenState extends State<AuthScreen>
       }
     } else {
       if (_config.inviteOnly && inviteController.text.trim().isEmpty) {
-        _snack('Enter your invite code to create an account.');
+        _snack(context.l10n.enterYourInviteCodeToCreate);
         return;
       }
       ok = await controller.register(
@@ -270,7 +271,7 @@ class _AuthScreenState extends State<AuthScreen>
     }
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(controller.error ?? 'Authentication failed')),
+        SnackBar(content: Text(controller.error ?? context.l10n.authenticationFailed)),
       );
     }
   }
@@ -313,7 +314,7 @@ class _AuthScreenState extends State<AuthScreen>
     final ok = await session.oauth('google', token, inviteCode: _inviteCode);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(session.error ?? 'Sign-in failed')),
+        SnackBar(content: Text(session.error ?? context.l10n.signInFailed)),
       );
     }
   }
@@ -322,7 +323,7 @@ class _AuthScreenState extends State<AuthScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Google sign-in failed: $error')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.googleSignInFailed(error))));
   }
 
   Future<void> _googleOAuth() async {
@@ -339,14 +340,14 @@ class _AuthScreenState extends State<AuthScreen>
       final ok = await session.oauth('apple', token, inviteCode: _inviteCode);
       if (!ok && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(session.error ?? 'Sign-in failed')),
+          SnackBar(content: Text(session.error ?? context.l10n.signInFailed)),
         );
       }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Apple sign-in failed: $error')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.appleSignInFailed(error))));
       }
     }
   }
@@ -370,11 +371,11 @@ class _AuthScreenState extends State<AuthScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('Continue'),
+            child: Text(context.l10n.continueLabel2),
           ),
         ],
       ),
@@ -384,7 +385,7 @@ class _AuthScreenState extends State<AuthScreen>
   }
 
   Future<void> _forgotPassword() async {
-    final email = await _textDialog(title: 'Reset password', label: 'Email');
+    final email = await _textDialog(title: context.l10n.resetPassword, label: context.l10n.email);
     if (email == null || email.trim().isEmpty || !mounted) return;
     try {
       await widget.dependencies.service.invokeAction(
@@ -394,11 +395,11 @@ class _AuthScreenState extends State<AuthScreen>
         anonymous: true,
       );
       if (!mounted) return;
-      final code = await _textDialog(title: 'Verification code', label: 'Code');
+      final code = await _textDialog(title: context.l10n.verificationCode, label: context.l10n.code);
       if (code == null || code.trim().isEmpty || !mounted) return;
       final password = await _textDialog(
-        title: 'Choose a new password',
-        label: 'New password',
+        title: context.l10n.chooseANewPassword,
+        label: context.l10n.newPassword,
         obscure: true,
       );
       if (password == null || password.isEmpty || !mounted) return;
@@ -415,14 +416,14 @@ class _AuthScreenState extends State<AuthScreen>
       );
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Password updated. You can sign in now.'),
+          SnackBar(
+            content: Text(context.l10n.passwordUpdatedYouCanSignIn),
           ),
         );
     } catch (error) {
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Password reset failed: $error')),
+          SnackBar(content: Text(context.l10n.passwordResetFailed(error))),
         );
     }
   }
@@ -432,7 +433,7 @@ class _AuthScreenState extends State<AuthScreen>
   Future<void> _verifyEmail({String? email}) async {
     email ??= emailController.text.trim().isNotEmpty
         ? emailController.text.trim()
-        : await _textDialog(title: 'Verify email', label: 'Email');
+        : await _textDialog(title: context.l10n.verifyEmail, label: context.l10n.email);
     if (email == null || email.isEmpty || !mounted) return;
     try {
       final delivery = await widget.dependencies.service.sendVerification(
@@ -440,10 +441,10 @@ class _AuthScreenState extends State<AuthScreen>
       );
       if (!mounted) return;
       final code = await _textDialog(
-        title: 'Verify email',
+        title: context.l10n.verifyEmail,
         label: delivery == 'log'
-            ? '6-digit code (ask the node\'s administrator)'
-            : '6-digit code sent to $email',
+            ? context.l10n.n6DigitCodeAskTheNode
+            : context.l10n.n6DigitCodeSentTo(email),
       );
       if (code == null || code.isEmpty || !mounted) return;
       final verified = await widget.dependencies.service.verifyEmail(
@@ -455,12 +456,12 @@ class _AuthScreenState extends State<AuthScreen>
       if (mounted)
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Email verified')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.emailVerified)));
     } catch (error) {
       if (mounted)
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Verification failed: $error')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.verificationFailed(error))));
     }
   }
 
@@ -497,8 +498,8 @@ class _AuthScreenState extends State<AuthScreen>
                       const SizedBox(height: 4),
                       Text(
                         PlatformMode.active
-                            ? 'Sign in or create your account'
-                            : 'Your federated agentic workspace',
+                            ? context.l10n.signInOrCreateYourAccount
+                            : context.l10n.yourFederatedAgenticWorkspace,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
@@ -545,9 +546,9 @@ class _AuthScreenState extends State<AuthScreen>
             TextField(
               controller: accountController,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'Handle or email',
-                prefixIcon: Icon(Icons.person_outline),
+              decoration: InputDecoration(
+                labelText: context.l10n.handleOrEmail,
+                prefixIcon: const Icon(Icons.person_outline),
               ),
             ),
             const SizedBox(height: 12),
@@ -555,9 +556,9 @@ class _AuthScreenState extends State<AuthScreen>
             TextField(
               controller: handleController,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'Handle',
-                prefixIcon: Icon(Icons.alternate_email),
+              decoration: InputDecoration(
+                labelText: context.l10n.handle,
+                prefixIcon: const Icon(Icons.alternate_email),
               ),
             ),
             const SizedBox(height: 12),
@@ -565,9 +566,9 @@ class _AuthScreenState extends State<AuthScreen>
               controller: emailController,
               textInputAction: TextInputAction.next,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.mail_outline),
+              decoration: InputDecoration(
+                labelText: context.l10n.email,
+                prefixIcon: const Icon(Icons.mail_outline),
               ),
             ),
             const SizedBox(height: 12),
@@ -575,10 +576,10 @@ class _AuthScreenState extends State<AuthScreen>
               TextField(
                 controller: inviteController,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Invite code',
-                  helperText: 'This node takes new people by invitation',
-                  prefixIcon: Icon(Icons.key_outlined),
+                decoration: InputDecoration(
+                  labelText: context.l10n.inviteCode,
+                  helperText: context.l10n.thisNodeTakesNewPeopleBy,
+                  prefixIcon: const Icon(Icons.key_outlined),
                 ),
               ),
               const SizedBox(height: 12),
@@ -589,7 +590,7 @@ class _AuthScreenState extends State<AuthScreen>
             obscureText: _obscure,
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
-              labelText: 'Password',
+              labelText: context.l10n.password,
               prefixIcon: const Icon(Icons.lock_outline),
               suffixIcon: IconButton(
                 icon: Icon(_obscure ? Icons.visibility_off : Icons.visibility),
@@ -603,7 +604,7 @@ class _AuthScreenState extends State<AuthScreen>
             height: 48,
             child: FilledButton(
               onPressed: session.isBusy ? null : _submit,
-              child: Text(_creating ? 'Create account' : 'Log in'),
+              child: Text(_creating ? context.l10n.createAccount : context.l10n.logIn),
             ),
           ),
           if (!_creating)
@@ -611,7 +612,7 @@ class _AuthScreenState extends State<AuthScreen>
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _forgotPassword,
-                child: const Text('Forgot password?'),
+                child: Text(context.l10n.forgotPassword),
               ),
             )
           else
@@ -619,7 +620,7 @@ class _AuthScreenState extends State<AuthScreen>
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _verifyEmail,
-                child: const Text('Verify email'),
+                child: Text(context.l10n.verifyEmail),
               ),
             ),
           if (_providersLoading ||
@@ -660,7 +661,7 @@ class _AuthScreenState extends State<AuthScreen>
                   child: OutlinedButton.icon(
                     onPressed: session.isBusy ? null : _appleOAuth,
                     icon: const Icon(Icons.apple),
-                    label: const Text('Continue with Apple'),
+                    label: Text(context.l10n.continueWithApple),
                   ),
                 ),
               if (_ssoProviders.isNotEmpty) ...[
@@ -673,8 +674,8 @@ class _AuthScreenState extends State<AuthScreen>
                     icon: const Icon(Icons.business_rounded),
                     label: Text(
                       _ssoProviders.length == 1
-                          ? 'Continue with ${_ssoProviders.first}'
-                          : 'Continue with single sign-on',
+                          ? context.l10n.continueWith(_ssoProviders.first)
+                          : context.l10n.continueWithSingleSignOn,
                     ),
                   ),
                 ),

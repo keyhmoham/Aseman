@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
@@ -82,10 +85,10 @@ import 'space_settings_panel.dart';
 import 'widgets/space_facility_tabs.dart';
 import 'workspace_controller.dart';
 
-part 'workspace_explore.dart';
-part 'workspace_profile.dart';
-part 'workspace_library.dart';
 part 'workspace_desk.dart';
+part 'workspace_explore.dart';
+part 'workspace_library.dart';
+part 'workspace_profile.dart';
 part 'workspace_social.dart';
 
 class WorkspaceScreen extends StatefulWidget {
@@ -274,7 +277,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Send failed: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.sendFailed(e))));
       }
       rethrow;
     }
@@ -289,7 +292,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not change it: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotChangeIt(e))));
       }
       rethrow;
     }
@@ -302,7 +305,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not change it: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotChangeIt(e))));
       }
       rethrow;
     }
@@ -335,7 +338,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Create room failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.createRoomFailed(e))));
     }
   }
 
@@ -407,7 +410,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
       ),
       maxWidth: 760,
       maxHeight: 820,
-      barrierLabel: 'Close space feed',
+      barrierLabel: context.l10n.closeSpaceFeed,
     );
   }
 
@@ -839,7 +842,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
             blur: AppSurfaces.blurSigmaOf(context),
             borderRadius: AppShape.borderRadius(context, 24),
             child: IconButton(
-              tooltip: 'Rooms and workspace',
+              tooltip: context.l10n.roomsAndWorkspace,
               onPressed: () => scaffoldKey.currentState?.openDrawer(),
               icon: const Icon(Icons.menu_rounded),
             ),

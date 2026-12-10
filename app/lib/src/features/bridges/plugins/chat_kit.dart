@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -160,12 +161,12 @@ class _ChatPollViewState extends State<ChatPollView> {
     final total = widget.answers.fold<int>(0, (s, a) => s + a.votes);
     final showCounts = widget.disclosed || widget.ended;
     final status = widget.ended
-        ? 'Final results'
+        ? context.l10n.finalResults
         : !widget.disclosed
-            ? 'Results are hidden until the poll ends'
+            ? context.l10n.resultsAreHiddenUntilThePoll
             : _single
-                ? 'Select one'
-                : 'Select up to ${widget.maxSelections}';
+                ? context.l10n.selectOne
+                : context.l10n.selectUpTo(widget.maxSelections);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.poll_outlined, size: 18, color: scheme.primary),
@@ -184,14 +185,14 @@ class _ChatPollViewState extends State<ChatPollView> {
             child: FilledButton.tonal(
               key: const ValueKey('poll-vote'),
               onPressed: _changed ? () => widget.onVote!(_picked.toList()) : null,
-              child: const Text('Vote'),
+              child: Text(context.l10n.vote),
             ),
           ),
         ),
       if (showCounts)
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text(widget.voters == 1 ? '1 person voted' : '${widget.voters} people voted', style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
+          child: Text(widget.voters == 1 ? context.l10n.n1PersonVoted : context.l10n.peopleVoted(widget.voters), style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
         ),
     ]);
   }
@@ -428,7 +429,7 @@ ElpianEngine chatKitEngine({required PluginEventSink onEvent, String? Function(S
   engine.registerWidget('ChatLocation', (n, _) => ChatLocationView(
         lat: d(n.props['lat']),
         lon: d(n.props['lon']),
-        title: s(n.props['title']).isEmpty ? 'Location' : s(n.props['title']),
+        title: s(n.props['title']).isEmpty ? appL10n.location : s(n.props['title']),
         onOpen: handler(n, 'open') == null ? null : () => emit(n, 'open'),
       ));
   engine.registerWidget('ChatLinkPreview', (n, _) {

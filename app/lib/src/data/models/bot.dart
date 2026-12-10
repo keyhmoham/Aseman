@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import 'agent_humanoid.dart';
 
 /// A bot VM (an agent, or an app) as returned by the bots namespace.
@@ -61,12 +62,12 @@ class Bot {
   /// Where a tool's backend runs, for display: External, Managed (with its
   /// runtime) or Installed.
   String get toolModeLabel => switch (vmType) {
-        'mcp' => 'External',
-        'installed' => 'Installed',
-        'elpian' => 'Managed · Elpian VM',
-        'quickjs' => 'Managed · QuickJS',
-        'docker' => 'Managed · Docker',
-        _ => 'App',
+        'mcp' => appL10n.externalLabel,
+        'installed' => appL10n.installed,
+        'elpian' => appL10n.managedElpianVm,
+        'quickjs' => appL10n.managedQuickjs,
+        'docker' => appL10n.managedDocker,
+        _ => appL10n.app,
       };
 
   /// The same bot with another picture.
@@ -86,7 +87,7 @@ class Bot {
 
   /// What it is, for display: an agent, an app, or a theme.
   String get kindLabel =>
-      isTheme ? 'Theme' : (isAgent ? 'Agent' : 'App');
+      isTheme ? appL10n.theme : (isAgent ? 'Agent' : 'App');
 
   factory Bot.fromJson(Map<String, dynamic> json) => Bot(
         id: json['id'] as String? ?? '',
@@ -140,7 +141,7 @@ class MarketListing {
 
   /// What it lists, for display: an agent, an app, or a theme.
   String get kindLabel =>
-      isTheme ? 'Theme' : (isAgent ? 'Agent' : 'App');
+      isTheme ? appL10n.theme : (isAgent ? 'Agent' : 'App');
   bool get isAgent => type == 'agent';
 
   factory MarketListing.fromJson(Map<String, dynamic> json) {

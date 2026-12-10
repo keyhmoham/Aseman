@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import 'web_page_handle.dart';
 
 /// Whether pages can show in the app here: flutter_inappwebview runs on
@@ -142,14 +143,14 @@ class _WebPageWebViewState extends State<_WebPageWebView>
         widget.onStatus(
           loading: false,
           error:
-              'The page is unavailable. Its server may have stopped or its access may have expired.',
+              context.l10n.thePageIsUnavailableItsServer,
         );
       },
       onReceivedHttpError: (_, request, response) {
         if (request.isForMainFrame == false) return;
         widget.onStatus(
           loading: false,
-          error: 'The page could not load (${response.statusCode ?? 'error'}).',
+          error: context.l10n.thePageCouldNotLoad(response.statusCode ?? 'error'),
         );
       },
       shouldOverrideUrlLoading: (_, action) async {

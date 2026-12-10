@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
@@ -157,7 +158,7 @@ class WorkspaceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     if (anchored && !compact) {
       return _AnchoredWorkspaceBar(
-        title: feed ? 'Home' : (room ?? 'Workspace'),
+        title: feed ? context.l10n.home : (room ?? 'Workspace'),
         room: room,
         onOpenNotifications: onOpenNotifications,
         unreadNotifications: unreadNotifications,
@@ -207,14 +208,14 @@ class WorkspaceHeader extends StatelessWidget {
                       if (onOpenLibrary != null)
                         IconButton(
                           style: iconStyle,
-                          tooltip: 'Library',
+                          tooltip: context.l10n.libraryLabel,
                           onPressed: onOpenLibrary,
                           icon: const Icon(Icons.menu_rounded),
                         ),
                       if (feed && onOpenNotifications != null)
                         IconButton(
                           style: iconStyle,
-                          tooltip: 'Notifications',
+                          tooltip: context.l10n.notifications,
                           onPressed: onOpenNotifications,
                           icon: Badge(
                             isLabelVisible: unreadNotifications > 0,
@@ -238,7 +239,7 @@ class WorkspaceHeader extends StatelessWidget {
                           IconButton(
                             style: iconStyle,
                             onPressed: onGoHome,
-                            tooltip: 'Workspace home',
+                            tooltip: context.l10n.workspaceHome,
                             icon: const Icon(Icons.home_outlined),
                           ),
                         Flexible(
@@ -289,7 +290,7 @@ class WorkspaceHeader extends StatelessWidget {
                       if (!compact && onOpenSpaceFeed != null) ...[
                         IconButton(
                           style: iconStyle,
-                          tooltip: 'Space feed',
+                          tooltip: context.l10n.spaceFeed,
                           onPressed: onOpenSpaceFeed,
                           icon: const Icon(Icons.dynamic_feed_outlined),
                         ),
@@ -298,7 +299,7 @@ class WorkspaceHeader extends StatelessWidget {
                       if (onOpenWidgetsLibrary != null)
                         IconButton(
                           style: iconStyle,
-                          tooltip: 'Widgets & windows',
+                          tooltip: context.l10n.widgetsWindows,
                           onPressed: onOpenWidgetsLibrary,
                           icon: const Icon(Icons.widgets_outlined),
                         ),
@@ -430,20 +431,20 @@ class _AnchoredWorkspaceBar extends StatelessWidget {
               children: [
                 if (onOpenLibrary != null)
                   IconButton(
-                    tooltip: 'Library',
+                    tooltip: context.l10n.libraryLabel,
                     onPressed: onOpenLibrary,
                     icon: const Icon(Icons.menu_rounded),
                   ),
                 if (onBackToFeed != null)
                   IconButton(
-                    tooltip: 'Home',
+                    tooltip: context.l10n.home,
                     onPressed: onBackToFeed,
                     icon: const Icon(Icons.arrow_back_rounded),
                   ),
                 if (onOpenNotifications != null)
                   IconButton(
                     style: iconStyle,
-                    tooltip: 'Notifications',
+                    tooltip: context.l10n.notifications,
                     onPressed: onOpenNotifications,
                     icon: Badge(
                       isLabelVisible: unreadNotifications > 0,
@@ -466,28 +467,28 @@ class _AnchoredWorkspaceBar extends StatelessWidget {
                 ),
                 if (room != null && onGoHome != null)
                   IconButton(
-                    tooltip: 'Workspace home',
+                    tooltip: context.l10n.workspaceHome,
                     onPressed: onGoHome,
                     icon: const Icon(Icons.home_outlined),
                   ),
                 if (onOpenAdmin != null)
                   IconButton.filledTonal(
                     style: iconStyle,
-                    tooltip: 'Admin',
+                    tooltip: context.l10n.admin,
                     onPressed: onOpenAdmin,
                     icon: const Icon(Icons.space_dashboard_outlined),
                   ),
                 if (onOpenSpaceFeed != null)
                   IconButton(
                     style: iconStyle,
-                    tooltip: 'Space feed',
+                    tooltip: context.l10n.spaceFeed,
                     onPressed: onOpenSpaceFeed,
                     icon: const Icon(Icons.dynamic_feed_outlined),
                   ),
                 if (onOpenWidgetsLibrary != null)
                   IconButton(
                     style: iconStyle,
-                    tooltip: 'Widgets & windows',
+                    tooltip: context.l10n.widgetsWindows,
                     onPressed: onOpenWidgetsLibrary,
                     icon: const Icon(Icons.widgets_outlined),
                   ),
@@ -546,7 +547,7 @@ class _HomePill extends StatelessWidget {
     final onPrimary = Theme.of(context).colorScheme.onPrimary;
     final shape = context.buttonRecipe.border();
     return Tooltip(
-      message: 'Home',
+      message: context.l10n.home,
       child: SizedBox(
         height: _height,
         child: FilledButton(
@@ -566,7 +567,7 @@ class _HomePill extends StatelessWidget {
               Icon(Icons.arrow_back_rounded, size: 15, color: onPrimary),
               const SizedBox(width: 5),
               Text(
-                'Home',
+                context.l10n.home,
                 style: TextStyle(
                   color: onPrimary,
                   fontWeight: FontWeight.w600,
@@ -615,7 +616,7 @@ class _KashiWordmark extends StatelessWidget {
           if (persian) ...[
           const SizedBox(width: 6),
           Text(
-            'بادی',
+            context.l10n.msg,
             maxLines: 1,
             textDirection: TextDirection.rtl,
             style: TextStyle(
@@ -809,10 +810,10 @@ class _WorkspacePickerState extends State<WorkspacePicker> {
                       icon: embedded
                           ? Icons.workspaces_rounded
                           : Icons.rocket_launch_rounded,
-                      title: embedded ? 'Spaces' : 'Switch workspace',
+                      title: embedded ? context.l10n.spaces : context.l10n.switchWorkspace,
                       subtitle: embedded
-                          ? 'Open a workspace or start a new one'
-                          : 'Drift between rooms, desks and feeds',
+                          ? context.l10n.openAWorkspaceOrStartA
+                          : context.l10n.driftBetweenRoomsDesksAndFeeds,
                       dense: dense,
                       onClose: embedded ? null : () => Navigator.pop(context),
                     ),
@@ -847,7 +848,7 @@ class _WorkspacePickerState extends State<WorkspacePicker> {
                     SoftSearchField(
                       dense: dense,
                       autofocus: !embedded,
-                      hintText: 'Search workspaces…',
+                      hintText: context.l10n.searchWorkspaces,
                       onChanged: (v) => setState(() => query = v),
                     ),
                     SizedBox(height: dense ? AppSpacing.sm : AppSpacing.md),
@@ -888,8 +889,8 @@ class _WorkspacePickerState extends State<WorkspacePicker> {
                                     dense: dense,
                                     selected: widget.feedSelected,
                                     accent: scheme.primary,
-                                    title: 'Home',
-                                    subtitle: 'Your feed',
+                                    title: context.l10n.home,
+                                    subtitle: context.l10n.yourFeed,
                                     icon: Icons.home_rounded,
                                     onTap: widget.onOpenFeed!,
                                   );
@@ -943,7 +944,7 @@ class _WorkspacePickerState extends State<WorkspacePicker> {
                                         space.id.isNotEmpty
                                     ? () => widget.onSettings!(space)
                                     : null,
-                                settingsTooltip: 'Settings for $name',
+                                settingsTooltip: context.l10n.settingsFor(name),
                               );
                               return StaggerIn(
                                 index: stagger,
@@ -972,7 +973,7 @@ class _WorkspacePickerState extends State<WorkspacePicker> {
   bool get _showFeed {
     if (widget.onOpenFeed == null) return false;
     final q = query.trim().toLowerCase();
-    return q.isEmpty || 'home feed'.contains(q);
+    return q.isEmpty || context.l10n.homeFeed.contains(q);
   }
 }
 
@@ -998,10 +999,10 @@ class _DockedHere extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final isHome = feedSelected || currentName.isEmpty;
-    final title = isHome ? 'Home' : currentName;
+    final title = isHome ? context.l10n.home : currentName;
     final subtitle = isHome
-        ? 'Your feed'
-        : "${roomCount ?? 0} rooms · You're here";
+        ? context.l10n.yourFeed
+        : context.l10n.roomsYouReHere(roomCount ?? 0);
     final accent = isHome
         ? scheme.primary
         : portalAccentFor(title, scheme, context);
@@ -1420,7 +1421,7 @@ class _NewPortalTile extends StatelessWidget {
                 ),
                 SizedBox(height: dense ? 8 : 10),
                 Text(
-                  'New workspace',
+                  context.l10n.newWorkspace,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: dense ? 12 : 13.5,
@@ -1429,7 +1430,7 @@ class _NewPortalTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Open a portal',
+                  context.l10n.openAPortal,
                   style: TextStyle(
                     fontSize: dense ? 9 : 10.5,
                     color: scheme.onSurfaceVariant,
@@ -1494,7 +1495,7 @@ Future<Workspace?> promptCreateWorkspace(
     if (!context.mounted) return null;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Create failed: $e')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.createFailed(e))));
     return null;
   }
 }
@@ -1516,7 +1517,7 @@ class _CreateWorkspaceDialogState extends State<_CreateWorkspaceDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('New workspace'),
+      title: Text(context.l10n.newWorkspace),
       content: SizedBox(
         width: 360,
         child: TextField(
@@ -1525,20 +1526,20 @@ class _CreateWorkspaceDialogState extends State<_CreateWorkspaceDialog> {
           onSubmitted: (v) {
             if (v.trim().isNotEmpty) Navigator.pop(context, v.trim());
           },
-          decoration: const InputDecoration(labelText: 'Workspace name'),
+          decoration: InputDecoration(labelText: context.l10n.workspaceName),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () {
             final v = controller.text.trim();
             if (v.isNotEmpty) Navigator.pop(context, v);
           },
-          child: const Text('Create'),
+          child: Text(context.l10n.create),
         ),
       ],
     );

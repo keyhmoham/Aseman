@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../layout/app_layout.dart';
 import 'app_shape.dart';
 import 'app_surfaces.dart';
@@ -465,7 +466,7 @@ ThemePaletteOption _resolvePalette(
     for (final opt in pack.selectablePalettes) {
       if (opt.accent.toARGB32() == accent.toARGB32()) return opt;
     }
-    return ThemePaletteOption(id: 'custom', label: 'Custom', accent: accent);
+    return ThemePaletteOption(id: 'custom', label: appL10n.custom, accent: accent);
   }
   return pack.defaultPalette;
 }

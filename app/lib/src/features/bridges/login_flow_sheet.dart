@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/network/messenger_gateway.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_roles.dart';
@@ -169,7 +170,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
                       Text(widget.platform.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 24, height: 1.15, letterSpacing: -.4, fontWeight: FontWeight.w800)),
                     ]),
                   ),
-                  IconButton(tooltip: 'Cancel', onPressed: _cancel, icon: const Icon(Icons.close_rounded)),
+                  IconButton(tooltip: context.l10n.cancel, onPressed: _cancel, icon: const Icon(Icons.close_rounded)),
                 ]),
                 if (lead.isNotEmpty && _error == null && step?.type != 'cookies') ...[
                   const SizedBox(height: 12),
@@ -199,7 +200,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
   }
 
   Widget _flowPicker(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const AppFieldLabel('How do you want to connect?'),
+        AppFieldLabel(context.l10n.howDoYouWantToConnect),
         QuietList(children: [
           for (final f in widget.platform.flows)
             QuietTile(
@@ -237,7 +238,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
                 _error = null;
                 if (widget.platform.flows.length == 1) _start(widget.platform.flows.first);
               }),
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ),
         ]),
@@ -256,7 +257,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
               for (final f in step.fields) Padding(padding: const EdgeInsets.only(bottom: 18), child: _field(f)),
             ]),
           ),
-          SizedBox(width: double.infinity, child: FilledButton(onPressed: _busy ? null : _submitForm, child: _busy ? const _Spinner() : const Text('Continue'))),
+          SizedBox(width: double.infinity, child: FilledButton(onPressed: _busy ? null : _submitForm, child: _busy ? const _Spinner() : Text(context.l10n.continueLabel2))),
         ];
       case 'display_and_wait':
         final d = step.display;
@@ -276,10 +277,10 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
               child: Row(children: [
                 Expanded(child: SelectableText(d.data, textAlign: TextAlign.center, style: text.headlineMedium?.copyWith(fontFamily: 'monospace', letterSpacing: 4, fontWeight: FontWeight.w800))),
                 IconButton(
-                  tooltip: 'Copy the code',
+                  tooltip: context.l10n.copyTheCode,
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: d.data));
-                    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Code copied.')));
+                    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.codeCopied)));
                   },
                   icon: const Icon(Icons.copy_rounded),
                 ),
@@ -302,7 +303,7 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
           ),
         ];
       default:
-        return [_Unsupported('This kind of sign-in step (${step.type}) is not supported in this version of the app.')];
+        return [_Unsupported(context.l10n.thisKindOfSignInStep(step.type))];
     }
   }
 
@@ -363,7 +364,7 @@ class _Waiting extends StatelessWidget {
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         const _Spinner(),
         const SizedBox(width: 10),
-        Text('Waiting for you…', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        Text(context.l10n.waitingForYou, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
       ]);
 }
 
@@ -409,7 +410,7 @@ class _CookiesStepState extends State<_CookiesStep> {
     final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     if (!ok && mounted) {
       await Clipboard.setData(ClipboardData(text: url));
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The address was copied: open it in a private window.')));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.theAddressWasCopiedOpenIt)));
     }
   }
 
@@ -418,10 +419,10 @@ class _CookiesStepState extends State<_CookiesStep> {
     final c = widget.cookies;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    if (c == null) return const _Unsupported('This sign-in step did not say what it needs. Try again later.');
+    if (c == null) return _Unsupported(context.l10n.thisSignInStepDidNot);
     final needed = [for (final f in c.fields) if (f.required) f.id];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('${widget.platformName} signs in on its own web page, and a web page cannot read another site\'s cookies. So do this on a computer, then paste the result here:', style: text.bodyMedium),
+      Text(context.l10n.signsInOnItsOwnWeb(widget.platformName), style: text.bodyMedium),
       const SizedBox(height: 10),
       _num('1', 'Open this page in a private (incognito) window and sign in.'),
       Row(children: [
@@ -429,14 +430,14 @@ class _CookiesStepState extends State<_CookiesStep> {
           key: const ValueKey('open-signin-page'),
           onPressed: () => _open(c.url),
           icon: const Icon(Icons.open_in_new_rounded, size: 18),
-          label: const Text('Open the sign-in page'),
+          label: Text(context.l10n.openTheSignInPage),
         ),
         const SizedBox(width: 8),
         IconButton(
-          tooltip: 'Copy the address',
+          tooltip: context.l10n.copyTheAddress,
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: c.url));
-            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Address copied.')));
+            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.addressCopied)));
           },
           icon: const Icon(Icons.copy_rounded),
         ),
@@ -447,7 +448,7 @@ class _CookiesStepState extends State<_CookiesStep> {
       if (c.jsRequired)
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text('This network also needs a script to run on its page, which pasting cannot do: it may not work from here.', style: TextStyle(color: scheme.error)),
+          child: Text(context.l10n.thisNetworkAlsoNeedsAScript, style: TextStyle(color: scheme.error)),
         ),
       const SizedBox(height: 10),
       TextField(
@@ -460,18 +461,18 @@ class _CookiesStepState extends State<_CookiesStep> {
         style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
         decoration: InputDecoration(
           border: const OutlineInputBorder(),
-          hintText: "curl 'https://…' -H 'cookie: …'",
+          hintText: context.l10n.curlHttpsHCookie,
           errorText: widget.problem,
           errorMaxLines: 4,
         ),
       ),
       const SizedBox(height: 6),
-      Text('What you paste is sent to your own server only, to sign you in. It is not stored by this app.', style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+      Text(context.l10n.whatYouPasteIsSentTo, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
       const SizedBox(height: 10),
       FilledButton(
         key: const ValueKey('cookie-submit'),
         onPressed: widget.busy ? null : () => widget.onSubmit(_paste.text),
-        child: widget.busy ? const _Spinner() : const Text('Continue'),
+        child: widget.busy ? const _Spinner() : Text(context.l10n.continueLabel2),
       ),
     ]);
   }

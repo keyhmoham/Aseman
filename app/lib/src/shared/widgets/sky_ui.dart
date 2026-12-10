@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
@@ -209,7 +210,7 @@ class SkySectionHeader extends StatelessWidget {
     final close = onClose == null
         ? null
         : IconButton(
-            tooltip: 'Close',
+            tooltip: context.l10n.close,
             onPressed: onClose,
             style: IconButton.styleFrom(
               backgroundColor:

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import 'oauth_window.dart';
 
@@ -101,7 +102,7 @@ class McpSignIn {
         case 'needs_client':
           throw McpNeedsClient(
               start.error.isEmpty
-                  ? 'This provider needs an OAuth client you create.'
+                  ? context.l10n.thisProviderNeedsAnOauthClient2
                   : start.error,
               start.redirectUri.isEmpty ? redirect : start.redirectUri);
         case 'authorize':
@@ -150,7 +151,7 @@ String mcpSignInMessage(Object error) {
       .replaceFirst(RegExp(r'^(Bad state|Exception|StateError):\s*'), '')
       .replaceAllMapped(RegExp(r'https?://[^\s)]+'), (m) {
         final host = Uri.tryParse(m[0]!)?.host ?? '';
-        return host.isEmpty ? 'the provider' : host;
+        return host.isEmpty ? appL10n.theProvider : host;
       })
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();

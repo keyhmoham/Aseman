@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../core/l10n/l10n.dart';
 import 'card_frame.dart';
 
 /// Calls a node action for a card (an approval's answer, a secret, a task).
@@ -154,11 +155,11 @@ class _AgUiApprovalState extends State<AgUiApproval> {
     final answered = switch (status) {
       'approved' =>
         approval['answer'] == 'always'
-            ? 'Allowed, and always allowed from now on'
-            : 'Allowed once',
-      'refused' => 'Refused',
-      'expired' => 'No answer in time: not done',
-      'canceled' => 'Canceled',
+            ? context.l10n.allowedAndAlwaysAllowedFromNow
+            : context.l10n.allowedOnce,
+      'refused' => context.l10n.refused,
+      'expired' => context.l10n.noAnswerInTimeNotDone,
+      'canceled' => context.l10n.canceled,
       _ => '',
     };
     final pending = answered.isEmpty;
@@ -166,11 +167,11 @@ class _AgUiApprovalState extends State<AgUiApproval> {
     final tool = '${p['tool'] ?? ''}';
     final effect = '${p['effect'] ?? ''}';
     final shortState = switch (status) {
-      'approved' => 'Allowed',
-      'refused' => 'Refused',
-      'expired' => 'Expired',
-      'canceled' => 'Canceled',
-      _ => needsYou ? 'Needs you' : 'Waiting',
+      'approved' => context.l10n.allowed,
+      'refused' => context.l10n.refused,
+      'expired' => context.l10n.expired,
+      'canceled' => context.l10n.canceled,
+      _ => needsYou ? context.l10n.needsYou : context.l10n.waiting,
     };
     return AgUiCard(
       icon: Icons.verified_user_outlined,
@@ -190,7 +191,7 @@ class _AgUiApprovalState extends State<AgUiApproval> {
             TextSpan(
               style: const TextStyle(fontSize: 13),
               children: [
-                const TextSpan(text: 'To '),
+                TextSpan(text: context.l10n.to),
                 TextSpan(
                   text: recipients.join(', '),
                   style: const TextStyle(fontWeight: FontWeight.w700),
@@ -214,11 +215,11 @@ class _AgUiApprovalState extends State<AgUiApproval> {
             ),
           ),
         if ('${p['rule'] ?? ''}'.isNotEmpty)
-          _note(context, 'Asked by the rule ${p['rule']}'),
+          _note(context, context.l10n.askedByTheRule("${p['rule']}")),
         if (answered.isNotEmpty)
           AgUiAnswered(prefix: answered)
         else if (!needsYou)
-          _note(context, 'Waiting on the person this agent works for.')
+          _note(context, context.l10n.waitingOnThePersonThisAgent)
         else
           Wrap(
             spacing: 8,
@@ -226,16 +227,16 @@ class _AgUiApprovalState extends State<AgUiApproval> {
             children: [
               FilledButton(
                 onPressed: busy ? null : () => _answer('once'),
-                child: const Text('Allow once'),
+                child: Text(context.l10n.allowOnce),
               ),
               OutlinedButton(
                 onPressed: busy ? null : () => _answer('always'),
-                child: const Text('Always allow'),
+                child: Text(context.l10n.alwaysAllow),
               ),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: scheme.error),
                 onPressed: busy ? null : () => _answer('refuse'),
-                child: const Text('Refuse'),
+                child: Text(context.l10n.refuse),
               ),
             ],
           ),
@@ -300,9 +301,9 @@ class _AgUiSecretState extends State<AgUiSecret> {
     return AgUiCard(
       icon: Icons.key_rounded,
       title: 'An agent needs ${p['name'] ?? 'a credential'}',
-      subtitle: site.isEmpty ? '' : 'For $site',
+      subtitle: site.isEmpty ? '' : context.l10n.forLabel(site),
       status: done,
-      statusTone: done == 'Declined' ? AgUiTone.neutral : AgUiTone.success,
+      statusTone: done == context.l10n.declined ? AgUiTone.neutral : AgUiTone.success,
       children: [
         if ('${p['reason'] ?? ''}'.isNotEmpty)
           Text(
@@ -312,7 +313,7 @@ class _AgUiSecretState extends State<AgUiSecret> {
         if (done.isNotEmpty)
           const SizedBox.shrink()
         else if (AgUiActions.of(context) == null)
-          _note(context, 'Open this conversation in the app to answer.')
+          _note(context, context.l10n.openThisConversationInTheApp)
         else ...[
           TextField(
             controller: value,
@@ -329,7 +330,7 @@ class _AgUiSecretState extends State<AgUiSecret> {
               ),
               labelText: '${p['name'] ?? 'Secret'}',
               suffixIcon: IconButton(
-                tooltip: hidden ? 'Show' : 'Hide',
+                tooltip: hidden ? context.l10n.showLabel : context.l10n.hideLabel,
                 icon: Icon(hidden ? Icons.visibility : Icons.visibility_off),
                 onPressed: () => setState(() => hidden = !hidden),
               ),
@@ -337,18 +338,18 @@ class _AgUiSecretState extends State<AgUiSecret> {
           ),
           _note(
             context,
-            'The agent never sees it: it is sealed in this node\'s vault.',
+            context.l10n.theAgentNeverSeesItIt,
           ),
           Wrap(
             spacing: 8,
             children: [
               FilledButton(
                 onPressed: busy ? null : _send,
-                child: const Text('Save'),
+                child: Text(context.l10n.save),
               ),
               TextButton(
                 onPressed: busy ? null : () => _send(decline: true),
-                child: const Text('Decline'),
+                child: Text(context.l10n.decline),
               ),
             ],
           ),
@@ -437,11 +438,11 @@ class _AgUiHandoverState extends State<AgUiHandover> {
     return AgUiCard(
       icon: Icons.back_hand_outlined,
       tone: held ? AgUiTone.success : AgUiTone.info,
-      title: 'Your turn on the project computer',
+      title: context.l10n.yourTurnOnTheProjectComputer,
       status: held
-          ? 'You have it'
+          ? context.l10n.youHaveIt
           : status == 'released'
-          ? 'Handed back'
+          ? context.l10n.handedBack
           : '',
       statusTone: held ? AgUiTone.success : AgUiTone.neutral,
       children: [
@@ -452,7 +453,7 @@ class _AgUiHandoverState extends State<AgUiHandover> {
           ),
         if ('${p['url'] ?? ''}'.isNotEmpty) _note(context, '${p['url']}'),
         if (a == null || a.spaceId.isEmpty)
-          _note(context, 'Open this project in the app to take over.')
+          _note(context, context.l10n.openThisProjectInTheApp)
         else if (held) ...[
           TextField(
             controller: note,
@@ -463,7 +464,7 @@ class _AgUiHandoverState extends State<AgUiHandover> {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              hintText: 'What you did (optional)',
+              hintText: context.l10n.whatYouDidOptional,
             ),
           ),
           Wrap(
@@ -473,24 +474,24 @@ class _AgUiHandoverState extends State<AgUiHandover> {
               FilledButton.icon(
                 onPressed: busy ? null : () => _run('control_release'),
                 icon: const Icon(Icons.smart_toy_outlined, size: 18),
-                label: const Text('Hand back to the agents'),
+                label: Text(context.l10n.handBackToTheAgents),
               ),
               if (a.onOpenComputer != null)
                 TextButton(
                   onPressed: a.onOpenComputer,
-                  child: const Text('Open computer'),
+                  child: Text(context.l10n.openComputer),
                 ),
             ],
           ),
         ] else if (status == 'released')
-          _note(context, 'The agents continue.')
+          _note(context, context.l10n.theAgentsContinue)
         else
           Align(
             alignment: Alignment.centerLeft,
             child: FilledButton.icon(
               onPressed: busy ? null : () => _run('control_take'),
               icon: const Icon(Icons.mouse_outlined, size: 18),
-              label: const Text('Take control'),
+              label: Text(context.l10n.takeControl),
             ),
           ),
         if (error.isNotEmpty) _note(context, error, error: true),
@@ -541,7 +542,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
       icon: Icons.lightbulb_outline_rounded,
       title: '${p['title'] ?? 'A suggestion'}',
       status: done,
-      statusTone: done == 'Started' ? AgUiTone.success : AgUiTone.neutral,
+      statusTone: done == context.l10n.started ? AgUiTone.success : AgUiTone.neutral,
       children: [
         if ('${p['detail'] ?? ''}'.isNotEmpty)
           Text(
@@ -554,7 +555,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
                   alignment: Alignment.centerLeft,
                   child: TextButton(
                     onPressed: a!.onOpenTasks,
-                    child: const Text('See it in Tasks'),
+                    child: Text(context.l10n.seeItInTasks),
                   ),
                 )
               : const SizedBox.shrink()
@@ -564,11 +565,11 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
             children: [
               FilledButton(
                 onPressed: busy ? null : () => _run('task_start'),
-                child: const Text('Start'),
+                child: Text(context.l10n.start),
               ),
               TextButton(
                 onPressed: busy ? null : () => _run('task_hide'),
-                child: const Text('Hide'),
+                child: Text(context.l10n.hideLabel),
               ),
             ],
           ),
@@ -592,7 +593,7 @@ class AgUiConnect extends StatelessWidget {
       icon: Icons.login_rounded,
       title: 'Sign in to ${props['name'] ?? 'an app'}',
       children: [
-        _note(context, 'Open this conversation in the app to sign in.'),
+        _note(context, context.l10n.openThisConversationInTheApp2),
       ],
     );
   }

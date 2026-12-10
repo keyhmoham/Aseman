@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/device_meta.dart';
 import '../../core/network/session_store.dart';
@@ -14,6 +15,7 @@ import '../../domain/models/market_quote.dart';
 import '../../domain/models/message.dart';
 import '../../domain/models/room.dart';
 import '../../features/rooms/domain/room_work.dart';
+import '../../features/tools/domain/mcp_directory.dart';
 import '../../features/tools/domain/widget_dsl.dart';
 import '../models/app_notification.dart';
 import '../models/bot.dart';
@@ -23,7 +25,6 @@ import '../models/profile.dart';
 import '../models/space.dart';
 import '../models/theme_pack_remote.dart';
 import '../models/uploaded_file.dart';
-import '../../features/tools/domain/mcp_directory.dart';
 import 'backend_capabilities.dart';
 import 'backend_service.dart';
 
@@ -1487,8 +1488,8 @@ class BuddyService implements BackendService {
     });
     final id = '${(resp.body as Map?)?['file_id'] ?? ''}';
     if (id.isEmpty) {
-      throw const ApiException(
-          'UPLOAD_FAILED', 'The picture could not be stored');
+      throw ApiException(
+          'UPLOAD_FAILED', appL10n.thePictureCouldNotBeStored);
     }
     return id;
   }
@@ -1576,7 +1577,7 @@ class BuddyService implements BackendService {
     );
     if (resp.statusCode != 200) {
       throw ApiException(
-          'DOWNLOAD_FAILED', 'Download failed: ${resp.statusCode}');
+          'DOWNLOAD_FAILED', appL10n.downloadFailed2(resp.statusCode));
     }
     return resp.bodyBytes;
   }

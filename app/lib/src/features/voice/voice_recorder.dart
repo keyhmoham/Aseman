@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:record/record.dart';
 
+import '../../core/l10n/l10n.dart';
 import 'voice_model.dart';
 
 /// A finished voice note ready for `users.dm_file_upload` (`voice: true`).
@@ -46,7 +47,7 @@ class VoiceMessageRecorder {
   Future<void> start() async {
     if (_active) return;
     if (!await _recorder.hasPermission()) {
-      throw StateError('Allow microphone access to record a voice message.');
+      throw StateError(appL10n.allowMicrophoneAccessToRecordA);
     }
     _pcm.clear();
     _levels.clear();
@@ -76,7 +77,7 @@ class VoiceMessageRecorder {
   /// Stop and build the voice note. Throws if nothing was captured.
   Future<VoiceNote> stop() async {
     if (!_active) {
-      throw StateError('Nothing was recorded.');
+      throw StateError(appL10n.nothingWasRecorded);
     }
     _active = false;
     final started = _startedAt ?? DateTime.now();
@@ -92,7 +93,7 @@ class VoiceMessageRecorder {
     final durationMs =
         (fromSamples > 0 ? fromSamples : elapsed).clamp(0, maxVoiceMs);
     if (pcm.isEmpty) {
-      throw StateError('Nothing was recorded.');
+      throw StateError(appL10n.nothingWasRecorded);
     }
     final stamp = started
         .toUtc()

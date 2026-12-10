@@ -13,7 +13,7 @@ class _MobileTabs extends StatelessWidget {
   Widget build(BuildContext context) => SegmentedTabBar(
     selectedIndex: selected,
     onTap: onSelect,
-    labels: ['Desk', room == null ? 'Feed' : 'Chat'],
+    labels: [context.l10n.desk, room == null ? context.l10n.feed : context.l10n.chat],
     icons: [
       Icons.dashboard_customize_outlined,
       room == null ? Icons.dynamic_feed_outlined : Icons.forum_outlined,
@@ -226,7 +226,7 @@ class _LibraryPanel extends StatelessWidget {
                   color: Theme.of(context).colorScheme.outlineVariant,
                 ),
                 IconButton(
-                  tooltip: 'Workspace settings',
+                  tooltip: context.l10n.workspaceSettings,
                   onPressed: onOpenSettings,
                   icon: Icon(
                     Icons.settings_outlined,
@@ -276,14 +276,14 @@ class _LibraryPanel extends StatelessWidget {
                     if (active < facilitiesTab) ...[
                       IconButton.filledTonal(
                         visualDensity: VisualDensity.compact,
-                        tooltip: 'Find ${labels[active].toLowerCase()}',
+                        tooltip: context.l10n.find2(labels[active].toLowerCase()),
                         onPressed: onSearch,
                         icon: const Icon(Icons.search_rounded, size: 18),
                       ),
                       const SizedBox(width: 3),
                       IconButton(
                         visualDensity: VisualDensity.compact,
-                        tooltip: active == 0 ? 'New room' : 'Add',
+                        tooltip: active == 0 ? context.l10n.newRoom : context.l10n.add2,
                         onPressed: active == 0 ? onCreateRoom : null,
                         icon: const Icon(Icons.add_rounded, size: 19),
                       ),
@@ -343,9 +343,9 @@ class _LibraryPanel extends StatelessWidget {
     if (tab >= facilitiesTab) {
       final deps = dependencies;
       if (deps == null || spaceId.isEmpty) {
-        return const _LibraryEmpty(
+        return _LibraryEmpty(
           icon: Icons.cloud_off_outlined,
-          message: 'Open a workspace to manage its facilities.',
+          message: context.l10n.openAWorkspaceToManageIts,
         );
       }
       if (tab == facilitiesTab) {
@@ -392,7 +392,7 @@ class _LibraryPanel extends StatelessWidget {
         itemBuilder: (context, index) {
           if (index == agents.length) {
             return _AddBotTile(
-              label: 'Add agent',
+              label: context.l10n.addAgent,
               icon: Icons.smart_toy_outlined,
               candidates: candidates,
               userId: dependencies
@@ -429,9 +429,9 @@ class _LibraryPanel extends StatelessWidget {
                 )
                 .toList();
       if (tools.isEmpty && candidates.isEmpty && addApp == null) {
-        return const _LibraryEmpty(
+        return _LibraryEmpty(
           icon: Icons.widgets_outlined,
-          message: 'No apps in this workspace yet — add one.',
+          message: context.l10n.noAppsInThisWorkspaceYet,
         );
       }
       return ListView.separated(
@@ -447,7 +447,7 @@ class _LibraryPanel extends StatelessWidget {
           }
           if (index == tools.length) {
             return _AddBotTile(
-              label: 'Add app',
+              label: context.l10n.addApp,
               icon: Icons.widgets_outlined,
               candidates: candidates,
               userId: dependencies
@@ -464,7 +464,7 @@ class _LibraryPanel extends StatelessWidget {
             label: bot.name,
             subtitle:
                 personalApp(connection?.auth ?? '') && !connection!.connected
-                ? 'Needs your sign-in'
+                ? context.l10n.needsYourSignIn
                 : '${bot.toolModeLabel} · ${bot.status}',
             icon: Icons.widgets_outlined,
             dependencies: dependencies,
@@ -479,9 +479,9 @@ class _LibraryPanel extends StatelessWidget {
         },
       );
     }
-    return const _LibraryEmpty(
+    return _LibraryEmpty(
       icon: Icons.folder_outlined,
-      message: 'Nothing here yet. Upload files to your workspace.',
+      message: context.l10n.nothingHereYetUploadFilesTo,
     );
   }
 }
@@ -572,7 +572,7 @@ class _LibraryEmpty extends StatelessWidget {
   Widget build(BuildContext context) => PanelEmpty(
         compact: true,
         icon: icon,
-        title: 'Nothing here',
+        title: context.l10n.nothingHere,
         message: message,
       );
 }
@@ -696,7 +696,7 @@ class _LibraryFilesListState extends State<_LibraryFilesList> {
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Text(
-            'No files in this workspace yet. Upload one to see it here.',
+            context.l10n.noFilesInThisWorkspaceYet,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 10,
@@ -840,8 +840,8 @@ class _LibraryRoomCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             hall
-                                ? 'Workspace feed · live now'
-                                : '${4 + index * 3} active · ${12 + index} new',
+                                ? context.l10n.workspaceFeedLiveNow
+                                : context.l10n.activeNew(4 + index * 3, 12 + index),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -859,10 +859,10 @@ class _LibraryRoomCard extends StatelessWidget {
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Room profile',
+                tooltip: context.l10n.roomProfile,
                 onPressed: () => _openEntityProfile(
                   context,
-                  'Rooms',
+                  context.l10n.rooms,
                   name,
                   dependencies,
                   spaceId,
@@ -902,7 +902,7 @@ class _LibraryListCard extends StatelessWidget {
       onTap: kind == 1 || kind == 2
           ? () => _openEntityProfile(
               context,
-              kind == 1 ? 'Agents' : 'Apps',
+              kind == 1 ? context.l10n.agents : context.l10n.apps,
               label,
               dependencies,
             )
@@ -988,7 +988,7 @@ class _LibraryBotCard extends StatelessWidget {
       child: InkWell(
         onTap: () => _openEntityProfile(
           context,
-          'Agents',
+          context.l10n.agents,
           bot.name,
           dependencies,
           spaceId,
@@ -1033,7 +1033,7 @@ class _LibraryBotCard extends StatelessWidget {
               if (onRemove != null)
                 IconButton(
                   visualDensity: VisualDensity.compact,
-                  tooltip: 'Remove from workspace',
+                  tooltip: context.l10n.removeFromWorkspace,
                   onPressed: onRemove,
                   icon: const Icon(Icons.close_rounded, size: 17),
                 ),
@@ -1082,21 +1082,21 @@ class _AddAppTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Add an app',
-                      style: TextStyle(
+                      context.l10n.addAnApp,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      'MCP server, with sign-in',
-                      style: TextStyle(fontSize: 10),
+                      context.l10n.mcpServerWithSignIn,
+                      style: const TextStyle(fontSize: 10),
                     ),
                   ],
                 ),
@@ -1128,9 +1128,9 @@ class _AddBotTile extends StatelessWidget {
       showAppDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Nothing to add'),
-          content: const Text(
-            'No bots of this type are available yet. Create one in My bots or install from the market.',
+          title: Text(context.l10n.nothingToAdd),
+          content: Text(
+            context.l10n.noBotsOfThisTypeAre,
           ),
           actions: [
             TextButton(
@@ -1154,7 +1154,7 @@ class _AddBotTile extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Add $label',
+                  context.l10n.add3(label),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
@@ -1275,7 +1275,7 @@ class _LibraryToolCard extends StatelessWidget {
       onTap:
           onTap ??
           () =>
-              _openEntityProfile(context, 'Apps', label, dependencies, spaceId),
+              _openEntityProfile(context, context.l10n.apps, label, dependencies, spaceId),
       borderRadius: corners,
       child: Padding(
         padding: const EdgeInsets.all(10),
@@ -1331,7 +1331,7 @@ class _LibraryToolCard extends StatelessWidget {
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
-                          subtitle ?? 'Connected',
+                          subtitle ?? context.l10n.connected,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -1351,8 +1351,8 @@ class _LibraryToolCard extends StatelessWidget {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: connected
-                    ? 'Reconnect your account'
-                    : 'Connect your account',
+                    ? context.l10n.reconnectYourAccount
+                    : context.l10n.connectYourAccount,
                 onPressed: onConnect,
                 icon: Icon(
                   connected ? Icons.sync_rounded : Icons.login_rounded,
@@ -1363,7 +1363,7 @@ class _LibraryToolCard extends StatelessWidget {
             if (onRemove != null)
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Remove from workspace',
+                tooltip: context.l10n.removeFromWorkspace,
                 onPressed: onRemove,
                 icon: const Icon(Icons.close_rounded, size: 17),
               ),

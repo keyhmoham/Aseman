@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import '../l10n/app_localizations.dart';
 import 'app_dependencies.dart';
 import 'core/deferred/deferred_loader.dart';
 import 'core/l10n/l10n.dart';
@@ -108,7 +107,7 @@ class _BuddyAppState extends State<BuddyApp> {
         child: MaterialApp(
           navigatorKey: BuddyApp.navigatorKey,
           debugShowCheckedModeBanner: false,
-          title: PlatformMode.active ? PlatformMode.slug : context.l10n.buddy,
+          title: PlatformMode.active ? PlatformMode.slug : 'Buddy',
           theme: AppTheme.lightWith(
             settings.accent,
             pack: themePacks.pack,

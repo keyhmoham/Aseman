@@ -5,6 +5,8 @@
 /// device's. A port of Decillion's `liveVoiceModel.ts`.
 library;
 
+import '../../../core/l10n/l10n.dart';
+
 /// Where a live voice chat is.
 enum LiveState { starting, listening, thinking, speaking, paused, error }
 
@@ -103,7 +105,7 @@ LiveSnapshot parseLiveSnapshot(
   final note = messages.where((m) => m['id'] == noteId).firstOrNull;
   if (note != null && note['brain'] == 'saved') {
     return LiveSnapshot(
-      answer: const LiveAnswer('Noted.', done: true),
+      answer: LiveAnswer(appL10n.noted, done: true),
       proposal: proposal,
     );
   }

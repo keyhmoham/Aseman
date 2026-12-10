@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
-import '../../../core/layout/breakpoints.dart';
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/theme_roles.dart';
 import '../../../core/theme/buddy_tokens.dart';
+import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
 import '../../../shared/widgets/app_form.dart';
-import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/bot_avatar.dart';
+import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/panel_empty.dart';
 import '../../../shared/widgets/panel_header.dart';
 import '../../../shared/widgets/panel_scaffold.dart';
@@ -172,12 +173,12 @@ class _MarketScreenState extends State<MarketScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${listing.name} added to ${choice.title}')),
+        SnackBar(content: Text(context.l10n.addedTo(listing.name, choice.title))),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not add ${listing.name}: $e')),
+        SnackBar(content: Text(context.l10n.couldNotAdd2(listing.name, e))),
       );
     }
   }
@@ -193,7 +194,7 @@ class _MarketScreenState extends State<MarketScreen> {
   Widget _searchField() => SoftSearchField(
     controller: search,
     dense: true,
-    hintText: 'Search Decillion Store',
+    hintText: context.l10n.searchDecillionStore,
     onSubmitted: (_) => _load(),
     trailing: IconButton(
       onPressed: _load,
@@ -221,10 +222,10 @@ class _MarketScreenState extends State<MarketScreen> {
     FilledButton.icon(
       onPressed: _openPublish,
       icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
-      label: const Text('Publish'),
+      label: Text(context.l10n.publish),
     ),
     IconButton(
-      tooltip: 'Refresh',
+      tooltip: context.l10n.refresh,
       onPressed: _load,
       icon: const Icon(Icons.refresh_rounded),
     ),
@@ -283,8 +284,8 @@ class _MarketScreenState extends State<MarketScreen> {
               compact: compact,
               header: PanelHeader(
                 icon: Icons.storefront_outlined,
-                title: 'Market',
-                subtitle: 'Discover agents and apps on Decillion',
+                title: context.l10n.market,
+                subtitle: context.l10n.discoverAgentsAndAppsOnDecillion,
                 onClose: () => Navigator.pop(context),
                 actions: _actions,
               ),
@@ -388,10 +389,10 @@ class _ListingListState extends State<_ListingList> {
       final apps = widget.shelfNoun == 'apps';
       return PanelEmpty(
         icon: apps ? Icons.apps_outlined : Icons.smart_toy_outlined,
-        title: 'Nothing published here yet',
+        title: context.l10n.nothingPublishedHereYet,
         message: apps
-            ? 'Apps appear here when creators publish them.'
-            : 'Browse agents, then add one to a workspace or a direct chat.',
+            ? context.l10n.appsAppearHereWhenCreatorsPublish
+            : context.l10n.browseAgentsThenAddOneTo,
       );
     }
     final editorial = widget.editorial && _category == null && items.isNotEmpty;
@@ -438,7 +439,7 @@ class _ListingListState extends State<_ListingList> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Text(
-                    'Nothing in this category.',
+                    context.l10n.nothingInThisCategory,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -457,7 +458,7 @@ class _ListingListState extends State<_ListingList> {
                   if (railCount > 0) ...[
                     const SizedBox(height: 18),
                     _ShelfLabel(
-                      'Top charts',
+                      context.l10n.topCharts,
                       trailing: '${items.length} ${widget.shelfNoun}',
                     ),
                     const SizedBox(height: 8),
@@ -489,8 +490,8 @@ class _ListingListState extends State<_ListingList> {
                     const SizedBox(height: 18),
                     _ShelfLabel(
                       railCount > 0
-                          ? 'More to explore'
-                          : 'All ${widget.shelfNoun}',
+                          ? context.l10n.moreToExplore
+                          : context.l10n.all2(widget.shelfNoun),
                     ),
                     const SizedBox(height: 8),
                   ],
@@ -518,7 +519,7 @@ class _ListingListState extends State<_ListingList> {
                   child: TextButton.icon(
                     onPressed: widget.onLoadMore,
                     icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: const Text('Couldn\'t load more. Tap to retry'),
+                    label: Text(context.l10n.couldnTLoadMoreTapTo),
                   ),
                 ),
               ] else if (widget.hasMore || widget.loadingMore) ...[
@@ -554,7 +555,7 @@ class _CategoryRail extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: ChoiceChip(
-              label: const Text('All'),
+              label: Text(context.l10n.all),
               selected: selected == null,
               onSelected: (_) => onSelected(null),
             ),
@@ -677,7 +678,7 @@ class _Spotlight extends StatelessWidget {
         ),
         if (onInstall != null) ...[
           const SizedBox(height: 14),
-          FilledButton(onPressed: onInstall, child: const Text('Add to')),
+          FilledButton(onPressed: onInstall, child: Text(context.l10n.addTo)),
         ],
       ],
     );
@@ -793,7 +794,7 @@ class _ChartTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   minimumSize: const Size(0, 30),
                 ),
-                child: const Text('Add to'),
+                child: Text(context.l10n.addTo),
               ),
             ),
         ],
@@ -885,7 +886,7 @@ class _StoreRow extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     minimumSize: const Size(0, 32),
                   ),
-                  child: const Text('Add to'),
+                  child: Text(context.l10n.addTo),
                 ),
               ],
             ],
@@ -923,7 +924,7 @@ class _ListingArt extends StatelessWidget {
 }
 
 String _priceLabel(MarketListing listing) =>
-    listing.price == 0 ? 'Free' : formatLedgerCredits(listing.price);
+    listing.price == 0 ? appL10n.free : formatLedgerCredits(listing.price);
 
 /// A workspace or a direct-chat space the caller can add a listing into.
 class _SpaceChoice {
@@ -980,7 +981,7 @@ class _AddToDialogState extends State<_AddToDialog> {
             if (space.id.isNotEmpty && space.spaceKind != 'direct')
               _SpaceChoice(
                 id: space.id,
-                title: space.name.isEmpty ? 'Workspace' : space.name,
+                title: space.name.isEmpty ? context.l10n.workspace : space.name,
                 direct: false,
               ),
         ];
@@ -1016,7 +1017,7 @@ class _AddToDialogState extends State<_AddToDialog> {
               children: [
                 Expanded(
                   child: Text(
-                    'Add to a space',
+                    context.l10n.addToASpace,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w800,
                       letterSpacing: -.3,
@@ -1024,7 +1025,7 @@ class _AddToDialogState extends State<_AddToDialog> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Close',
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close_rounded),
                 ),
@@ -1033,7 +1034,7 @@ class _AddToDialogState extends State<_AddToDialog> {
             Padding(
               padding: const EdgeInsets.only(right: 12),
               child: Text(
-                'Choose where ${widget.listingName} should live — a workspace or a direct chat.',
+                context.l10n.chooseWhereShouldLiveAWorkspace(widget.listingName),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -1054,28 +1055,28 @@ class _AddToDialogState extends State<_AddToDialog> {
     if (_error != null) {
       return PanelEmpty(
         icon: Icons.error_outline_rounded,
-        title: 'Could not load spaces',
+        title: context.l10n.couldNotLoadSpaces,
         message: _error!,
       );
     }
     if (_workspaces.isEmpty && _directs.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.workspaces_outlined,
-        title: 'No spaces yet',
+        title: context.l10n.noSpacesYet,
         message:
-            'Create a workspace or open a direct chat, then add from here.',
+            context.l10n.createAWorkspaceOrOpenA,
       );
     }
     return ListView(
       children: [
         if (_workspaces.isNotEmpty) ...[
-          const _ShelfLabel('Workspaces'),
+          _ShelfLabel(context.l10n.workspaces),
           const SizedBox(height: 4),
           for (final space in _workspaces) _choiceTile(space, scheme),
         ],
         if (_directs.isNotEmpty) ...[
           if (_workspaces.isNotEmpty) const SizedBox(height: 12),
-          const _ShelfLabel('Direct chats'),
+          _ShelfLabel(context.l10n.directChats),
           const SizedBox(height: 4),
           for (final chat in _directs) _choiceTile(chat, scheme),
         ],
@@ -1096,7 +1097,7 @@ class _AddToDialogState extends State<_AddToDialog> {
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
-      subtitle: Text(choice.direct ? 'Direct chat' : 'Workspace'),
+      subtitle: Text(choice.direct ? context.l10n.directChat : context.l10n.workspace),
       onTap: () => Navigator.pop(context, choice),
     );
   }
@@ -1172,7 +1173,7 @@ class _PublishDialogState extends State<_PublishDialog> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Publish failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.publishFailed(e))));
     }
   }
 
@@ -1182,41 +1183,41 @@ class _PublishDialogState extends State<_PublishDialog> {
     final shown = _bots.where((b) => b.kind == _type).toList();
     return AppFormFrame(
       icon: Icons.storefront_outlined,
-      title: 'Publish to the market',
-      subtitle: 'Pick one of your bots and set how it is listed.',
-      submit: 'Publish',
+      title: context.l10n.publishToTheMarket,
+      subtitle: context.l10n.pickOneOfYourBotsAnd,
+      submit: context.l10n.publish,
       onSubmit: _loading || _selected == null ? null : _submit,
       children: [
         if (_loading)
           const SkeletonField()
         else if (_bots.isEmpty)
           Text(
-            'You have no bots yet. Create an agent or app first.',
+            context.l10n.youHaveNoBotsYetCreate,
             style: TextStyle(color: scheme.onSurfaceVariant),
           )
         else ...[
           AppSegmentedField<String>(
-            label: 'Type',
+            label: context.l10n.type,
             value: _type,
             onChanged: (v) => setState(() {
               _type = v;
               final match = _bots.where((b) => b.kind == v);
               _selected = match.isEmpty ? null : match.first;
             }),
-            choices: const [
-              AppChoice('agent', 'Agent', icon: Icons.smart_toy_outlined),
-              AppChoice('tool', 'App', icon: Icons.apps_outlined),
+            choices: [
+              AppChoice('agent', context.l10n.agent, icon: Icons.smart_toy_outlined),
+              AppChoice('tool', context.l10n.app, icon: Icons.apps_outlined),
             ],
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AppFieldLabel('Bot'),
+              AppFieldLabel(context.l10n.bot),
               if (shown.isEmpty)
                 Text(
                   _type == 'agent'
-                      ? 'You have no agents yet.'
-                      : 'You have no apps yet.',
+                      ? context.l10n.youHaveNoAgentsYet
+                      : context.l10n.youHaveNoAppsYet,
                   style: TextStyle(color: scheme.onSurfaceVariant),
                 ),
               for (final b in shown)
@@ -1272,24 +1273,24 @@ class _PublishDialogState extends State<_PublishDialog> {
           TextField(
             controller: nameController,
             decoration: InputDecoration(
-              labelText: 'Listing title',
+              labelText: context.l10n.listingTitle,
               hintText: _selected?.name,
-              helperText: 'Leave empty to use the bot’s name.',
+              helperText: context.l10n.leaveEmptyToUseTheBot,
             ),
           ),
           TextField(
             controller: descController,
             minLines: 2,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Description',
+            decoration: InputDecoration(
+              labelText: context.l10n.description,
               alignLabelWithHint: true,
             ),
           ),
           AppAmountField(
-            label: 'Price',
+            label: context.l10n.price,
             hint: _price == 0
-                ? 'Free to add; usage is still billed.'
+                ? context.l10n.freeToAddUsageIsStill2
                 : '≈ ${formatLedgerUsd(creditsToLedger(_price))}',
             value: _price,
             max: 5000,
@@ -1297,8 +1298,8 @@ class _PublishDialogState extends State<_PublishDialog> {
             decimals: 0,
             unit: 'credits',
             presets: const [0, 50, 100, 500, 1000],
-            presetLabel: (v) => v == 0 ? 'Free' : compactDecimal(v),
-            format: (v) => v == 0 ? 'Free' : '${compactDecimal(v)} credits',
+            presetLabel: (v) => v == 0 ? context.l10n.free : compactDecimal(v),
+            format: (v) => v == 0 ? context.l10n.free : '${compactDecimal(v)} credits',
             onChanged: (v) => setState(() => _price = v),
           ),
         ],

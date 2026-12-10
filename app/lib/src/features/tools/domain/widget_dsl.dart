@@ -6,6 +6,8 @@
 /// app's backend VM.
 library;
 
+import '../../../core/l10n/l10n.dart';
+
 // Local lenient readers — keep this domain file free of the Elpian engine
 // so the always-on API client does not pull ~30k LOC into the web entry chunk.
 String? _looseStr(Object? v) =>
@@ -64,7 +66,7 @@ class DeskWidgetDsl {
       name: (_looseStr(entry['name'])) ?? '',
       kind: (_looseStr(entry['kind'])) ?? 'tool',
       status: (_looseStr(entry['status'])) ?? '',
-      title: (_looseStr(d['title'])) ?? (_looseStr(entry['name'])) ?? 'Widget',
+      title: (_looseStr(d['title'])) ?? (_looseStr(entry['name'])) ?? appL10n.widget,
       version: (_looseNum(d['version']))?.toInt() ?? 1,
       refreshSec: (_looseNum(d['refresh_sec']))?.toInt() ?? 10,
       rows: DslRow.listFrom(d['rows']),

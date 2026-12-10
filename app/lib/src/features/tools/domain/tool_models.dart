@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import '../../../core/l10n/l10n.dart';
 
 /// Where a tool's backend runs. Whichever it is, the backend is an MCP server
 /// whose microtools agents call as tools and the frontend calls as its API.
@@ -376,7 +377,7 @@ dynamic microtoolValue(dynamic result) {
   final text = texts.join('\n');
   if (result['isError'] == true) {
     throw MicrotoolException(
-        text.isEmpty ? 'the tool reported an error' : text);
+        text.isEmpty ? appL10n.theToolReportedAnError : text);
   }
   if (result['structuredContent'] != null) return result['structuredContent'];
   try {

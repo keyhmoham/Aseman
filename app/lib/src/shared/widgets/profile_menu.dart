@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app.dart' show BuddyApp;
 import '../../app_dependencies.dart';
 import '../../core/deferred/deferred_loader.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
@@ -293,7 +294,7 @@ Future<void> dispatchProfileAction(
     if (ctx == null) return;
     ScaffoldMessenger.of(
       ctx,
-    ).showSnackBar(SnackBar(content: Text('Couldn’t open: $e')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.couldnTOpen(e))));
   }
 }
 
@@ -343,7 +344,7 @@ class ProfileMenuBody extends StatelessWidget {
             initials: initials,
             accountId: session?.accountId ?? '',
             loggedIn: session?.isLoggedIn ?? false,
-            role: showAdmin ? 'Admin' : null,
+            role: showAdmin ? context.l10n.admin : null,
             onOpenSettings: showSettings
                 ? () => onSelect(ProfileAction.settings)
                 : null,
@@ -353,19 +354,19 @@ class ProfileMenuBody extends StatelessWidget {
             ThemeSlotHost(
               slot: FeatureSlots.profileStore,
               child: FeatureStageCard(
-                title: 'Store',
-                eyebrow: 'Decillion Store',
+                title: context.l10n.store,
+                eyebrow: context.l10n.decillionStore,
                 // Kashi keeps the Store card compact: eyebrow, title, chips.
                 subtitle: ThemeChrome.isKashi(context)
                     ? ''
-                    : 'Agents, apps, and themes in one storefront',
+                    : context.l10n.agentsAppsAndThemesInOne,
                 icon: Icons.storefront_rounded,
                 accent: scheme.primary,
                 secondary: scheme.tertiary,
-                badges: const [
-                  FeatureStageBadge(Icons.smart_toy_outlined, 'My bots'),
-                  FeatureStageBadge(Icons.travel_explore_rounded, 'Market'),
-                  FeatureStageBadge(Icons.palette_outlined, 'Themes'),
+                badges: [
+                  FeatureStageBadge(Icons.smart_toy_outlined, context.l10n.myBots),
+                  FeatureStageBadge(Icons.travel_explore_rounded, context.l10n.market),
+                  FeatureStageBadge(Icons.palette_outlined, context.l10n.themes),
                 ],
                 onTap: () => onSelect(ProfileAction.store),
               ),
@@ -378,15 +379,15 @@ class ProfileMenuBody extends StatelessWidget {
               child: FeatureStageCard(
                 filled: true,
                 highlight: _WalletBalance(dependencies: dependencies),
-                title: 'Wallet',
-                eyebrow: 'Balance · Usage',
-                subtitle: 'Credits, purchases and what each project spent',
+                title: context.l10n.wallet,
+                eyebrow: context.l10n.balanceUsage,
+                subtitle: context.l10n.creditsPurchasesAndWhatEachProject,
                 icon: Icons.account_balance_wallet_rounded,
                 accent: scheme.primary,
                 secondary: scheme.tertiary,
-                badges: const [
-                  FeatureStageBadge(Icons.add_rounded, 'Top up', primary: true),
-                  FeatureStageBadge(Icons.query_stats_rounded, 'Usage'),
+                badges: [
+                  FeatureStageBadge(Icons.add_rounded, context.l10n.topUp, primary: true),
+                  FeatureStageBadge(Icons.query_stats_rounded, context.l10n.usage),
                 ],
                 onTap: () => onSelect(ProfileAction.wallet),
               ),
@@ -397,12 +398,12 @@ class ProfileMenuBody extends StatelessWidget {
             children: [
               QuietTile(
                 icon: Icons.devices_outlined,
-                label: 'Devices',
+                label: context.l10n.devices,
                 onTap: () => onSelect(ProfileAction.devices),
               ),
               QuietTile(
                 icon: Icons.api_rounded,
-                label: 'Developer API',
+                label: context.l10n.developerApi,
                 onTap: () => onSelect(ProfileAction.developer),
               ),
               if (showAdminEntry)
@@ -410,7 +411,7 @@ class ProfileMenuBody extends StatelessWidget {
                   slot: FeatureSlots.profileAdmin,
                   child: QuietTile(
                     icon: Icons.admin_panel_settings_outlined,
-                    label: 'Admin console',
+                    label: context.l10n.adminConsole,
                     onTap: () => onSelect(ProfileAction.admin),
                   ),
                 ),
@@ -428,7 +429,7 @@ class ProfileMenuBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           QuietTile(
             icon: Icons.logout_rounded,
-            label: 'Log out',
+            label: context.l10n.logOut,
             danger: true,
             onTap: () => onSelect(ProfileAction.logout),
           ),
@@ -483,7 +484,7 @@ class _IdentityMasthead extends StatelessWidget {
             // Kashi: initials on a lapis tint rather than a solid disc.
             filled: !ThemeChrome.isKashi(context),
             radius: 24,
-            subject: 'profile picture',
+            subject: context.l10n.profilePicture,
             enabled: loggedIn,
             identity: accountId,
             onChanged: dependencies.sessionController.setAvatar,
@@ -534,7 +535,7 @@ class _IdentityMasthead extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  accountId.isEmpty ? 'Signed out' : shortAccountId(accountId),
+                  accountId.isEmpty ? context.l10n.signedOut : shortAccountId(accountId),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: ThemeChrome.numeric(
@@ -547,7 +548,7 @@ class _IdentityMasthead extends StatelessWidget {
           ),
           if (onOpenSettings != null)
             IconButton.filledTonal(
-              tooltip: 'Settings',
+              tooltip: context.l10n.settings,
               onPressed: onOpenSettings,
               style: ThemeChrome.isKashi(context)
                   ? IconButton.styleFrom(
@@ -601,7 +602,7 @@ class _WalletBalanceState extends State<_WalletBalance> {
         if (w == null) return const SizedBox.shrink();
         final ink = DefaultTextStyle.of(context).style.color;
         return Semantics(
-          label: '${w.available} credits available',
+          label: context.l10n.creditsAvailable(w.available),
           excludeSemantics: true,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,

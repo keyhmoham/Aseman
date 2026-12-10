@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../agui/agui.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/services/buddy_service.dart';
 import '../../files/presentation/html_preview/html_preview.dart';
 import '../../tools/elpian_app/elpian_app_view.dart';
@@ -17,19 +18,19 @@ class DeskAgUiView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = window.label.isEmpty ? 'Visualization' : window.label;
+    final title = window.label.isEmpty ? context.l10n.visualization : window.label;
     if (FrontendPresentation.isCompact(context)) {
       return CompactSummaryView(
         summary: CompactSummary(
           title: title,
-          caption: 'AG-UI · tap to open',
+          caption: context.l10n.agUiTapToOpen,
           icon: 'dashboard',
         ),
       );
     }
     final raw = window.aguiSurface;
     if (raw == null) {
-      return const Center(child: Text('Empty AG-UI surface'));
+      return Center(child: Text(context.l10n.emptyAgUiSurface));
     }
     return SingleChildScrollView(
       padding: const EdgeInsets.all(12),
@@ -69,8 +70,8 @@ class DeskReportView extends StatelessWidget {
         summary: CompactSummary(
           title: title,
           caption: elpian
-              ? 'Elpian report · tap to open'
-              : 'Web report · tap to open',
+              ? context.l10n.elpianReportTapToOpen
+              : context.l10n.webReportTapToOpen,
           icon: elpian ? 'widgets' : 'language',
         ),
       );
@@ -88,11 +89,11 @@ class DeskReportView extends StatelessWidget {
       );
     }
     if (!htmlPreviewSupported) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Text(
-            'This web report needs a web view, which this device does not have.',
+            context.l10n.thisWebReportNeedsAWeb,
             textAlign: TextAlign.center,
           ),
         ),

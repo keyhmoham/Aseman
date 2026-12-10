@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../../core/theme/app_shape.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_shape.dart';
 import '../../../../data/models/uploaded_file.dart';
 import '../../../../shared/widgets/network_content_image.dart';
 import 'audio_bubble.dart';
@@ -106,7 +107,7 @@ class AttachmentBubble extends StatelessWidget {
         );
       }
       return _fallbackMediaCard(
-          context, Icons.videocam_rounded, 'Video · ${file.humanSize}');
+          context, Icons.videocam_rounded, context.l10n.video2(file.humanSize));
     }
     if (file.isPlayableAudio) {
       if (_audioSupported) {
@@ -128,7 +129,7 @@ class AttachmentBubble extends StatelessWidget {
         return _audioCard(context, player);
       }
       return _fallbackMediaCard(
-          context, Icons.graphic_eq_rounded, 'Audio · ${file.humanSize}');
+          context, Icons.graphic_eq_rounded, context.l10n.audio(file.humanSize));
     }
     if (_isLink) return _link(context, scheme);
     // Documents and everything else.
@@ -227,7 +228,7 @@ class AttachmentBubble extends StatelessWidget {
                             style: const TextStyle(
                                 fontWeight: FontWeight.w700, fontSize: 12)),
                         const SizedBox(height: 2),
-                        Text('Link · ${file.humanSize}',
+                        Text(context.l10n.link(file.humanSize),
                             style: TextStyle(
                                 fontSize: 10, color: scheme.onSurfaceVariant)),
                       ],
@@ -298,7 +299,7 @@ class AttachmentBubble extends StatelessWidget {
         const SizedBox(width: 4),
         Flexible(
           child: Text(
-            file.isGif ? 'GIF · ${file.humanSize}' : file.name,
+            file.isGif ? context.l10n.gif(file.humanSize) : file.name,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 10, color: scheme.onSurfaceVariant),
           ),
@@ -385,7 +386,7 @@ class AttachmentBubble extends StatelessWidget {
                       style: const TextStyle(
                           fontWeight: FontWeight.w700, fontSize: 12)),
                   const SizedBox(height: 2),
-                  Text('${file.humanSize} · tap to open',
+                  Text(context.l10n.tapToOpen(file.humanSize),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -395,7 +396,7 @@ class AttachmentBubble extends StatelessWidget {
             )),
             const SizedBox(width: 4),
             IconButton(
-              tooltip: 'Download',
+              tooltip: context.l10n.download,
               visualDensity: VisualDensity.compact,
               onPressed: () => _downloadAndOpen(context),
               icon: Icon(Icons.download_rounded,
@@ -462,8 +463,8 @@ class AttachmentBubble extends StatelessWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(saved.isEmpty
-              ? 'Could not save ${file.name}'
-              : 'Downloaded ${file.name} → $saved')));
+              ? context.l10n.couldNotSave(file.name)
+              : context.l10n.downloaded2(file.name, saved))));
       if (saved.isNotEmpty) {
         try {
           await launchUrl(Uri.file(saved),
@@ -473,7 +474,7 @@ class AttachmentBubble extends StatelessWidget {
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Download failed: $e')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.downloadFailed(e))));
     }
   }
 }

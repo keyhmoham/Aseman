@@ -5,12 +5,13 @@ library;
 
 import 'dart:async';
 import 'dart:math' as math;
-import '../../../core/theme/app_shape.dart';
-import '../../../core/theme/theme_roles.dart';
 
 import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_shape.dart';
+import '../../../core/theme/theme_roles.dart';
 import 'charts/viz_canvas.dart';
 import 'data_widgets.dart';
 import 'palette.dart';
@@ -264,9 +265,9 @@ class _KitCalendarState extends State<KitCalendar> {
               maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
         ),
         const SizedBox(width: 12),
-        IconButton.filledTonal(onPressed: () => _go(-1), icon: const Icon(Icons.chevron_left_rounded), tooltip: 'Previous month'),
+        IconButton.filledTonal(onPressed: () => _go(-1), icon: const Icon(Icons.chevron_left_rounded), tooltip: context.l10n.previousMonth),
         const SizedBox(width: 4),
-        IconButton.filledTonal(onPressed: () => _go(1), icon: const Icon(Icons.chevron_right_rounded), tooltip: 'Next month'),
+        IconButton.filledTonal(onPressed: () => _go(1), icon: const Icon(Icons.chevron_right_rounded), tooltip: context.l10n.nextMonth),
       ]),
       const SizedBox(height: 8),
       grid,
@@ -1085,7 +1086,7 @@ class KitPagination extends StatelessWidget {
       }
     }
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      IconButton.filledTonal(onPressed: page > 1 ? () => go(page - 1) : null, icon: const Icon(Icons.chevron_left_rounded), tooltip: 'Previous'),
+      IconButton.filledTonal(onPressed: page > 1 ? () => go(page - 1) : null, icon: const Icon(Icons.chevron_left_rounded), tooltip: context.l10n.previous),
       const SizedBox(width: 4),
       for (final n in nums)
         n == null
@@ -1106,7 +1107,7 @@ class KitPagination extends StatelessWidget {
                 ),
               ),
       const SizedBox(width: 4),
-      IconButton.filledTonal(onPressed: page < pages ? () => go(page + 1) : null, icon: const Icon(Icons.chevron_right_rounded), tooltip: 'Next'),
+      IconButton.filledTonal(onPressed: page < pages ? () => go(page + 1) : null, icon: const Icon(Icons.chevron_right_rounded), tooltip: context.l10n.next),
     ]);
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/formatting/billing_units.dart';
+import '../../core/l10n/l10n.dart';
 import 'app_form.dart';
 import 'app_inputs.dart';
 import 'glass_surface.dart';
@@ -571,32 +572,32 @@ const _fieldChoices = <String, List<String>>{
 };
 
 String _humanLabel(String name) {
-  const overrides = <String, String>{
-    'account': 'User',
-    'target': 'User',
-    'space': 'Project',
-    'bot': 'Agent or app',
-    'listing': 'Listing',
-    'payout_id': 'Payout',
-    'provider_reference': 'External provider confirmation reference',
-    'resolution_id': 'Resolution id',
-    'api_key': 'API key',
-    'client_id': 'Client id',
-    'client_secret': 'Client secret',
-    'base_url': 'Base URL',
-    'image_ref': 'Image',
-    'per_minute': 'Credits per minute',
-    'max_tokens': 'Maximum tokens',
-    'max_turns': 'Maximum turns',
-    'allowed_tools': 'Allowed apps and functions',
-    'transaction_ids': 'Transactions',
-    'expires_at': 'Expires at',
-    'meta_path': 'Profile location',
+  final overrides = <String, String>{
+    'account': appL10n.user,
+    'target': appL10n.user,
+    'space': appL10n.project,
+    'bot': appL10n.agentOrApp,
+    'listing': appL10n.listing,
+    'payout_id': appL10n.payout,
+    'provider_reference': appL10n.externalProviderConfirmationReference,
+    'resolution_id': appL10n.resolutionId,
+    'api_key': appL10n.apiKey,
+    'client_id': appL10n.clientId,
+    'client_secret': appL10n.clientSecret,
+    'base_url': appL10n.baseUrl,
+    'image_ref': appL10n.image,
+    'per_minute': appL10n.creditsPerMinute,
+    'max_tokens': appL10n.maximumTokens,
+    'max_turns': appL10n.maximumTurns,
+    'allowed_tools': appL10n.allowedAppsAndFunctions,
+    'transaction_ids': appL10n.transactions,
+    'expires_at': appL10n.expiresAt,
+    'meta_path': appL10n.profileLocation,
   };
   if (overrides[name] case final label?) return label;
   final words = name.replaceAll('_', ' ');
   return words.isEmpty
-      ? 'Field'
+      ? appL10n.field
       : '${words[0].toUpperCase()}${words.substring(1)}';
 }
 
@@ -845,11 +846,11 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
         body[f.name] = value;
       }
     } catch (error) {
-      _toast('Check the form: $error');
+      _toast(context.l10n.checkTheForm(error));
       return;
     }
     if (missing.isNotEmpty) {
-      _toast('Fill in: ${missing.join(', ')}');
+      _toast(context.l10n.fillIn(missing.join(', ')));
       return;
     }
     Navigator.pop(context, body);
@@ -873,12 +874,12 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
           (destructive ? 'This action can remove or disable data.' : null),
       destructive: destructive,
       submit: destructive
-          ? 'Confirm'
+          ? context.l10n.confirm
           : widget.action.contains('create') ||
                 widget.action.contains('register') ||
                 widget.action.contains('request')
-          ? 'Create'
-          : 'Save',
+          ? context.l10n.create
+          : context.l10n.save,
       onSubmit: destructive && !understood ? null : submit,
       children: [
         for (final f in visible) _editor(f),
@@ -886,7 +887,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
           AppConfirmCheck(
             value: understood,
             onChanged: (v) => setState(() => understood = v),
-            label: 'I understand this cannot be undone',
+            label: context.l10n.iUnderstandThisCannotBeUndone,
           ),
       ],
     );
@@ -982,20 +983,20 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppFieldLabel(label, hint: 'Runs every day at this time.'),
+          AppFieldLabel(label, hint: context.l10n.runsEveryDayAtThisTime),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               ChoiceChip(
                 selected: time == null,
-                label: const Text('Not daily'),
+                label: Text(context.l10n.notDaily),
                 onSelected: (_) => setState(() => f.value = null),
               ),
               ActionChip(
                 avatar: const Icon(Icons.schedule_rounded, size: 18),
                 label: Text(
-                  time == null ? 'Pick a time' : time.format(context),
+                  time == null ? context.l10n.pickATime : time.format(context),
                 ),
                 onPressed: () async {
                   final picked = await showTimePicker(
@@ -1026,7 +1027,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
     if (f.type == BackendFieldType.integer && f.name == 'limit') {
       f.value ??= 50;
       return AppChoiceField<int>(
-        label: 'How many',
+        label: context.l10n.howMany,
         value: f.value as int?,
         choices: const [
           AppChoice(25, '25'),
@@ -1051,7 +1052,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
         style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
         decoration: InputDecoration(
           labelText: label,
-          helperText: f.hint ?? 'Advanced: JSON',
+          helperText: f.hint ?? context.l10n.advancedJson,
           alignLabelWithHint: true,
         ),
         validator: (value) {
@@ -1060,13 +1061,13 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
           try {
             final decoded = jsonDecode(text);
             if (f.type == BackendFieldType.object && decoded is! Map) {
-              return 'Use a JSON object';
+              return context.l10n.useAJsonObject;
             }
             if (f.type == BackendFieldType.stringList && decoded is! List) {
-              return 'Use a JSON list';
+              return context.l10n.useAJsonList;
             }
           } catch (_) {
-            return 'Not valid JSON';
+            return context.l10n.notValidJson;
           }
           return null;
         },
@@ -1144,15 +1145,15 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
         if (f.required && text.isEmpty) return 'Required';
         if (text.isEmpty) return null;
         if (f.type == BackendFieldType.integer && int.tryParse(text) == null) {
-          return 'Enter a whole number';
+          return context.l10n.enterAWholeNumber;
         }
         if (f.type == BackendFieldType.decimal &&
             double.tryParse(text) == null) {
-          return 'Enter a number';
+          return context.l10n.enterANumber;
         }
         if (f.name.contains('email') &&
             !RegExp(r'^\S+@\S+\.\S+$').hasMatch(text)) {
-          return 'Enter a valid email address';
+          return context.l10n.enterAValidEmailAddress;
         }
         return null;
       },
@@ -1171,7 +1172,7 @@ class BackendResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (results.isEmpty) {
-      return const Center(child: Text('No records returned.'));
+      return Center(child: Text(context.l10n.noRecordsReturned));
     }
     return ListView(
       padding: padding ?? const EdgeInsets.fromLTRB(24, 8, 24, 32),
@@ -1214,7 +1215,7 @@ class _StructuredValue extends StatelessWidget {
   Widget build(BuildContext context) {
     if (value is List) {
       final list = value as List;
-      if (list.isEmpty) return const ListTile(title: Text('No records'));
+      if (list.isEmpty) return ListTile(title: Text(context.l10n.noRecords));
       if (list.every(_scalar)) {
         return Wrap(
           spacing: 7,
@@ -1257,7 +1258,7 @@ class _StructuredValue extends StatelessWidget {
         children: [
           for (var i = 0; i < list.length; i++)
             ExpansionTile(
-              title: Text('Item ${i + 1}'),
+              title: Text(context.l10n.item(i + 1)),
               children: [
                 Padding(
                   padding: const EdgeInsets.all(12),
@@ -1292,7 +1293,7 @@ class _StructuredValue extends StatelessWidget {
                 subtitle: Text(
                   entry.value is List
                       ? '${(entry.value as List).length} records'
-                      : 'Details',
+                      : context.l10n.details,
                 ),
                 children: [
                   Padding(

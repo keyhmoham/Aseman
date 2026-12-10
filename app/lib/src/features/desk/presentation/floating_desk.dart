@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../domain/desk_models.dart';
@@ -568,7 +569,7 @@ class _FloatingDeskState extends State<FloatingDesk>
                       size: 16,
                       color: scheme.error,
                     ),
-                    label: const Text('Desk unavailable'),
+                    label: Text(context.l10n.deskUnavailable),
                   ),
                 ),
             ],
@@ -718,14 +719,14 @@ class _FocusBanner extends StatelessWidget {
               ToolAvatar(tool: tool, name: name, size: 26, selected: true),
               const SizedBox(width: 8),
               Text(
-                'Only $name',
+                context.l10n.only(name),
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: scheme.onSecondaryContainer,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(width: 6),
-              TextButton(onPressed: onShowAll, child: const Text('Show all')),
+              TextButton(onPressed: onShowAll, child: Text(context.l10n.showAll)),
             ],
           ),
         ),

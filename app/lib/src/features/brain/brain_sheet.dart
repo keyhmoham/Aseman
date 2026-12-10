@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/theme/app_surfaces.dart';
 import '../../core/theme/theme_chrome.dart';
@@ -21,7 +23,7 @@ Future<void> openSavedMessages(
   } catch (e) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Could not open Decillion assistant: $e')),
+      SnackBar(content: Text(context.l10n.couldNotOpenDecillionAssistant(e))),
     );
   }
 }
@@ -80,7 +82,7 @@ class BuddyBrainButton extends StatelessWidget {
                 _MiniMark(accent: accent, size: 28),
                 const SizedBox(width: 8),
                 Text(
-                  'Decillion assistant',
+                  context.l10n.decillionAssistant,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,

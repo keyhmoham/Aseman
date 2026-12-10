@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared/widgets/app_inputs.dart' show AppChoice;
 import '../../../../shared/widgets/overlay_panels.dart';
@@ -101,7 +102,7 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
       setState(() => _prefs[key] = previous ?? 'everyone');
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not save: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotSave2(e))));
     }
   }
 
@@ -112,8 +113,8 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
       children: [
         if (_error != null) SettingsError(_error!, onRetry: _load),
         SettingsGroup(
-          caption: 'Who can reach you',
-          footer: 'Applies to everyone who is not already in your contacts.',
+          caption: context.l10n.whoCanReachYou,
+          footer: context.l10n.appliesToEveryoneWhoIsNot,
           children: _loading
               ? const [SettingsLoading()]
               : [
@@ -184,9 +185,9 @@ class _PrivacySettingsPanelState extends State<PrivacySettingsPanel> {
             ],
           );
     return PanelScaffold(
-      header: const PanelHeader(
-        title: 'Privacy',
-        subtitle: 'Who may reach you',
+      header: PanelHeader(
+        title: context.l10n.privacy,
+        subtitle: context.l10n.whoMayReachYou,
         icon: Icons.lock_outline_rounded,
       ),
       body: _loading

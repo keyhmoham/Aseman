@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../shared/widgets/panel_empty.dart';
@@ -50,19 +51,19 @@ class PinnedDesk extends StatelessWidget {
                       AppSpacing.md + 2, AppSpacing.sm, AppSpacing.xs),
                   child: SkySectionHeader(
                     icon: Icons.space_dashboard_rounded,
-                    title: 'Pinned desk',
-                    subtitle: 'Windows you pinned, ready to open again',
+                    title: context.l10n.pinnedDesk,
+                    subtitle: context.l10n.windowsYouPinnedReadyToOpen,
                     dense: true,
                     onClose: () => controller.setPinnedOpen(false),
                   ),
                 ),
                 Expanded(
                   child: pins.isEmpty
-                      ? const PanelEmpty(
+                      ? PanelEmpty(
                           icon: Icons.push_pin_outlined,
-                          title: 'Nothing pinned yet',
+                          title: context.l10n.nothingPinnedYet,
                           message:
-                              'Pin a window from its title bar to keep it here.',
+                              context.l10n.pinAWindowFromItsTitle,
                         )
                       : GridView.builder(
                           padding: const EdgeInsets.fromLTRB(
@@ -167,7 +168,7 @@ class _PinTileState extends State<_PinTile> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Unpin',
+                    tooltip: context.l10n.unpin,
                     visualDensity: VisualDensity.compact,
                     iconSize: 18,
                     onPressed: widget.onUnpin,
@@ -202,7 +203,7 @@ class _PinTileState extends State<_PinTile> {
                 child: FilledButton.tonalIcon(
                   onPressed: widget.onOpen,
                   icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                  label: const Text('Open on desk'),
+                  label: Text(context.l10n.openOnDesk),
                 ),
               ),
             ],

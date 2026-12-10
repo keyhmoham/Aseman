@@ -1,10 +1,11 @@
 import 'dart:typed_data';
-import '../../../../core/theme/app_shape.dart';
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_shape.dart';
 import '../../../../data/models/uploaded_file.dart';
 import '../../../../shared/widgets/network_content_image.dart';
 import 'audio_bubble.dart';
@@ -82,7 +83,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
         actions: [
           if (file.isImage || file.isVideo || file.isPlayableAudio)
             IconButton(
-              tooltip: 'Download',
+              tooltip: context.l10n.download,
               onPressed: () => _download(context),
               icon: const Icon(Icons.download_rounded),
             ),
@@ -211,7 +212,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
         FilledButton.icon(
           onPressed: () => _download(context),
           icon: const Icon(Icons.download_rounded),
-          label: const Text('Download'),
+          label: Text(context.l10n.download),
         ),
       ]),
     );
@@ -227,7 +228,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(saved.isEmpty
-            ? 'Downloaded ${widget.file.name} (browser)'
-            : 'Downloaded ${widget.file.name} → $saved')));
+            ? context.l10n.downloadedBrowser(widget.file.name)
+            : context.l10n.downloaded2(widget.file.name, saved))));
   }
 }

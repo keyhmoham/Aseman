@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
@@ -40,7 +41,7 @@ class ApprovalsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LoadedPanel(
-    title: 'Approvals',
+    title: context.l10n.approvals,
     embedded: embedded,
     load: _load,
     build: (context, data, reload) {
@@ -62,11 +63,11 @@ class ApprovalsPanel extends StatelessWidget {
       }
       final children = <Widget>[
         PanelSection(
-          title: 'Waiting on you',
+          title: context.l10n.waitingOnYou,
           subtitle:
-              'Agents ask before they send, pay, sign or delete, or as your policy says.',
+              context.l10n.agentsAskBeforeTheySendPay,
           children: [
-            if (approvals.isEmpty) const Text('Nothing is waiting.'),
+            if (approvals.isEmpty) Text(context.l10n.nothingIsWaiting),
             for (final a in approvals)
               AppCard(
                 margin: const EdgeInsets.only(bottom: 8),
@@ -98,15 +99,15 @@ class ApprovalsPanel extends StatelessWidget {
                         children: [
                           FilledButton(
                             onPressed: () => answer(a, 'once'),
-                            child: const Text('Allow once'),
+                            child: Text(context.l10n.allowOnce),
                           ),
                           OutlinedButton(
                             onPressed: () => answer(a, 'always'),
-                            child: const Text('Always allow'),
+                            child: Text(context.l10n.alwaysAllow),
                           ),
                           TextButton(
                             onPressed: () => answer(a, 'refuse'),
-                            child: const Text('Refuse'),
+                            child: Text(context.l10n.refuse),
                           ),
                         ],
                       ),
@@ -117,10 +118,10 @@ class ApprovalsPanel extends StatelessWidget {
           ],
         ),
         PanelSection(
-          title: 'Always allowed',
-          subtitle: 'What you let an agent do without asking again, and where.',
+          title: context.l10n.alwaysAllowed,
+          subtitle: context.l10n.whatYouLetAnAgentDo,
           children: [
-            if (grants.isEmpty) const Text('No standing grants.'),
+            if (grants.isEmpty) Text(context.l10n.noStandingGrants),
             for (final g in grants)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -151,7 +152,7 @@ class ApprovalsPanel extends StatelessWidget {
                     );
                     if (out != null) await reload();
                   },
-                  child: const Text('Revoke'),
+                  child: Text(context.l10n.revoke),
                 ),
               ),
           ],
@@ -177,21 +178,20 @@ class ApprovalsPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (approvals.isEmpty)
-          const SettingsGroup(
-            caption: 'Waiting on you',
+          SettingsGroup(
+            caption: context.l10n.waitingOnYou,
             footer:
-                'Agents ask before they send, pay, sign or delete, or as your '
-                'policy says.',
+                context.l10n.agentsAskBeforeTheySendPay,
             children: [
               SettingsEmpty(
                 icon: Icons.check_circle_outline_rounded,
-                title: 'Nothing is waiting',
-                message: 'You are all caught up.',
+                title: context.l10n.nothingIsWaiting2,
+                message: context.l10n.youAreAllCaughtUp,
               ),
             ],
           )
         else ...[
-          const SettingsCaption('Waiting on you'),
+          SettingsCaption(context.l10n.waitingOnYou),
           for (final a in approvals)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -257,17 +257,17 @@ class ApprovalsPanel extends StatelessWidget {
                         TextButton(
                           onPressed: () => answer(a, 'refuse'),
                           child: Text(
-                            'Refuse',
+                            context.l10n.refuse,
                             style: TextStyle(color: danger),
                           ),
                         ),
                         OutlinedButton(
                           onPressed: () => answer(a, 'always'),
-                          child: const Text('Always allow'),
+                          child: Text(context.l10n.alwaysAllow),
                         ),
                         FilledButton(
                           onPressed: () => answer(a, 'once'),
-                          child: const Text('Allow once'),
+                          child: Text(context.l10n.allowOnce),
                         ),
                       ],
                     ),
@@ -275,20 +275,19 @@ class ApprovalsPanel extends StatelessWidget {
                 ),
               ),
             ),
-          const SettingsFooter(
-            'Agents ask before they send, pay, sign or delete, or as your '
-            'policy says.',
+          SettingsFooter(
+            context.l10n.agentsAskBeforeTheySendPay,
           ),
           const SizedBox(height: AppSpacing.lg),
         ],
         SettingsGroup(
-          caption: 'Always allowed',
-          footer: 'What you let an agent do without asking again, and where.',
+          caption: context.l10n.alwaysAllowed,
+          footer: context.l10n.whatYouLetAnAgentDo,
           children: grants.isEmpty
-              ? const [
+              ? [
                   SettingsEmpty(
                     icon: Icons.verified_outlined,
-                    title: 'No standing grants',
+                    title: context.l10n.noStandingGrants2,
                   ),
                 ]
               : [
@@ -309,7 +308,7 @@ class ApprovalsPanel extends StatelessWidget {
                           );
                           if (out != null) await reload();
                         },
-                        child: Text('Revoke', style: TextStyle(color: danger)),
+                        child: Text(context.l10n.revoke, style: TextStyle(color: danger)),
                       ),
                     ),
                 ],

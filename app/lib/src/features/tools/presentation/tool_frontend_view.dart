@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../elpian/elpian.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../../desk/presentation/compact_summary.dart';
@@ -94,7 +95,7 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
           if (personalApp(state.auth) && !state.connected) {
             if (!mounted) return;
             setState(() {
-              _needsAccount = state.name.isEmpty ? 'this app' : state.name;
+              _needsAccount = state.name.isEmpty ? context.l10n.thisApp2 : state.name;
               _loading = false;
             });
             return;
@@ -175,7 +176,7 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
       if (compact) {
         return Center(
             child: IconButton.filledTonal(
-                tooltip: 'Connect your $account account',
+                tooltip: context.l10n.connectYourAccount2(account),
                 onPressed: _connect,
                 icon: const Icon(Icons.link_off_rounded)));
       }
@@ -185,20 +186,20 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.link_off_rounded, size: 40, color: scheme.primary),
                 const SizedBox(height: 12),
-                Text('Connect your $account account',
+                Text(context.l10n.connectYourAccount2(account),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                         fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
                 Text(
-                    'Everyone in this space uses it with their own account. Connect yours to use it here.',
+                    context.l10n.everyoneInThisSpaceUsesIt,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: scheme.onSurfaceVariant)),
                 const SizedBox(height: 14),
                 FilledButton.icon(
                     onPressed: _connect,
                     icon: const Icon(Icons.login_rounded),
-                    label: const Text('Connect')),
+                    label: Text(context.l10n.connect)),
               ])));
     }
     if (_error != null) {
@@ -219,7 +220,7 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
             display: display.name,
             onCompact: _onCompact,
             onExpand: FrontendPresentation.maybeOf(context)?.onExpand);
-        final machineId = 'tool-${widget.botId}-${identityHashCode(this)}';
+        final machineId = context.l10n.tool2(widget.botId, identityHashCode(this));
         final stylesheet = AppFrontendTheme.stylesheet(Theme.of(context));
         final Widget program =
             payload.runtime == ToolRuntime.elpian && payload.bytecode != null
@@ -248,7 +249,7 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
         return _StaticCompact(summary: _summary, program: program);
       case FrontendMode.none:
         if (compact) return const SizedBox.shrink();
-        return const Center(child: Text('This app has no screen.'));
+        return Center(child: Text(context.l10n.thisAppHasNoScreen));
     }
   }
 }
@@ -311,14 +312,14 @@ class _FrontendError extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.error_outline_rounded, color: scheme.error),
           const SizedBox(height: 8),
-          const Text('Could not open the app',
-              style: TextStyle(fontWeight: FontWeight.w800)),
+          Text(context.l10n.couldNotOpenTheApp,
+              style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
           Text('$error',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
           const SizedBox(height: 12),
-          FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+          FilledButton.tonal(onPressed: onRetry, child: Text(context.l10n.retry)),
         ]),
       ),
     );

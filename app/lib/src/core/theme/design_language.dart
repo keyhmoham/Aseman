@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import 'theme_pack.dart';
 
 /// How corners are drawn for a control family.
@@ -443,28 +444,28 @@ class DesignLanguage {
   /// Named presets. Unknown ids start from Material Expressive so custom
   /// packs can override only the recipes they care about.
   static DesignLanguage presetOf(String id) => switch (id) {
-        material => const DesignLanguage(
+        material => DesignLanguage(
             id: material,
-            label: 'Material 3',
-            button: ControlRecipe(
+            label: appL10n.material3,
+            button: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 20,
               paddingH: 24,
               paddingV: 12,
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 8,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 12,
               borderWidth: 1,
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 16,
@@ -473,30 +474,30 @@ class DesignLanguage {
               elevation: 0,
               accentRole: AccentRole.surface,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 16,
               elevation: 3,
             ),
-            navPill: ControlRecipe(
+            navPill: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 16,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 16,
               ink: InkKind.ripple,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.solid,
               radius: 999,
               minHeight: 4,
             ),
-            chatBubble: ControlRecipe(
+            chatBubble: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 16,
@@ -505,10 +506,10 @@ class DesignLanguage {
               accentRole: AccentRole.surface,
             ),
           ),
-        fluent => const DesignLanguage(
+        fluent => DesignLanguage(
             id: fluent,
-            label: 'Fluent',
-            button: ControlRecipe(
+            label: appL10n.fluent,
+            button: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
@@ -528,13 +529,13 @@ class DesignLanguage {
                 disabled: ControlStateStyle(opacity: 0.4),
               ),
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.outline,
               radius: 4,
               borderWidth: 1,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
@@ -542,7 +543,7 @@ class DesignLanguage {
               borderAlpha: 0.55,
               effects: ControlEffects(focusRing: 2, focusRingAlpha: 0.45),
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
@@ -552,29 +553,29 @@ class DesignLanguage {
               accentRole: AccentRole.surface,
               motion: ControlMotion(hoverLift: 1, durationMs: 160),
             ),
-            sheet: ControlRecipe(
+            sheet: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
               elevation: 2,
             ),
-            navPill: ControlRecipe(
+            navPill: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 4,
             ),
-            dialog: ControlRecipe(
+            dialog: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
               elevation: 8,
             ),
-            menu: ControlRecipe(
+            menu: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
@@ -582,7 +583,7 @@ class DesignLanguage {
               borderWidth: 1,
               borderAlpha: 0.25,
             ),
-            chatBubble: ControlRecipe(
+            chatBubble: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
@@ -591,14 +592,14 @@ class DesignLanguage {
               paddingH: 12,
               paddingV: 8,
             ),
-            panelHeader: ControlRecipe(
+            panelHeader: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
               borderWidth: 1,
               borderAlpha: 0.2,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 2,
@@ -607,20 +608,20 @@ class DesignLanguage {
               ink: InkKind.highlight,
               minHeight: 20,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 2,
               minHeight: 4,
               elevation: 0,
             ),
-            avatar: ControlRecipe(
+            avatar: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 4,
             ),
-            shadow: ShadowRecipe(blur: 12, y: 4, alpha: 0.18),
-            interaction: InteractionRecipe(
+            shadow: const ShadowRecipe(blur: 12, y: 4, alpha: 0.18),
+            interaction: const InteractionRecipe(
               ink: InkKind.highlight,
               pressScale: 0.98,
             ),
@@ -628,10 +629,10 @@ class DesignLanguage {
             denseControlHeight: 28,
             iconSize: 16,
           ),
-        cupertino => const DesignLanguage(
+        cupertino => DesignLanguage(
             id: cupertino,
-            label: 'Cupertino',
-            button: ControlRecipe(
+            label: appL10n.cupertino,
+            button: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 12,
@@ -639,18 +640,18 @@ class DesignLanguage {
               paddingV: 12,
               ink: InkKind.highlight,
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.tonal,
               radius: 999,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 10,
               borderWidth: 0,
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 14,
@@ -658,27 +659,27 @@ class DesignLanguage {
               borderWidth: 0,
               accentRole: AccentRole.surface,
             ),
-            sheet: ControlRecipe(
+            sheet: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 14,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.solid,
               radius: 999,
             ),
-            navPill: ControlRecipe(
+            navPill: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.tonal,
               radius: 999,
             ),
-            dialog: ControlRecipe(
+            dialog: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 14,
             ),
-            chatBubble: ControlRecipe(
+            chatBubble: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 18,
@@ -686,112 +687,112 @@ class DesignLanguage {
               paddingV: 10,
               accentRole: AccentRole.surface,
             ),
-            panelHeader: ControlRecipe(
+            panelHeader: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 14,
               accentRole: AccentRole.surface,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.solid,
               radius: 999,
               ink: InkKind.highlight,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.solid,
               radius: 999,
               minHeight: 4,
             ),
-            interaction: InteractionRecipe(
+            interaction: const InteractionRecipe(
               ink: InkKind.highlight,
               pressScale: 0.97,
             ),
             controlHeight: 44,
             denseControlHeight: 36,
           ),
-        glass => const DesignLanguage(
+        glass => DesignLanguage(
             id: glass,
-            label: 'Glass',
-            button: ControlRecipe(
+            label: appL10n.glass,
+            button: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.glass,
               radius: 999,
               borderWidth: 1,
               borderAlpha: 0.35,
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.glass,
               radius: 999,
               borderWidth: 1,
               borderAlpha: 0.3,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.glass,
               radius: 18,
               borderWidth: 1,
               borderAlpha: 0.25,
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.glass,
               radius: 28,
               borderWidth: 1,
               borderAlpha: 0.4,
             ),
-            sheet: ControlRecipe(
+            sheet: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.glass,
               radius: 28,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 18,
               elevation: 3,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.glass,
               radius: 999,
               borderWidth: 1,
               borderAlpha: 0.35,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.stadium,
               fill: FillKind.glass,
               radius: 999,
               minHeight: 6,
             ),
-            shadow: ShadowRecipe(blur: 24, y: 10, alpha: 0.16),
+            shadow: const ShadowRecipe(blur: 24, y: 10, alpha: 0.16),
           ),
-        flat => const DesignLanguage(
+        flat => DesignLanguage(
             id: flat,
-            label: 'Flat',
-            button: ControlRecipe(
+            label: appL10n.flat,
+            button: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
               elevation: 0,
               ink: InkKind.highlight,
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 6,
               elevation: 0,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
               borderWidth: 1,
               borderAlpha: 0.35,
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 12,
@@ -799,18 +800,18 @@ class DesignLanguage {
               borderWidth: 1,
               borderAlpha: 0.25,
             ),
-            sheet: ControlRecipe(
+            sheet: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 12,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 12,
               elevation: 0,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
@@ -818,15 +819,15 @@ class DesignLanguage {
               borderAlpha: 0.35,
               ink: InkKind.highlight,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 4,
               minHeight: 4,
               elevation: 0,
             ),
-            shadow: ShadowRecipe(blur: 0, y: 0, alpha: 0),
-            interaction: InteractionRecipe(ink: InkKind.highlight),
+            shadow: const ShadowRecipe(blur: 0, y: 0, alpha: 0),
+            interaction: const InteractionRecipe(ink: InkKind.highlight),
           ),
         neoBrutal => const DesignLanguage(
             id: neoBrutal,
@@ -959,29 +960,29 @@ class DesignLanguage {
             ),
             controlHeight: 48,
           ),
-        denseModern => const DesignLanguage(
+        denseModern => DesignLanguage(
             id: denseModern,
-            label: 'Dense modern',
-            button: ControlRecipe(
+            label: appL10n.denseModern,
+            button: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 10,
               paddingH: 14,
               paddingV: 8,
             ),
-            chip: ControlRecipe(
+            chip: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 8,
               paddingH: 8,
               paddingV: 4,
             ),
-            input: ControlRecipe(
+            input: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 10,
             ),
-            card: ControlRecipe(
+            card: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 14,
@@ -989,29 +990,29 @@ class DesignLanguage {
               borderWidth: 1,
               borderAlpha: 0.28,
             ),
-            sheet: ControlRecipe(
+            sheet: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 16,
             ),
-            fab: ControlRecipe(
+            fab: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 12,
             ),
-            navPill: ControlRecipe(
+            navPill: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.tonal,
               radius: 12,
             ),
-            toggle: ControlRecipe(
+            toggle: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 10,
               ink: InkKind.ripple,
               minHeight: 28,
             ),
-            slider: ControlRecipe(
+            slider: const ControlRecipe(
               shape: ShapeKind.rounded,
               fill: FillKind.solid,
               radius: 8,
@@ -1021,9 +1022,9 @@ class DesignLanguage {
             denseControlHeight: 32,
             iconSize: 18,
           ),
-        custom => const DesignLanguage(
+        custom => DesignLanguage(
             id: custom,
-            label: 'Custom',
+            label: appL10n.custom,
           ),
         _ => const DesignLanguage(),
       };

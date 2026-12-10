@@ -1,10 +1,10 @@
-import 'package:aseman/src/features/desk/data/desk_api.dart';
-import 'package:aseman/src/features/desk/domain/desk_board.dart';
-import 'package:aseman/src/features/desk/domain/desk_models.dart';
-import 'package:aseman/src/features/desk/presentation/board/board_geometry.dart';
-import 'package:aseman/src/features/desk/presentation/board/board_item_view.dart';
-import 'package:aseman/src/features/desk/presentation/desk_controller.dart';
-import 'package:aseman/src/features/desk/presentation/free_desk.dart';
+import 'package:buddy/src/features/desk/data/desk_api.dart';
+import 'package:buddy/src/features/desk/domain/desk_board.dart';
+import 'package:buddy/src/features/desk/domain/desk_models.dart';
+import 'package:buddy/src/features/desk/presentation/board/board_geometry.dart';
+import 'package:buddy/src/features/desk/presentation/board/board_item_view.dart';
+import 'package:buddy/src/features/desk/presentation/desk_controller.dart';
+import 'package:buddy/src/features/desk/presentation/free_desk.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

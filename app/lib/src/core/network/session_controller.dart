@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../auth/federated_sign_in.dart';
 import '../network/api_client.dart';
 import '../network/session_store.dart';
@@ -13,7 +13,7 @@ class SessionController extends ChangeNotifier {
     _init();
   }
 
-  final AsemanService service;
+  final BuddyService service;
   final PushNotificationService notifications;
 
   Session? _session;

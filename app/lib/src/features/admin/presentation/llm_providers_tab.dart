@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/llm_provider.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/glass_surface.dart';
 import '../../../shared/widgets/overlay_panels.dart';
@@ -18,7 +18,7 @@ import 'admin_widgets.dart';
 /// usage charges are paid to the admin wallet that owns the keys.
 class LlmProvidersTab extends StatefulWidget {
   const LlmProvidersTab({super.key, required this.service});
-  final AsemanService service;
+  final BuddyService service;
   @override
   State<LlmProvidersTab> createState() => _LlmProvidersTabState();
 }
@@ -54,7 +54,7 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
       if (!_loading && _error == null) {
         // Keep the list on screen when a reload fails.
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Could not refresh: $e')));
+            .showSnackBar(SnackBar(content: AdminText(context.l10n.couldNotRefresh(e))));
         return;
       }
       setState(() {
@@ -77,16 +77,16 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
     final ok = await showAppDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete ${p.name}?'),
-        content: const Text(
-            'Agents using this provider fall back to the default provider.'),
+        title: AdminText(context.l10n.delete(p.name)),
+        content: AdminText(
+            context.l10n.agentsUsingThisProviderFallBack),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: AdminText(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Delete')),
+              child: AdminText(context.l10n.delete2)),
         ],
       ),
     );
@@ -97,7 +97,7 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Delete failed: $e')));
+          .showSnackBar(SnackBar(content: AdminText(context.l10n.deleteFailed(e))));
     }
   }
 
@@ -118,7 +118,7 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not update provider: $error')));
+          SnackBar(content: AdminText(context.l10n.couldNotUpdateProvider(error))));
     }
   }
 
@@ -128,7 +128,7 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
     if (_loading) return const SkeletonList();
     if (_error != null) {
       return Center(
-          child: AdminEmptyState('Could not load providers', _error!,
+          child: AdminEmptyState(context.l10n.couldNotLoadProviders, _error!,
               icon: Icons.cloud_off_rounded));
     }
     final enabled = _providers.where((p) => p.enabled).length;
@@ -139,36 +139,35 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
       children: [
         AdminGrid(children: [
           AdminStatCard(
-              label: 'Providers',
+              label: context.l10n.providers,
               value: '${_providers.length}',
               icon: Icons.hub_rounded,
               hint: '$enabled enabled',
               progress: _providers.isEmpty ? 0 : enabled / _providers.length),
           AdminStatCard(
-              label: 'Models',
+              label: context.l10n.models,
               value: '$models',
               icon: Icons.memory_rounded,
               tone: AppColors.cyanOf(context),
-              hint: 'Prices are set under Models'),
+              hint: context.l10n.pricesAreSetUnderModels),
           AdminStatCard(
-              label: 'Missing keys',
+              label: context.l10n.missingKeys,
               value: '$missing',
               icon: Icons.key_off_rounded,
               tone: missing > 0 ? AppColors.dangerOf(context) : AppColors.successOf(context),
               hint:
-                  missing > 0 ? 'Agents cannot use these' : 'Every key is set'),
+                  missing > 0 ? context.l10n.agentsCannotUseThese : context.l10n.everyKeyIsSet),
         ]),
         const SizedBox(height: 18),
         LayoutBuilder(builder: (context, constraints) {
-          final text = Text(
-            'Agents run on these providers. Token usage is charged to the '
-            'agent’s users at each model’s price and paid to your wallet.',
+          final text = AdminText(
+            context.l10n.agentsRunOnTheseProvidersToken,
             style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
           );
           final add = FilledButton.icon(
             onPressed: () => _edit(),
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Add provider'),
+            label: AdminText(context.l10n.addProvider),
           );
           if (constraints.maxWidth < 560) {
             return Column(
@@ -183,8 +182,8 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
         }),
         const SizedBox(height: 14),
         if (_providers.isEmpty)
-          const AdminEmptyState('No providers yet',
-              'Agents need an enabled provider with an API key.',
+          AdminEmptyState(context.l10n.noProvidersYet,
+              context.l10n.agentsNeedAnEnabledProviderWith,
               icon: Icons.hub_outlined)
         else
           AdminGrid(maxColumns: 2, minTileWidth: 360, children: [
@@ -199,7 +198,7 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
     return GlassSurface(
       borderRadius: BorderRadius.circular(AppShape.cardOf(context)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 12, 14),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             AdminAvatar(p.name, size: 44, icon: Icons.hub_rounded),
@@ -208,12 +207,12 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(p.name,
+                    AdminText(p.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w800)),
-                    Text(p.kind,
+                    AdminText(p.kind,
                         style: TextStyle(
                             fontSize: 12, color: scheme.onSurfaceVariant)),
                   ]),
@@ -229,26 +228,26 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
             ),
           ]),
           const SizedBox(height: 14),
-          AdminKeyValue('Endpoint',
+          AdminKeyValue(context.l10n.endpoint,
               p.baseUrl.isEmpty ? 'Default for the kind' : p.baseUrl),
           Row(children: [
             Expanded(
-                child: Text('API key',
+                child: AdminText(context.l10n.apiKey,
                     style: TextStyle(
                         fontSize: 13, color: scheme.onSurfaceVariant))),
             AdminStatusPill(p.hasKey ? 'ok' : 'error'),
             const SizedBox(width: 8),
-            Text(
+            AdminText(
                 p.hasKey
                     ? (p.keyPreview.isEmpty ? 'Set' : p.keyPreview)
-                    : 'Missing',
+                    : context.l10n.missing,
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: p.hasKey ? scheme.onSurface : AppColors.dangerOf(context))),
           ]),
           const SizedBox(height: 4),
-          AdminKeyValue('Models', '${p.models.length}'),
+          AdminKeyValue(context.l10n.models, '${p.models.length}'),
           const SizedBox(height: 4),
           Row(children: [
             if (!p.isDefault)
@@ -256,14 +255,14 @@ class _LlmProvidersTabState extends State<LlmProvidersTab> {
                   onPressed:
                       p.enabled ? () => _quick(p, isDefault: true) : null,
                   icon: const Icon(Icons.star_outline_rounded, size: 18),
-                  label: const Text('Make default')),
+                  label: AdminText(context.l10n.makeDefault)),
             const Spacer(),
             IconButton(
-                tooltip: 'Edit',
+                tooltip: context.l10n.edit,
                 onPressed: () => _edit(p),
                 icon: const Icon(Icons.edit_outlined, size: 20)),
             IconButton(
-                tooltip: 'Delete',
+                tooltip: context.l10n.delete2,
                 onPressed: () => _delete(p),
                 icon: const Icon(Icons.delete_outline_rounded, size: 20)),
           ]),
@@ -302,7 +301,7 @@ class _ModelRow {
 class _ProviderDialog extends StatefulWidget {
   const _ProviderDialog(
       {required this.service, required this.kinds, this.provider});
-  final AsemanService service;
+  final BuddyService service;
   final List<LlmKind> kinds;
   final LlmProvider? provider;
   @override
@@ -408,11 +407,11 @@ class _ProviderDialogState extends State<_ProviderDialog> {
       ));
     }
     String? problem;
-    if (models.isEmpty) problem = 'Add at least one model.';
-    if (!editing && apiKey.text.trim().isEmpty) problem = 'API key required.';
+    if (models.isEmpty) problem = context.l10n.addAtLeastOneModel;
+    if (!editing && apiKey.text.trim().isEmpty) problem = context.l10n.apiKeyRequired;
     if (problem != null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(problem)));
+          .showSnackBar(SnackBar(content: AdminText(problem)));
       return;
     }
     setState(() => saving = true);
@@ -434,7 +433,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
       if (!mounted) return;
       setState(() => saving = false);
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Save failed: $e')));
+          .showSnackBar(SnackBar(content: AdminText(context.l10n.saveFailed(e))));
     }
   }
 
@@ -445,7 +444,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 620, maxHeight: 780),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 22, 20, 18),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 22, 20, 18),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
               Container(
@@ -460,7 +459,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
               ),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(editing ? 'Edit LLM provider' : 'Add LLM provider',
+                child: AdminText(editing ? context.l10n.editLlmProvider : context.l10n.addLlmProvider,
                     style: const TextStyle(
                         fontSize: 22, fontWeight: FontWeight.w800)),
               ),
@@ -475,7 +474,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppChoiceField<String>(
-                        label: 'Provider',
+                        label: context.l10n.provider,
                         value: kind,
                         onChanged: _selectKind,
                         choices: [
@@ -486,57 +485,57 @@ class _ProviderDialogState extends State<_ProviderDialog> {
                         ],
                       ),
                       const SizedBox(height: 18),
-                      _field('Display name', name),
+                      _field(context.l10n.displayName, name),
                       const SizedBox(height: 10),
-                      _field('Base URL (OpenAI-compatible)', baseUrl,
+                      _field(context.l10n.baseUrlOpenaiCompatible, baseUrl,
                           hint: 'https://…/v1'),
                       const SizedBox(height: 10),
                       _field(
-                        'API key',
+                        context.l10n.apiKey,
                         apiKey,
                         obscure: true,
                         hint: editing
-                            ? 'Leave empty to keep ${widget.provider!.keyPreview}'
-                            : 'Paste the provider API key',
+                            ? context.l10n.leaveEmptyToKeep(widget.provider!.keyPreview)
+                            : context.l10n.pasteTheProviderApiKey,
                       ),
                       const SizedBox(height: 6),
                       const SizedBox(height: 10),
                       AppSwitchCard(
                         icon: Icons.power_rounded,
-                        title: 'Enabled',
-                        subtitle: 'Agents can run on this provider.',
+                        title: context.l10n.enabled,
+                        subtitle: context.l10n.agentsCanRunOnThisProvider,
                         value: enabled,
                         onChanged: (v) => setState(() => enabled = v),
                       ),
                       const SizedBox(height: 10),
                       AppSwitchCard(
                         icon: Icons.star_rounded,
-                        title: 'Default provider',
+                        title: context.l10n.defaultProvider,
                         subtitle:
-                            'Used by agents created without an explicit provider.',
+                            context.l10n.usedByAgentsCreatedWithoutAn,
                         value: isDefault,
                         onChanged: (v) => setState(() => isDefault = v),
                       ),
                       const SizedBox(height: 18),
-                      _label('Models and token prices (credits per 1M tokens)'),
+                      _label(context.l10n.modelsAndTokenPricesCreditsPer),
                       for (var i = 0; i < rows.length; i++)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: LayoutBuilder(builder: (context, box) {
-                            final id = _field('Model id', rows[i].id,
-                                hint: 'e.g. gpt-5.4');
+                            final id = _field(context.l10n.modelId, rows[i].id,
+                                hint: context.l10n.eGGpt54);
                             final prices = [
                               Expanded(
                                   flex: 2,
-                                  child: _field('Input price', rows[i].input,
+                                  child: _field(context.l10n.inputPrice, rows[i].input,
                                       number: true)),
                               const SizedBox(width: 8),
                               Expanded(
                                   flex: 2,
-                                  child: _field('Output price', rows[i].output,
+                                  child: _field(context.l10n.outputPrice, rows[i].output,
                                       number: true)),
                               IconButton(
-                                tooltip: 'Remove model',
+                                tooltip: context.l10n.removeModel,
                                 onPressed: rows.length == 1
                                     ? null
                                     : () => setState(() {
@@ -562,25 +561,25 @@ class _ProviderDialogState extends State<_ProviderDialog> {
                           }),
                         ),
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
                           onPressed: () =>
                               setState(() => rows.add(_ModelRow())),
                           icon: const Icon(Icons.add_rounded, size: 18),
-                          label: const Text('Add model'),
+                          label: AdminText(context.l10n.addModel),
                         ),
                       ),
                       const SizedBox(height: 8),
-                      _label('Image generation (optional)'),
+                      _label(context.l10n.imageGenerationOptional),
                       Row(children: [
                         Expanded(
                             flex: 3,
-                            child: _field('Image model', imageModel,
-                                hint: 'e.g. gpt-image-1')),
+                            child: _field(context.l10n.imageModel, imageModel,
+                                hint: context.l10n.eGGptImage1)),
                         const SizedBox(width: 8),
                         Expanded(
                             flex: 2,
-                            child: _field('Credits / image', imagePrice,
+                            child: _field(context.l10n.creditsImage, imagePrice,
                                 number: true)),
                       ]),
                     ]),
@@ -590,7 +589,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
             Row(mainAxisAlignment: MainAxisAlignment.end, children: [
               TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel')),
+                  child: AdminText(context.l10n.cancel)),
               const SizedBox(width: 8),
               FilledButton.icon(
                 onPressed: saving ? null : _save,
@@ -600,7 +599,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.check_rounded, size: 18),
-                label: const Text('Save'),
+                label: AdminText(context.l10n.save),
               ),
             ]),
           ]),
@@ -611,7 +610,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
 
   Widget _label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Text(text,
+      child: AdminText(text,
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)));
 
   Widget _field(String label, TextEditingController c,

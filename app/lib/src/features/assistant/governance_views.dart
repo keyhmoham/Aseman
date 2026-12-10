@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
-import '../../shared/widgets/avatar_face.dart';
 import '../../shared/widgets/app_inputs.dart';
+import '../../shared/widgets/avatar_face.dart';
 import '../../shared/widgets/glass_surface.dart';
 import '../../shared/widgets/skeleton.dart';
 import '../rooms/presentation/widgets/download_helper.dart';
@@ -37,7 +38,7 @@ class _Section extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+        padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -136,7 +137,7 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     final tone = color ?? Theme.of(context).colorScheme.onSurfaceVariant;
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 10, 4),
       decoration: BoxDecoration(
         color: tone.withValues(alpha: .15),
         borderRadius: BorderRadius.circular(999),
@@ -316,37 +317,37 @@ class _PolicyEditorState extends State<PolicyEditor> {
     final scheme = Theme.of(context).colorScheme;
     if (loading) return const SkeletonList(itemCount: 3);
     if (error.isNotEmpty) {
-      return _Empty('Could not load policy', error, icon: Icons.cloud_off_rounded);
+      return _Empty(context.l10n.couldNotLoadPolicy, error, icon: Icons.cloud_off_rounded);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Section(
-          title: 'Action policy',
+          title: context.l10n.actionPolicy,
           icon: Icons.policy_rounded,
           subtitle: isDefault
-              ? 'The default policy is in effect: it asks before sending, paying, signing or deleting, and lets work started on its own only read.'
-              : 'This scope has its own policy.',
+              ? context.l10n.theDefaultPolicyIsInEffect
+              : context.l10n.thisScopeHasItsOwnPolicy,
           trailing: _Pill(
-            isDefault ? 'Default' : 'Custom',
+            isDefault ? context.l10n.defaultLabel : context.l10n.custom,
             color: isDefault ? AppColors.successOf(context) : scheme.primary,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _rulesField(
-                'Deny',
-                'One CEL rule per line. A match refuses the action.',
+                context.l10n.deny,
+                context.l10n.oneCelRulePerLineA,
                 deny,
               ),
               _rulesField(
-                'Ask',
-                'A match asks the person (Allow once, Always allow, Refuse).',
+                context.l10n.ask,
+                context.l10n.aMatchAsksThePersonAllow,
                 ask,
               ),
               _rulesField(
-                'Allow',
-                'A match allows the action. Nothing matching: refused.',
+                context.l10n.allow,
+                context.l10n.aMatchAllowsTheActionNothing,
                 allow,
               ),
               if (variables.isNotEmpty)
@@ -367,13 +368,13 @@ class _PolicyEditorState extends State<PolicyEditor> {
                   FilledButton.icon(
                     onPressed: _save,
                     icon: const Icon(Icons.save_rounded, size: 18),
-                    label: const Text('Save policy'),
+                    label: Text(context.l10n.savePolicy),
                   ),
                   TextButton(
                     onPressed: defaults.isEmpty
                         ? null
                         : () => setState(() => _fill(defaults)),
-                    child: const Text('Start from the default'),
+                    child: Text(context.l10n.startFromTheDefault),
                   ),
                 ],
               ),
@@ -382,9 +383,9 @@ class _PolicyEditorState extends State<PolicyEditor> {
         ),
         const SizedBox(height: 16),
         _Section(
-          title: 'Try an action',
+          title: context.l10n.tryAnAction,
           icon: Icons.science_outlined,
-          subtitle: 'Dry-run a sample request against the rules above.',
+          subtitle: context.l10n.dryRunASampleRequestAgainst,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -397,7 +398,7 @@ class _PolicyEditorState extends State<PolicyEditor> {
                     width: 200,
                     child: TextField(
                       controller: sampleTool,
-                      decoration: const InputDecoration(labelText: 'Tool'),
+                      decoration: InputDecoration(labelText: context.l10n.tool),
                     ),
                   ),
                   SizedBox(
@@ -406,7 +407,7 @@ class _PolicyEditorState extends State<PolicyEditor> {
                       value: effects.contains(sampleEffect)
                           ? sampleEffect
                           : effects.first,
-                      decoration: const InputDecoration(labelText: 'Effect'),
+                      decoration: InputDecoration(labelText: context.l10n.effect),
                       items: [
                         for (final e in effects)
                           DropdownMenuItem(value: e, child: Text(e)),
@@ -420,7 +421,7 @@ class _PolicyEditorState extends State<PolicyEditor> {
                     child: DropdownButtonFormField<String>(
                       value: sampleInitiator,
                       decoration:
-                          const InputDecoration(labelText: 'Started by'),
+                          InputDecoration(labelText: context.l10n.startedBy),
                       items: [
                         for (final k in const [
                           'person',
@@ -441,15 +442,15 @@ class _PolicyEditorState extends State<PolicyEditor> {
                     width: 240,
                     child: TextField(
                       controller: sampleCommand,
-                      decoration: const InputDecoration(
-                        labelText: 'Command (optional)',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.commandOptional,
                       ),
                     ),
                   ),
                   FilledButton.tonalIcon(
                     onPressed: _test,
                     icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                    label: const Text('Decide'),
+                    label: Text(context.l10n.decide),
                   ),
                 ],
               ),
@@ -548,7 +549,7 @@ class _AuditViewState extends State<AuditView> {
     if (out == null) return;
     final csv = '${out['csv'] ?? ''}';
     final name =
-        'aseman-audit-${DateTime.now().toIso8601String().substring(0, 10)}.csv';
+        'buddy-audit-${DateTime.now().toIso8601String().substring(0, 10)}.csv';
     final saved = await saveBytes(name, utf8.encode(csv));
     if (saved.isEmpty) {
       await launchUrl(
@@ -557,14 +558,14 @@ class _AuditViewState extends State<AuditView> {
     }
     if (!mounted) return;
     final note = out['truncated'] == true
-        ? ' (the first ${out['cap']} rows)'
+        ? context.l10n.theFirstRows("${out['cap']}")
         : '';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           saved.isEmpty
-              ? 'Exported ${out['rows']} rows$note'
-              : 'Saved ${out['rows']} rows$note to $saved',
+              ? context.l10n.exportedRows("${out['rows']}", note)
+              : context.l10n.savedRowsTo("${out['rows']}", note, saved),
         ),
       ),
     );
@@ -592,13 +593,13 @@ class _AuditViewState extends State<AuditView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Section(
-          title: 'Audit trail',
+          title: context.l10n.auditTrail,
           icon: Icons.fact_check_rounded,
-          subtitle: 'Every agent action, who started it and what was decided.',
+          subtitle: context.l10n.everyAgentActionWhoStartedIt2,
           trailing: OutlinedButton.icon(
             onPressed: _export,
             icon: const Icon(Icons.download_rounded, size: 18),
-            label: const Text('Export CSV'),
+            label: Text(context.l10n.exportCsv),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -614,11 +615,11 @@ class _AuditViewState extends State<AuditView> {
                       value: decision,
                       isExpanded: true,
                       decoration:
-                          const InputDecoration(labelText: 'Decision'),
+                          InputDecoration(labelText: context.l10n.decision),
                       items: [
-                        const DropdownMenuItem(
+                        DropdownMenuItem(
                           value: '',
-                          child: Text('Any decision'),
+                          child: Text(context.l10n.anyDecision),
                         ),
                         for (final o in const [
                           'allow',
@@ -643,11 +644,11 @@ class _AuditViewState extends State<AuditView> {
                       value: initiator,
                       isExpanded: true,
                       decoration:
-                          const InputDecoration(labelText: 'Initiator'),
+                          InputDecoration(labelText: context.l10n.initiator),
                       items: [
-                        const DropdownMenuItem(
+                        DropdownMenuItem(
                           value: '',
-                          child: Text('Any initiator'),
+                          child: Text(context.l10n.anyInitiator),
                         ),
                         for (final o in const [
                           'person',
@@ -668,7 +669,7 @@ class _AuditViewState extends State<AuditView> {
                     ),
                   ),
                   FilterChip(
-                    label: const Text('Unattended only'),
+                    label: Text(context.l10n.unattendedOnly),
                     selected: unattended,
                     onSelected: (v) {
                       unattended = v;
@@ -687,9 +688,9 @@ class _AuditViewState extends State<AuditView> {
                   child: SkeletonList(itemCount: 4),
                 )
               else if (events.isEmpty && error.isEmpty)
-                const _Empty(
-                  'Nothing recorded',
-                  'Nothing matches this filter yet.',
+                _Empty(
+                  context.l10n.nothingRecorded,
+                  context.l10n.nothingMatchesThisFilterYet,
                   icon: Icons.fact_check_outlined,
                 )
               else
@@ -722,7 +723,7 @@ class _AuditViewState extends State<AuditView> {
                       [
                         if ('${e['agent_name'] ?? ''}'.isNotEmpty)
                           '${e['agent_name']}',
-                        'started by ${e['initiator_kind'] ?? 'person'}',
+                        context.l10n.startedBy2("${e['initiator_kind'] ?? 'person'}"),
                         '${e['created_at'] ?? ''}'
                             .replaceFirst('T', ' ')
                             .split('.')
@@ -745,7 +746,7 @@ class _AuditViewState extends State<AuditView> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        '${offset + 1}–${offset + events.length} of $total',
+                        context.l10n.ofLabel(offset + 1, offset + events.length, total),
                         style: TextStyle(
                           fontSize: 12,
                           color: scheme.onSurfaceVariant,
@@ -870,9 +871,9 @@ class _EgressEditorState extends State<EgressEditor> {
   Widget build(BuildContext context) {
     if (loading) return const SkeletonList(itemCount: 3);
     return _Section(
-      title: 'Network access',
+      title: context.l10n.networkAccess,
       icon: Icons.lan_rounded,
-      subtitle: 'Where this project’s computer may connect.',
+      subtitle: context.l10n.whereThisProjectSComputerMay,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -896,10 +897,10 @@ class _EgressEditorState extends State<EgressEditor> {
             enabled: canEdit,
             minLines: 2,
             maxLines: 8,
-            decoration: const InputDecoration(
-              labelText: 'Hosts',
+            decoration: InputDecoration(
+              labelText: context.l10n.hosts,
               helperText:
-                  'One per line: api.example.com, or *.example.com for its subdomains',
+                  context.l10n.onePerLineApiExampleCom,
               alignLabelWithHint: true,
             ),
           ),
@@ -907,7 +908,7 @@ class _EgressEditorState extends State<EgressEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Always reachable: ${always.join(', ')}',
+                context.l10n.alwaysReachable(always.join(', ')),
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -917,16 +918,16 @@ class _EgressEditorState extends State<EgressEditor> {
           const SizedBox(height: 12),
           if (canEdit)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.icon(
                 onPressed: _save,
                 icon: const Icon(Icons.save_rounded, size: 18),
-                label: const Text('Save'),
+                label: Text(context.l10n.save),
               ),
             )
           else
             Text(
-              'Only the project’s owner changes this.',
+              context.l10n.onlyTheProjectSOwnerChanges,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -978,9 +979,9 @@ class _SecretsViewState extends State<SecretsView> {
   }
 
   Future<void> _add() async {
-    final name = await askText(context, 'Name', hint: 'e.g. stripe_key');
+    final name = await askText(context, context.l10n.name, hint: context.l10n.eGStripeKey);
     if (name == null || name.trim().isEmpty || !mounted) return;
-    final value = await askText(context, 'Value of $name', obscure: true);
+    final value = await askText(context, context.l10n.valueOf(name), obscure: true);
     if (value == null || value.isEmpty || !mounted) return;
     final out = await runAction(
       context,
@@ -997,19 +998,19 @@ class _SecretsViewState extends State<SecretsView> {
   Widget build(BuildContext context) {
     if (loading) return const SkeletonList(itemCount: 3);
     return _Section(
-      title: 'Saved credentials',
+      title: context.l10n.savedCredentials,
       icon: Icons.key_rounded,
       subtitle:
-          'Names and lengths only — never values. Agents use them as {{secret:name}}.',
+          context.l10n.namesAndLengthsOnlyNeverValues,
       trailing: TextButton.icon(
         onPressed: _add,
         icon: const Icon(Icons.add_rounded, size: 18),
-        label: const Text('Add'),
+        label: Text(context.l10n.add2),
       ),
       child: secrets.isEmpty
-          ? const _Empty(
-              'No saved credentials',
-              'Agents ask for one with a masked box when they need it.',
+          ? _Empty(
+              context.l10n.noSavedCredentials,
+              context.l10n.agentsAskForOneWithA,
               icon: Icons.key_off_outlined,
             )
           : Column(
@@ -1039,11 +1040,11 @@ class _SecretsViewState extends State<SecretsView> {
                         '•' *
                             ((s['length'] as num?)?.toInt().clamp(4, 12) ?? 8),
                         if ('${s['site'] ?? ''}'.isNotEmpty) '${s['site']}',
-                        'use as {{secret:${s['name']}}}',
+                        context.l10n.useAsSecret("${s['name']}"),
                       ].join(' · '),
                     ),
                     trailing: IconButton(
-                      tooltip: 'Delete',
+                      tooltip: context.l10n.delete2,
                       icon: const Icon(Icons.delete_outline_rounded),
                       onPressed: () async {
                         final out = await runAction(

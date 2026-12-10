@@ -1,6 +1,7 @@
 import 'dart:convert';
+import '../core/l10n/l10n.dart';
 
-/// Aseman AG-UI surface for in-chat generative UI (decillion.surface/v1).
+/// Buddy AG-UI surface for in-chat generative UI (decillion.surface/v1).
 class AgUiSurface {
   const AgUiSurface({
     this.surfaceId = '',
@@ -44,7 +45,7 @@ class AgUiSurface {
     List<String> options = const [],
   }) => AgUiSurface(
     layout: 'chat',
-    title: 'Question',
+    title: appL10n.question,
     root: {
       'c': 'Question',
       'p': {'question': question, 'options': options, 'allowFreeText': true},

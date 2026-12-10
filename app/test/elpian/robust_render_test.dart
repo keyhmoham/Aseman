@@ -1,10 +1,10 @@
 // Generated programs send odd view trees. One odd entry must never take the
 // screen down: holes are skipped, scalars drawn, odd props ignored, and a
 // node that fails to build draws a small error in its place.
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/elpian/vm/quickjs_vm_native.dart' as native;
-import 'package:aseman/src/features/tools/ui_kit/kit.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/vm/quickjs_vm_native.dart' as native;
+import 'package:buddy/src/features/tools/ui_kit/kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/keyhmoham/aseman/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
 )
 
 // creditedUnits is how much of a payment is already in the wallet, in ledger units.

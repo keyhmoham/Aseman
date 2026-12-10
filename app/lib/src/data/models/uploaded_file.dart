@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import '../../core/l10n/l10n.dart';
 
 /// A file stored in a space/room, as returned by the spaces.file_* actions.
 /// The [contentUrl] is a full URL that streams the raw bytes with the correct
@@ -99,7 +100,7 @@ class UploadedFile {
             ? [
                 json['project'],
                 json['path'],
-                json['access'] == 'write' ? 'read and write' : 'read only',
+                json['access'] == 'write' ? appL10n.readAndWrite2 : appL10n.readOnly,
               ].where((x) => '${x ?? ''}'.isNotEmpty).join(' · ')
             : '',
         voice: json['voice'] == true,

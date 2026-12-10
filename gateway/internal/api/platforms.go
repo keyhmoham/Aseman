@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/plugins"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // platformView is one network as a client sees it.

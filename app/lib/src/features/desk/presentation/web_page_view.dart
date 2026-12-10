@@ -3,10 +3,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/settings/app_settings.dart';
-import '../../../data/services/aseman_service.dart';
-import 'web/web_page_frame.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/glass_surface.dart';
+import 'web/web_page_frame.dart';
 
 /// The app's theme as desk App UIs take it: brightness, accent seed, Material
 /// color-scheme roles, and where the page is shown. Passed on the preview URL
@@ -62,7 +63,7 @@ Map<String, dynamic> webPageTheme(
 /// The address of [page] (a preview gateway path) as the frame loads it:
 /// signed in, with the app's theme for the kit to start in.
 String webPageUrl(
-  AsemanService service,
+  BuddyService service,
   String page,
   Map<String, dynamic> theme,
 ) {
@@ -98,7 +99,7 @@ class WebPageView extends StatefulWidget {
     this.claimGestures = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The gateway path: /v1/proxy/<id>/….
   final String page;
@@ -143,7 +144,7 @@ class _WebPageViewState extends State<WebPageView> {
       try {
         _url = webPageUrl(widget.service, widget.page, theme);
       } catch (_) {
-        _error = 'This is not a page of the space.';
+        _error = context.l10n.thisIsNotAPageOf;
       }
     } else {
       // The page keeps its place; only its colors change.
@@ -168,7 +169,7 @@ class _WebPageViewState extends State<WebPageView> {
     } catch (_) {}
     if (mounted) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(content: Text('Could not open the browser.')),
+        SnackBar(content: Text(context.l10n.couldNotOpenTheBrowser)),
       );
     }
   }
@@ -202,11 +203,11 @@ class _WebPageViewState extends State<WebPageView> {
     if (url == null || !webPageFrameSupported) {
       body = _Notice(
         icon: Icons.language_rounded,
-        title: url == null ? 'Page unavailable' : 'Opens in your browser',
+        title: url == null ? context.l10n.pageUnavailable : context.l10n.opensInYourBrowser,
         text:
             _error ??
-            'Web pages show in the app on the web, Android, iOS, macOS and Windows.',
-        action: url == null ? null : ('Open page', () => _openExternal()),
+            context.l10n.webPagesShowInTheApp,
+        action: url == null ? null : (appL10n.data('Open page'), () => _openExternal()),
       );
     } else {
       body = Stack(
@@ -245,7 +246,7 @@ class _WebPageViewState extends State<WebPageView> {
                       const SizedBox(height: 8),
                       FilledButton.tonal(
                         onPressed: _reload,
-                        child: const Text('Try again'),
+                        child: Text(context.l10n.tryAgain),
                       ),
                     ],
                   ),
@@ -261,7 +262,7 @@ class _WebPageViewState extends State<WebPageView> {
       children: [
         Container(
           height: 34,
-          padding: const EdgeInsets.only(left: 12, right: 2),
+          padding: const EdgeInsetsDirectional.only(start: 12, end: 2),
           color: scheme.surfaceContainer,
           child: Row(
             children: [
@@ -284,14 +285,14 @@ class _WebPageViewState extends State<WebPageView> {
                 ),
               ),
               IconButton(
-                tooltip: 'Reload',
+                tooltip: context.l10n.reload,
                 visualDensity: VisualDensity.compact,
                 iconSize: 17,
                 onPressed: _reload,
                 icon: const Icon(Icons.refresh_rounded),
               ),
               IconButton(
-                tooltip: 'Open in the browser',
+                tooltip: context.l10n.openInTheBrowser,
                 visualDensity: VisualDensity.compact,
                 iconSize: 17,
                 onPressed: url == null ? null : () => _openExternal(),

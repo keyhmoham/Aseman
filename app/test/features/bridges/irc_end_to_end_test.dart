@@ -4,26 +4,26 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A login that COMPLETES on a real bridge (mautrix-irc against a local IRC server), then what a
 /// person does next: the chat appears, a message goes out and reaches the network, and one comes
 /// back. Needs the stack and an IRC server on 127.0.0.1:6667 with a "local" network in the bridge:
 ///
-///   ASEMAN_REAL_NODE=http://127.0.0.1:8080 ASEMAN_REAL_GATEWAY=http://127.0.0.1:10000
+///   BUDDY_REAL_NODE=http://127.0.0.1:8080 BUDDY_REAL_GATEWAY=http://127.0.0.1:10000
 void main() {
-  final node = Platform.environment['ASEMAN_REAL_NODE'] ?? '';
-  final gateway = Platform.environment['ASEMAN_REAL_GATEWAY'] ?? '';
+  final node = Platform.environment['BUDDY_REAL_NODE'] ?? '';
+  final gateway = Platform.environment['BUDDY_REAL_GATEWAY'] ?? '';
   final skip = node.isEmpty || gateway.isEmpty;
 
   test('log in to IRC, open a chat, send and receive', skip: skip, timeout: const Timeout(Duration(minutes: 4)), () async {
-    final client = AsemanApiClient(baseUrl: node);
+    final client = BuddyApiClient(baseUrl: node);
     final handle = 'irc${DateTime.now().millisecondsSinceEpoch % 100000000}';
-    await AsemanService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
+    await BuddyService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     final gw = MessengerGateway(baseUrl: gateway, session: () => client.session);
     final nick = 'as${DateTime.now().millisecondsSinceEpoch % 1000000}';
     final peerNick = 'p${nick.substring(2)}'; // IRC nicks are at most 9 characters
@@ -69,14 +69,14 @@ void main() {
 
     // ── from the app to the network ──────────────────────────────────────────
     await Future<void>.delayed(const Duration(seconds: 8)); // the bridge's own IRC connection settles
-    final sentId = await gw.send(chatId, 'hello from aseman');
+    final sentId = await gw.send(chatId, 'hello from buddy');
     await Future<void>.delayed(const Duration(seconds: 2));
     // ignore: avoid_print
     print('SENT id=$sentId; history now: ${(await gw.history(chatId, limit: 30)).messages.map((m) => '${m.sender.name}${m.sender.me ? '(me)' : ''}:${m.body}').toList()}');
-    for (var i = 0; i < 30 && !heard.any((l) => l.contains('PRIVMSG $peerNick :hello from aseman')); i++) {
+    for (var i = 0; i < 30 && !heard.any((l) => l.contains('PRIVMSG $peerNick :hello from buddy')); i++) {
       await Future<void>.delayed(const Duration(milliseconds: 500));
     }
-    expect(heard.where((l) => l.contains('hello from aseman')), isNotEmpty, reason: 'the message reached the IRC network');
+    expect(heard.where((l) => l.contains('hello from buddy')), isNotEmpty, reason: 'the message reached the IRC network');
 
     // ── from the network to the app ──────────────────────────────────────────
     peer.write('PRIVMSG $nick :hello from irc\r\n');

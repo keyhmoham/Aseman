@@ -1,19 +1,19 @@
-# Aseman as one container: the Flutter web client plus the messenger stack
+# Buddy as one container: the Flutter web client plus the messenger stack
 # (Synapse, mautrix bridges, a database, the gateway).
 # Render Dashboard → New → Blueprint, and point it at this repository.
 #
 # The build context is the repository root (./Dockerfile). The container serves
 # the client and proxies /v1, /fed and /healthz to DECILLION_API_URL; the
-# messenger gateway is on the same origin under /_aseman/.
+# messenger gateway is on the same origin under /_buddy/.
 #
 # A service made by hand in the Render dashboard does NOT read this file. Its own
 # settings must say: Root Directory empty, Dockerfile Path ./Dockerfile,
 # Docker Build Context Directory . (the repository root). If they still say
 # app/Dockerfile or app, it builds the app alone and Messengers will say the
-# gateway did not answer. Check with: curl https://<host>/_aseman/v1/health
+# gateway did not answer. Check with: curl https://<host>/_buddy/v1/health
 # (JSON {"status":"ok"} is right; an HTML page is the app-only image.)
 #
-# The database is NOT in the container: set ASEMAN_DATABASE_URL (below) to a
+# The database is NOT in the container: set BUDDY_DATABASE_URL (below) to a
 # Supabase project's Session pooler connection string. Everything the stack
 # stores is there: Synapse, the gateway, every bridge's logins, the secrets.
 #
@@ -27,9 +27,9 @@ services:
     plan: standard
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    healthCheckPath: /_aseman/v1/health
+    healthCheckPath: /_buddy/v1/health
     disk:
-      name: aseman-data
+      name: buddy-data
       mountPath: /data
       sizeGB: 10
     envVars:
@@ -38,7 +38,7 @@ services:
       #   postgresql://postgres.<project ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
       # A password with special characters must be percent-encoded.
       # Choose the Supabase region next to this service's region: Synapse is chatty.
-      - key: ASEMAN_DATABASE_URL
+      - key: BUDDY_DATABASE_URL
         sync: false
       - key: DECILLION_API_URL
         value: https://preview.decillionai.com
@@ -46,28 +46,28 @@ services:
       # - key: DECILLION_API_HOST
       #   value: preview.decillionai.com
       # The homeserver's name is part of every Matrix id: choose it once, never change it.
-      - key: ASEMAN_SERVER_NAME
+      - key: BUDDY_SERVER_NAME
         value: chat.example.com
       # Which messengers run, e.g. "telegram,whatsapp". Empty: none.
-      - key: ASEMAN_BRIDGES
+      - key: BUDDY_BRIDGES
         value: ""
       # Telegram only: https://my.telegram.org/apps
-      # - key: ASEMAN_TELEGRAM_API_ID
+      # - key: BUDDY_TELEGRAM_API_ID
       #   sync: false
-      # - key: ASEMAN_TELEGRAM_API_HASH
+      # - key: BUDDY_TELEGRAM_API_HASH
       #   sync: false
       # Selling credits through a Bale bot (docs/bale-payments.md). Set all of the first five, or none.
-      # - key: ASEMAN_BALE_BOT_TOKEN        # the bot's API token from @botfather
+      # - key: BUDDY_BALE_BOT_TOKEN        # the bot's API token from @botfather
       #   sync: false
-      # - key: ASEMAN_BALE_PAY_TOKEN        # the bot's payment token (توکن پرداخت بازو)
+      # - key: BUDDY_BALE_PAY_TOKEN        # the bot's payment token (توکن پرداخت بازو)
       #   sync: false
-      # - key: ASEMAN_BALE_DECILLION_API_KEY  # a key (Platform: Write) of the account that owns the gift cards
+      # - key: BUDDY_BALE_DECILLION_API_KEY  # a key (Platform: Write) of the account that owns the gift cards
       #   sync: false
-      # - key: ASEMAN_BALE_GIFT_CARD_CODES  # GC-… codes issued to that account, comma-separated
+      # - key: BUDDY_BALE_GIFT_CARD_CODES  # GC-… codes issued to that account, comma-separated
       #   sync: false
-      # - key: ASEMAN_BALE_TOMAN_PER_CREDIT # what one credit costs, in Toman
+      # - key: BUDDY_BALE_TOMAN_PER_CREDIT # what one credit costs, in Toman
       #   value: "1000"
       # Build-time only (Docker build args of ./Dockerfile). Empty means the
-      # full Aseman client, not one platform's published frontend.
+      # full Buddy client, not one platform's published frontend.
       # Set these in the dashboard under Docker Build Args if you need them:
       #   DEVELOPER_API_BASE, DECILLION_PLATFORM, WEB_RENDERER, BRIDGES

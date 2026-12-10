@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
 )
 
 func init() {
@@ -16,7 +16,7 @@ func init() {
 		Groups:  GroupSupport{Rename: true, Avatar: true, Invite: true, Kick: true, Leave: true},
 		// Telegram's bridge needs the node's own app credentials from
 		// https://my.telegram.org/apps; without them it cannot start.
-		Requires:  []string{"ASEMAN_TELEGRAM_API_ID", "ASEMAN_TELEGRAM_API_HASH"},
+		Requires:  []string{"BUDDY_TELEGRAM_API_ID", "BUDDY_TELEGRAM_API_HASH"},
 		StartChat: StartChat{Supported: true, Kind: "username", Hint: "@username, phone number or user id", Example: "@durov"},
 	}}})
 }

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../shared/widgets/avatar.dart';
@@ -82,7 +83,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
 
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: markupPlainText(post.body)));
-    _snack('Text copied');
+    _snack(context.l10n.textCopied);
   }
 
   Future<void> _share() async {
@@ -105,7 +106,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
     final id = post.serverId;
     if (id == null) return;
     final body = await showPostEditor(context,
-        initial: post.body, title: 'Edit post', publishLabel: 'Save');
+        initial: post.body, title: context.l10n.editPost, publishLabel: context.l10n.save);
     if (body == null || body.trim().isEmpty || body.trim() == post.body) {
       return;
     }
@@ -113,9 +114,9 @@ class _FeedPostCardState extends State<FeedPostCard> {
     try {
       await widget.dependencies.service.updatePost(id, body.trim());
       widget.onEdited?.call(body.trim());
-      _snack('Post updated');
+      _snack(context.l10n.postUpdated);
     } catch (e) {
-      _snack('Could not update the post: $e');
+      _snack(context.l10n.couldNotUpdateThePost(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -128,9 +129,9 @@ class _FeedPostCardState extends State<FeedPostCard> {
     try {
       await widget.dependencies.service.deletePost(id);
       widget.onDeleted?.call();
-      _snack('Post deleted');
+      _snack(context.l10n.postDeleted);
     } catch (e) {
-      _snack('Could not delete the post: $e');
+      _snack(context.l10n.couldNotDeleteThePost(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -144,9 +145,9 @@ class _FeedPostCardState extends State<FeedPostCard> {
     try {
       await widget.dependencies.service
           .reportPost(id, reason: report.reason, note: report.note);
-      _snack('Thanks — the admins will review this post');
+      _snack(context.l10n.thanksTheAdminsWillReviewThis2);
     } catch (e) {
-      _snack('Could not report the post: $e');
+      _snack(context.l10n.couldNotReportThePost(e));
     }
   }
 
@@ -171,7 +172,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
         child: SoftCard(
           // Post accent is for avatars / chips only — keep the card surface quiet.
           radius: AppShape.card - 2,
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacing.md, AppSpacing.md - 2, AppSpacing.sm, AppSpacing.sm),
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,7 +233,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
                   )),
                   if (post.pinned)
                     SoftMetaChip(
-                      label: 'Pinned',
+                      label: context.l10n.pinned,
                       icon: Icons.push_pin_rounded,
                     ),
                   _menu(scheme, server),
@@ -318,7 +319,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
                         label: post.likes,
-                        tooltip: post.liked ? 'Unlike' : 'Like',
+                        tooltip: post.liked ? context.l10n.unlike : context.l10n.like,
                         active: post.liked,
                         activeColor: kashi
                             ? AppColors.dangerOf(context)
@@ -330,17 +331,17 @@ class _FeedPostCardState extends State<FeedPostCard> {
                           label: _comments == null
                               ? post.comments
                               : compactCount(_comments!),
-                          tooltip: 'Comments',
+                          tooltip: context.l10n.comments,
                           onTap: server ? _openComments : null),
                       _PostAction(
                           icon: Icons.shortcut_rounded,
-                          label: 'Share',
-                          tooltip: 'Share to feeds, chats or other apps',
+                          label: context.l10n.share,
+                          tooltip: context.l10n.shareToFeedsChatsOrOther,
                           onTap: _share),
                     ]),
                   ),
                   IconButton(
-                    tooltip: 'Copy text',
+                    tooltip: context.l10n.copyText,
                     onPressed: _copy,
                     icon: Icon(Icons.copy_rounded,
                         size: 19, color: scheme.onSurfaceVariant),
@@ -362,7 +363,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
                 leading: Icon(icon, color: color),
                 title: Text(label, style: TextStyle(color: color))));
     return AppPopupMenuButton<String>(
-      tooltip: 'More',
+      tooltip: context.l10n.more,
       enabled: !_busy,
       icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (v) => switch (v) {
@@ -375,17 +376,17 @@ class _FeedPostCardState extends State<FeedPostCard> {
         _ => null,
       },
       itemBuilder: (_) => [
-        item('share', Icons.shortcut_rounded, 'Share…'),
-        item('external', Icons.ios_share_rounded, 'Share to other apps'),
-        item('copy', Icons.copy_rounded, 'Copy text'),
+        item('share', Icons.shortcut_rounded, context.l10n.share2),
+        item('external', Icons.ios_share_rounded, context.l10n.shareToOtherApps),
+        item('copy', Icons.copy_rounded, context.l10n.copyText),
         if (server && _mine) ...[
           const PopupMenuDivider(),
-          if (!post.isForward) item('edit', Icons.edit_rounded, 'Edit post'),
-          item('delete', Icons.delete_outline_rounded, 'Delete post',
+          if (!post.isForward) item('edit', Icons.edit_rounded, context.l10n.editPost),
+          item('delete', Icons.delete_outline_rounded, context.l10n.deletePost,
               color: scheme.error),
         ] else if (server) ...[
           const PopupMenuDivider(),
-          item('report', Icons.flag_outlined, 'Report post',
+          item('report', Icons.flag_outlined, context.l10n.reportPost,
               color: scheme.error),
         ],
       ],
@@ -420,7 +421,7 @@ class _PostAction extends StatelessWidget {
       child: Material(
         color: active
             ? color.withValues(alpha: .14)
-            : AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+            : AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
         shape: StadiumBorder(
           side: BorderSide(
             color: active

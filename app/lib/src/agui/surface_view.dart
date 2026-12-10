@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/l10n/l10n.dart';
 import '../features/search_feed/presentation/rich_post_content.dart';
 import '../features/tools/ui_kit/kit.dart';
 import '../shared/widgets/glass_surface.dart';
@@ -51,7 +52,7 @@ class AgUiSurfaceView extends StatelessWidget {
     final root = surface.root;
     if (root == null) {
       return Text(
-        'Nothing to show',
+        context.l10n.nothingToShow,
         style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
       );
     }
@@ -567,7 +568,7 @@ class AgUiSurfaceView extends StatelessWidget {
       builder: (context) {
         final spec = ChartSpec.fromProps(kitProps, VizPalette.of(context));
         if (spec.rows.isNotEmpty && spec.series.isNotEmpty) {
-          return _kit('Chart', kitProps, kids);
+          return _kit(context.l10n.chart, kitProps, kids);
         }
         final data =
             kitProps['data'] ??

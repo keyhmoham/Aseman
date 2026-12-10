@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/bot_avatar.dart';
 import '../../../shared/widgets/skeleton.dart';
@@ -17,7 +18,7 @@ import 'mcp_sign_in.dart';
 /// account asks them to sign in right after it is added. Returns whether
 /// something was added. Opens as a dialog on wide screens and a bottom sheet
 /// on phones, like the app's other forms.
-Future<bool> showAddApp(BuildContext context, AsemanService service,
+Future<bool> showAddApp(BuildContext context, BuddyService service,
         {required String spaceId}) async =>
     await showAppForm<bool>(
         context, AddAppDialog(service: service, spaceId: spaceId)) ==
@@ -32,26 +33,26 @@ bool mcpNeedsSignIn(Object error) =>
 String mcpAddFailure(Object error) {
   final text = '$error';
   if (RegExp(r'HTTP 404').hasMatch(text)) {
-    return 'That address answered “not found”. Check the path: most servers end in /mcp.';
+    return appL10n.thatAddressAnsweredNotFoundCheck;
   }
   if (RegExp(r'HTTP 30\d').hasMatch(text)) {
-    return 'That address redirects somewhere else. Paste the final address.';
+    return appL10n.thatAddressRedirectsSomewhereElsePaste;
   }
   if (RegExp(r'HTTP 40[56]|no JSON-RPC result|initialization was refused|not as an MCP server')
       .hasMatch(text)) {
-    return 'That address answered, but not as an MCP server. Check that it is the server’s MCP endpoint.';
+    return appL10n.thatAddressAnsweredButNotAs;
   }
   if (RegExp(r'not reachable|could not be reached|no such host|timeout|deadline|connection refused',
           caseSensitive: false)
       .hasMatch(text)) {
-    return 'The server could not be reached from here. Check the address, and that it is on the public internet.';
+    return appL10n.theServerCouldNotBeReached;
   }
   return mcpSignInMessage(error);
 }
 
 class AddAppDialog extends StatefulWidget {
   const AddAppDialog({super.key, required this.service, required this.spaceId});
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   @override
@@ -145,7 +146,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
         if (mounted) {
           setState(() {
             _busy = null;
-            _error = 'Sign-in was cancelled, so $name was not added.';
+            _error = context.l10n.signInWasCancelledSoWas(name);
           });
         }
         return;
@@ -184,11 +185,11 @@ class _AddAppDialogState extends State<AddAppDialog> {
       setState(() => _error = 'Paste the server’s https address.');
       return;
     }
-    if (name.isEmpty) name = Uri.tryParse(url)?.host ?? 'My app';
+    if (name.isEmpty) name = Uri.tryParse(url)?.host ?? context.l10n.myApp;
     setState(() {
       _busy = 'custom';
       _error = null;
-      _step = 'Checking the server…';
+      _step = context.l10n.checkingTheServer;
     });
     try {
       final res = await widget.service
@@ -209,7 +210,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
             setState(() {
               _busy = null;
               _error =
-                  '${res.name} was added. Sign in to it from the space’s apps to use it.';
+                  context.l10n.wasAddedSignInToIt(res.name);
             });
           }
           return;
@@ -250,20 +251,20 @@ class _AddAppDialogState extends State<AddAppDialog> {
                   color: ThemeRoles.wellInk(context), size: 26),
             ),
             const SizedBox(height: 16),
-            const Text('Add an app',
-                style: TextStyle(
+            Text(context.l10n.addAnApp,
+                style: const TextStyle(
                     fontSize: 24,
                     height: 1.15,
                     letterSpacing: -.4,
                     fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             Text(
-                'Apps give this space’s agents and people new abilities. Search the directory, and one that runs with your own account asks you to sign in at its own website, once.',
+                context.l10n.appsGiveThisSpaceSAgents,
                 style: TextStyle(
                     fontSize: 14, height: 1.4, color: scheme.onSurfaceVariant)),
             const SizedBox(height: 22),
-            const Text('Find an app',
-                style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(context.l10n.findAnApp,
+                style: const TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             McpDirectoryView(
               service: widget.service,
@@ -275,13 +276,13 @@ class _AddAppDialogState extends State<AddAppDialog> {
               },
             ),
             const Divider(height: 28),
-            const Text('On this node',
-                style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(context.l10n.onThisNode,
+                style: const TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             if (_loading)
               const SkeletonList(itemCount: 3, padding: EdgeInsets.zero)
             else if (_catalog.isEmpty)
-              Text('Every available app is already here.',
+              Text(context.l10n.everyAvailableAppIsAlreadyHere,
                   style: TextStyle(color: scheme.onSurfaceVariant))
             else
               for (final t in _catalog)
@@ -296,8 +297,8 @@ class _AddAppDialogState extends State<AddAppDialog> {
                   ),
                   title: Text(t.name.isEmpty ? t.id : t.name),
                   subtitle: Text(personalApp(t.auth)
-                      ? 'Sign in with your own account'
-                      : 'Ready to use'),
+                      ? context.l10n.signInWithYourOwnAccount
+                      : context.l10n.readyToUse),
                   trailing: _busy == t.id
                       ? const SizedBox(
                           width: 18,
@@ -305,32 +306,32 @@ class _AddAppDialogState extends State<AddAppDialog> {
                           child: CircularProgressIndicator(strokeWidth: 2))
                       : FilledButton.tonal(
                           onPressed: busy ? null : () => _addFromCatalog(t),
-                          child: const Text('Add')),
+                          child: Text(context.l10n.add2)),
                 ),
             const Divider(height: 28),
-            const Text('Or connect an MCP server by its address',
-                style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(context.l10n.orConnectAnMcpServerBy,
+                style: const TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 10),
             TextField(
                 controller: _name,
                 enabled: !busy,
-                decoration: const InputDecoration(
-                    labelText: 'Name',
+                decoration: InputDecoration(
+                    labelText: context.l10n.name,
                     hintText: 'GitHub',
-                    border: OutlineInputBorder())),
+                    border: const OutlineInputBorder())),
             const SizedBox(height: 10),
             TextField(
                 controller: _url,
                 enabled: !busy,
                 keyboardType: TextInputType.url,
                 onSubmitted: (_) => busy ? null : _addServer(),
-                decoration: const InputDecoration(
-                    labelText: 'Server address',
+                decoration: InputDecoration(
+                    labelText: context.l10n.serverAddress,
                     hintText: 'https://example.com/mcp',
-                    border: OutlineInputBorder())),
+                    border: const OutlineInputBorder())),
             const SizedBox(height: 10),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.icon(
                   onPressed: busy ? null : _addServer,
                   icon: _busy == 'custom'
@@ -339,7 +340,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
                           height: 16,
                           child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.add_link_rounded),
-                  label: const Text('Add server')),
+                  label: Text(context.l10n.addServer)),
             ),
             if (_step != null) ...[
               const SizedBox(height: 8),
@@ -358,7 +359,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
         child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
           TextButton(
               onPressed: busy ? null : () => Navigator.of(context).pop(_added),
-              child: const Text('Close')),
+              child: Text(context.l10n.close)),
         ]),
       ),
     ]);

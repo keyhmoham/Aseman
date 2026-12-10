@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../core/l10n/l10n.dart';
+import '../../data/services/buddy_service.dart';
 
 /// What a project's computer is doing, as people see it.
 enum ComputerState {
@@ -40,14 +41,14 @@ enum ComputerState {
   bool get off => this == none || this == asleep || this == failed;
 
   String get label => switch (this) {
-    none => 'Not started yet',
-    starting => 'Starting…',
-    awake => 'Awake',
-    asleep => 'Asleep',
-    failed => 'Stopped with an error',
-    waking => 'Waking up…',
-    sleeping => 'Going to sleep…',
-    replacing => 'Replacing…',
+    none => appL10n.notStartedYet,
+    starting => appL10n.starting,
+    awake => appL10n.awake,
+    asleep => appL10n.asleep,
+    failed => appL10n.stoppedWithAnError,
+    waking => appL10n.wakingUp,
+    sleeping => appL10n.goingToSleep,
+    replacing => appL10n.replacing,
   };
 }
 
@@ -137,13 +138,13 @@ class SpaceComputer extends ChangeNotifier {
   static final _all = <String, SpaceComputer>{};
 
   /// The computer of [spaceId], shared by everything showing it.
-  static SpaceComputer of(AsemanService service, String spaceId) =>
+  static SpaceComputer of(BuddyService service, String spaceId) =>
       _all.putIfAbsent(
         '${identityHashCode(service)}/$spaceId',
         () => SpaceComputer._(service, spaceId),
       );
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   ComputerInfo _info = const ComputerInfo();
@@ -302,7 +303,7 @@ class SpaceComputer extends ChangeNotifier {
       final m = response is Map ? response : const <String, dynamic>{};
       final page = '${m['viewer'] ?? m['url'] ?? ''}';
       if (page.isEmpty) {
-        throw StateError('The desktop did not say where it is.');
+        throw StateError(appL10n.theDesktopDidNotSayWhere);
       }
       return ComputerDesktop(page: page, password: '${m['password'] ?? ''}');
     } catch (_) {

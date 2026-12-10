@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
 )
 
 // maxUpload is the largest file the gateway takes from a client.

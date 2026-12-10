@@ -12,13 +12,13 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// The persistence tests need the gateway's own login (`aseman-gateway dbsetup gateway`
-// makes it, with its schema): ASEMAN_TEST_DATABASE_URL. Without one they skip (the image build has none).
+// The persistence tests need the gateway's own login (`buddy-gateway dbsetup gateway`
+// makes it, with its schema): BUDDY_TEST_DATABASE_URL. Without one they skip (the image build has none).
 func testDSN(t *testing.T) string {
 	t.Helper()
-	dsn := os.Getenv("ASEMAN_TEST_DATABASE_URL")
+	dsn := os.Getenv("BUDDY_TEST_DATABASE_URL")
 	if dsn == "" {
-		t.Skip("needs ASEMAN_TEST_DATABASE_URL, a PostgreSQL where the gateway schema may be made")
+		t.Skip("needs BUDDY_TEST_DATABASE_URL, a PostgreSQL where the gateway schema may be made")
 	}
 	ctx := context.Background()
 	c, err := pgx.Connect(ctx, dsn)
@@ -167,7 +167,7 @@ func TestConcurrentUpdatesAreSafe(t *testing.T) {
 	for name, s := range map[string]*Store{"memory": NewMemory()} {
 		t.Run(name, func(t *testing.T) { concurrent(t, s) })
 	}
-	if os.Getenv("ASEMAN_TEST_DATABASE_URL") != "" {
+	if os.Getenv("BUDDY_TEST_DATABASE_URL") != "" {
 		t.Run("postgres", func(t *testing.T) { concurrent(t, open(t, testDSN(t), "")) })
 	}
 }

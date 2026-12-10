@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../data/services/buddy_service.dart';
 import 'live_speaker.dart';
 import 'live_voice_model.dart';
 
@@ -39,15 +40,15 @@ abstract class LiveVoiceBackend {
   Future<void> confirm(String proposalId, {required bool approve});
 }
 
-/// The live voice backend of one direct chat (your own Aseman, or an agent),
+/// The live voice backend of one direct chat (your own Buddy, or an agent),
 /// over the node's `users` actions.
 class ServiceLiveVoiceBackend implements LiveVoiceBackend {
   ServiceLiveVoiceBackend(this.service, {required this.peer});
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The chat's peer id, as the messenger addresses it (your own id for your
-  /// personal Aseman).
+  /// personal Buddy).
   final String peer;
 
   String get _me => service.session?.accountId ?? '';
@@ -74,7 +75,7 @@ class ServiceLiveVoiceBackend implements LiveVoiceBackend {
   Future<SpeechClip> speak(String text) async {
     final out = await service.voiceSpeak(text);
     final audio = '${out['audio'] ?? ''}';
-    if (audio.isEmpty) throw const LiveVoiceException('No speech came back.');
+    if (audio.isEmpty) throw LiveVoiceException(appL10n.noSpeechCameBack);
     final mime = '${out['mime'] ?? ''}';
     return SpeechClip(
       base64Decode(audio),

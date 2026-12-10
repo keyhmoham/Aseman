@@ -2,13 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
-import '../../../core/theme/theme_roles.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/avatar_editor.dart';
 import '../../../shared/widgets/bot_avatar.dart';
@@ -99,7 +100,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
       messenger.showSnackBar(SnackBar(content: Text('${draft.name} created')));
       await _load();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Create failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.createFailed(e))));
     }
   }
 
@@ -133,7 +134,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Create failed: $e')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.createFailed(e))));
     }
   }
 
@@ -146,7 +147,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
     try {
       before = BotFormResult.fromDetail(await service.fetchBotDetail(bot.id));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not load: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.couldNotLoad2(e))));
       return;
     }
     if (!mounted) return;
@@ -190,7 +191,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
       messenger.showSnackBar(SnackBar(content: Text('${after.name} saved')));
       await _load();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.saveFailed(e))));
     }
   }
 
@@ -208,13 +209,13 @@ class _AgentsScreenState extends State<AgentsScreen> {
     try {
       tool = await api.get(bot.id);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not load: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.couldNotLoad2(e))));
       return;
     }
     if (!mounted) return;
     if (!tool.editable) {
       messenger.showSnackBar(
-          const SnackBar(content: Text('Only the app’s owner can edit it.')));
+          SnackBar(content: Text(context.l10n.onlyTheAppSOwnerCan)));
       return;
     }
     final changes = await showEditToolForm(context, tool);
@@ -226,7 +227,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
               Text('${saved.name.isEmpty ? tool.name : saved.name} saved')));
       await _load();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.saveFailed(e))));
     }
   }
 
@@ -238,7 +239,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
       description =
           '${(await service.fetchBotDetail(bot.id))['description'] ?? ''}';
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not load: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.couldNotLoad2(e))));
       return;
     }
     if (!mounted) return;
@@ -253,7 +254,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
       messenger.showSnackBar(SnackBar(content: Text('$name saved')));
       await _load();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.saveFailed(e))));
     }
   }
 
@@ -296,8 +297,8 @@ class _AgentsScreenState extends State<AgentsScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     if (home.isEmpty) {
-      messenger.showSnackBar(const SnackBar(
-          content: Text('Open the app from a workspace it was added to.')));
+      messenger.showSnackBar(SnackBar(
+          content: Text(context.l10n.openTheAppFromAWorkspace)));
       return;
     }
     try {
@@ -309,7 +310,7 @@ class _AgentsScreenState extends State<AgentsScreen> {
           builder: (_) => ToolScreen(
               dependencies: widget.dependencies, bot: bot, spaceId: home)));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not open: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.couldNotOpen(e))));
     }
   }
 
@@ -329,35 +330,35 @@ class _AgentsScreenState extends State<AgentsScreen> {
 
   List<Widget> get _createActions => [
         AppPopupMenuButton<String>(
-          tooltip: 'Create',
+          tooltip: context.l10n.create,
           onSelected: _create,
-          itemBuilder: (_) => const [
+          itemBuilder: (_) => [
             PopupMenuItem(
                 value: 'agent',
                 child: QuietTile(
                     icon: Icons.smart_toy_outlined,
-                    label: 'Agent',
-                    subtitle: 'An assistant with its own model',
-                    trailing: SizedBox.shrink())),
+                    label: context.l10n.agent,
+                    subtitle: context.l10n.anAssistantWithItsOwnModel,
+                    trailing: const SizedBox.shrink())),
             PopupMenuItem(
                 value: 'tool',
                 child: QuietTile(
                     icon: Icons.apps_outlined,
-                    label: 'App',
+                    label: context.l10n.app,
                     subtitle:
-                        'A backend and the frontend it is used through',
-                    trailing: SizedBox.shrink())),
+                        context.l10n.aBackendAndTheFrontendIt,
+                    trailing: const SizedBox.shrink())),
           ],
           child: IgnorePointer(
             child: FilledButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Create'),
+              label: Text(context.l10n.create),
             ),
           ),
         ),
         IconButton(
-            tooltip: 'Refresh',
+            tooltip: context.l10n.refresh,
             onPressed: _load,
             icon: const Icon(Icons.refresh_rounded)),
       ];
@@ -394,11 +395,11 @@ class _AgentsScreenState extends State<AgentsScreen> {
               children: [
                 Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: SegmentedTabBar(
                         compact: true,
                         alignment: Alignment.centerLeft,
-                        labels: ['Agents', 'Apps'],
+                        labels: [context.l10n.agents, context.l10n.apps],
                         icons: [Icons.smart_toy_outlined, Icons.apps_outlined],
                       ),
                     ),
@@ -413,15 +414,15 @@ class _AgentsScreenState extends State<AgentsScreen> {
               compact: compact,
               header: PanelHeader(
                 icon: Icons.smart_toy_outlined,
-                title: 'My bots',
-                subtitle: 'Your agents and apps — create, run, refine',
+                title: context.l10n.myBots,
+                subtitle: context.l10n.yourAgentsAndAppsCreateRun,
                 onClose: () => Navigator.pop(context),
                 actions: _createActions,
               ),
               toolbar: SegmentedTabBar(
                 compact: compact,
                 alignment: Alignment.centerLeft,
-                labels: const ['Agents', 'Apps'],
+                labels: [appL10n.data('Agents'), appL10n.data('Apps')],
                 icons: const [Icons.smart_toy_outlined, Icons.apps_outlined],
               ),
               body: body,
@@ -440,7 +441,7 @@ class _AgentsTab extends StatelessWidget {
     required this.onToggle,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(Bot bot, String fileId) onAvatar;
   final List<Bot> agents;
   final ValueChanged<Bot> onChat;
@@ -450,10 +451,10 @@ class _AgentsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (agents.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.smart_toy_outlined,
-        title: 'No agents yet',
-        message: 'Spin up an assistant with its own model and skills.',
+        title: context.l10n.noAgentsYet2,
+        message: context.l10n.spinUpAnAssistantWithIts,
       );
     }
     final running = agents.where((b) => b.status == 'running').length;
@@ -474,11 +475,11 @@ class _AgentsTab extends StatelessWidget {
           children: [
             FleetMetricStrip(cells: [
               FleetMetric(
-                  label: 'Total',
+                  label: context.l10n.total,
                   value: '${agents.length}',
                   color: AppColors.primaryOf(context)),
               FleetMetric(
-                  label: 'Running',
+                  label: context.l10n.running,
                   value: '$running',
                   color: AppColors.successOf(context),
                   live: running > 0),
@@ -521,7 +522,7 @@ class _ToolsTab extends StatelessWidget {
       required this.onOpen,
       required this.onEdit});
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(Bot bot, String fileId) onAvatar;
   final List<Bot> tools;
   final ValueChanged<Bot> onOpen;
@@ -530,10 +531,10 @@ class _ToolsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (tools.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.apps_outlined,
-        title: 'No apps yet',
-        message: 'Build a backend and the frontend people use it through.',
+        title: context.l10n.noAppsYet,
+        message: context.l10n.buildABackendAndTheFrontend,
       );
     }
     return LayoutBuilder(builder: (context, box) {
@@ -550,16 +551,16 @@ class _ToolsTab extends StatelessWidget {
         children: [
           FleetMetricStrip(cells: [
             FleetMetric(
-                label: 'Total',
+                label: context.l10n.total,
                 value: '${tools.length}',
                 color: AppColors.cyanOf(context)),
             FleetMetric(
-                label: 'Managed',
+                label: context.l10n.managed,
                 value:
                     '${tools.where((b) => b.toolModeLabel.startsWith('Managed')).length}',
                 color: AppColors.primaryOf(context)),
             FleetMetric(
-                label: 'Installed',
+                label: context.l10n.installed,
                 value:
                     '${tools.where((b) => b.vmType == 'installed').length}',
                 color: AppColors.warningOf(context)),
@@ -595,11 +596,11 @@ Color _statusColor(BuildContext context, String status) => switch (status) {
     };
 
 String _statusLabel(String status) => switch (status) {
-      'running' => 'Running',
-      'paused' => 'Paused',
-      'stopped' => 'Stopped',
-      'pending' => 'Pending',
-      'failed' => 'Failed',
+      'running' => appL10n.running,
+      'paused' => appL10n.paused,
+      'stopped' => appL10n.stopped,
+      'pending' => appL10n.pending,
+      'failed' => appL10n.failed,
       _ => status,
     };
 
@@ -614,7 +615,7 @@ class _AgentCard extends StatelessWidget {
     required this.onToggle,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(String fileId) onAvatar;
   final Bot bot;
   final VoidCallback onChat;
@@ -630,7 +631,7 @@ class _AgentCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm - 2),
       child: SoftCard(
         showOrb: false,
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.sm, AppSpacing.sm, AppSpacing.sm - 2, AppSpacing.sm),
         child: Row(children: [
           Stack(
@@ -653,7 +654,7 @@ class _AgentCard extends StatelessWidget {
                     initials: _initials(bot.name, 'AI'),
                     color: color,
                     radius: 12,
-                    subject: 'agent picture',
+                    subject: context.l10n.agentPicture,
                     onChanged: onAvatar,
                   ),
                 ),
@@ -675,7 +676,7 @@ class _AgentCard extends StatelessWidget {
                               )),
                     ),
                     const SizedBox(width: AppSpacing.xs),
-                    SoftMetaChip(label: 'AGENT'),
+                    const SoftMetaChip(label: 'AGENT'),
                   ]),
                   const SizedBox(height: AppSpacing.xs - 1),
                   Wrap(spacing: 6, runSpacing: 6, children: [
@@ -690,17 +691,17 @@ class _AgentCard extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           _ActionCapsule(children: [
             _CapsuleButton(
-              tooltip: 'Chat',
+              tooltip: context.l10n.chat,
               icon: Icons.chat_bubble_outline_rounded,
               onPressed: onChat,
             ),
             _CapsuleButton(
-              tooltip: 'Edit',
+              tooltip: context.l10n.edit,
               icon: Icons.edit_outlined,
               onPressed: onEdit,
             ),
             _CapsuleButton(
-              tooltip: running ? 'Stop' : 'Start',
+              tooltip: running ? context.l10n.stop : context.l10n.start,
               icon: running
                   ? Icons.stop_rounded
                   : Icons.play_arrow_rounded,
@@ -722,7 +723,7 @@ class _ToolCard extends StatelessWidget {
       required this.onOpen,
       required this.onEdit});
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(String fileId) onAvatar;
   final Bot bot;
   final VoidCallback onOpen;
@@ -741,11 +742,11 @@ class _ToolCard extends StatelessWidget {
         children: [
           Container(
             height: 44,
-            padding: const EdgeInsets.fromLTRB(12, 0, 4, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 4, 0),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
                 colors: [
                   AppColors.cyanOf(context).withValues(alpha: .16),
                   AppColors.cyanOf(context).withValues(alpha: .04),
@@ -761,14 +762,14 @@ class _ToolCard extends StatelessWidget {
                 initials: _initials(bot.name, 'T'),
                 color: AppColors.cyanOf(context),
                 radius: 12,
-                subject: 'app picture',
+                subject: context.l10n.appPicture,
                 onChanged: onAvatar,
               ),
               const Spacer(),
               if (bot.hasFrontend)
                 const SoftMetaChip(label: 'ELPIAN'),
               IconButton(
-                tooltip: 'Edit',
+                tooltip: context.l10n.edit,
                 visualDensity: VisualDensity.compact,
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined, size: 18),
@@ -798,7 +799,7 @@ class _ToolCard extends StatelessWidget {
                   Icon(Icons.arrow_outward_rounded,
                       size: 14, color: scheme.primary),
                   const SizedBox(width: 5),
-                  Text('Open',
+                  Text(context.l10n.open,
                       style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -963,13 +964,13 @@ class _ProfileFormState extends State<_ProfileForm> {
   @override
   Widget build(BuildContext context) => AppFormFrame(
         icon: Icons.edit_outlined,
-        title: 'Edit app',
-        subtitle: 'Its name and what people and agents read about it.',
-        submit: 'Save changes',
+        title: context.l10n.editApp,
+        subtitle: context.l10n.itsNameAndWhatPeopleAnd,
+        submit: context.l10n.saveChanges,
         onSubmit: () {
           if (name.text.trim().isEmpty) {
             ScaffoldMessenger.maybeOf(context)
-                ?.showSnackBar(const SnackBar(content: Text('Name the app.')));
+                ?.showSnackBar(SnackBar(content: Text(context.l10n.nameTheApp)));
             return;
           }
           Navigator.pop(context, (name.text.trim(), description.text.trim()));
@@ -978,13 +979,13 @@ class _ProfileFormState extends State<_ProfileForm> {
           TextField(
               controller: name,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Name')),
+              decoration: InputDecoration(labelText: context.l10n.name)),
           TextField(
               controller: description,
               minLines: 2,
               maxLines: 2,
-              decoration: const InputDecoration(
-                  labelText: 'Description', alignLabelWithHint: true)),
+              decoration: InputDecoration(
+                  labelText: context.l10n.description, alignLabelWithHint: true)),
         ],
       );
 }
@@ -1072,7 +1073,7 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
           height: MediaQuery.sizeOf(context).height * 0.7,
           child: Column(children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 8, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 12),
               child: Row(children: [
                 Container(
                   width: 40,
@@ -1113,7 +1114,7 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
                       ]),
                 ),
                 IconButton.filledTonal(
-                  tooltip: 'Close',
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close_rounded),
                 ),
@@ -1133,7 +1134,7 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
                             Icon(Icons.forum_outlined,
                                 size: 36, color: scheme.onSurfaceVariant),
                             const SizedBox(height: 10),
-                            Text('Ask ${bot.name} anything.',
+                            Text(context.l10n.askAnything(bot.name),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: scheme.onSurfaceVariant)),
@@ -1148,8 +1149,8 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
                         final isUser = m['role'] == 'user';
                         return Align(
                           alignment: isUser
-                              ? Alignment.centerRight
-                              : Alignment.centerLeft,
+                              ? AlignmentDirectional.centerEnd
+                              : AlignmentDirectional.centerStart,
                           child: Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.symmetric(
@@ -1185,8 +1186,8 @@ class _AgentChatSheetState extends State<_AgentChatSheet> {
                     maxLines: 4,
                     textInputAction: TextInputAction.send,
                     onSubmitted: (_) => _send(),
-                    decoration: const InputDecoration(
-                      hintText: 'Message...',
+                    decoration: InputDecoration(
+                      hintText: context.l10n.message,
                     ),
                   ),
                 ),

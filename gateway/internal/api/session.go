@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
 )
 
 // GET /health — for the container's own checks. It says nothing about people.

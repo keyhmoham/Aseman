@@ -5,7 +5,7 @@ library;
 import 'dart:math' as math;
 import '../../../core/theme/app_shape.dart';
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 
 import 'charts/polar_charts.dart';
@@ -288,7 +288,7 @@ class StatTile extends StatelessWidget {
         // Big figures shrink to fit rather than lose digits.
         FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Text(
             value,
             maxLines: 1,
@@ -369,7 +369,7 @@ class _DeltaChip extends StatelessWidget {
         : p.textSecondary;
     final f = format ?? '+number';
     return Container(
-      padding: const EdgeInsets.fromLTRB(4, 2, 8, 2),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 8, 2),
       decoration: BoxDecoration(
         color: p.tonal(color),
         borderRadius: BorderRadius.circular(999),
@@ -724,7 +724,7 @@ class RatingView extends StatelessWidget {
           ),
         if (asBool(props['showValue']))
           Padding(
-            padding: const EdgeInsets.only(left: 6),
+            padding: const EdgeInsetsDirectional.only(start: 6),
             child: Text(formatValue(v, 'number:1'), style: VizText.value(p)),
           ),
       ],
@@ -817,7 +817,7 @@ class KeyValueList extends StatelessWidget {
                       style: TextStyle(fontSize: 13, color: p.textSecondary))),
               const SizedBox(width: 12),
               Flexible(
-                  child: Align(alignment: Alignment.centerRight, child: e.$2)),
+                  child: Align(alignment: AlignmentDirectional.centerEnd, child: e.$2)),
             ]),
           );
     if (columns == 1) {
@@ -993,7 +993,7 @@ class Callout extends StatelessWidget {
         };
     final ink = p.onTonal(color);
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 16, 14),
       decoration: BoxDecoration(
         color: p.tonal(color),
         borderRadius: AppShape.borderRadius(context, 20),

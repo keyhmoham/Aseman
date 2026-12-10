@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 
 Widget buildGoogleSignInButton({
   required bool ready,
@@ -10,6 +11,6 @@ Widget buildGoogleSignInButton({
       child: OutlinedButton.icon(
         onPressed: ready && !busy ? onPressed : null,
         icon: const Icon(Icons.g_mobiledata_rounded),
-        label: const Text('Continue with Google'),
+        label: Text(appL10n.continueWithGoogle),
       ),
     );

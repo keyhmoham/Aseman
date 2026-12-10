@@ -5,10 +5,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_surfaces.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/theme_chrome.dart';
 import 'glass_surface.dart';
 
@@ -35,7 +36,7 @@ Future<T?> showAppDialog<T>({
 }) => showGeneralDialog<T>(
   context: context,
   barrierDismissible: barrierDismissible,
-  barrierLabel: barrierLabel,
+  barrierLabel: context.l10n.data(barrierLabel),
   // Scrim is painted with the frost when [frosted]; otherwise the shared
   // barrier colour sits behind panels that already bring their own glass.
   barrierColor: frosted ? Colors.transparent : AppSurfaces.barrierOf(context),
@@ -115,7 +116,7 @@ Widget _frostDialog(BuildContext context, Widget child) {
         dialogTheme: Theme.of(context).dialogTheme.copyWith(
           backgroundColor: AppSurfaces.overlay(
             Theme.of(context).colorScheme,
-            tokens: AsemanTokens.maybeOf(context),
+            tokens: BuddyTokens.maybeOf(context),
           ),
         ),
       ),
@@ -671,7 +672,7 @@ Future<T?> showAppPicker<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Dismiss',
+    barrierLabel: context.l10n.dismiss,
     barrierColor: AppSurfaces.barrierOf(context),
     transitionDuration: Duration.zero,
     pageBuilder: (routeContext, __, ___) => CustomSingleChildLayout(
@@ -721,7 +722,7 @@ Future<T?> showAppMenu<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Dismiss',
+    barrierLabel: context.l10n.dismiss,
     barrierColor: Colors.transparent,
     transitionDuration: Duration.zero,
     pageBuilder: (routeContext, __, ___) => CustomSingleChildLayout(
@@ -1010,7 +1011,7 @@ Future<T?> showDockedPanel<T>({
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierLabel: barrierLabel,
+    barrierLabel: context.l10n.data(barrierLabel),
     barrierColor: AppSurfaces.barrierOf(context),
     transitionDuration: const Duration(milliseconds: 250),
     pageBuilder: (routeContext, animation, __) {

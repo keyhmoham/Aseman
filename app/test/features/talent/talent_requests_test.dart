@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/features/talent/presentation/talent_requests_panel.dart';
+import 'package:buddy/src/features/talent/presentation/talent_requests_panel.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
-class _Service extends FakeAsemanService {
+class _Service extends FakeBuddyService {
   final requests = <Map<String, dynamic>>[
     {
       'id': 'r1',

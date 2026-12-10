@@ -1,4 +1,4 @@
-import 'package:aseman/src/features/brain/brain_avatar.dart';
+import 'package:buddy/src/features/brain/brain_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,8 +27,8 @@ void main() {
 
   test('load prefers live snapshot over disk', () async {
     SharedPreferences.setMockInitialValues({
-      'aseman.agent.bot-1.by.user-1.avatar.skin': 1,
-      'aseman.agent.bot-1.by.user-1.avatar.hair': 0,
+      'buddy.agent.bot-1.by.user-1.avatar.skin': 1,
+      'buddy.agent.bot-1.by.user-1.avatar.hair': 0,
     });
     await const BrainAvatarPrefs(
       skin: 5,

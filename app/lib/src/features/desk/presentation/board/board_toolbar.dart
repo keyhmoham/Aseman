@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../domain/desk_board.dart';
 import 'board_palette.dart';
 
@@ -185,7 +186,7 @@ class BoardToolbar extends StatelessWidget {
               if (t == BoardTool.shape)
                 PopupMenuButton<String>(
                   key: const ValueKey('board-tool-shape'),
-                  tooltip: 'Shape (${t.key})',
+                  tooltip: context.l10n.shape2(t.key),
                   onSelected: (s) {
                     onShape(s);
                     onTool(BoardTool.shape);
@@ -237,7 +238,7 @@ class BoardToolbar extends StatelessWidget {
             BoardColorMenu(
               value: color,
               onSelected: onColor,
-              tooltip: 'Color for new things',
+              tooltip: context.l10n.colorForNewThings,
             ),
             apps,
           ],
@@ -297,7 +298,7 @@ class BoardContextBar extends StatelessWidget {
             ),
             if (one != null && one.isShape) ...[
               PopupMenuButton<String>(
-                tooltip: 'Shape',
+                tooltip: context.l10n.shape,
                 onSelected: (s) => onChange((i) => i.copyWith(shape: s)),
                 itemBuilder: (_) => [
                   for (final s in DeskBoardVocabulary.shapes)
@@ -374,21 +375,21 @@ class BoardContextBar extends StatelessWidget {
                 icon: one.head == 'none'
                     ? Icons.remove_rounded
                     : Icons.arrow_right_alt_rounded,
-                tooltip: one.head == 'none' ? 'Add arrowhead' : 'No arrowhead',
+                tooltip: one.head == 'none' ? context.l10n.addArrowhead : context.l10n.noArrowhead,
                 onPressed: () => onChange(
                   (i) => i.copyWith(head: i.head == 'none' ? 'arrow' : 'none'),
                 ),
               ),
               BoardBarButton(
                 icon: Icons.label_outline_rounded,
-                tooltip: 'Label',
+                tooltip: context.l10n.label,
                 onPressed: onLabel,
               ),
             ],
             if (withText) ...[
               BoardBarButton(
                 icon: Icons.text_decrease_rounded,
-                tooltip: 'Smaller text',
+                tooltip: context.l10n.smallerText,
                 onPressed: () => onChange(
                   (i) => i.isBox
                       ? i.copyWith(
@@ -401,7 +402,7 @@ class BoardContextBar extends StatelessWidget {
               ),
               BoardBarButton(
                 icon: Icons.text_increase_rounded,
-                tooltip: 'Larger text',
+                tooltip: context.l10n.largerText,
                 onPressed: () => onChange(
                   (i) => i.isBox
                       ? i.copyWith(
@@ -417,19 +418,19 @@ class BoardContextBar extends StatelessWidget {
             BoardBarButton(
               key: const ValueKey('board-front'),
               icon: Icons.flip_to_front_rounded,
-              tooltip: 'Bring to front',
+              tooltip: context.l10n.bringToFront,
               onPressed: onFront,
             ),
             BoardBarButton(
               key: const ValueKey('board-duplicate'),
               icon: Icons.content_copy_rounded,
-              tooltip: 'Duplicate (Ctrl+D)',
+              tooltip: context.l10n.duplicateCtrlD,
               onPressed: onDuplicate,
             ),
             BoardBarButton(
               key: const ValueKey('board-delete'),
               icon: Icons.delete_outline_rounded,
-              tooltip: 'Delete',
+              tooltip: context.l10n.delete2,
               danger: true,
               onPressed: onDelete,
             ),

@@ -1,4 +1,4 @@
-/// Aseman's UI kit for tool frontends: charts, graphs, tables and data
+/// Buddy's UI kit for tool frontends: charts, graphs, tables and data
 /// views, and the layout pieces the Flutter widget set lacks as single
 /// nodes. Each is an Elpian node type, so
 ///
@@ -262,7 +262,7 @@ void registerUiKit(ElpianEngine engine) {
       // rest take a natural width where the layout gives none (in a Row).
       if (_compact.contains(type)) {
         out =
-            Align(alignment: Alignment.centerLeft, widthFactor: 1, child: out);
+            Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, child: out);
       } else {
         out = WidthFallback(width: fallbackWidths[type] ?? 360, child: out);
       }

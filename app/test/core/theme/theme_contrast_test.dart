@@ -1,5 +1,5 @@
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

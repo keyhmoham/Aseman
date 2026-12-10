@@ -1,10 +1,11 @@
 import 'dart:async';
-import '../../core/theme/app_shape.dart';
 
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../shared/widgets/avatar_face.dart';
@@ -101,8 +102,8 @@ class _CallPageState extends State<CallPage> {
       _state = 'active';
     }
     _status = widget.incoming
-        ? (widget.video ? 'Incoming video call' : 'Incoming voice call')
-        : 'Calling…';
+        ? (widget.video ? appL10n.data('Incoming video call') : appL10n.data('Incoming voice call'))
+        : context.l10n.calling;
     final every = CallService.mediaSupported
         ? const Duration(seconds: 1)
         : const Duration(seconds: 2);
@@ -143,7 +144,7 @@ class _CallPageState extends State<CallPage> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _status = 'Media unavailable: $e';
+          _status = context.l10n.mediaUnavailable(e);
         });
       }
       await session.dispose();
@@ -157,7 +158,7 @@ class _CallPageState extends State<CallPage> {
     try {
       final sdp = await rtc.createOffer();
       await _calls.signal(widget.callId, kind: 'offer', payload: sdp);
-      if (mounted) setState(() => _status = 'Connecting…');
+      if (mounted) setState(() => _status = appL10n.data('Connecting…'));
     } catch (e) {
       _offerSent = false;
       if (mounted) setState(() => _status = 'Offer failed: $e');
@@ -185,7 +186,7 @@ class _CallPageState extends State<CallPage> {
               kind: 'answer', payload: answer);
           if (mounted) {
             setState(() => _status =
-                widget.video ? 'Video connected' : 'Voice connected');
+                widget.video ? appL10n.data('Video connected') : appL10n.data('Voice connected'));
           }
         case 'answer':
           if (!_isCaller || _answerSet) return;
@@ -193,7 +194,7 @@ class _CallPageState extends State<CallPage> {
           await rtc.setAnswer(payload);
           if (mounted) {
             setState(() => _status =
-                widget.video ? 'Video connected' : 'Voice connected');
+                widget.video ? appL10n.data('Video connected') : appL10n.data('Voice connected'));
           }
         case 'ice':
           await rtc.addIce(payload);
@@ -217,8 +218,8 @@ class _CallPageState extends State<CallPage> {
         if (state.isNotEmpty) _state = state;
         if (state == 'ended') {
           _status = call['end_reason'] == null
-              ? 'Call ended'
-              : 'Call ended (${call['end_reason']})';
+              ? context.l10n.callEnded
+              : context.l10n.callEnded2("${call['end_reason']}");
           _poll?.cancel();
           await _rtc?.dispose();
           _rtc = null;
@@ -226,12 +227,17 @@ class _CallPageState extends State<CallPage> {
           if (CallService.mediaSupported) {
             await _ensureMedia();
             if (_isCaller) await _sendOffer();
-            _status = _status.startsWith('Video') ||
-                    _status.startsWith('Voice')
+            final mediaStatuses = {
+              appL10n.data('Video connecting…'),
+              appL10n.data('Voice connecting…'),
+              appL10n.data('Video connected'),
+              appL10n.data('Voice connected'),
+            };
+            _status = mediaStatuses.contains(_status)
                 ? _status
-                : (widget.video ? 'Video connecting…' : 'Voice connecting…');
+                : (widget.video ? appL10n.data('Video connecting…') : appL10n.data('Voice connecting…'));
           } else {
-            _status = 'Connected (signaling only on this platform)';
+            _status = context.l10n.connectedSignalingOnlyOnThisPlatform;
           }
         }
       }
@@ -288,9 +294,9 @@ class _CallPageState extends State<CallPage> {
         child: Column(
           children: [
             Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: IconButton(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: ended
                     ? () => Navigator.of(context).maybePop()
                     : () => _run(() => _hangUp(decline: false)),
@@ -316,8 +322,8 @@ class _CallPageState extends State<CallPage> {
                               ),
                         ),
                         if (local != null)
-                          Positioned(
-                            right: 16,
+                          PositionedDirectional(
+                            end: 16,
                             bottom: 16,
                             width: 112,
                             height: 160,
@@ -365,7 +371,7 @@ class _CallPageState extends State<CallPage> {
                                 color: scheme.onSurfaceVariant)),
                         if (!CallService.mediaSupported) ...[
                           const SizedBox(height: 12),
-                          Text('Media runs on the mobile/desktop app.',
+                          Text(context.l10n.mediaRunsOnTheMobileDesktop,
                               style: TextStyle(
                                   fontSize: 12,
                                   color: scheme.onSurfaceVariant)),
@@ -387,7 +393,7 @@ class _CallPageState extends State<CallPage> {
                       icon: _muted
                           ? Icons.mic_off_rounded
                           : Icons.mic_rounded,
-                      label: _muted ? 'Unmute' : 'Mute',
+                      label: _muted ? context.l10n.unmute : context.l10n.mute,
                       onPressed: () async {
                         final next = !_muted;
                         await _rtc?.setMuted(next);
@@ -403,7 +409,7 @@ class _CallPageState extends State<CallPage> {
                         icon: _cameraOff
                             ? Icons.videocam_off_rounded
                             : Icons.videocam_rounded,
-                        label: _cameraOff ? 'Camera' : 'Camera off',
+                        label: _cameraOff ? context.l10n.camera : context.l10n.cameraOff,
                         onPressed: () async {
                           final next = !_cameraOff;
                           await _rtc?.setCameraOff(next);
@@ -419,7 +425,7 @@ class _CallPageState extends State<CallPage> {
               child: ended
                   ? FilledButton(
                       onPressed: () => Navigator.of(context).maybePop(),
-                      child: const Text('Done'))
+                      child: Text(context.l10n.done))
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -429,7 +435,7 @@ class _CallPageState extends State<CallPage> {
                           _RoundAction(
                             color: scheme.error,
                             icon: Icons.call_end_rounded,
-                            label: 'Decline',
+                            label: context.l10n.decline,
                             onPressed: _busy
                                 ? null
                                 : () => _run(() => _hangUp(decline: true)),
@@ -438,7 +444,7 @@ class _CallPageState extends State<CallPage> {
                           _RoundAction(
                             color: AppColors.successOf(context),
                             icon: Icons.call_rounded,
-                            label: 'Accept',
+                            label: context.l10n.accept,
                             onPressed: _busy
                                 ? null
                                 : () => _run(() async {
@@ -451,7 +457,7 @@ class _CallPageState extends State<CallPage> {
                                       }
                                       setState(() {
                                         _state = 'active';
-                                        _status = 'Connected';
+                                        _status = context.l10n.connected;
                                       });
                                       await _ensureMedia();
                                     }),
@@ -460,7 +466,7 @@ class _CallPageState extends State<CallPage> {
                           _RoundAction(
                             color: scheme.error,
                             icon: Icons.call_end_rounded,
-                            label: 'End',
+                            label: context.l10n.end,
                             onPressed: _busy
                                 ? null
                                 : () =>
@@ -539,7 +545,7 @@ Future<void> startDirectCall(
   } catch (e) {
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Call failed: $e')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.callFailed(e))));
     }
   }
 }

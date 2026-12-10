@@ -20,7 +20,7 @@ library;
 import 'dart:js_interop';
 import 'dart:ui_web' as ui_web;
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/widgets.dart';
 
 /// The platform view type registered for a Godot surface.

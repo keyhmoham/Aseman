@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
@@ -195,7 +196,7 @@ class SettingsInfoRow extends StatelessWidget {
           Expanded(
             child:
                 trailing != null
-                    ? Align(alignment: Alignment.centerRight, child: trailing)
+                    ? Align(alignment: AlignmentDirectional.centerEnd, child: trailing)
                     : Text(
                         value == null || value!.isEmpty ? '—' : value!,
                         textAlign: TextAlign.end,
@@ -255,7 +256,7 @@ class SettingsChoiceRow<T> extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 140),
             child: Text(
-              current?.label ?? '${value ?? ''}',
+              current != null ? context.l10n.data(current.label) : '${value ?? ''}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
@@ -439,7 +440,7 @@ class SettingsError extends StatelessWidget {
               ),
             ),
             if (onRetry != null)
-              TextButton(onPressed: onRetry, child: const Text('Retry')),
+              TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
           ],
         ),
       ),

@@ -1,15 +1,15 @@
 import 'dart:io';
 
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/features/settings/presentation/settings_screen.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import '../admin/admin_fixtures.dart' show loadFonts;
 
 /// Set UI_SHOTS to a directory to write screenshots of the phone layout.
@@ -21,7 +21,7 @@ void main() {
   });
 
   AppDependencies deps() {
-    final d = AppDependencies.withService(FakeAsemanService());
+    final d = AppDependencies.withService(FakeBuddyService());
     d.sessionController.setSession(
       const Session(
         accountId: '00000000000000010000000000000001',
@@ -29,7 +29,7 @@ void main() {
         token: 'x',
         privateKey: '',
         publicKey: '',
-        homeSpaceId: FakeAsemanService.homeId,
+        homeSpaceId: FakeBuddyService.homeId,
       ),
     );
     return d;
@@ -141,7 +141,7 @@ void main() {
       'Privacy & security',
       'Devices',
       'Storage & data',
-      'About Aseman',
+      'About Buddy',
     ]) {
       final row = find.text(label);
       await tester.scrollUntilVisible(

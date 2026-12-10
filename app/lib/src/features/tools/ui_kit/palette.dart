@@ -7,7 +7,7 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 
 class VizPalette {
   const VizPalette._(this.dark, this.scheme, this.baseText, this.tokens);
@@ -18,13 +18,13 @@ class VizPalette {
       theme.brightness == Brightness.dark,
       theme.colorScheme,
       DefaultTextStyle.of(context).style,
-      theme.extension<AsemanTokens>(),
+      theme.extension<BuddyTokens>(),
     );
   }
 
   final bool dark;
   final ColorScheme scheme;
-  final AsemanTokens? tokens;
+  final BuddyTokens? tokens;
 
   /// The ambient text style: canvas text (axes, labels painted by charts)
   /// does not inherit it the way Text widgets do, so it is merged in.

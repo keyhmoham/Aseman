@@ -1,5 +1,5 @@
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/features/bridges/chat/timeline.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/features/bridges/chat/timeline.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 BridgedMessage m(String id, int ts, {String from = 'a', bool me = false, String kind = 'text', String body = 'hi', String reply = '', BridgedMedia? media, BridgedPoll? poll, bool redacted = false}) =>

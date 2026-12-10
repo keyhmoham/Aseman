@@ -1,12 +1,13 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
-import '../../shared/widgets/overlay_panels.dart';
 
 import '../../app.dart';
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
+import '../../shared/widgets/glass_surface.dart';
+import '../../shared/widgets/overlay_panels.dart';
 import 'assistant_common.dart';
 import 'host_agent.dart';
-import '../../shared/widgets/glass_surface.dart';
 
 final _agents = Expando<HostAgent>();
 
@@ -17,7 +18,7 @@ HostAgent hostAgentFor(AppDependencies deps) =>
 /// Every command and write is confirmed on the desktop itself, on top of
 /// the node's own policy.
 Future<bool> _confirmOnDesktop(String tool, String summary) async {
-  final context = AsemanApp.navigatorKey.currentContext;
+  final context = BuddyApp.navigatorKey.currentContext;
   if (context == null) return false;
   final ok = await showAppDialog<bool>(
     context: context,
@@ -25,8 +26,8 @@ Future<bool> _confirmOnDesktop(String tool, String summary) async {
     builder: (context) => AlertDialog(
       title: Text(
         tool == 'host_exec'
-            ? 'An agent wants to run a command'
-            : 'An agent wants to change a file',
+            ? context.l10n.anAgentWantsToRunA
+            : context.l10n.anAgentWantsToChangeA,
       ),
       content: SelectableText(
         summary,
@@ -35,11 +36,11 @@ Future<bool> _confirmOnDesktop(String tool, String summary) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Refuse'),
+          child: Text(context.l10n.refuse),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Allow'),
+          child: Text(context.l10n.allow),
         ),
       ],
     ),
@@ -124,7 +125,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
 
   Future<void> _addHostFolder() async {
     final path = await getDirectoryPath(
-      confirmButtonText: 'Share with my agents',
+      confirmButtonText: context.l10n.shareWithMyAgents,
     );
     if (path != null && !hostFolders.contains(path))
       setState(() => hostFolders = [...hostFolders, path]);
@@ -132,7 +133,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
 
   @override
   Widget build(BuildContext context) => LoadedPanel(
-    title: 'Shared folders',
+    title: context.l10n.sharedFolders,
     load: _load,
     build: (context, data, reload) {
       final folders = jsonList(data['folders']);
@@ -140,17 +141,16 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
       return ListView(
         children: [
           PanelSection(
-            title: 'From your projects',
+            title: context.l10n.fromYourProjects,
             subtitle:
-                'Share a folder of a project\'s computer with your agents in every project. '
-                'It stays on that computer; they read it, or change it if you allow writing.',
+                context.l10n.shareAFolderOfAProject,
             children: [
-              if (folders.isEmpty) const Text('Nothing shared yet.'),
+              if (folders.isEmpty) Text(context.l10n.nothingSharedYet),
               for (final f in folders)
                 AppCard(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 4, 4),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 4),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -186,20 +186,20 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                           ],
                         ),
                         Text(
-                          '${projectNames[f['space_id']] ?? 'A project'} · /workspace/${f['path']}',
+                          context.l10n.projectWorkspacePath('${projectNames[f['space_id']] ?? context.l10n.aProject}', '${f['path']}'),
                           style: const TextStyle(fontSize: 12),
                         ),
                         Row(
                           children: [
                             SegmentedButton<String>(
-                              segments: const [
+                              segments: [
                                 ButtonSegment(
                                   value: 'read',
-                                  label: Text('Read'),
+                                  label: Text(context.l10n.read),
                                 ),
                                 ButtonSegment(
                                   value: 'write',
-                                  label: Text('Read and write'),
+                                  label: Text(context.l10n.readAndWrite),
                                 ),
                               ],
                               selected: {'${f['access']}'},
@@ -231,7 +231,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                                 );
                                 if (out != null) await reload();
                               },
-                              child: const Text('Stop sharing'),
+                              child: Text(context.l10n.stopSharing),
                             ),
                           ],
                         ),
@@ -240,11 +240,11 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                   ),
                 ),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: FilledButton.icon(
                   onPressed: projectNames.isEmpty ? null : () => _share(reload),
                   icon: const Icon(Icons.create_new_folder_outlined),
-                  label: const Text('Share a folder'),
+                  label: Text(context.l10n.shareAFolder),
                 ),
               ),
             ],
@@ -252,12 +252,11 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
           if (hostOn && HostAgent.supported) _thisComputer(reload),
           if (hostOn) _hosts(jsonList(data['hosts']), reload),
           if (!hostOn && HostAgent.supported)
-            const PanelSection(
-              title: 'This computer',
+            PanelSection(
+              title: context.l10n.thisComputer,
               children: [
                 Text(
-                  'Agents cannot reach people\'s own computers on this node: an administrator decides that. '
-                  'Share folders from your projects instead.',
+                  context.l10n.agentsCannotReachPeopleSOwn,
                 ),
               ],
             ),
@@ -268,14 +267,13 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
   );
 
   Widget _thisComputer(Future<void> Function() reload) => PanelSection(
-    title: 'This computer',
+    title: context.l10n.thisComputer,
     subtitle:
-        'Your administrator allows agents on people\'s own computers. They work only inside the folders '
-        'you share here, and each command and write is asked here first.',
+        context.l10n.yourAdministratorAllowsAgentsOnPeople,
     children: [
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('Let agents use this computer'),
+        title: Text(context.l10n.letAgentsUseThisComputer),
         value: agent.running,
         onChanged: busy ? null : (v) => _toggleHost(v, reload),
       ),
@@ -285,7 +283,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
           leading: const Icon(Icons.folder_outlined),
           title: Text(f),
           trailing: IconButton(
-            tooltip: 'Stop sharing',
+            tooltip: context.l10n.stopSharing,
             icon: const Icon(Icons.close_rounded),
             onPressed: busy
                 ? null
@@ -301,7 +299,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
           ),
         ),
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           onPressed: busy
               ? null
@@ -310,7 +308,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                   if (agent.running) await _toggleHost(true, reload);
                 },
           icon: const Icon(Icons.create_new_folder_outlined),
-          label: const Text('Share a folder of this computer'),
+          label: Text(context.l10n.shareAFolderOfThisComputer),
         ),
       ),
     ],
@@ -320,9 +318,9 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
     List<Map<String, dynamic>> hosts,
     Future<void> Function() reload,
   ) => PanelSection(
-    title: 'Your computers',
+    title: context.l10n.yourComputers,
     children: [
-      if (hosts.isEmpty) const Text('None connected.'),
+      if (hosts.isEmpty) Text(context.l10n.noneConnected),
       for (final h in hosts)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -423,7 +421,7 @@ class _ProjectFolderPickerState extends State<ProjectFolderPicker> {
   Widget build(BuildContext context) {
     final parts = path.isEmpty ? <String>[] : path.split('/');
     return AlertDialog(
-      title: Text(widget.attach ? 'Attach a project folder' : 'Share a folder'),
+      title: Text(widget.attach ? context.l10n.attachAProjectFolder : context.l10n.shareAFolder),
       content: SizedBox(
         width: 440,
         height: 420,
@@ -432,7 +430,7 @@ class _ProjectFolderPickerState extends State<ProjectFolderPicker> {
           children: [
             DropdownButtonFormField<String>(
               initialValue: space,
-              decoration: const InputDecoration(labelText: 'Project'),
+              decoration: InputDecoration(labelText: context.l10n.project),
               items: [
                 for (final p in widget.projects.entries)
                   DropdownMenuItem(value: p.key, child: Text(p.value)),
@@ -480,9 +478,9 @@ class _ProjectFolderPickerState extends State<ProjectFolderPicker> {
               ),
             ),
             SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'read', label: Text('Read')),
-                ButtonSegment(value: 'write', label: Text('Read and write')),
+              segments: [
+                ButtonSegment(value: 'read', label: Text(context.l10n.read)),
+                ButtonSegment(value: 'write', label: Text(context.l10n.readAndWrite)),
               ],
               selected: {access},
               onSelectionChanged: (v) => setState(() => access = v.first),
@@ -497,11 +495,11 @@ class _ProjectFolderPickerState extends State<ProjectFolderPicker> {
               Navigator.pop(context);
               openPanel(context, SharedFoldersPanel(dependencies: widget.dependencies));
             },
-            child: const Text('Manage shared folders'),
+            child: Text(context.l10n.manageSharedFolders),
           ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, {
@@ -530,7 +528,7 @@ Future<Map<String, dynamic>?> attachProjectFolder(
   if (!context.mounted) return null;
   if (spaces.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('You have no projects with a computer yet.')));
+        SnackBar(content: Text(context.l10n.youHaveNoProjectsWithA)));
     return null;
   }
   final picked = await showAppDialog<Map<String, dynamic>>(

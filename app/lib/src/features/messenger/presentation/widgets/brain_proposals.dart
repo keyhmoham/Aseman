@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../tools/connect/mcp_login_card.dart';
 import '../../../tools/domain/mcp_directory.dart';
 
@@ -140,7 +141,7 @@ class _BrainProposalsBarState extends State<BrainProposalsBar> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Text('Decillion assistant is thinking…',
+                Text(context.l10n.decillionAssistantIsThinking,
                     style: TextStyle(
                         fontStyle: FontStyle.italic,
                         color: scheme.onSurfaceVariant)),
@@ -167,8 +168,8 @@ class _BrainProposalsBarState extends State<BrainProposalsBar> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Decillion assistant proposes',
-                      style: TextStyle(fontWeight: FontWeight.w800)),
+                  Text(context.l10n.decillionAssistantProposes,
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
                   if (p.body.trim().isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(p.body,
@@ -190,12 +191,12 @@ class _BrainProposalsBarState extends State<BrainProposalsBar> {
                     children: [
                       OutlinedButton(
                         onPressed: _busy ? null : () => _confirm(p, false),
-                        child: const Text('Cancel'),
+                        child: Text(context.l10n.cancel),
                       ),
                       const SizedBox(width: 8),
                       FilledButton(
                         onPressed: _busy ? null : () => _confirm(p, true),
-                        child: const Text('Confirm'),
+                        child: Text(context.l10n.confirm),
                       ),
                     ],
                   ),

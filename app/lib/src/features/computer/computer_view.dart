@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/context_extensions.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../desk/presentation/desk_controller.dart';
 import '../desk/presentation/web_page_view.dart';
@@ -19,7 +20,7 @@ const double computerSheetBreakpoint = Breakpoints.expanded;
 /// on the desk on wide screens, a bottom sheet on phones.
 Future<void> openComputer(
   BuildContext context,
-  AsemanService service,
+  BuddyService service,
   String spaceId,
 ) async {
   final desk = DeskScope.maybeOf(context);
@@ -36,7 +37,7 @@ Future<void> openComputer(
 /// sheet is not dragged by it: the handle and the close button dismiss it.
 Future<void> showComputerSheet(
   BuildContext context, {
-  required AsemanService service,
+  required BuddyService service,
   required String spaceId,
 }) {
   if (MediaQuery.sizeOf(context).width >= computerSheetBreakpoint) {
@@ -179,7 +180,7 @@ class ComputerMonitor extends StatelessWidget {
     final state = computer.state;
     return Semantics(
       button: onOpen != null,
-      label: 'Computer screen, ${state.label}',
+      label: context.l10n.computerScreen(state.label),
       child: GestureDetector(
         onTap: onOpen,
         child: MouseRegion(
@@ -272,8 +273,8 @@ class _OffScreen extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
           colors: [_Screen.glassLit, _Screen.glass],
         ),
       ),
@@ -326,8 +327,8 @@ class _OffScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         state == ComputerState.none
-                            ? 'Wake it to start its desktop.'
-                            : 'Its files are kept while it sleeps.',
+                            ? context.l10n.wakeItToStartItsDesktop
+                            : context.l10n.itsFilesAreKeptWhileIt,
                         style: const TextStyle(
                           color: Color(0x66E8ECEF),
                           fontSize: 12.5,
@@ -435,14 +436,14 @@ class _LiveDesktopState extends State<_LiveDesktop> {
         return _DesktopTrouble(
           big: !widget.view,
           message: widget.view
-              ? 'Live view unavailable'
-              : 'The desktop could not start.\n${_reason(snap.error)}',
+              ? context.l10n.liveViewUnavailable
+              : context.l10n.theDesktopCouldNotStart(_reason(snap.error)),
           onRetry: _retry,
         );
       }
       final desktop = snap.data;
       if (desktop == null) {
-        return _BusyScreen(label: 'Starting the desktop…', big: !widget.view);
+        return _BusyScreen(label: context.l10n.startingTheDesktop, big: !widget.view);
       }
       return ColoredBox(
         color: _Screen.glass,
@@ -508,7 +509,7 @@ class _DesktopTrouble extends StatelessWidget {
                 FilledButton.tonalIcon(
                   onPressed: onRetry,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text('Try again'),
+                  label: Text(context.l10n.tryAgain),
                 ),
               ],
             ],
@@ -531,7 +532,7 @@ class ComputerSession extends StatefulWidget {
     this.fullScreen = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   /// Closes the sheet or screen it is in; a card window has its own.
@@ -583,7 +584,7 @@ class _ComputerSessionState extends State<ComputerSession> {
     try {
       await _computer.wake();
     } catch (e) {
-      if (mounted) context.showMessage('The computer did not wake: $e');
+      if (mounted) context.showMessage(context.l10n.theComputerDidNotWake(e));
     }
   }
 
@@ -611,7 +612,7 @@ class _ComputerSessionState extends State<ComputerSession> {
     final state = _computer.state;
     final Widget screen;
     if (!_computer.loaded) {
-      screen = const _BusyScreen(label: 'Connecting…', big: true);
+      screen = _BusyScreen(label: context.l10n.connecting, big: true);
     } else if (state == ComputerState.awake) {
       screen = _LiveDesktop(computer: _computer, generation: _generation);
     } else if (state.changing) {
@@ -623,7 +624,7 @@ class _ComputerSessionState extends State<ComputerSession> {
         action: FilledButton.icon(
           onPressed: _wake,
           icon: const Icon(Icons.power_settings_new_rounded, size: 18),
-          label: const Text('Wake up'),
+          label: Text(context.l10n.wakeUp),
         ),
       );
     }
@@ -681,7 +682,7 @@ class _SessionBar extends StatelessWidget {
     );
     return Container(
       height: showTitle ? 52 : 38,
-      padding: EdgeInsets.only(left: showTitle ? 16 : 12, right: 4),
+      padding: EdgeInsetsDirectional.only(start: showTitle ? 16 : 12, end: 4),
       decoration: const BoxDecoration(
         color: _Screen.bezel,
         border: Border(bottom: BorderSide(color: _Screen.bezelEdge)),
@@ -691,9 +692,9 @@ class _SessionBar extends StatelessWidget {
           if (showTitle) ...[
             const Icon(Icons.desktop_windows_rounded, size: 18, color: fg),
             const SizedBox(width: 10),
-            const Text(
-              'Computer',
-              style: TextStyle(
+            Text(
+              context.l10n.computer,
+              style: const TextStyle(
                 color: fg,
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -713,7 +714,7 @@ class _SessionBar extends StatelessWidget {
           ),
           const Spacer(),
           IconButton(
-            tooltip: 'Reconnect',
+            tooltip: context.l10n.reconnect,
             style: button,
             iconSize: 18,
             onPressed: onReconnect,
@@ -721,7 +722,7 @@ class _SessionBar extends StatelessWidget {
           ),
           if (onFullScreen != null)
             IconButton(
-              tooltip: 'Full screen',
+              tooltip: context.l10n.fullScreen,
               style: button,
               iconSize: 18,
               onPressed: onFullScreen,
@@ -729,7 +730,7 @@ class _SessionBar extends StatelessWidget {
             ),
           if (onClose != null)
             IconButton(
-              tooltip: 'Close',
+              tooltip: context.l10n.close,
               style: button,
               iconSize: 18,
               onPressed: onClose,

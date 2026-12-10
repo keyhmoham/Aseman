@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@facebookbot:aseman.local",
+ "bridge_bot": "@facebookbot:buddy.local",
  "command_prefix": "!fb",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Login using cookies from facebook.com",

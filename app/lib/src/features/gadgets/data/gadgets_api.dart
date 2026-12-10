@@ -1,4 +1,4 @@
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../tools/data/tools_api.dart';
 
 /// Preferred size / start hint for a space gadget floater. Space gadgets
@@ -92,7 +92,7 @@ class GadgetInfo {
 class GadgetsApi {
   GadgetsApi(this._call);
 
-  factory GadgetsApi.of(AsemanService service) => GadgetsApi(
+  factory GadgetsApi.of(BuddyService service) => GadgetsApi(
       (namespace, action, body, {timeout}) async => (await service.client
               .call(namespace, action, body: body, requestTimeout: timeout))
           .body);

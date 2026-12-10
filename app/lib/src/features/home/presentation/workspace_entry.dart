@@ -14,7 +14,7 @@ final _workspace = DeferredLoader(() => workspace.loadLibrary());
 /// Loads the workspace library (instant once loaded).
 Future<void> loadWorkspace() async => _workspace.ensure();
 
-/// Explore from the feed: a search across Aseman with no space scope.
+/// Explore from the feed: a search across Buddy with no space scope.
 Future<void> showExplore(
   BuildContext context,
   AppDependencies dependencies, {

@@ -1,22 +1,22 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/data/models/post.dart';
-import 'package:aseman/src/data/models/profile.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/search_feed/presentation/feed_post_card.dart';
-import 'package:aseman/src/features/search_feed/presentation/rich_post_content.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_view_model.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/data/models/post.dart';
+import 'package:buddy/src/data/models/profile.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/search_feed/presentation/feed_post_card.dart';
+import 'package:buddy/src/features/search_feed/presentation/rich_post_content.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 const _me = '00000000000000010000000000000001';
 const _alice = '00000000000000010000000000000077';
 const _bob = '00000000000000010000000000000088';
 
 /// Records what the card asks of the server.
-class _PostsFake extends FakeAsemanService {
+class _PostsFake extends FakeBuddyService {
   final calls = <String>[];
 
   final comments = <SocialPost>[
@@ -315,7 +315,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(service.calls, contains('forward p1 public'));
-    expect(service.calls, contains('forward p1 ${FakeAsemanService.atlasId}'));
+    expect(service.calls, contains('forward p1 ${FakeBuddyService.atlasId}'));
     final sent = service.calls.singleWhere((c) => c.startsWith('send '));
     expect(
       sent,

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
 )
 
 // networkIDs are the protocol ids each bridge reports, read from each

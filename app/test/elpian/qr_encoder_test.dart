@@ -4,7 +4,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/features/tools/ui_kit/qr_encoder.dart';
+import 'package:buddy/src/features/tools/ui_kit/qr_encoder.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -31,7 +31,7 @@ void main() {
   }
 
   test('the code is square', () {
-    final qr = QrCode.encode('https://aseman.app/s/abc');
+    final qr = QrCode.encode('https://buddy.app/s/abc');
     expect(qr.size, qr.version * 4 + 17);
   });
 

@@ -84,7 +84,7 @@ Anything else is dropped. A plugin never sends a message and never touches the n
 
 ## Loading
 
-`GET /_aseman/v1/plugins` lists them with the SHA-256 of each file; `GET /plugins/<id>/code` returns it.
+`GET /_buddy/v1/plugins` lists them with the SHA-256 of each file; `GET /plugins/<id>/code` returns it.
 `MessengerPluginHost` fetches the code, **refuses it if its hash differs**, boots one QuickJS runtime per
 plugin, and caches what each message drew until the message changes. A plugin that fails to load, throws or
 times out (400 ms) draws nothing for that message. A failed fetch (not signed in yet) is retried by the next
@@ -99,7 +99,7 @@ Decillion's own). Three things make that complete:
 1. **The bridge is told to make a room for every chat.** Bridges cap this by default (Telegram creates 15,
    Google Messages 25, Google Voice 20, X 20, LinkedIn 10, Discord 5 private chats; Instagram's thread backfill
    is off). `container/lib/bridges.sh` sets each one's own setting to "no limit" (`-1`/`0`, or
-   `ASEMAN_SYNC_CHATS`, default 5000, where the bridge takes only a count). WhatsApp and Slack already take
+   `BUDDY_SYNC_CHATS`, default 5000, where the bridge takes only a count). WhatsApp and Slack already take
    everything by default. Bluesky, Zulip and IRC have no such setting.
 2. **The gateway follows the list filling.** `POST /platforms/{id}/sync` asks the bridge how the person's
    accounts stand, re-reads the person's invitations (joining any bridge room the live sync missed), and answers

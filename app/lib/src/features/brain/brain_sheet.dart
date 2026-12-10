@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/theme/app_surfaces.dart';
 import '../../core/theme/theme_chrome.dart';
@@ -21,7 +23,7 @@ Future<void> openSavedMessages(
   } catch (e) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Could not open Decillion assistant: $e')),
+      SnackBar(content: Text(context.l10n.couldNotOpenDecillionAssistant(e))),
     );
   }
 }
@@ -36,8 +38,8 @@ Future<void> showBrainSheet(
     openSavedMessages(context, dependencies);
 
 /// Circular glass shortcut used beside [HomeTabBar] / on desktop.
-class AsemanBrainButton extends StatelessWidget {
-  const AsemanBrainButton({
+class BuddyBrainButton extends StatelessWidget {
+  const BuddyBrainButton({
     super.key,
     required this.dependencies,
     this.size = 52,
@@ -73,14 +75,14 @@ class AsemanBrainButton extends StatelessWidget {
           borderRadius: radius,
           onTap: open,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 _MiniMark(accent: accent, size: 28),
                 const SizedBox(width: 8),
                 Text(
-                  'Decillion assistant',
+                  context.l10n.decillionAssistant,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,

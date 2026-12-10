@@ -5,9 +5,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/elpian/css/css_parser.dart';
-import 'package:aseman/src/elpian/css/stylesheet.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/css/css_parser.dart';
+import 'package:buddy/src/elpian/css/stylesheet.dart';
 
 Map<String, dynamic> _tree() => {
       'type': 'div',

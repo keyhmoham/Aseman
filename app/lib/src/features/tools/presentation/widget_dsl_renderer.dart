@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../domain/widget_dsl.dart';
@@ -134,15 +135,15 @@ class _WidgetDslRendererState extends State<WidgetDslRenderer> {
       final ok = await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Confirm action'),
+          title: Text(context.l10n.confirmAction),
           content: Text(action.confirm),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel')),
+                child: Text(context.l10n.cancel)),
             FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Run')),
+                child: Text(context.l10n.run)),
           ],
         ),
       );
@@ -160,7 +161,7 @@ class _WidgetDslRendererState extends State<WidgetDslRenderer> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Action failed: $e')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.actionFailed(e))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

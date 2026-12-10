@@ -1,4 +1,4 @@
-import 'package:aseman/src/agui/replies.dart';
+import 'package:buddy/src/agui/replies.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import 'platform_traits.dart';
 
 /// The small badge on a chat's avatar that says which messenger it is on. It sits
@@ -28,18 +29,18 @@ String _nameOf(String id) => switch (id) {
       'whatsapp' => 'WhatsApp',
       'telegram' => 'Telegram',
       'signal' => 'Signal',
-      'facebook' => 'Messenger',
+      'facebook' => appL10n.messenger,
       'instagram' => 'Instagram',
       'gmessages' => 'Google Messages',
       'discord' => 'Discord',
       'slack' => 'Slack',
       'twitter' => 'X',
       'linkedin' => 'LinkedIn',
-      'gvoice' => 'Google Voice',
+      'gvoice' => appL10n.googleVoice,
       'bluesky' => 'Bluesky',
       'zulip' => 'Zulip',
       'irc' => 'IRC',
-      _ => id.isEmpty ? 'Messenger' : '${id[0].toUpperCase()}${id.substring(1)}',
+      _ => id.isEmpty ? appL10n.messenger : '${id[0].toUpperCase()}${id.substring(1)}',
     };
 
 String networkName(String id) => _nameOf(id);

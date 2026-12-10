@@ -1,4 +1,4 @@
-import 'package:aseman/src/features/bridges/chat/html_text.dart';
+import 'package:buddy/src/features/bridges/chat/html_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String plain(List<HtmlRun> r) => r.map((e) => e.text).join();

@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-/// Loads the stock Aseman Elpian SDK plus a thin theme shim that exposes
+/// Loads the stock Buddy Elpian SDK plus a thin theme shim that exposes
 /// `Decillion.api(namespace, action, body)` → `target: "core"` for theme panels.
 abstract final class ThemeElpianSdk {
   static const assetPath = 'assets/elpian/decillion-elpian.js';

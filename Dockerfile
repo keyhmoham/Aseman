@@ -1,14 +1,14 @@
 #
-# Aseman: ONE container that serves the Flutter client and hosts the messenger
+# Buddy: ONE container that serves the Flutter client and hosts the messenger
 # stack behind it (Synapse, the mautrix bridges and the gateway that gives the
 # client one unified API over all of them). It holds no database: everything the
-# stack stores is in the PostgreSQL named by ASEMAN_DATABASE_URL (Supabase).
+# stack stores is in the PostgreSQL named by BUDDY_DATABASE_URL (Supabase).
 #
-#   docker build -t aseman .                       # context: the repository root
-#   docker run -p 3000:80 -v aseman-data:/data \
-#     -e ASEMAN_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
-#     -e ASEMAN_SERVER_NAME=chat.example.com \
-#     -e ASEMAN_BRIDGES=telegram,whatsapp aseman
+#   docker build -t buddy .                       # context: the repository root
+#   docker run -p 3000:80 -v buddy-data:/data \
+#     -e BUDDY_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
+#     -e BUDDY_SERVER_NAME=chat.example.com \
+#     -e BUDDY_BRIDGES=telegram,whatsapp buddy
 #
 # See docs/messenger-container.md. The bridges are AGPL-3.0: see container/NOTICE.md.
 
@@ -45,8 +45,8 @@ WORKDIR /src
 COPY gateway/ .
 # The tests that need a homeserver skip themselves here; the rest must pass.
 RUN CGO_ENABLED=0 go test ./... \
- && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/aseman-gateway ./cmd/aseman-gateway \
- && /out/aseman-gateway platforms > /out/platforms.json
+ && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/buddy-gateway ./cmd/buddy-gateway \
+ && /out/buddy-gateway platforms > /out/platforms.json
 
 # ── 3. the bridges ────────────────────────────────────────────────────────────
 FROM docker.arvancloud.ir/golang:1-alpine${ALPINE} AS bridges
@@ -54,7 +54,7 @@ RUN apk add --no-cache git ca-certificates build-base olm-dev jq
 COPY --from=gateway /out/platforms.json /platforms.json
 COPY container/build-bridges.sh /build-bridges.sh
 # Which bridges this image contains. Which of them run is chosen at start
-# (ASEMAN_BRIDGES). Build more by naming them: --build-arg BRIDGES="… irc zulip".
+# (BUDDY_BRIDGES). Build more by naming them: --build-arg BRIDGES="… irc zulip".
 # Experimental ones (gvoice, bluesky, zulip, irc) are left out by default.
 ARG BRIDGES="whatsapp telegram signal facebook instagram gmessages discord slack twitter linkedin"
 RUN /build-bridges.sh ${BRIDGES}
@@ -67,31 +67,31 @@ FROM docker.arvancloud.ir/alpine:${ALPINE}
 RUN apk add --no-cache synapse nginx supervisor \
       ffmpeg olm su-exec yq-go jq bash curl openssl ca-certificates tzdata gettext-envsubst \
  && addgroup -S mautrix && adduser -S -D -G mautrix -h /data/bridges -s /sbin/nologin mautrix \
- && addgroup -S aseman  && adduser -S -D -G aseman  -h /data/gateway -s /sbin/nologin aseman \
+ && addgroup -S buddy  && adduser -S -D -G buddy  -h /data/gateway -s /sbin/nologin buddy \
  && sed -i 's|^\(\s*error_log\s\+\).*|\1/dev/stderr warn;|; s|^\(\s*access_log\s\+\).*|\1/dev/stdout;|' /etc/nginx/nginx.conf \
  && rm -f /etc/nginx/http.d/default.conf
 
 COPY --from=bridges /out/bin/ /opt/bridges/bin/
 COPY --from=bridges /out/share/ /opt/bridges/share/
-COPY --from=gateway /out/aseman-gateway /usr/local/bin/aseman-gateway
-COPY --from=gateway /out/platforms.json /opt/aseman/platforms.json
-COPY container/lib /opt/aseman/lib
-COPY container/nginx /opt/aseman/nginx
-COPY container/run.sh container/entrypoint.sh /opt/aseman/
-COPY container/NOTICE.md /usr/share/doc/aseman/NOTICE.md
+COPY --from=gateway /out/buddy-gateway /usr/local/bin/buddy-gateway
+COPY --from=gateway /out/platforms.json /opt/buddy/platforms.json
+COPY container/lib /opt/buddy/lib
+COPY container/nginx /opt/buddy/nginx
+COPY container/run.sh container/entrypoint.sh /opt/buddy/
+COPY container/NOTICE.md /usr/share/doc/buddy/NOTICE.md
 
 # The web server: the app's own config, its API proxy, and the built client.
 COPY app/deploy/nginx.conf /etc/nginx/http.d/default.conf
-COPY app/deploy/api.local.conf /etc/nginx/aseman-api.local.conf
-COPY app/deploy/api.decillion.conf.template /etc/nginx/aseman-api.decillion.template
-COPY app/deploy/render-api-conf.sh /usr/local/bin/aseman-render-api-conf
+COPY app/deploy/api.local.conf /etc/nginx/buddy-api.local.conf
+COPY app/deploy/api.decillion.conf.template /etc/nginx/buddy-api.decillion.template
+COPY app/deploy/render-api-conf.sh /usr/local/bin/buddy-render-api-conf
 COPY --from=web /src/build/web /usr/share/nginx/html
-RUN chmod 755 /opt/aseman/entrypoint.sh /opt/aseman/run.sh /usr/local/bin/aseman-render-api-conf
+RUN chmod 755 /opt/buddy/entrypoint.sh /opt/buddy/run.sh /usr/local/bin/buddy-render-api-conf
 
-ENV PORT=80 ASEMAN_DATA=/data ASEMAN_BRIDGES=""
+ENV PORT=80 BUDDY_DATA=/data BUDDY_BRIDGES=""
 VOLUME /data
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
-  CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/_aseman/v1/health" || exit 1
+  CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/_buddy/v1/health" || exit 1
 STOPSIGNAL SIGTERM
-ENTRYPOINT ["/opt/aseman/entrypoint.sh"]
+ENTRYPOINT ["/opt/buddy/entrypoint.sh"]

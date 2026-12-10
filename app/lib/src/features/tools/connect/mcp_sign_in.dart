@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../data/services/buddy_service.dart';
 import 'oauth_window.dart';
 
 /// Overrides where providers send people back after signing in
@@ -9,7 +10,7 @@ import 'oauth_window.dart';
 const String kOAuthRedirectUri = String.fromEnvironment('OAUTH_REDIRECT_URI');
 
 /// The provider wants an OAuth client someone creates (it will not register
-/// Aseman by itself): the person supplies its id.
+/// Buddy by itself): the person supplies its id.
 class McpNeedsClient implements Exception {
   McpNeedsClient(this.message, this.redirectUri);
   final String message;
@@ -49,7 +50,7 @@ class McpConnectOutcome {
 /// ever reaches it. One sign-in serves every space the server is added to.
 class McpSignIn {
   McpSignIn(this.service);
-  final AsemanService service;
+  final BuddyService service;
 
   String get redirectUri => kOAuthRedirectUri.isNotEmpty
       ? kOAuthRedirectUri
@@ -101,13 +102,13 @@ class McpSignIn {
         case 'needs_client':
           throw McpNeedsClient(
               start.error.isEmpty
-                  ? 'This provider needs an OAuth client you create.'
+                  ? context.l10n.thisProviderNeedsAnOauthClient2
                   : start.error,
               start.redirectUri.isEmpty ? redirect : start.redirectUri);
         case 'authorize':
           break;
         default:
-          throw StateError('That app did not offer a sign-in page.');
+          throw StateError(context.l10n.thatAppDidNotOfferA);
       }
       final returned =
           Uri.parse(await open(start.authorizationUrl, redirect, start.state));
@@ -119,11 +120,11 @@ class McpSignIn {
       if (error != null && error.isNotEmpty) throw StateError(error);
       final code = params['code'] ?? '';
       if (code.isEmpty) {
-        throw StateError('The provider did not return an authorization code.');
+        throw StateError(context.l10n.theProviderDidNotReturnAn);
       }
       final back = params['state'] ?? '';
       if (back.isNotEmpty && back != start.state) {
-        throw StateError('Sign-in came back for a different attempt.');
+        throw StateError(context.l10n.signInCameBackForA);
       }
       await service.mcpConnectFinish(start.state, code);
       _failed.remove(botId);
@@ -150,11 +151,11 @@ String mcpSignInMessage(Object error) {
       .replaceFirst(RegExp(r'^(Bad state|Exception|StateError):\s*'), '')
       .replaceAllMapped(RegExp(r'https?://[^\s)]+'), (m) {
         final host = Uri.tryParse(m[0]!)?.host ?? '';
-        return host.isEmpty ? 'the provider' : host;
+        return host.isEmpty ? appL10n.theProvider : host;
       })
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
-  if (text.isEmpty) return 'Could not complete sign-in with that app.';
+  if (text.isEmpty) return appL10n.couldNotCompleteSignInWith;
   if (text.length > 180) text = '${text.substring(0, 177)}…';
   return text;
 }

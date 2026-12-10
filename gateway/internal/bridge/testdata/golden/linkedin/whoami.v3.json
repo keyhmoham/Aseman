@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@linkedinbot:aseman.local",
+ "bridge_bot": "@linkedinbot:buddy.local",
  "command_prefix": "!linkedin",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Log in using cookies from linkedin.com",

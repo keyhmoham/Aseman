@@ -4,21 +4,23 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/deferred/deferred_loader.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
 import '../../../core/settings/app_settings.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/halo_ring_cache.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
-import '../../../core/theme/halo_ring_cache.dart';
 import '../../../data/models/agent_humanoid.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/bot_avatar.dart';
 import '../../../shared/widgets/floating_chat_header.dart';
@@ -42,7 +44,6 @@ import '../../voice/live/live_voice_model.dart';
 import 'dm_desk_panel.dart' deferred as dm_desk;
 import 'report_dialog.dart';
 import 'widgets/brain_proposals.dart';
-import '../../../core/deferred/deferred_loader.dart';
 
 /// The call screen and a direct chat's desk, each loaded on first use.
 final _callPage = DeferredLoader(() => call_page.loadLibrary());
@@ -54,7 +55,7 @@ Future<void> loadChatScreens() async {
   await _dmDesk.ensure();
 }
 
-/// Opens [chat]: on a wide screen a direct chat (or personal Aseman) is a
+/// Opens [chat]: on a wide screen a direct chat (or personal Buddy) is a
 /// full-height sheet stuck to the trailing edge; project rooms and compact
 /// widths keep a full-page push
 /// on the root navigator (so an embedded chats tab never hosts the chat).
@@ -68,7 +69,7 @@ Future<void> showChat(
     final wide = MediaQuery.sizeOf(context).width >= Breakpoints.expanded;
     final page = BridgedChatView(dependencies: dependencies, chat: chat);
     if (wide) {
-      return showFloatingPanel(context, page, maxWidth: 720, maxHeight: 860, barrierLabel: 'Close chat');
+      return showFloatingPanel(context, page, maxWidth: 720, maxHeight: 860, barrierLabel: context.l10n.closeChat);
     }
     return Navigator.of(context, rootNavigator: true).push<void>(MaterialPageRoute<void>(builder: (_) => page));
   }
@@ -79,7 +80,7 @@ Future<void> showChat(
       ChatPage(dependencies: dependencies, chat: chat, asModal: true),
       maxWidth: 720,
       maxHeight: 860,
-      barrierLabel: 'Close chat',
+      barrierLabel: context.l10n.closeChat,
     );
   }
   return Navigator.of(context, rootNavigator: true).push<void>(
@@ -92,7 +93,7 @@ Future<void> showChat(
 /// use a Chat/Desk dual-tab shell (like a space room); each participant has
 /// their own desk. Every direct gets a collapsible avatar header above the
 /// tabs — agents use the configurable humanoid; person↔person uses that
-/// peer's picture. AI / Aseman directs also get a voice-call FAB.
+/// peer's picture. AI / Buddy directs also get a voice-call FAB.
 class ChatPage extends StatefulWidget {
   const ChatPage({
     super.key,
@@ -112,7 +113,7 @@ class ChatPage extends StatefulWidget {
   /// Shown as a floating desktop panel: close control instead of back-to-list.
   final bool asModal;
 
-  /// Hosted inside the home Aseman tab (no back/close; respects [bottomInset]).
+  /// Hosted inside the home Buddy tab (no back/close; respects [bottomInset]).
   final bool embedded;
 
   /// Extra bottom padding when embedded under the home tab pill.
@@ -195,12 +196,12 @@ class _ChatPageState extends State<ChatPage> {
 
   /// Where the open conversation's messages live: the thread, else the room.
   String get _roomId => _thread?.id ?? chat.roomId;
-  AsemanService get _service => widget.dependencies.service;
+  BuddyService get _service => widget.dependencies.service;
   String get _me =>
       widget.dependencies.sessionController.session?.accountId ?? '';
 
   bool get _isAiChat =>
-      chat.isAseman || (chat.direct && (chat.peer?.isAgent ?? false));
+      chat.isBuddy || (chat.direct && (chat.peer?.isAgent ?? false));
 
   /// Phones keep Desk and Chat as tabs. A wide window puts the desk beside
   /// the chat, the way a workspace room does.
@@ -591,7 +592,7 @@ class _ChatPageState extends State<ChatPage> {
       _fastUntil = DateTime.now().add(const Duration(seconds: 30));
       await _load();
     } catch (e) {
-      _say('Send failed: $e');
+      _say(context.l10n.sendFailed(e));
       rethrow;
     }
   }
@@ -607,7 +608,7 @@ class _ChatPageState extends State<ChatPage> {
       await change();
       await _load();
     } catch (e) {
-      _say('Could not change it: $e');
+      _say(context.l10n.couldNotChangeIt(e));
       rethrow;
     }
   }
@@ -634,9 +635,9 @@ class _ChatPageState extends State<ChatPage> {
       setState(() => _chat = pin
           ? _chat.copyWith(pinnedAt: DateTime.now())
           : _chat.copyWith(clearPin: true));
-      _say(pin ? 'Pinned to the top of your chats' : 'Unpinned');
+      _say(pin ? context.l10n.pinnedToTheTopOfYour : context.l10n.unpinned);
     } catch (e) {
-      _say('Could not pin: $e');
+      _say(context.l10n.couldNotPin(e));
     }
   }
 
@@ -645,20 +646,19 @@ class _ChatPageState extends State<ChatPage> {
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_sweep_outlined),
-        title: const Text('Delete this chat?'),
+        title: Text(context.l10n.deleteThisChat),
         content: Text(
           chat.saved
-              ? 'Your notes with the Decillion assistant are removed for you.'
-              : 'It is deleted for you only; ${chat.title} keeps their copy. '
-                    'It comes back if a new message arrives.',
+              ? context.l10n.yourNotesWithTheDecillionAssistant
+              : context.l10n.itIsDeletedForYouOnly(chat.title),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete')),
+              child: Text(context.l10n.delete2)),
         ],
       ),
     );
@@ -669,7 +669,7 @@ class _ChatPageState extends State<ChatPage> {
         await Navigator.of(context).maybePop();
       }
     } catch (e) {
-      _say('Could not delete the chat: $e');
+      _say(context.l10n.couldNotDeleteTheChat(e));
     }
   }
 
@@ -680,16 +680,16 @@ class _ChatPageState extends State<ChatPage> {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(Icons.block_rounded),
-          title: Text('Block ${chat.title}?'),
-          content: const Text(
-              'Neither of you can write in this chat until you unblock it.'),
+          title: Text(context.l10n.block(chat.title)),
+          content: Text(
+              context.l10n.neitherOfYouCanWriteIn),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel')),
+                child: Text(context.l10n.cancel)),
             FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Block')),
+                child: Text(context.l10n.block2)),
           ],
         ),
       );
@@ -701,12 +701,12 @@ class _ChatPageState extends State<ChatPage> {
       setState(() => _chat = _chat.copyWith(blocked: block));
       await _load();
     } catch (e) {
-      _say('Could not ${block ? 'block' : 'unblock'}: $e');
+      _say(context.l10n.couldNot(block ? 'block' : 'unblock', e));
     }
   }
 
   Widget _menu() => AppPopupMenuButton<String>(
-        tooltip: 'Chat options',
+        tooltip: context.l10n.chatOptions,
         icon: const Icon(Icons.more_vert_rounded),
         onSelected: (value) {
           switch (value) {
@@ -733,35 +733,35 @@ class _ChatPageState extends State<ChatPage> {
                   leading: Icon(chat.pinned
                       ? Icons.push_pin_rounded
                       : Icons.push_pin_outlined),
-                  title: Text(chat.pinned ? 'Unpin chat' : 'Pin chat'))),
+                  title: Text(chat.pinned ? context.l10n.unpinChat : context.l10n.pinChat))),
           if (_isAiChat)
-            const PopupMenuItem(
+            PopupMenuItem(
                 value: 'avatar',
                 child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.face_retouching_natural_outlined),
-                    title: Text('Customize avatar'))),
+                    leading: const Icon(Icons.face_retouching_natural_outlined),
+                    title: Text(context.l10n.customizeAvatar))),
           if (chat.direct)
-            const PopupMenuItem(
+            PopupMenuItem(
                 value: 'clear',
                 child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.delete_sweep_outlined),
-                    title: Text('Delete chat for me'))),
+                    leading: const Icon(Icons.delete_sweep_outlined),
+                    title: Text(context.l10n.deleteChatForMe))),
           if (chat.direct && !chat.saved)
             PopupMenuItem(
                 value: 'block',
                 child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.block_rounded),
-                    title: Text(chat.blocked ? 'Unblock' : 'Block'))),
+                    title: Text(chat.blocked ? context.l10n.unblock : context.l10n.block2))),
           if (!chat.saved)
-            const PopupMenuItem(
+            PopupMenuItem(
                 value: 'report',
                 child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.flag_outlined),
-                    title: Text('Report chat'))),
+                    leading: const Icon(Icons.flag_outlined),
+                    title: Text(context.l10n.reportChat))),
         ],
       );
 
@@ -786,13 +786,13 @@ class _ChatPageState extends State<ChatPage> {
   /// that usually holds them is hidden under the collapsing avatar.
   List<Widget> _directHeaderActions() => [
         IconButton(
-          tooltip: 'Work',
+          tooltip: context.l10n.work,
           visualDensity: VisualDensity.compact,
           onPressed: () => _roomChrome.openWork?.call(),
           icon: const Icon(Icons.history_rounded),
         ),
         IconButton(
-          tooltip: 'Routines',
+          tooltip: context.l10n.routines,
           visualDensity: VisualDensity.compact,
           onPressed: () => _roomChrome.openRoutines?.call(),
           icon: const Icon(Icons.schedule_rounded),
@@ -805,7 +805,7 @@ class _ChatPageState extends State<ChatPage> {
     final peer = chat.peer!;
     return [
       IconButton(
-        tooltip: 'Voice call',
+        tooltip: context.l10n.voiceCall,
         visualDensity: VisualDensity.compact,
         icon: const Icon(Icons.call_outlined, size: 20),
         onPressed: () async {
@@ -820,7 +820,7 @@ class _ChatPageState extends State<ChatPage> {
         },
       ),
       IconButton(
-        tooltip: 'Video call',
+        tooltip: context.l10n.videoCall,
         visualDensity: VisualDensity.compact,
         icon: const Icon(Icons.videocam_outlined, size: 20),
         onPressed: () async {
@@ -883,7 +883,7 @@ class _ChatPageState extends State<ChatPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not add: $e')),
+        SnackBar(content: Text(context.l10n.couldNotAdd(e))),
       );
     }
   }
@@ -892,9 +892,9 @@ class _ChatPageState extends State<ChatPage> {
     if (_isPeerAgent(bot)) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'The other participant cannot be removed from this chat.',
+            context.l10n.theOtherParticipantCannotBeRemoved,
           ),
         ),
       );
@@ -907,7 +907,7 @@ class _ChatPageState extends State<ChatPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not remove: $e')),
+        SnackBar(content: Text(context.l10n.couldNotRemove2(e))),
       );
     }
   }
@@ -967,7 +967,7 @@ class _ChatPageState extends State<ChatPage> {
     card: card,
   );
 
-  /// Talks with this chat's Aseman or agent aloud: listening starts as the
+  /// Talks with this chat's Buddy or agent aloud: listening starts as the
   /// sheet opens, and closing it ends the call.
   Future<void> _openVoiceSheet() async {
     final voice = _voice;
@@ -986,7 +986,7 @@ class _ChatPageState extends State<ChatPage> {
       ),
       maxWidth: 420,
       maxHeight: 640,
-      barrierLabel: 'Close voice call',
+      barrierLabel: context.l10n.closeVoiceCall,
     );
     await voice.end();
   }
@@ -1025,13 +1025,13 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   String get _headerSubtitle {
-    if (chat.isAseman) return 'Your personal assistant';
+    if (chat.isBuddy) return context.l10n.yourPersonalAssistant;
     final peer = chat.peer;
-    if (peer?.isAgent ?? false) return 'AI agent';
-    if (peer == null) return 'Direct chat';
+    if (peer?.isAgent ?? false) return context.l10n.aiAgent;
+    if (peer == null) return context.l10n.directChat;
     final handle = peer.handle.isNotEmpty ? '@${peer.handle}' : '';
-    if (handle.isEmpty) return 'Direct chat';
-    return '$handle · Direct chat';
+    if (handle.isEmpty) return context.l10n.directChat;
+    return context.l10n.directChat2(handle);
   }
 
   /// Avatar in the collapsing DM header: configurable humanoid for AI,
@@ -1132,15 +1132,15 @@ class _ChatPageState extends State<ChatPage> {
         composerNotice: chat.canSend
             ? null
             : chat.blocked
-                ? 'You blocked this chat. Unblock it from the menu to write.'
-                : 'You can\'t reply to this chat.',
+                ? context.l10n.youBlockedThisChatUnblockIt
+                : context.l10n.youCanTReplyToThis,
         chrome: useOuterAvatar ? _roomChrome : null,
         headerActions: useOuterAvatar
             ? const []
             : [
                 if (_showDualTabs)
                   IconButton(
-                    tooltip: 'Library',
+                    tooltip: context.l10n.libraryLabel,
                     icon: const Icon(Icons.menu_rounded),
                     onPressed: _openLibrary,
                   ),
@@ -1153,11 +1153,11 @@ class _ChatPageState extends State<ChatPage> {
         showListHeader: !useOuterAvatar,
         topContentInset: chat.direct ? topPad + chrome : 0,
         bottomContentInset: embedded ? bottomInset : 0,
-        hint: chat.isAseman
-            ? 'Message Decillion assistant…'
-            : 'Message ${chat.title}…',
-        subtitle: chat.isAseman
-            ? 'Your personal assistant'
+        hint: chat.isBuddy
+            ? context.l10n.messageDecillionAssistant
+            : context.l10n.message4(chat.title),
+        subtitle: chat.isBuddy
+            ? context.l10n.yourPersonalAssistant
             : chat.direct
                 ? (peer == null
                     ? 'Direct chat'
@@ -1173,7 +1173,7 @@ class _ChatPageState extends State<ChatPage> {
             ? null
             : (modal || canPop
                 ? IconButton(
-                    tooltip: modal ? 'Close' : 'Back to chats',
+                    tooltip: modal ? context.l10n.close : context.l10n.backToChats,
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: Icon(modal
                         ? Icons.close_rounded
@@ -1189,8 +1189,8 @@ class _ChatPageState extends State<ChatPage> {
     );
 
     // Outside the workspace shell (home chats), space gadgets still float
-    // over this page; Aseman's own stay universal on the app overlay.
-    if (!chat.isAseman && chat.spaceId.isNotEmpty) {
+    // over this page; Buddy's own stay universal on the app overlay.
+    if (!chat.isBuddy && chat.spaceId.isNotEmpty) {
       chatBody = Stack(
         fit: StackFit.expand,
         children: [
@@ -1212,8 +1212,8 @@ class _ChatPageState extends State<ChatPage> {
           // The chat and its desk: the desk's width is the person's to drag,
           // and the two can trade places (kept per kind of chat).
           SplitPane(
-            storageKey: chat.isAseman ? 'desk.assistant' : 'desk.direct',
-            sideLabel: 'desk',
+            storageKey: chat.isBuddy ? 'desk.assistant' : 'desk.direct',
+            sideLabel: context.l10n.desk,
             swappable: true,
             minSideWidth: 220,
             minMainWidth: 320,
@@ -1225,7 +1225,7 @@ class _ChatPageState extends State<ChatPage> {
                   Positioned.fill(
                     child: Column(
                       children: [
-                        if (chat.isAseman)
+                        if (chat.isBuddy)
                           BrainProposalsBar(dependencies: widget.dependencies),
                         Expanded(child: chatBody),
                       ],
@@ -1244,7 +1244,7 @@ class _ChatPageState extends State<ChatPage> {
                       leading: embedded || !(modal || canPop)
                           ? null
                           : IconButton(
-                              tooltip: modal ? 'Close' : 'Back',
+                              tooltip: modal ? context.l10n.close : context.l10n.back,
                               onPressed: () => Navigator.of(context).maybePop(),
                               icon: Icon(
                                 modal
@@ -1294,7 +1294,7 @@ class _ChatPageState extends State<ChatPage> {
     } else if (!_showDualTabs) {
       body = Column(
         children: [
-          if (chat.isAseman)
+          if (chat.isBuddy)
             BrainProposalsBar(dependencies: widget.dependencies),
           Expanded(child: chatBody),
         ],
@@ -1327,7 +1327,7 @@ class _ChatPageState extends State<ChatPage> {
                 ),
                 Column(
                   children: [
-                    if (chat.isAseman)
+                    if (chat.isBuddy)
                       BrainProposalsBar(dependencies: widget.dependencies),
                     Expanded(child: chatBody),
                   ],
@@ -1354,7 +1354,7 @@ class _ChatPageState extends State<ChatPage> {
                   leading: embedded || !(modal || canPop)
                       ? null
                       : IconButton(
-                          tooltip: modal ? 'Close' : 'Back',
+                          tooltip: modal ? context.l10n.close : context.l10n.back,
                           onPressed: () =>
                               Navigator.of(context).maybePop(),
                           icon: Icon(modal
@@ -1371,7 +1371,7 @@ class _ChatPageState extends State<ChatPage> {
                     child: SegmentedTabBar(
                       selectedIndex: _surface,
                       onTap: _selectSurface,
-                      labels: const ['Desk', 'Chat'],
+                      labels: [context.l10n.desk, context.l10n.chat],
                       icons: const [
                         Icons.dashboard_customize_outlined,
                         Icons.forum_outlined,
@@ -1391,7 +1391,7 @@ class _ChatPageState extends State<ChatPage> {
               blur: AppSurfaces.blurSigmaOf(context),
               borderRadius: AppShape.borderRadius(context, 24),
               child: IconButton(
-                tooltip: 'Library',
+                tooltip: context.l10n.libraryLabel,
                 onPressed: _openLibrary,
                 icon: const Icon(Icons.menu_rounded),
               ),
@@ -1410,8 +1410,8 @@ class _ChatPageState extends State<ChatPage> {
                 child: IconButton(
                   key: const ValueKey('assistant-home-nav'),
                   tooltip: widget.homeNavOpen
-                      ? 'Hide navigation'
-                      : 'Show navigation',
+                      ? context.l10n.hideNavigation
+                      : context.l10n.showNavigation,
                   onPressed: widget.onHomeNav,
                   isSelected: widget.homeNavOpen,
                   icon: AnimatedSwitcher(
@@ -1443,7 +1443,7 @@ class _ChatPageState extends State<ChatPage> {
       );
     }
 
-    // The home Aseman tab hosts this inside glass — stay clear so the frost
+    // The home Buddy tab hosts this inside glass — stay clear so the frost
     // shows. Full-page pushes and floating panels need an opaque theme fill
     // or dark mode falls through to a white route backdrop.
     final background = embedded
@@ -1499,7 +1499,7 @@ class _VoiceFab extends StatelessWidget {
         mini: mini,
         // In the desk's row it is round, like the switch beside it.
         circle: mini,
-        tooltip: active ? 'End voice call' : 'Voice call',
+        tooltip: active ? context.l10n.endVoiceCall : context.l10n.voiceCall,
         onPressed: onPressed,
         danger: active,
         icon: active ? Icons.call_end_rounded : Icons.graphic_eq_rounded,
@@ -1546,12 +1546,12 @@ class _AgentVoiceSheet extends StatelessWidget {
                       const Spacer(),
                       if (onCustomize != null)
                         IconButton(
-                          tooltip: 'Customize avatar',
+                          tooltip: context.l10n.customizeAvatar,
                           onPressed: onCustomize,
                           icon: const Icon(Icons.settings_outlined, size: 20),
                         ),
                       IconButton(
-                        tooltip: 'Close',
+                        tooltip: context.l10n.close,
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: const Icon(Icons.close_rounded, size: 20),
                       ),
@@ -1633,18 +1633,18 @@ class _AgentVoiceSheet extends StatelessWidget {
                           _ => Icons.graphic_eq_rounded,
                         }),
                         label: Text(switch (state) {
-                          LiveState.listening => 'Done',
+                          LiveState.listening => context.l10n.done,
                           LiveState.thinking ||
                           LiveState.speaking =>
-                            'Interrupt',
-                          _ => 'Talk',
+                            context.l10n.interrupt,
+                          _ => context.l10n.talk,
                         }),
                       ),
                       const Spacer(),
                       FilledButton.icon(
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: const Icon(Icons.call_end_rounded),
-                        label: const Text('End'),
+                        label: Text(context.l10n.end),
                         style: FilledButton.styleFrom(
                           backgroundColor: scheme.error,
                           foregroundColor: scheme.onError,
@@ -1701,12 +1701,12 @@ class _VoiceProposal extends StatelessWidget {
               children: [
                 OutlinedButton(
                   onPressed: busy ? null : () => onConfirm(false),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: busy ? null : () => onConfirm(true),
-                  child: const Text('Confirm'),
+                  child: Text(context.l10n.confirm),
                 ),
               ],
             ),
@@ -1751,9 +1751,9 @@ class ChatAvatar extends StatelessWidget {
     final corners = kashi
         ? BorderRadius.circular(chat.direct ? radius : size * .3)
         : context.avatarBorderRadius(size);
-    if (chat.isAseman) {
+    if (chat.isBuddy) {
       return HaloRing(
-        identity: HaloRingCache.agent('aseman'),
+        identity: HaloRingCache.agent('buddy'),
         accent: scheme.primary,
         borderRadius: corners,
         child: AvatarFace(

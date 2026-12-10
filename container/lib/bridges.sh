@@ -54,11 +54,11 @@ BRIDGE_DB_CONNS=4
 #   facebook, instagram  thread_backfill.batch_count                 -1 = every page (facebook default -1, instagram default 0 = off)
 #   discord (legacy)     bridge.startup_private_channel_create_limit a count (default 5)
 #
-# Where a bridge takes no "unlimited" value (gmessages, discord) the count is ASEMAN_SYNC_CHATS
+# Where a bridge takes no "unlimited" value (gmessages, discord) the count is BUDDY_SYNC_CHATS
 # (default 5000), more than any real account holds. Bluesky, Zulip and IRC have no such
 # setting: they bridge every conversation they see. Settings go through yq one at a time and only
 # for the bridge's own network, so another bridge's config is never touched.
-SYNC_CHATS="${ASEMAN_SYNC_CHATS:-5000}"
+SYNC_CHATS="${BUDDY_SYNC_CHATS:-5000}"
 
 sync_whole_chat_list() {
   local id="$1" cfg="$2"
@@ -155,7 +155,7 @@ configure_bridge() {
   sync_whole_chat_list "$id" "$cfg"
   # Network-specific settings the person provides.
   if [ "$id" = telegram ]; then
-    TG_ID="$ASEMAN_TELEGRAM_API_ID" TG_HASH="$ASEMAN_TELEGRAM_API_HASH" yq -i '.network.api_id = (strenv(TG_ID) | tonumber) | .network.api_hash = strenv(TG_HASH)' "$cfg"
+    TG_ID="$BUDDY_TELEGRAM_API_ID" TG_HASH="$BUDDY_TELEGRAM_API_HASH" yq -i '.network.api_id = (strenv(TG_ID) | tonumber) | .network.api_hash = strenv(TG_HASH)' "$cfg"
   fi
   chown mautrix:mautrix "$cfg"; chmod 600 "$cfg"
 
@@ -183,5 +183,5 @@ write_bridges_json() {
     echo
     echo "]"
   } > "$RUN/bridges.json"
-  chown aseman:aseman "$RUN/bridges.json"; chmod 600 "$RUN/bridges.json"
+  chown buddy:buddy "$RUN/bridges.json"; chmod 600 "$RUN/bridges.json"
 }

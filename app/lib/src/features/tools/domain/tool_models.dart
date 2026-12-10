@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import '../../../core/l10n/l10n.dart';
 
 /// Where a tool's backend runs. Whichever it is, the backend is an MCP server
 /// whose microtools agents call as tools and the frontend calls as its API.
@@ -15,9 +16,10 @@ enum BackendMode {
   /// that space.
   installed('installed', 'Installed');
 
-  const BackendMode(this.wire, this.label);
+  const BackendMode(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static BackendMode parse(String? v) =>
       values.firstWhere((m) => m.wire == v, orElse: () => BackendMode.external);
@@ -38,9 +40,10 @@ enum ToolRuntime {
   /// (plugin frontends only: the fallback for 3D and rich visualization).
   web('web', 'Web');
 
-  const ToolRuntime(this.wire, this.label);
+  const ToolRuntime(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static ToolRuntime? parse(String? v) {
     for (final r in values) {
@@ -57,9 +60,10 @@ enum FrontendMode {
   /// An Elpian app: a program on the Elpian VM or QuickJS.
   static('static', 'Static');
 
-  const FrontendMode(this.wire, this.label);
+  const FrontendMode(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static FrontendMode parse(String? v) {
     return values
@@ -376,7 +380,7 @@ dynamic microtoolValue(dynamic result) {
   final text = texts.join('\n');
   if (result['isError'] == true) {
     throw MicrotoolException(
-        text.isEmpty ? 'the tool reported an error' : text);
+        text.isEmpty ? appL10n.theToolReportedAnError : text);
   }
   if (result['structuredContent'] != null) return result['structuredContent'];
   try {

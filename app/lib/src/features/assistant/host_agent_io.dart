@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import 'assistant_common.dart';
 
 /// Asks the person on this device before a change to their computer.
@@ -165,10 +166,10 @@ class HostAgent {
         return File(await _inside('${args['path']}')).readAsString();
       case 'host_write':
         final path = await _inside('${args['path']}', mayNotExist: true);
-        if (!await confirm(tool, 'Write ${args['path']}'))
+        if (!await confirm(tool, appL10n.write("${args['path']}")))
           throw 'refused on the computer';
         await File(path).writeAsString('${args['content'] ?? ''}');
-        return 'Wrote ${args['path']}';
+        return appL10n.wrote("${args['path']}");
       case 'host_exec':
         final dir = await _inside(
           '${args['dir'] ?? (_folders.isEmpty ? '' : _folders.first)}',
@@ -190,7 +191,7 @@ class HostAgent {
           'exit ${result.exitCode}',
         ].join('\n');
     }
-    throw 'unknown tool $tool';
+    throw appL10n.unknownTool(tool);
   }
 
   String _name(String path) => path.split(Platform.pathSeparator).last;

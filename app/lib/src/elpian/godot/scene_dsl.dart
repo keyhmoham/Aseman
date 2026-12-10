@@ -31,7 +31,7 @@
 /// arrives.
 library;
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'godot_controller.dart';
 import 'godot_object.dart';
 import 'godot_values.dart';

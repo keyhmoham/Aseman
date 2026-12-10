@@ -1,26 +1,26 @@
 import 'dart:io';
 
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/core/theme/theme_pack.dart';
-import 'package:aseman/src/core/theme/theme_pack_controller.dart';
-import 'package:aseman/src/features/account/presentation/account_panel.dart';
-import 'package:aseman/src/features/agents/presentation/agents_screen.dart';
-import 'package:aseman/src/features/market/presentation/bots_store_screen.dart';
-import 'package:aseman/src/features/market/presentation/market_screen.dart';
-import 'package:aseman/src/features/messenger/presentation/chat_page.dart';
-import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
-import 'package:aseman/src/features/settings/presentation/settings_screen.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/theme_pack.dart';
+import 'package:buddy/src/core/theme/theme_pack_controller.dart';
+import 'package:buddy/src/features/account/presentation/account_panel.dart';
+import 'package:buddy/src/features/agents/presentation/agents_screen.dart';
+import 'package:buddy/src/features/market/presentation/bots_store_screen.dart';
+import 'package:buddy/src/features/market/presentation/market_screen.dart';
+import 'package:buddy/src/features/messenger/presentation/chat_page.dart';
+import 'package:buddy/src/features/messenger/presentation/messenger_panel.dart';
+import 'package:buddy/src/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../fake_aseman_service.dart';
+import '../fake_buddy_service.dart';
 import '../features/admin/admin_fixtures.dart' show loadFonts;
 
 /// Renders the app's main screens under every built-in theme pack, in light
@@ -48,7 +48,7 @@ void main() {
   });
 
   AppDependencies deps() {
-    final d = AppDependencies.withService(FakeAsemanService());
+    final d = AppDependencies.withService(FakeBuddyService());
     d.sessionController.setSession(
       const Session(
         accountId: '00000000000000010000000000000001',
@@ -56,7 +56,7 @@ void main() {
         token: 'x',
         privateKey: '',
         publicKey: '',
-        homeSpaceId: FakeAsemanService.homeId,
+        homeSpaceId: FakeBuddyService.homeId,
       ),
     );
     return d;
@@ -95,13 +95,13 @@ void main() {
     'messenger': (d) => MessengerPanel(dependencies: d),
     'chat_direct': (d) => ChatPage(
       dependencies: d,
-      chat: FakeAsemanService().chats.firstWhere(
+      chat: FakeBuddyService().chats.firstWhere(
         (c) => c.direct && !c.saved && !(c.peer?.isAgent ?? false),
       ),
     ),
     'chat_agent': (d) => ChatPage(
       dependencies: d,
-      chat: FakeAsemanService().chats.firstWhere(
+      chat: FakeBuddyService().chats.firstWhere(
         (c) => c.peer?.isAgent ?? false,
       ),
     ),
@@ -196,7 +196,7 @@ void main() {
             Future<void> Function()? interact,
           ]) async {
             SharedPreferences.setMockInitialValues({
-              'aseman.session':
+              'buddy.session':
                   '{"account_id":"00000000000000010000000000000001",'
                   '"handle":"test","token":"x","private_key":"",'
                   '"public_key":"",'
@@ -210,9 +210,9 @@ void main() {
               '${short}_${mode}_${size.key}_$name',
               () async {
                 await tester.pumpWidget(
-                  AsemanApp(
+                  BuddyApp(
                     dependencies: AppDependencies.withService(
-                      FakeAsemanService(),
+                      FakeBuddyService(),
                     ),
                   ),
                 );

@@ -1,7 +1,7 @@
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/features/bridges/groups/new_group_page.dart';
-import 'package:aseman/src/features/bridges/new_messenger_chat.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/features/bridges/groups/new_group_page.dart';
+import 'package:buddy/src/features/bridges/new_messenger_chat.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

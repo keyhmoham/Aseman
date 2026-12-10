@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_roles.dart';
@@ -14,12 +15,12 @@ import '../../../shared/widgets/segmented_tab_bar.dart';
 import '../../../shared/widgets/skeleton.dart';
 import 'admin_widgets.dart';
 
-part 'admin_editors.dart';
-part 'admin_people_pages.dart';
-part 'admin_catalog_pages.dart';
-part 'admin_finance_pages.dart';
 part 'admin_ai_pages.dart';
+part 'admin_catalog_pages.dart';
+part 'admin_editors.dart';
+part 'admin_finance_pages.dart';
 part 'admin_ops_pages.dart';
+part 'admin_people_pages.dart';
 
 typedef AdminAction =
     Future<void> Function(
@@ -205,7 +206,7 @@ class _AppPageContentState extends State<AdminPageContent> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: AdminText(
                       errors
                           .map((e) => '${e.key}: ${_map(e.value)['error']}')
                           .join('\n'),
@@ -254,9 +255,9 @@ class _AppPageContentState extends State<AdminPageContent> {
     'Settings · Agentic engine' => _agenticEngine(),
     'Settings · Agent instructions' => _agentInstructions(),
     'Settings · Categories' => _categories(),
-    _ => const AdminEmptyState(
-      'Page unavailable',
-      'This admin route has no visual definition.',
+    _ => AdminEmptyState(
+      context.l10n.pageUnavailable,
+      context.l10n.thisAdminRouteHasNoVisual,
     ),
   };
 
@@ -301,7 +302,7 @@ class _AppPageContentState extends State<AdminPageContent> {
       _buildAppSection(this, title, rows, listings, isServer);
 
   /// The OAuth client people sign in to an MCP server with, for providers
-  /// that will not register Aseman by themselves. Its secret is never shown;
+  /// that will not register Buddy by themselves. Its secret is never shown;
   /// leaving it empty keeps the saved one.
   Future<void> _mcpClient(Map<String, dynamic> server, String name) async => _buildMcpClient(this, server, name);
 
@@ -321,7 +322,7 @@ class _AppPageContentState extends State<AdminPageContent> {
   /// in the last days, and the latest requests (read-only).
   Widget _developer() => _buildDeveloperPage(this);
 
-  /// Platforms and the boolean bridge onto main Aseman.
+  /// Platforms and the boolean bridge onto main Buddy.
   Widget _developerPlatforms() => _buildDeveloperPlatformsPage(this);
 
   Widget _developerLogs(
@@ -372,7 +373,7 @@ class _AppPageContentState extends State<AdminPageContent> {
   Widget _imageModel() => _buildImageModelPage(this);
 
   /// Live voice chat models (Admin → AI → Voice): transcription hears the
-  /// person, speech speaks Aseman's reply. Mark models Speech / Transcription
+  /// person, speech speaks Buddy's reply. Mark models Speech / Transcription
   /// (or Live) on the Models page so they appear here.
   Widget _voice() => _buildVoicePage(this);
 
@@ -424,16 +425,16 @@ class _AppPageContentState extends State<AdminPageContent> {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(Icons.help_outline_rounded),
-          title: Text(title),
-          content: Text(message),
+          title: AdminText(title),
+          content: AdminText(message),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(action),
+              child: AdminText(action),
             ),
           ],
         ),
@@ -465,7 +466,7 @@ class _AppPageContentState extends State<AdminPageContent> {
     settings: _map(widget.results['settings.get']),
     onSave: (pricing) =>
         widget.onDirectAction('settings', 'update', {'pricing': pricing}),
-    onModels: () => widget.onNavigate('Models'),
+    onModels: () => widget.onNavigate(context.l10n.models),
   );
 
   Widget _machine() => _MachineEditor(
@@ -484,9 +485,8 @@ class _AppPageContentState extends State<AdminPageContent> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'What every agent on this node runs on. Their memory, rooms and '
-          'work stay as they are; each agent moves on its next turn.',
+        AdminText(
+          context.l10n.whatEveryAgentOnThisNode,
         ),
         const SizedBox(height: 16),
         Wrap(
@@ -495,7 +495,7 @@ class _AppPageContentState extends State<AdminPageContent> {
           children: [
             for (final e in engines.entries)
               ChoiceChip(
-                label: Text(e.value),
+                label: AdminText(e.value),
                 selected: e.key == current,
                 onSelected: (_) {
                   if (e.key != current) {
@@ -530,7 +530,7 @@ class _AppPageContentState extends State<AdminPageContent> {
 
   Widget _heading(String text) => Padding(
     padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-    child: Text(
+    child: AdminText(
       text,
       style: const TextStyle(
         fontSize: 18,

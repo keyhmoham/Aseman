@@ -3,6 +3,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:flutter/widgets.dart';
+import '../../../core/l10n/l10n.dart';
 
 @JS('window')
 external JSObject get _window;
@@ -34,12 +35,12 @@ class OAuthWindow {
     final popup = _window.callMethod<JSObject?>(
         'open'.toJS,
         'about:blank'.toJS,
-        'aseman-mcp-oauth'.toJS,
+        'buddy-mcp-oauth'.toJS,
         'popup=yes,width=$width,height=$height,left=${left.round()},top=${top.round()}'
             .toJS);
     if (popup == null) {
       throw StateError(
-          'The browser blocked the sign-in window. Allow popups for this site and try again.');
+          appL10n.theBrowserBlockedTheSignIn);
     }
     return OAuthWindow._(popup);
   }
@@ -51,10 +52,10 @@ class OAuthWindow {
   /// sent the window back to (carrying the code, or an error).
   Future<String> signIn(BuildContext context, String authorizationUrl,
       {required String redirectUri, required String state}) {
-    if (_closed) return Future.error(StateError('Sign-in was cancelled.'));
+    if (_closed) return Future.error(StateError(context.l10n.signInWasCancelled));
     final done = Completer<String>();
     final storage = _window.getProperty<JSObject>('localStorage'.toJS);
-    final key = 'aseman.oauth.$state';
+    final key = 'buddy.oauth.$state';
     final origin = Uri.base.origin;
     late final JSFunction listener;
     Timer? poll, timeout;
@@ -69,7 +70,7 @@ class OAuthWindow {
       } catch (_) {}
       close();
       url == null
-          ? done.completeError(StateError(error ?? 'Sign-in was cancelled.'))
+          ? done.completeError(StateError(error ?? context.l10n.signInWasCancelled))
           : done.complete(url);
     }
 
@@ -81,7 +82,7 @@ class OAuthWindow {
       if (data == null || !data.isA<JSObject>()) return;
       final message = data as JSObject;
       if (message.getProperty<JSString?>('type'.toJS)?.toDart !=
-              'aseman:oauth' ||
+              'buddy:oauth' ||
           message.getProperty<JSString?>('state'.toJS)?.toDart != state) {
         return;
       }
@@ -101,7 +102,7 @@ class OAuthWindow {
       }
     });
     timeout = Timer(const Duration(minutes: 5),
-        () => finish(null, 'Sign-in took too long. Try again.'));
+        () => finish(null, context.l10n.signInTookTooLongTry));
     _popup
         .getProperty<JSObject>('location'.toJS)
         .setProperty('href'.toJS, authorizationUrl.toJS);

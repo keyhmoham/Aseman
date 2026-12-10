@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/formatting/billing_units.dart';
+import 'package:buddy/src/core/formatting/billing_units.dart';
 
 void main() {
   test('ledger amounts cross the UI boundary as dollars and credits', () {

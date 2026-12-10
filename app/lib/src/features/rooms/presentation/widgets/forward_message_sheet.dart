@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/space.dart';
@@ -44,8 +44,8 @@ String forwardedMessageBody(
 }) {
   final who = fromName.trim();
   final attribution = who.isEmpty
-      ? '_Forwarded message_'
-      : '_Forwarded from **${_escapeMd(who)}**_';
+      ? appL10n.forwardedMessage
+      : appL10n.forwardedFrom(_escapeMd(who));
   final original = message.body.trim();
   final core = original.isEmpty ? attribution : '$attribution\n\n$original';
   final n = note.trim();
@@ -171,14 +171,14 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
       Navigator.pop(context, done);
       messenger?.showSnackBar(SnackBar(
           content: Text(done == 1
-              ? 'Forwarded'
-              : 'Forwarded to $done chats')));
+              ? context.l10n.forwarded
+              : context.l10n.forwardedToChats(done))));
     } else {
       setState(() => _sending = false);
       messenger?.showSnackBar(SnackBar(
           content: Text(done == 0
-              ? 'Could not forward the message'
-              : 'Forwarded to $done; $failed failed')));
+              ? context.l10n.couldNotForwardTheMessage
+              : context.l10n.forwardedToFailed(done, failed))));
     }
   }
 
@@ -192,19 +192,19 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 12, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 12, 8),
             child: Row(
               children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Forward to…',
-                          style: TextStyle(
+                      Text(context.l10n.forwardTo,
+                          style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 2),
                       Text(
-                        'Direct chats and project rooms you can write in.',
+                        context.l10n.directChatsAndProjectRoomsYou,
                         style: TextStyle(
                             fontSize: 13, color: scheme.onSurfaceVariant),
                       ),
@@ -212,7 +212,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                   ),
                 ),
                 IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close_rounded)),
               ],
@@ -236,7 +236,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
               decoration: InputDecoration(
                 isDense: true,
                 prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                hintText: 'Search chats',
+                hintText: context.l10n.searchChats,
                 filled: true,
                 fillColor: scheme.surfaceContainerHighest.withValues(alpha: .55),
                 border: OutlineInputBorder(
@@ -266,9 +266,9 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                               Icon(Icons.cloud_off_rounded,
                                   size: 36, color: scheme.onSurfaceVariant),
                               const SizedBox(height: 10),
-                              const Text('Chats could not be loaded',
+                              Text(context.l10n.chatsCouldNotBeLoaded,
                                   style:
-                                      TextStyle(fontWeight: FontWeight.w700)),
+                                      const TextStyle(fontWeight: FontWeight.w700)),
                               const SizedBox(height: 8),
                               TextButton(
                                   onPressed: () {
@@ -278,7 +278,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                                     });
                                     _load();
                                   },
-                                  child: const Text('Try again')),
+                                  child: Text(context.l10n.tryAgain)),
                             ],
                           ),
                         ),
@@ -289,8 +289,8 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                               padding: const EdgeInsets.all(28),
                               child: Text(
                                 _q.isEmpty
-                                    ? 'No other chats to forward to yet.'
-                                    : 'No chat matches “${_query.text.trim()}”.',
+                                    ? context.l10n.noOtherChatsToForwardTo
+                                    : context.l10n.noChatMatches(_query.text.trim()),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontSize: 14,
@@ -342,10 +342,10 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                 minLines: 1,
                 maxLines: 3,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   isDense: true,
-                  prefixIcon: Icon(Icons.chat_bubble_outline_rounded),
-                  hintText: 'Add a message (optional)',
+                  prefixIcon: const Icon(Icons.chat_bubble_outline_rounded),
+                  hintText: context.l10n.addAMessageOptional,
                 ),
               ),
               const SizedBox(height: 10),
@@ -355,7 +355,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                 Expanded(
                   child: Text(
                     _selected.isEmpty
-                        ? 'Pick one or more chats'
+                        ? context.l10n.pickOneOrMoreChats
                         : '${_selected.length} selected',
                     style: TextStyle(
                         fontSize: 12.5, color: scheme.onSurfaceVariant),
@@ -370,7 +370,7 @@ class _ForwardMessageSheetState extends State<ForwardMessageSheet> {
                           height: 16,
                           child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.forward_rounded, size: 18),
-                  label: Text(_sending ? 'Sending…' : 'Forward'),
+                  label: Text(_sending ? context.l10n.sending : context.l10n.forward),
                 ),
               ],
             ),
@@ -395,7 +395,7 @@ class _Preview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final who = fromName.trim().isEmpty ? 'Someone' : fromName.trim();
+    final who = fromName.trim().isEmpty ? context.l10n.someone : fromName.trim();
     final body = message.body.trim();
     final files = message.attachments.length;
     return Container(
@@ -414,7 +414,7 @@ class _Preview extends StatelessWidget {
               Icon(Icons.forward_rounded, size: 16, color: scheme.primary),
               const SizedBox(width: 6),
               Expanded(
-                child: Text('From $who',
+                child: Text(context.l10n.from(who),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -424,7 +424,7 @@ class _Preview extends StatelessWidget {
               ),
               if (files > 0)
                 Text(
-                  files == 1 ? '1 file' : '$files files',
+                  files == 1 ? context.l10n.n1File : '$files files',
                   style: TextStyle(
                       fontSize: 11, color: scheme.onSurfaceVariant),
                 ),
@@ -441,7 +441,7 @@ class _Preview extends StatelessWidget {
           ] else if (files > 0)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('Attachment',
+              child: Text(context.l10n.attachment,
                   style: TextStyle(
                       fontSize: 13,
                       fontStyle: FontStyle.italic,
@@ -470,14 +470,14 @@ class _ChatRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final subtitle = chat.saved
-        ? 'Your assistant'
+        ? context.l10n.yourAssistant
         : chat.direct
             ? (chat.peer?.isAgent ?? false)
-                ? 'Agent'
+                ? context.l10n.agent
                 : (chat.peer?.handle.isNotEmpty ?? false)
                     ? '@${chat.peer!.handle}'
-                    : 'Direct chat'
-            : 'Room · ${chat.spaceName}';
+                    : context.l10n.directChat
+            : context.l10n.room(chat.spaceName);
     return Material(
       color: selected
           ? ThemeRoles.selectedFill(context)

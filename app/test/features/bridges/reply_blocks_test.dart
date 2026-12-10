@@ -1,5 +1,5 @@
-import 'package:aseman/src/features/bridges/reply_blocks.dart';
-import 'package:aseman/src/features/files/presentation/html_preview/html_lock.dart';
+import 'package:buddy/src/features/bridges/reply_blocks.dart';
+import 'package:buddy/src/features/files/presentation/html_preview/html_lock.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _card = '{"version":"decillion.surface/v1","title":"Invoice","root":{"c":"Card","p":{"title":"Invoice 7","content":"Due Friday"}}}';

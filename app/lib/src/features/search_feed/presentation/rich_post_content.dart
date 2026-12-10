@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../core/theme/app_shape.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/halo_ring_cache.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../shared/widgets/avatar.dart';
@@ -51,7 +52,7 @@ class _BlockedMedia extends StatelessWidget {
         Icon(Icons.shield_outlined, size: 16, color: scheme.onSurfaceVariant),
         const SizedBox(width: 6),
         Flexible(
-          child: Text('Media from another site is not loaded here',
+          child: Text(context.l10n.mediaFromAnotherSiteIsNot,
               style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
         ),
       ]),
@@ -186,7 +187,7 @@ class _BlockView extends StatelessWidget {
       case BlockKind.bulletList:
       case BlockKind.orderedList:
         return Padding(
-          padding: const EdgeInsets.only(bottom: 6, left: 6),
+          padding: const EdgeInsetsDirectional.only(bottom: 6, start: 6),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (var i = 0; i < block.inline.length; i++)
@@ -362,7 +363,7 @@ class _BlockView extends StatelessWidget {
                 fit: BoxFit.fitWidth,
                 alignment: Alignment.center,
                 errorBuilder: (_, __, ___) =>
-                    _mediaFallback(Icons.image_outlined, 'Image · $raw'),
+                    _mediaFallback(Icons.image_outlined, context.l10n.image2(raw)),
                 loadingBuilder: (_, child, progress) => progress == null
                     ? child
                     : const SkeletonBox(
@@ -547,7 +548,7 @@ InlineSpan _tokenSpan(
                   width: 220,
                   fit: BoxFit.fitWidth,
                   errorBuilder: (_, __, ___) => _mediaFallback(
-                      Icons.image_outlined, 'Image · $raw')),
+                      Icons.image_outlined, context.l10n.image2(raw))),
             ),
           ));
     case InlineKind.text:
@@ -716,7 +717,7 @@ class _CalloutCard extends StatelessWidget {
       'important' => scheme.error,
       _ => scheme.primary,
     };
-    final label = tone.isEmpty ? 'Note' : tone[0].toUpperCase() + tone.substring(1);
+    final label = tone.isEmpty ? context.l10n.note : tone[0].toUpperCase() + tone.substring(1);
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
@@ -879,7 +880,7 @@ class _ForwardedPost extends StatelessWidget {
         ? '${data['name']}'
         : handle.isNotEmpty
             ? '@$handle'
-            : 'a post';
+            : context.l10n.aPost3;
     final body = '${data['body'] ?? ''}';
     return Container(
       width: double.infinity,
@@ -936,7 +937,7 @@ class ForwardedTag extends StatelessWidget {
         .toString()
         .toUpperCase();
     return Tooltip(
-      message: onTap == null ? '' : 'Open ${handle.isEmpty ? name : '@$handle'}',
+      message: onTap == null ? '' : context.l10n.openNamed(handle.isEmpty ? name : '@$handle'),
       child: Material(
         color: scheme.primary.withValues(alpha: .1),
         shape: const StadiumBorder(),
@@ -944,7 +945,7 @@ class ForwardedTag extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 3, 10, 3),
             child: Row(children: [
               Builder(builder: (context) {
                 const radius = 10.0;
@@ -976,7 +977,7 @@ class ForwardedTag extends StatelessWidget {
                 child: Text.rich(
                   TextSpan(children: [
                     TextSpan(
-                        text: 'Forwarded from ',
+                        text: context.l10n.forwardedFrom2,
                         style: TextStyle(color: scheme.onSurfaceVariant)),
                     TextSpan(
                         text: name,

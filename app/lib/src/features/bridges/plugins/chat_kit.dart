@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -160,12 +161,12 @@ class _ChatPollViewState extends State<ChatPollView> {
     final total = widget.answers.fold<int>(0, (s, a) => s + a.votes);
     final showCounts = widget.disclosed || widget.ended;
     final status = widget.ended
-        ? 'Final results'
+        ? context.l10n.finalResults
         : !widget.disclosed
-            ? 'Results are hidden until the poll ends'
+            ? context.l10n.resultsAreHiddenUntilThePoll
             : _single
-                ? 'Select one'
-                : 'Select up to ${widget.maxSelections}';
+                ? context.l10n.selectOne
+                : context.l10n.selectUpTo(widget.maxSelections);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.poll_outlined, size: 18, color: scheme.primary),
@@ -173,25 +174,25 @@ class _ChatPollViewState extends State<ChatPollView> {
         Expanded(child: Text(widget.question, style: const TextStyle(fontSize: 15, height: 1.3, fontWeight: FontWeight.w700))),
       ]),
       const SizedBox(height: 2),
-      Padding(padding: const EdgeInsets.only(left: 26), child: Text(status, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant))),
+      Padding(padding: const EdgeInsetsDirectional.only(start: 26), child: Text(status, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant))),
       const SizedBox(height: 8),
       for (final a in widget.answers) _option(context, a, total, showCounts),
       if (!_single && _open)
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
               key: const ValueKey('poll-vote'),
               onPressed: _changed ? () => widget.onVote!(_picked.toList()) : null,
-              child: const Text('Vote'),
+              child: Text(context.l10n.vote),
             ),
           ),
         ),
       if (showCounts)
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text(widget.voters == 1 ? '1 person voted' : '${widget.voters} people voted', style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
+          child: Text(widget.voters == 1 ? context.l10n.n1PersonVoted : context.l10n.peopleVoted(widget.voters), style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
         ),
     ]);
   }
@@ -312,7 +313,7 @@ class ChatLocationView extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+            Text(context.l10n.data(title), style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
             Text('${_coord(lat, 'N', 'S')}, ${_coord(lon, 'E', 'W')}', style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
           ]),
         ),
@@ -428,7 +429,7 @@ ElpianEngine chatKitEngine({required PluginEventSink onEvent, String? Function(S
   engine.registerWidget('ChatLocation', (n, _) => ChatLocationView(
         lat: d(n.props['lat']),
         lon: d(n.props['lon']),
-        title: s(n.props['title']).isEmpty ? 'Location' : s(n.props['title']),
+        title: s(n.props['title']).isEmpty ? appL10n.location : s(n.props['title']),
         onOpen: handler(n, 'open') == null ? null : () => emit(n, 'open'),
       ));
   engine.registerWidget('ChatLinkPreview', (n, _) {

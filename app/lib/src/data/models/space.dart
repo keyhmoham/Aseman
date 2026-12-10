@@ -1,6 +1,7 @@
-/// A workspace (space) as returned by the Aseman spaces namespace.
+/// A workspace (space) as returned by the Buddy spaces namespace.
 import 'dart:convert';
 
+import '../../core/l10n/l10n.dart';
 import 'agent_humanoid.dart';
 import 'uploaded_file.dart';
 
@@ -242,7 +243,7 @@ class RoomMessage {
   final DateTime createdAt;
 
   /// "message" (normal conversation) or "log" (agentic-flow content rendered as
-  /// a collapsible section, e.g. aseman's plans/dispatches/tool outputs).
+  /// a collapsible section, e.g. buddy's plans/dispatches/tool outputs).
   final String kind;
 
   /// Explicitly mentioned member ids (users and agents) attached to the
@@ -470,7 +471,7 @@ class ChatPeer {
       ? name
       : handle.isNotEmpty
       ? '@$handle'
-      : 'Conversation';
+      : appL10n.conversation;
 
   factory ChatPeer.fromJson(Map<String, dynamic> json) => ChatPeer(
     id: '${json['id'] ?? ''}',
@@ -482,6 +483,12 @@ class ChatPeer {
     humanoid: AgentHumanoid.tryParse(json['humanoid']),
   );
 }
+
+/// Whether [name] is what the node calls a person's own space. Accounts made
+/// before the app was renamed from Aseman to Buddy keep "Aseman" on the node,
+/// and still older ones "Saved Messages", so all three are recognised.
+bool isPersonalSpaceName(String name) =>
+    name == 'Buddy' || name == 'Aseman' || name == 'Saved Messages';
 
 /// One conversation of the messenger (`users.dm_threads` for directs, or a
 /// project room): a direct chat with a peer, or a room of one of the caller's
@@ -536,7 +543,7 @@ class ChatSummary {
   /// When the caller pinned the chat to the top of their list (null: not pinned).
   final DateTime? pinnedAt;
 
-  /// The caller's personal Aseman chat: the direct chat with themselves.
+  /// The caller's personal Buddy chat: the direct chat with themselves.
   final bool saved;
 
   /// Whether this Direct is also the caller's home workspace (personal computer).
@@ -567,15 +574,13 @@ class ChatSummary {
   bool get canModerate => !direct && canManage;
   String get key => '$spaceId/$roomId';
 
-  /// Personal Aseman = home: flagged [saved]/[home], or a Direct whose space
-  /// is still named Aseman / legacy "Saved Messages".
-  bool get isAseman =>
-      saved ||
-      home ||
-      (direct && (spaceName == 'Aseman' || spaceName == 'Saved Messages'));
+  /// Personal Buddy = home: flagged [saved]/[home], or a Direct whose space
+  /// is still named Buddy / legacy "Saved Messages".
+  bool get isBuddy =>
+      saved || home || (direct && isPersonalSpaceName(spaceName));
 
-  String get title => isAseman
-      ? 'Decillion assistant'
+  String get title => isBuddy
+      ? appL10n.decillionAssistant
       : direct
       ? (peer?.displayName ?? 'Direct chat')
       : roomName;
@@ -663,9 +668,7 @@ class ChatSummary {
       pinnedAt: DateTime.tryParse('${json['pinned_at'] ?? ''}')?.toLocal(),
       saved:
           json['saved'] == true ||
-          (direct &&
-              ('${json['space_name'] ?? ''}' == 'Aseman' ||
-                  '${json['space_name'] ?? ''}' == 'Saved Messages')),
+          (direct && isPersonalSpaceName('${json['space_name'] ?? ''}')),
       home: json['home'] == true,
       blocked: json['blocked'] == true,
       canSend: json['can_send'] != false,

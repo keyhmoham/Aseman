@@ -29,6 +29,7 @@
 library;
 
 import 'dart:convert' show JsonDecoder, jsonEncode;
+import '../../../core/l10n/l10n.dart';
 
 enum InlineKind { text, bold, italic, strike, code, link, image, mention }
 
@@ -650,18 +651,18 @@ String markupPreview(String source, {int depth = 0}) {
             final inner =
                 markupPreview('${d['body'] ?? ''}', depth: depth + 1);
             return [
-              'Forwarded post${who.isEmpty ? '' : ' from $who'}',
+              who.isEmpty ? appL10n.forwardedPostPlain : appL10n.forwardedPostFrom(who),
               if (inner.isNotEmpty) inner,
             ].join(': ');
           }(),
-        BlockKind.chart => 'Chart',
+        BlockKind.chart => appL10n.chart,
         BlockKind.callout => [
             b.tone,
             for (final run in b.inline) run.map((t) => t.text).join(),
           ].join(' '),
-        BlockKind.image => 'Photo',
-        BlockKind.video => 'Video',
-        BlockKind.audio => 'Audio',
+        BlockKind.image => appL10n.photo,
+        BlockKind.video => appL10n.video,
+        BlockKind.audio => appL10n.audio2,
         BlockKind.card => b.card?.target ?? '',
         BlockKind.divider => '',
         BlockKind.code => b.code ?? '',

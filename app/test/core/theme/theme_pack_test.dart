@@ -1,20 +1,20 @@
 import 'dart:math' as math;
 
-import 'package:aseman/src/core/theme/app_shape.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/aseman_tokens.dart';
-import 'package:aseman/src/core/theme/control_look.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/core/theme/design_language.dart';
-import 'package:aseman/src/core/theme/shell_layout.dart';
-import 'package:aseman/src/core/theme/shell_layout_builder.dart';
-import 'package:aseman/src/core/theme/theme_chrome.dart';
-import 'package:aseman/src/core/theme/theme_pack.dart';
-import 'package:aseman/src/core/theme/theme_roles.dart';
-import 'package:aseman/src/core/theme/theme_ui_spec.dart';
-import 'package:aseman/src/shared/widgets/avatar.dart';
-import 'package:aseman/src/shared/widgets/sky_ui.dart';
-import 'package:aseman/src/shared/widgets/theme_slot_host.dart';
+import 'package:buddy/src/core/theme/app_shape.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/buddy_tokens.dart';
+import 'package:buddy/src/core/theme/control_look.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/design_language.dart';
+import 'package:buddy/src/core/theme/shell_layout.dart';
+import 'package:buddy/src/core/theme/shell_layout_builder.dart';
+import 'package:buddy/src/core/theme/theme_chrome.dart';
+import 'package:buddy/src/core/theme/theme_pack.dart';
+import 'package:buddy/src/core/theme/theme_roles.dart';
+import 'package:buddy/src/core/theme/theme_ui_spec.dart';
+import 'package:buddy/src/shared/widgets/avatar.dart';
+import 'package:buddy/src/shared/widgets/sky_ui.dart';
+import 'package:buddy/src/shared/widgets/theme_slot_host.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -95,7 +95,7 @@ void main() {
     );
     // Kashi is the default now; Paper stays selectable by id.
     expect(
-      AppTheme.light.extension<AsemanTokens>()!.packId,
+      AppTheme.light.extension<BuddyTokens>()!.packId,
       DefaultThemePacks.kashiId,
     );
     expect(DefaultThemePacks.byId(pack.id).id, pack.id);
@@ -124,7 +124,7 @@ void main() {
     expect(blue.chipTheme.secondarySelectedColor, roles.secondaryContainer);
     expect(blue.cardTheme.color, roles.surfaceContainerHigh);
     expect(blue.inputDecorationTheme.fillColor, roles.surfaceContainerHighest);
-    expect(blue.extension<AsemanTokens>()!.cyan, roles.secondary);
+    expect(blue.extension<BuddyTokens>()!.cyan, roles.secondary);
 
     final again = ThemePack.decode(pack.encode());
     expect(again.language.sheet.fill, FillKind.solid);
@@ -133,7 +133,7 @@ void main() {
 
     final light = AppTheme.fromPack(pack, Brightness.light);
     final dark = AppTheme.fromPack(pack, Brightness.dark);
-    final lightTokens = light.extension<AsemanTokens>()!;
+    final lightTokens = light.extension<BuddyTokens>()!;
     expect(lightTokens.packId, DefaultThemePacks.paperId);
     expect(lightTokens.atmosphere, 'flat');
     expect(lightTokens.blurSigma, 0);
@@ -157,8 +157,8 @@ void main() {
     );
 
     final sky = AppTheme.fromPack(DefaultThemePacks.sky, Brightness.light);
-    expect(sky.extension<AsemanTokens>()!.atmosphere, 'mist');
-    expect(sky.extension<AsemanTokens>()!.blurSigma, greaterThan(0));
+    expect(sky.extension<BuddyTokens>()!.atmosphere, 'mist');
+    expect(sky.extension<BuddyTokens>()!.blurSigma, greaterThan(0));
   });
 
   testWidgets('paper avatars drop the gradient halo', (tester) async {
@@ -200,7 +200,7 @@ void main() {
     Future<bool> wash(ThemeData theme) async {
       await tester.pumpWidget(
         MaterialApp(
-          key: ValueKey(theme.extension<AsemanTokens>()!.packId),
+          key: ValueKey(theme.extension<BuddyTokens>()!.packId),
           theme: theme,
           home: const SkyBackdrop(child: Text('page')),
         ),
@@ -231,7 +231,7 @@ void main() {
     final pack = DefaultThemePacks.sky;
     final rose = pack.resolvePalette(paletteId: 'rose');
     final theme = AppTheme.fromPack(pack, Brightness.light, paletteId: rose.id);
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(theme.colorScheme.primary, rose.accent);
     // Unified packs fold decorative secondary/cyan into the brand accent.
     expect(tokens.cyan, rose.accent);
@@ -297,7 +297,7 @@ void main() {
       DefaultThemePacks.neoBrutal,
       Brightness.light,
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(tokens.language.id, DesignLanguage.neoBrutal);
     final shape = theme.filledButtonTheme.style?.shape?.resolve({});
     expect(shape, isA<RoundedRectangleBorder>());
@@ -413,7 +413,7 @@ void main() {
     final theme = AppTheme.fromPack(DefaultThemePacks.fluent, Brightness.light);
     late ControlLook look;
     // Resolve without a tree via tokens on the theme extension path:
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     final recipe = tokens.control('button');
     expect(recipe.motion.pressScale, lessThan(1));
     expect(recipe.states.hovered.elevation, isNotNull);
@@ -454,7 +454,7 @@ void main() {
 
   test('fluent pack uses compact control height', () {
     final theme = AppTheme.fromPack(DefaultThemePacks.fluent, Brightness.light);
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(tokens.language.controlHeight, 32);
     expect(tokens.control('button').radius, 4);
   });
@@ -487,12 +487,12 @@ void main() {
     expect(pack.shell.store.resolvedTabs.first, FeatureSlots.storeThemes);
   });
 
-  test('AppTheme.fromPack registers AsemanTokens extension', () {
+  test('AppTheme.fromPack registers BuddyTokens extension', () {
     final theme = AppTheme.fromPack(
       DefaultThemePacks.highContrast,
       Brightness.light,
     );
-    final tokens = theme.extension<AsemanTokens>();
+    final tokens = theme.extension<BuddyTokens>();
     expect(tokens, isNotNull);
     expect(tokens!.packId, DefaultThemePacks.contrastId);
     expect(tokens.blurSigma, 0);
@@ -506,7 +506,7 @@ void main() {
       Colors.teal,
       pack: DefaultThemePacks.compact,
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(tokens.radiusCard, 16);
     expect(theme.colorScheme.primary, isNot(equals(Colors.transparent)));
   });
@@ -516,7 +516,7 @@ void main() {
       DefaultThemePacks.neoBrutal,
       Brightness.light,
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(tokens.control('button').shape, ShapeKind.sharp);
     final iconShape = theme.iconButtonTheme.style?.shape?.resolve({});
     expect(iconShape, isA<RoundedRectangleBorder>());
@@ -540,7 +540,7 @@ void main() {
     tester,
   ) async {
     final theme = AppTheme.fromPack(DefaultThemePacks.fluent, Brightness.light);
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     late BorderRadius inputRadius;
     late BorderRadius bubbleRadius;
     await tester.pumpWidget(
@@ -568,7 +568,7 @@ void main() {
     final contrast = AppTheme.fromPack(
       DefaultThemePacks.highContrast,
       Brightness.light,
-    ).extension<AsemanTokens>()!;
+    ).extension<BuddyTokens>()!;
     expect(contrast.control('button').radius, contrast.radiusControl);
     expect(contrast.control('chat_bubble').radius, contrast.radiusInner);
     expect(contrast.control('panel_header').radius, contrast.radiusCard);
@@ -577,7 +577,7 @@ void main() {
     final neo = AppTheme.fromPack(
       DefaultThemePacks.neoBrutal,
       Brightness.light,
-    ).extension<AsemanTokens>()!;
+    ).extension<BuddyTokens>()!;
     expect(neo.control('chat_bubble').shape, ShapeKind.sharp);
     expect(neo.control('panel_header').shape, ShapeKind.sharp);
     expect(neo.control('chat_bubble').radius, 0);
@@ -591,7 +591,7 @@ void main() {
       DefaultThemePacks.highContrast,
       Brightness.light,
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     late BorderRadius fromLiteral;
     late BorderRadius fromInset;
     await tester.pumpWidget(
@@ -634,7 +634,7 @@ void main() {
       DefaultThemePacks.highContrast,
       Brightness.light,
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     late double card;
     late double cardMinus2;
     late double literal28;
@@ -710,7 +710,7 @@ void main() {
       Brightness.light,
       paletteId: 'rose',
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     late Color success;
     late Color danger;
     late Color selected;
@@ -783,7 +783,7 @@ void main() {
       Brightness.light,
       paletteId: 'rose',
     );
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     expect(tokens.unifiedAccent, isTrue);
     expect(theme.colorScheme.secondary, theme.colorScheme.primary);
     expect(tokens.cyan, theme.colorScheme.primary);

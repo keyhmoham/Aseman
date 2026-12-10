@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n.dart';
 
 /// What the person arranged on the desktop panes, kept on this device:
 /// each resizable pane's width, which side a desk sits on, and whether a
@@ -23,7 +24,7 @@ class PaneLayout extends ChangeNotifier {
 
   static final PaneLayout instance = PaneLayout._();
 
-  static const storageKey = 'aseman.panes';
+  static const storageKey = 'buddy.panes';
 
   final Map<String, double> _widths = {};
   final Map<String, bool> _flags = {};
@@ -416,7 +417,7 @@ class _SeamState extends State<_Seam> {
     final sign = _sign(context);
     return Semantics(
       container: true,
-      label: 'Resize ${widget.label}',
+      label: context.l10n.resize(widget.label),
       value: '${widget.value.round()}',
       increasedValue: '${(widget.value + _SplitPaneState._keyStep).round()}',
       decreasedValue: '${(widget.value - _SplitPaneState._keyStep).round()}',
@@ -557,7 +558,7 @@ class _SeamActions extends StatelessWidget {
               top: 0,
               child: _SeamButton(
                 key: const ValueKey('split-hide'),
-                tooltip: 'Hide $label',
+                tooltip: context.l10n.hideLabel2(label),
                 // Points the way the pane goes: toward its own edge.
                 icon: sideLeading == !rtl
                     ? Icons.chevron_left_rounded
@@ -570,7 +571,7 @@ class _SeamActions extends StatelessWidget {
               bottom: 0,
               child: _SeamButton(
                 key: const ValueKey('split-swap'),
-                tooltip: 'Swap sides',
+                tooltip: context.l10n.swapSides,
                 icon: Icons.swap_horiz_rounded,
                 onPressed: swap,
               ),
@@ -617,7 +618,7 @@ class _RevealTab extends StatelessWidget {
       end: leading ? null : 0,
       child: Center(
         child: Tooltip(
-          message: 'Show $label',
+          message: context.l10n.showLabel2(label),
           child: Material(
             color: scheme.surfaceContainerHigh,
             shape: shape,

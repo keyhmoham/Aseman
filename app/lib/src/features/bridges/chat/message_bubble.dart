@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_chrome.dart';
@@ -86,13 +87,13 @@ class BridgedBubble extends StatelessWidget {
             color: selected ? scheme.primary.withValues(alpha: .14) : (highlighted ? scheme.tertiary.withValues(alpha: .18) : Colors.transparent),
             borderRadius: BorderRadius.circular(AppSpacing.sm),
           ),
-          padding: EdgeInsets.only(left: AppSpacing.sm, right: AppSpacing.sm, top: entry.first ? AppSpacing.xxs + 2 : 1, bottom: entry.last ? AppSpacing.xxs + 2 : 1),
+          padding: EdgeInsetsDirectional.only(start: AppSpacing.sm, end: AppSpacing.sm, top: entry.first ? AppSpacing.xxs + 2 : 1, bottom: entry.last ? AppSpacing.xxs + 2 : 1),
           child: Row(
             mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              if (selecting) Padding(padding: const EdgeInsets.only(right: AppSpacing.xs), child: Icon(selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 20, color: selected ? scheme.primary : scheme.outline)),
-              if (showAvatar) Padding(padding: const EdgeInsets.only(right: AppSpacing.xs), child: _SenderAvatar(sender: m.sender, api: api, visible: entry.last)),
+              if (selecting) Padding(padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs), child: Icon(selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 20, color: selected ? scheme.primary : scheme.outline)),
+              if (showAvatar) Padding(padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs), child: _SenderAvatar(sender: m.sender, api: api, visible: entry.last)),
               Flexible(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: (MediaQuery.sizeOf(context).width * (MediaQuery.sizeOf(context).width > 700 ? .5 : .78)).clamp(240.0, 560.0)),
@@ -134,7 +135,7 @@ class BridgedBubble extends StatelessWidget {
       children.add(Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.block_rounded, size: 14, color: fg.withValues(alpha: .6)),
         const SizedBox(width: 6),
-        Flexible(child: Text('This message was deleted', style: text.copyWith(fontStyle: FontStyle.italic, color: fg.withValues(alpha: .6)))),
+        Flexible(child: Text(context.l10n.thisMessageWasDeleted, style: text.copyWith(fontStyle: FontStyle.italic, color: fg.withValues(alpha: .6)))),
       ]));
     } else {
       for (final n in slots?.above ?? const <Map<String, dynamic>>[]) {
@@ -206,8 +207,8 @@ class BridgedBubble extends StatelessWidget {
             border: Border(left: BorderSide(color: scheme.primary, width: 3)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(target == null ? 'Earlier message' : (target.sender.me ? 'You' : target.sender.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),
-            Text(target == null ? 'Not loaded' : previewOf(target), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg.withValues(alpha: .75), fontSize: 12.5)),
+            Text(target == null ? context.l10n.earlierMessage : (target.sender.me ? appL10n.data('You') : target.sender.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 12)),
+            Text(target == null ? context.l10n.notLoaded : previewOf(target), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg.withValues(alpha: .75), fontSize: 12.5)),
           ]),
         ),
       ),
@@ -219,7 +220,7 @@ class BridgedBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 2),
       child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
-        if (m.edited && !m.redacted) Text('edited · ', style: style),
+        if (m.edited && !m.redacted) Text(context.l10n.edited, style: style),
         Text(clock(m.at), style: style),
       ]),
     );
@@ -330,7 +331,7 @@ class _SwipeToReplyState extends State<_SwipeToReply> {
         _dx = 0;
         _fired = false;
       }),
-      child: Stack(alignment: widget.mine ? Alignment.centerRight : Alignment.centerLeft, children: [
+      child: Stack(alignment: widget.mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, children: [
         if (_dx != 0)
           Positioned(
             left: widget.mine ? null : 8,

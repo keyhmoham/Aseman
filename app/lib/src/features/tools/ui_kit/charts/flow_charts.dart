@@ -2,10 +2,11 @@
 library;
 
 import 'dart:math' as math;
-import '../../../../core/theme/app_shape.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/theme/app_shape.dart';
 import '../data_widgets.dart' show Pill;
 import '../palette.dart';
 import '../values.dart';
@@ -51,7 +52,7 @@ class FunnelChart extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Center(
                   child: Text(
-                    '↓ ${formatValue(stages[n - 1].$3 <= 0 ? 0 : v / stages[n - 1].$3, 'percent:1')} continue',
+                    context.l10n.stagePercentContinue(formatValue(stages[n - 1].$3 <= 0 ? 0 : v / stages[n - 1].$3, 'percent:1')),
                     style: VizText.label(p).copyWith(fontSize: 11),
                   ),
                 ),
@@ -146,7 +147,7 @@ class WaterfallChart extends StatelessWidget {
     return ChartFrame(
       title: _s(props['title']),
       subtitle: _s(props['subtitle']),
-      legend: [LegendItem('Increase', up), LegendItem('Decrease', down), LegendItem('Total', total)],
+      legend: [LegendItem(context.l10n.increase, up), LegendItem(context.l10n.decrease, down), LegendItem(context.l10n.total, total)],
       child: VizCanvas(
         height: height,
         onSelect: onSelect,
@@ -161,8 +162,8 @@ class WaterfallChart extends StatelessWidget {
           return VizHit(i,
               header: b.$1,
               items: [
-                if (b.$4 != 0) LegendItem(b.$4 > 0 ? 'Increase' : 'Decrease', b.$4 > 0 ? up : down, value: formatValue(b.$3 - b.$2, '+${format ?? 'number'}')),
-                LegendItem(b.$4 == 0 ? 'Total' : 'Running total', total, value: formatValue(b.$3, format)),
+                if (b.$4 != 0) LegendItem(b.$4 > 0 ? context.l10n.increase : context.l10n.decrease, b.$4 > 0 ? up : down, value: formatValue(b.$3 - b.$2, '+${format ?? 'number'}')),
+                LegendItem(b.$4 == 0 ? context.l10n.total : context.l10n.runningTotal, total, value: formatValue(b.$3, format)),
               ],
               detail: {'label': b.$1, 'value': b.$3 - b.$2, 'total': b.$3, if (row != null) 'row': row});
         },
@@ -366,7 +367,7 @@ class SankeyChart extends StatelessWidget {
               final n = ns[k];
               return VizHit(k,
                   header: n.label,
-                  items: [LegendItem('In', n.color!, value: formatValue(n.inV, format)), LegendItem('Out', n.color!, value: formatValue(n.outV, format))],
+                  items: [LegendItem(context.l10n.inLabel2, n.color!, value: formatValue(n.inV, format)), LegendItem(context.l10n.out, n.color!, value: formatValue(n.outV, format))],
                   detail: {'node': n.id, 'label': n.label, 'value': n.value});
             }
           }
@@ -375,7 +376,7 @@ class SankeyChart extends StatelessWidget {
               final l = links[k];
               return VizHit(ns.length + k,
                   header: '${l.from.label} → ${l.to.label}',
-                  items: [LegendItem('Flow', l.from.color!, value: formatValue(l.value, format))],
+                  items: [LegendItem(context.l10n.flow, l.from.color!, value: formatValue(l.value, format))],
                   detail: {'from': l.from.id, 'to': l.to.id, 'value': l.value, 'row': l.row});
             }
           }
@@ -489,9 +490,9 @@ class GanttChart extends StatelessWidget {
                   return VizHit(k,
                       header: t.$2,
                       items: [
-                        LegendItem('Start', t.$6, value: formatValue(t.$3.toIso8601String(), timeFormat ?? 'date')),
-                        LegendItem('End', t.$6, value: formatValue(t.$4.toIso8601String(), timeFormat ?? 'date')),
-                        if (t.$5 != null) LegendItem('Progress', t.$6, value: formatValue(t.$5, 'percent')),
+                        LegendItem(context.l10n.start, t.$6, value: formatValue(t.$3.toIso8601String(), timeFormat ?? 'date')),
+                        LegendItem(context.l10n.end, t.$6, value: formatValue(t.$4.toIso8601String(), timeFormat ?? 'date')),
+                        if (t.$5 != null) LegendItem(context.l10n.progress, t.$6, value: formatValue(t.$5, 'percent')),
                       ],
                       detail: {'row': rows[t.$1], 'label': t.$2});
                 },
@@ -535,7 +536,7 @@ class _GanttPainter extends CustomPainter {
       }
     }
     final grid = Paint()..color = p.grid..strokeWidth = 1;
-    final fmt = days > 120 ? (DateTime d) => '${monthNames[d.month - 1].substring(0, 3)}${d.month == 1 ? ' ${d.year}' : ''}' : (DateTime d) => formatValue(d.toIso8601String(), timeFormat ?? 'date').replaceAll(RegExp(r',? \d{4}$'), '');
+    final fmt = days > 120 ? (DateTime d) => '${appL10n.data(monthNames[d.month - 1].substring(0, 3))}${d.month == 1 ? ' ${d.year}' : ''}' : (DateTime d) => formatValue(d.toIso8601String(), timeFormat ?? 'date').replaceAll(RegExp(r',? \d{4}$'), '');
     var lastLabel = -1e9;
     for (final d in ticks) {
       final xx = x(d);

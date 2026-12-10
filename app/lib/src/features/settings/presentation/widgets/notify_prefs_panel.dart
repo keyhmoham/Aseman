@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../../shared/widgets/panel_header.dart';
 import '../../../../shared/widgets/panel_scaffold.dart';
@@ -98,7 +99,7 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
       setState(() => _cats[category] = previous);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not save: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotSave2(e))));
     }
   }
 
@@ -111,15 +112,15 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
         children: [
           if (_error != null) SettingsError(_error!, onRetry: _load),
           SettingsGroup(
-            caption: 'Push notifications',
+            caption: context.l10n.pushNotifications,
             children: _loading
                 ? const [SettingsLoading()]
                 : [
                     for (final c in _categories)
                       QuietSwitchTile(
                         icon: c.$4,
-                        label: c.$2,
-                        subtitle: c.$3,
+                        label: context.l10n.data(c.$2),
+                        subtitle: context.l10n.data(c.$3),
                         value: _cats[c.$1] ?? true,
                         onChanged: (v) => _toggle(c.$1, v),
                       ),
@@ -127,9 +128,8 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
             footer: _loading
                 ? null
                 : muted == 0
-                ? 'Mute a chat or room from its menu to silence its push alerts.'
-                : '$_mutedSpaces rooms and $_mutedPeers chats are muted. '
-                      'Unmute them from each chat’s menu.',
+                ? context.l10n.muteAChatOrRoomFrom
+                : context.l10n.roomsAndChatsAreMutedUnmute(_mutedSpaces, _mutedPeers),
           ),
         ],
       ),
@@ -158,8 +158,8 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
                   for (final c in _categories)
                     QuietSwitchTile(
                       icon: c.$4,
-                      label: c.$2,
-                      subtitle: c.$3,
+                      label: context.l10n.data(c.$2),
+                      subtitle: context.l10n.data(c.$3),
                       value: _cats[c.$1] ?? true,
                       onChanged: (v) => _toggle(c.$1, v),
                     ),
@@ -170,10 +170,10 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
                 children: [
                   QuietTile(
                     icon: Icons.volume_off_outlined,
-                    label: 'Muted chats and rooms',
+                    label: context.l10n.mutedChatsAndRooms,
                     subtitle: _mutedSpaces + _mutedPeers == 0
-                        ? 'Mute a chat or room from its menu. Muted threads stay quiet for push only.'
-                        : '$_mutedSpaces rooms and $_mutedPeers chats are muted. Unmute them from each chat’s menu.',
+                        ? context.l10n.muteAChatOrRoomFrom2
+                        : context.l10n.roomsAndChatsAreMutedUnmute(_mutedSpaces, _mutedPeers),
                     trailing: const SizedBox.shrink(),
                   ),
                 ],
@@ -181,9 +181,9 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
             ],
           );
     return PanelScaffold(
-      header: const PanelHeader(
-        title: 'Notifications',
-        subtitle: 'What Aseman may alert you about',
+      header: PanelHeader(
+        title: context.l10n.notifications,
+        subtitle: context.l10n.whatBuddyMayAlertYouAbout,
         icon: Icons.notifications_none_rounded,
       ),
       body: _loading

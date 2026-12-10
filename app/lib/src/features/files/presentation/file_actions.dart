@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/context_extensions.dart';
-import '../data/workspace_files.dart';
 import '../../../shared/widgets/overlay_panels.dart';
+import '../data/workspace_files.dart';
 
 /// Makes a change to the workspace's files. It does not wake the computer:
 /// only when the node says the change needs it (a very large file, or what
@@ -21,19 +22,18 @@ Future<bool> runWorkspaceChange(
       context: context,
       builder: (dialog) => AlertDialog(
         icon: const Icon(Icons.power_settings_new_rounded),
-        title: const Text('Wake the computer?'),
+        title: Text(context.l10n.wakeTheComputer),
         content: Text(
-          '${e.message} The computer is asleep; other changes to its files '
-          'do not need it.',
+          context.l10n.theComputerIsAsleepOtherChanges(e.message),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Wake and continue'),
+            child: Text(context.l10n.wakeAndContinue),
           ),
         ],
       ),
@@ -101,11 +101,11 @@ class _NameDialogState extends State<_NameDialog> {
   void _submit() {
     final name = _name.text.trim();
     final problem = name.isEmpty
-        ? 'Give it a name.'
+        ? context.l10n.giveItAName2
         : name.contains('/') || name.contains('\\')
-        ? 'A name cannot contain a slash.'
+        ? context.l10n.aNameCannotContainASlash
         : name == '.' || name == '..'
-        ? 'That name is reserved.'
+        ? context.l10n.thatNameIsReserved
         : null;
     if (problem != null) {
       setState(() => _error = problem);
@@ -123,7 +123,7 @@ class _NameDialogState extends State<_NameDialog> {
         controller: _name,
         autofocus: true,
         decoration: InputDecoration(
-          labelText: 'Name',
+          labelText: context.l10n.name,
           hintText: widget.hint,
           errorText: _error,
         ),
@@ -133,7 +133,7 @@ class _NameDialogState extends State<_NameDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(onPressed: _submit, child: Text(widget.action)),
     ],
@@ -149,17 +149,16 @@ Future<bool> confirmFileDelete(
       context: context,
       builder: (dialog) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: Text('Delete ${entry.name}?'),
+        title: Text(context.l10n.delete(entry.name)),
         content: Text(
           entry.isDirectory
-              ? 'The folder and everything in it are deleted for everyone in '
-                    'this space.'
-              : 'The file is deleted for everyone in this space.',
+              ? context.l10n.theFolderAndEverythingInIt
+              : context.l10n.theFileIsDeletedForEveryone,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -167,7 +166,7 @@ Future<bool> confirmFileDelete(
               foregroundColor: Theme.of(dialog).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete2),
           ),
         ],
       ),

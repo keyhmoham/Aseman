@@ -1,13 +1,13 @@
-import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
-import 'package:aseman/src/features/bridges/agent_reply.dart';
-import 'package:aseman/src/features/bridges/agent_widgets.dart';
-import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
-import 'package:aseman/src/features/search_feed/presentation/rich_post_content.dart';
+import 'package:buddy/src/data/repositories/agent_overlay_repository.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/features/bridges/agent_reply.dart';
+import 'package:buddy/src/features/bridges/agent_widgets.dart';
+import 'package:buddy/src/features/bridges/bridged_chat_page.dart';
+import 'package:buddy/src/features/search_feed/presentation/rich_post_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import 'fakes.dart';
 import 'themed.dart';
 
@@ -157,7 +157,7 @@ void main() {
     });
 
     test('the node\'s own files and pages load; an address on another site never does', () {
-      final host = AgentRichHost(service: FakeAsemanService());
+      final host = AgentRichHost(service: FakeBuddyService());
       final id = 'ab12' * 8;
       expect(host.mediaUrl(id), startsWith('http://localhost:8080/v1/files/$id/content'));
       expect(host.mediaUrl('/v1/files/$id/content'), startsWith('http://localhost:8080/'));

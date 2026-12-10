@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../agui/agui.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../files/presentation/html_preview/html_preview.dart';
 import '../../tools/elpian_app/elpian_app_view.dart';
 import '../domain/desk_models.dart';
@@ -17,19 +18,19 @@ class DeskAgUiView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = window.label.isEmpty ? 'Visualization' : window.label;
+    final title = window.label.isEmpty ? context.l10n.visualization : window.label;
     if (FrontendPresentation.isCompact(context)) {
       return CompactSummaryView(
         summary: CompactSummary(
           title: title,
-          caption: 'AG-UI · tap to open',
+          caption: context.l10n.agUiTapToOpen,
           icon: 'dashboard',
         ),
       );
     }
     final raw = window.aguiSurface;
     if (raw == null) {
-      return const Center(child: Text('Empty AG-UI surface'));
+      return Center(child: Text(context.l10n.emptyAgUiSurface));
     }
     return SingleChildScrollView(
       padding: const EdgeInsets.all(12),
@@ -53,7 +54,7 @@ class DeskReportView extends StatelessWidget {
     this.roomId = '',
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final DeskWindow window;
   final String spaceId;
   final String roomId;
@@ -62,15 +63,15 @@ class DeskReportView extends StatelessWidget {
   Widget build(BuildContext context) {
     final elpian = window.isElpianReport;
     final title = window.label.isEmpty
-        ? (elpian ? 'Elpian report' : 'Web report')
+        ? (elpian ? appL10n.data('Elpian report') : appL10n.data('Web report'))
         : window.label;
     if (FrontendPresentation.isCompact(context)) {
       return CompactSummaryView(
         summary: CompactSummary(
           title: title,
           caption: elpian
-              ? 'Elpian report · tap to open'
-              : 'Web report · tap to open',
+              ? context.l10n.elpianReportTapToOpen
+              : context.l10n.webReportTapToOpen,
           icon: elpian ? 'widgets' : 'language',
         ),
       );
@@ -88,11 +89,11 @@ class DeskReportView extends StatelessWidget {
       );
     }
     if (!htmlPreviewSupported) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Text(
-            'This web report needs a web view, which this device does not have.',
+            context.l10n.thisWebReportNeedsAWeb,
             textAlign: TextAlign.center,
           ),
         ),
@@ -116,17 +117,17 @@ class DeskKindPreview extends StatelessWidget {
     final (caption, icon) = pin.isAgui
         ? ('AG-UI', 'dashboard')
         : pin.isElpianReport
-            ? ('Elpian report', 'widgets')
+            ? (appL10n.data('Elpian report'), 'widgets')
             : pin.isHtmlReport
-                ? ('Web report', 'language')
+                ? (appL10n.data('Web report'), 'language')
                 : pin.isComputer
-                    ? ('Computer', 'computer')
+                    ? (appL10n.data('Computer'), 'computer')
                     : pin.isFile
-                        ? ('File', 'description')
-                        : ('Preview', 'language');
+                        ? (appL10n.data('File'), 'description')
+                        : (appL10n.data('Preview'), 'language');
     final title = pin.label.isEmpty
         ? (pin.isAgui
-            ? 'Visualization'
+            ? appL10n.data('Visualization')
             : pin.isElpianReport
                 ? 'Elpian report'
                 : pin.isHtmlReport

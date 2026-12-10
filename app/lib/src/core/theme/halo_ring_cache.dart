@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// [SharedPreferences], so the same user or agent always gets the same ring
 /// everywhere in the app (and after a restart).
 abstract final class HaloRingCache {
-  static const storageKey = 'aseman.halo.rings.v1';
+  static const storageKey = 'buddy.halo.rings.v1';
 
   /// In-memory id → ARGB stops (closed loop: last equals first).
   static final Map<String, List<int>> _argb = {};

@@ -2,16 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_roles.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/glass_surface.dart';
 import '../../../shared/widgets/overlay_panels.dart';
@@ -58,7 +58,7 @@ String _date(dynamic v) {
 /// as the person; the API itself is called with the keys made here.
 class DeveloperConsole extends StatefulWidget {
   const DeveloperConsole({super.key, required this.service});
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   State<DeveloperConsole> createState() => _DeveloperConsoleState();
@@ -114,7 +114,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
           Icons.layers_rounded),
       _DevPage(
           'Platform API',
-          'Every non-admin action for a full Aseman client',
+          'Every non-admin action for a full Buddy client',
           Icons.hub_outlined,
           Icons.hub_rounded),
       _DevPage(
@@ -173,8 +173,8 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
       _orgs.firstWhere((o) => '${o['id']}' == _org, orElse: () => const {});
 
   Future<void> _createOrg() async {
-    final name = await _ask(context, 'New organization', 'Name',
-        hint: 'Acme Labs', action: 'Create');
+    final name = await _ask(context, context.l10n.newOrganization, context.l10n.name,
+        hint: context.l10n.acmeLabs, action: context.l10n.create);
     if (name == null || name.trim().isEmpty) return;
     try {
       final r = await widget.service
@@ -251,8 +251,8 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
         items: [
           for (final o in _orgs)
             DropdownMenuItem(value: '${o['id']}', child: Text('${o['name']}')),
-          const DropdownMenuItem(
-              value: '+', child: Text('+ New organization')),
+          DropdownMenuItem(
+              value: '+', child: Text(context.l10n.newOrganization2)),
         ],
       ),
     );
@@ -274,18 +274,18 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                   children: [
                     Expanded(
                       child: Text(
-                        '${invite['invitedBy']} invited you to ${invite['name']} as ${invite['role']}.',
+                        context.l10n.invitedYouToAs("${invite['invitedBy']}", "${invite['name']}", "${invite['role']}"),
                         style: TextStyle(
                             fontSize: 13.5, color: scheme.onSurface),
                       ),
                     ),
                     TextButton(
                         onPressed: () => _respond(invite, false),
-                        child: const Text('Decline')),
+                        child: Text(context.l10n.decline)),
                     const SizedBox(width: AppSpacing.xs),
                     FilledButton(
                         onPressed: () => _respond(invite, true),
-                        child: const Text('Join')),
+                        child: Text(context.l10n.join)),
                   ],
                 ),
               ),
@@ -308,7 +308,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
             ? Center(
                 child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Text('Could not load: $_error',
+                    child: Text(context.l10n.couldNotLoad3('$_error'),
                         textAlign: TextAlign.center)))
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -327,14 +327,14 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
             child: SkySectionHeader(
               icon: page.selectedIcon,
-              title: page.label,
-              subtitle: page.hint,
+              title: context.l10n.data(page.label),
+              subtitle: context.l10n.data(page.hint),
               dense: wide,
               actions: [
                 _orgPicker(),
                 if (Navigator.of(context).canPop())
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.close,
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -366,15 +366,15 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                   children: [
                     if (Navigator.of(context).canPop())
                       IconButton(
-                        tooltip: 'Back',
+                        tooltip: context.l10n.back,
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: const Icon(Icons.arrow_back_rounded),
                       ),
-                    const Expanded(
+                    Expanded(
                       child: SkySectionHeader(
                         icon: Icons.api_rounded,
-                        title: 'Developer API',
-                        subtitle: 'Keys, models and the platform collection',
+                        title: context.l10n.developerApi,
+                        subtitle: context.l10n.keysModelsAndThePlatformCollection,
                         dense: true,
                       ),
                     ),
@@ -386,12 +386,12 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 padding: const EdgeInsets.fromLTRB(
                     AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xs),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: SegmentedTabBar(
                     alignment: Alignment.centerLeft,
                     labels: [
                       for (final e in flat)
-                        _sections[e.$1].pages[e.$2].label,
+                        context.l10n.data(_sections[e.$1].pages[e.$2].label),
                     ],
                     icons: [
                       for (final e in flat)
@@ -431,19 +431,19 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(12, 18, 12, 24),
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
                       child: SkySectionHeader(
                         icon: Icons.api_rounded,
-                        title: 'Developer API',
-                        subtitle: 'Build on this node',
+                        title: context.l10n.developerApi,
+                        subtitle: context.l10n.buildOnThisNode,
                         dense: true,
                       ),
                     ),
                     for (var s = 0; s < _sections.length; s++) ...[
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-                        child: EyebrowLabel(_sections[s].label,
+                        child: EyebrowLabel(context.l10n.data(_sections[s].label),
                             color: scheme.primary),
                       ),
                       for (var p = 0; p < _sections[s].pages.length; p++)
@@ -459,7 +459,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 10, 10, 10),
                 child: Material(
                   color: scheme.surface,
                   clipBehavior: Clip.antiAlias,
@@ -513,7 +513,7 @@ class _DevNavTile extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    page.label,
+                    context.l10n.data(page.label),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -557,10 +557,10 @@ Future<String?> _ask(BuildContext context, String title, String label,
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: Text(action)),
+            child: Text(context.l10n.data(action))),
       ],
     ),
   );
@@ -578,10 +578,10 @@ Future<bool> _confirm(BuildContext context, String title, String body,
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(action)),
+            child: Text(context.l10n.data(action))),
       ],
     ),
   );
@@ -591,7 +591,7 @@ Future<bool> _confirm(BuildContext context, String title, String body,
 /// Loads one view of the console and shows it once it is there.
 abstract class _Loaded extends StatefulWidget {
   const _Loaded({super.key, required this.service, this.org = 'personal'});
-  final AsemanService service;
+  final BuddyService service;
   final String org;
 }
 

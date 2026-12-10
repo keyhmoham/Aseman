@@ -1,4 +1,4 @@
-import 'package:aseman/src/features/gadgets/data/gadgets_api.dart';
+import 'package:buddy/src/features/gadgets/data/gadgets_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A node that records the gadget actions it is asked and answers from

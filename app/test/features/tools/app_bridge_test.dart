@@ -2,16 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/theme/app_colors.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/elpian/vm/web_runtime_assets.dart';
-import 'package:aseman/src/features/tools/elpian/app_bridge.dart';
-import 'package:aseman/src/features/tools/presentation/app_frontend_theme.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/theme/app_colors.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/elpian/vm/web_runtime_assets.dart';
+import 'package:buddy/src/features/tools/elpian/app_bridge.dart';
+import 'package:buddy/src/features/tools/presentation/app_frontend_theme.dart';
 
 /// A service whose sandbox methods return canned values (no network).
-class _SandboxStubService extends AsemanService {
-  _SandboxStubService() : super(AsemanApiClient(baseUrl: 'http://localhost'));
+class _SandboxStubService extends BuddyService {
+  _SandboxStubService() : super(BuddyApiClient(baseUrl: 'http://localhost'));
 
   String lastCommand = '';
 

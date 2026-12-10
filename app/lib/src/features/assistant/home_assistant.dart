@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
@@ -178,7 +179,7 @@ class _HomeAssistantState extends State<HomeAssistant>
                         color: scheme.onSurfaceVariant,
                       ),
                 title: Text(
-                  'Today\'s brief',
+                  context.l10n.todaySBrief,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: scheme.onSurface,
@@ -221,7 +222,7 @@ class _HomeAssistantState extends State<HomeAssistant>
       color: ThemeRoles.wellFill(context),
       alpha: .82,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 8, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -266,15 +267,15 @@ class _HomeAssistantState extends State<HomeAssistant>
               children: [
                 FilledButton(
                   onPressed: () => _answer(a, 'once'),
-                  child: const Text('Allow once'),
+                  child: Text(context.l10n.allowOnce),
                 ),
                 OutlinedButton(
                   onPressed: () => _answer(a, 'always'),
-                  child: const Text('Always allow'),
+                  child: Text(context.l10n.alwaysAllow),
                 ),
                 TextButton(
                   onPressed: () => _answer(a, 'refuse'),
-                  child: const Text('Refuse'),
+                  child: Text(context.l10n.refuse),
                 ),
               ],
             ),
@@ -323,14 +324,14 @@ class _TasksPulseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final headline = pulse.quiet
-        ? 'All clear'
+        ? context.l10n.allClear
         : pulse.needsYou > 0
-            ? '${pulse.needsYou} need${pulse.needsYou == 1 ? 's' : ''} you'
+            ? context.l10n.needYou(pulse.needsYou, pulse.needsYou == 1 ? 's' : '')
             : pulse.working > 0
-                ? '${pulse.working} in motion'
+                ? context.l10n.inMotion(pulse.working)
                 : '${pulse.suggested} suggested';
     final subtitle = pulse.quiet
-        ? 'Nothing waiting · tap for your board'
+        ? context.l10n.nothingWaitingTapForYourBoard
         : [
             if (pulse.working > 0) '${pulse.working} working',
             if (pulse.suggested > 0) '${pulse.suggested} suggested',
@@ -370,7 +371,7 @@ class _TasksPulseCard extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              'Your assistant',
+                              context.l10n.yourAssistant,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -425,7 +426,7 @@ class _TasksPulseCard extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          child: const Text('Review'),
+                          child: Text(context.l10n.review),
                         ),
                       ],
                     ],
@@ -437,10 +438,10 @@ class _TasksPulseCard extends StatelessWidget {
             Row(
               children: [
                 for (final (i, (label, count, color)) in [
-                  ('Needs you', pulse.needsYou, needsColor),
-                  ('Working', pulse.working, workingColor),
-                  ('Suggested', pulse.suggested, scheme.primary),
-                  ('Done', pulse.done, scheme.outline),
+                  (appL10n.data('Needs you'), pulse.needsYou, needsColor),
+                  (appL10n.data('Working'), pulse.working, workingColor),
+                  (appL10n.data('Suggested'), pulse.suggested, scheme.primary),
+                  (appL10n.data('Done'), pulse.done, scheme.outline),
                 ].indexed) ...[
                   if (i > 0) const SizedBox(width: 6),
                   Expanded(
@@ -522,7 +523,7 @@ class _CountTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(10),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 6, 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -540,15 +541,19 @@ class _CountTile extends StatelessWidget {
                     dot,
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.fade,
-                        softWrap: false,
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                          color: scheme.onSurfaceVariant,
+                      // Longer translations shrink to fit instead of fading.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ),
@@ -610,7 +615,7 @@ class _PulseRing extends StatelessWidget {
                 ),
               ),
               Text(
-                pulse.quiet ? 'idle' : 'live',
+                pulse.quiet ? appL10n.data('idle') : appL10n.data('live'),
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,

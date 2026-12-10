@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_pack.dart';
 
 /// Injects the app's colour / shape system into Elpian frontends as a JSON
@@ -20,7 +20,7 @@ class AppFrontendTheme {
   /// by name.
   static Map<String, String> _tokens(ThemeData? theme) {
     final scheme = theme?.colorScheme;
-    final pack = theme?.extension<AsemanTokens>();
+    final pack = theme?.extension<BuddyTokens>();
     final bridges = pack?.bridges.elpian ?? const {};
     final accent = pack?.accent ?? scheme?.primary ?? AppColors.primary;
     final secondary = pack?.unifiedAccent == true

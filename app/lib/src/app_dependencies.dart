@@ -7,11 +7,11 @@ import 'data/repositories/agent_overlay_repository.dart';
 import 'data/repositories/market_repository.dart';
 import 'data/repositories/messenger_repository.dart';
 import 'data/repositories/room_repository.dart';
-import 'data/services/aseman_service.dart';
+import 'data/services/buddy_service.dart';
 import 'features/bridges/plugins/plugin_host.dart';
 import 'shared/widgets/avatar.dart';
 
-/// Base URL of the Aseman gateway. Override at build time with
+/// Base URL of the Buddy gateway. Override at build time with
 /// `--dart-define=API_BASE_URL=...` (web/mobile) or edit here. The special
 /// value `same-origin` makes a web build call the server it is served from
 /// (the docker compose setup serves the app and proxies the API on one origin).
@@ -46,8 +46,8 @@ class AppDependencies {
   }
 
   factory AppDependencies.create({String? baseUrl}) {
-    final client = AsemanApiClient(baseUrl: baseUrl ?? resolveApiBaseUrl());
-    final service = AsemanService(client);
+    final client = BuddyApiClient(baseUrl: baseUrl ?? resolveApiBaseUrl());
+    final service = BuddyService(client);
     final sessionController = SessionController(service);
     // The messenger gateway lives beside the API on the same origin. A server
     // without one answers 404 and the messenger features simply do not appear.
@@ -71,7 +71,7 @@ class AppDependencies {
   }
 
   /// Wiring with a pre-built service (used by tests with a fake service).
-  factory AppDependencies.withService(AsemanService service) {
+  factory AppDependencies.withService(BuddyService service) {
     final sessionController = SessionController(service);
     return AppDependencies(
       sessionController: sessionController,
@@ -82,7 +82,7 @@ class AppDependencies {
   }
 
   final SessionController sessionController;
-  final AsemanService service;
+  final BuddyService service;
   final MarketRepository marketRepository;
   final RoomRepository roomRepository;
 

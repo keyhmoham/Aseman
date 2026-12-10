@@ -46,16 +46,16 @@ Widget _buildHealthPage(_AppPageContentState state) {
           title: fail > 0
               ? '$fail ${fail == 1 ? 'check needs' : 'checks need'} fixing'
               : warn > 0
-              ? 'Working, with $warn to review'
-              : 'Healthy deployment',
+              ? state.context.l10n.workingWithToReview(warn)
+              : state.context.l10n.healthyDeployment,
           message: total == 0
-              ? 'Re-check the deployment to load live configuration checks.'
-              : 'Checked ${_date(report['generated_at'])}. Secrets are never shown, only whether they are set.',
+              ? state.context.l10n.reCheckTheDeploymentToLoad
+              : state.context.l10n.checkedSecretsAreNeverShownOnly(_date(report['generated_at'])),
           actions: [
             FilledButton.tonalIcon(
               onPressed: state.widget.onRefresh,
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Re-check'),
+              label: const AdminText('Re-check'),
             ),
           ],
           visual: AdminDonutChart(
@@ -63,13 +63,13 @@ Widget _buildHealthPage(_AppPageContentState state) {
             center: total == 0 ? '—' : '${(ok / total * 100).round()}%',
             caption: 'healthy',
             slices: [
-              AdminChartSlice('Healthy', ok.toDouble(), AppColors.successOf(state.context)),
+              AdminChartSlice(state.context.l10n.healthy, ok.toDouble(), AppColors.successOf(state.context)),
               AdminChartSlice(
-                'Worth a look',
+                state.context.l10n.worthALook,
                 warn.toDouble(),
                 AppColors.warningOf(state.context),
               ),
-              AdminChartSlice('Need fixing', fail.toDouble(), AppColors.dangerOf(state.context)),
+              AdminChartSlice(state.context.l10n.needFixing, fail.toDouble(), AppColors.dangerOf(state.context)),
             ],
           ),
         ),
@@ -79,21 +79,21 @@ Widget _buildHealthPage(_AppPageContentState state) {
           minTileWidth: 180,
           children: [
             AdminStatCard(
-              label: 'Need fixing',
+              label: state.context.l10n.needFixing,
               value: '$fail',
-              hint: fail > 0 ? 'Broken or unsafe' : 'Nothing broken',
+              hint: fail > 0 ? state.context.l10n.brokenOrUnsafe : state.context.l10n.nothingBroken,
               icon: Icons.cancel_rounded,
               tone: fail > 0 ? AppColors.dangerOf(state.context) : AppColors.successOf(state.context),
             ),
             AdminStatCard(
-              label: 'Worth a look',
+              label: state.context.l10n.worthALook,
               value: '$warn',
-              hint: 'Works, but something is unset',
+              hint: state.context.l10n.worksButSomethingIsUnset,
               icon: Icons.error_rounded,
               tone: warn > 0 ? AppColors.warningOf(state.context) : null,
             ),
             AdminStatCard(
-              label: 'Healthy',
+              label: state.context.l10n.healthy,
               value: '$ok',
               icon: Icons.check_circle_rounded,
               tone: AppColors.successOf(state.context),
@@ -104,7 +104,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
         for (final group in groups.entries) ...[
           AdminSectionCard(
             title: group.key,
-            trailing: Text(
+            trailing: AdminText(
               '${group.value.where((c) => adminTone(statusOf(c)) == AdminTone.ok).length}/${group.value.length} ok',
               style: state._muted(),
             ),
@@ -136,7 +136,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
+                                  AdminText(
                                     '${c['label'] ?? c['name'] ?? c['id']}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
@@ -144,7 +144,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                                   ),
                                   if (detail.isNotEmpty) ...[
                                     const SizedBox(height: 3),
-                                    Text(detail, style: state._muted()),
+                                    AdminText(detail, style: state._muted()),
                                   ],
                                   if (fix.isNotEmpty &&
                                       tone != AdminTone.ok) ...[
@@ -168,7 +168,7 @@ Widget _buildHealthPage(_AppPageContentState state) {
                                           ),
                                           const SizedBox(width: 6),
                                           Flexible(
-                                            child: Text(
+                                            child: AdminText(
                                               'Fix: $fix',
                                               style: TextStyle(
                                                 fontSize: 12,
@@ -196,9 +196,9 @@ Widget _buildHealthPage(_AppPageContentState state) {
           const SizedBox(height: 14),
         ],
         if (checks.isEmpty && pluginHealth.isEmpty)
-          const AdminEmptyState(
-            'No health report',
-            'Re-check the deployment to load live configuration checks.',
+          AdminEmptyState(
+            state.context.l10n.noHealthReport,
+            state.context.l10n.reCheckTheDeploymentToLoad,
             icon: Icons.monitor_heart_outlined,
           ),
       ],
@@ -209,7 +209,7 @@ Widget _buildLiveChip(_AppPageContentState state, String period) => FilterChip(
     selected: state.live,
     showCheckmark: false,
     avatar: Icon(state.live ? Icons.sensors_rounded : Icons.pause_rounded, size: 18),
-    label: Text(state.live ? 'Live · $period' : 'Paused'),
+    label: AdminText(state.live ? state.context.l10n.live(period) : state.context.l10n.paused),
     onSelected: (value) => state.setState(() => state.live = value),
   );
 
@@ -231,7 +231,7 @@ Widget _buildNodePage(_AppPageContentState state) {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: AdminText(
                 '${node['id'] ?? 'This node'}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -246,7 +246,7 @@ Widget _buildNodePage(_AppPageContentState state) {
         ),
         const SizedBox(height: 12),
         AdminSectionCard(
-          title: 'Resources',
+          title: state.context.l10n.resources,
           icon: Icons.speed_rounded,
           child: Wrap(
             alignment: WrapAlignment.spaceAround,
@@ -254,13 +254,13 @@ Widget _buildNodePage(_AppPageContentState state) {
             runSpacing: 12,
             children: [
               AdminGauge(
-                label: 'CPU load',
+                label: state.context.l10n.cpuLoad,
                 value:
                     (load.isEmpty ? 0 : load.first) / (cores == 0 ? 1 : cores),
               ),
-              AdminGauge(label: 'Memory', value: memoryPercent / 100),
+              AdminGauge(label: state.context.l10n.memory, value: memoryPercent / 100),
               AdminGauge(
-                label: 'Disk',
+                label: state.context.l10n.disk,
                 value: _number(r['disk_used_percent']) / 100,
               ),
             ],
@@ -270,20 +270,20 @@ Widget _buildNodePage(_AppPageContentState state) {
         AdminGrid(
           children: [
             AdminStatCard(
-              label: 'Modules',
+              label: state.context.l10n.modules,
               value: '${node['plugins'] ?? 0}',
               hint: '${node['goroutines'] ?? 0} goroutines',
               icon: Icons.extension_rounded,
             ),
             AdminStatCard(
-              label: 'Uptime',
+              label: state.context.l10n.uptime,
               value: _uptime(r['host_uptime_sec']),
               hint: '${r['cpu_cores'] ?? '—'} cores',
               icon: Icons.timer_rounded,
               tone: AppColors.cyanOf(state.context),
             ),
             AdminStatCard(
-              label: 'Disk',
+              label: state.context.l10n.disk,
               value: '${_number(r['disk_used_percent']).round()}%',
               hint:
                   '${_bytes(r['disk_used_bytes'])} of ${_bytes(r['disk_total_bytes'])}',
@@ -292,9 +292,9 @@ Widget _buildNodePage(_AppPageContentState state) {
               tone: AppColors.warningOf(state.context),
             ),
             AdminStatCard(
-              label: 'Runtime',
+              label: state.context.l10n.runtime,
               value: '${node['go_version'] ?? '—'}',
-              hint: 'Process ${_bytes(r['process_rss_bytes'])}',
+              hint: state.context.l10n.process(_bytes(r['process_rss_bytes'])),
               icon: Icons.code_rounded,
               tone: AppColors.successOf(state.context),
             ),
@@ -306,19 +306,19 @@ Widget _buildNodePage(_AppPageContentState state) {
             final narrow = constraints.maxWidth < 700;
             final charts = <Widget>[
               AdminLiveChart(
-                label: 'CPU load',
+                label: context.l10n.cpuLoad,
                 samples: state.cpu,
                 value: '${(state.cpu.isEmpty ? 0 : state.cpu.last).round()}%',
                 subtitle:
-                    'load ${load.map((v) => v.toStringAsFixed(2)).join(' / ')}',
+                    '${appL10n.data('load')} ${load.map((v) => v.toStringAsFixed(2)).join(' / ')}',
                 color: AppColors.cyanOf(context),
               ),
               AdminLiveChart(
-                label: 'Memory',
+                label: context.l10n.memory,
                 samples: state.memory,
                 value: '${memoryPercent.round()}%',
                 subtitle:
-                    '${_bytes(r['mem_used_bytes'])} of ${_bytes(r['mem_total_bytes'])} · process ${_bytes(r['process_rss_bytes'])}',
+                    context.l10n.ofProcess(_bytes(r['mem_used_bytes']), _bytes(r['mem_total_bytes']), _bytes(r['process_rss_bytes'])),
                 color: palette.first,
               ),
             ];
@@ -339,13 +339,13 @@ Widget _buildNodePage(_AppPageContentState state) {
         ),
         const SizedBox(height: 14),
         AdminSectionCard(
-          title: 'Module health',
+          title: state.context.l10n.moduleHealth,
           icon: Icons.health_and_safety_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: plugins.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text('No telemetry yet.', style: state._muted()),
+                  child: AdminText(state.context.l10n.noTelemetryYet, style: state._muted()),
                 )
               : Column(
                   children: [
@@ -359,11 +359,11 @@ Widget _buildNodePage(_AppPageContentState state) {
                               ? AppColors.successOf(state.context)
                               : AppColors.dangerOf(state.context),
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${p['name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text('${p['message'] ?? ''}'),
+                        subtitle: AdminText('${p['message'] ?? ''}'),
                         trailing: AdminStatusPill(
                           p['ok'] == true ? 'healthy' : 'error',
                         ),
@@ -373,14 +373,14 @@ Widget _buildNodePage(_AppPageContentState state) {
         ),
         const SizedBox(height: 14),
         AdminSectionCard(
-          title: 'Mesh',
+          title: state.context.l10n.mesh,
           icon: Icons.hub_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
           child: nodes.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text(
-                    'This node is not federated with any other.',
+                  child: AdminText(
+                    state.context.l10n.thisNodeIsNotFederatedWith,
                     style: state._muted(),
                   ),
                 )
@@ -394,12 +394,12 @@ Widget _buildNodePage(_AppPageContentState state) {
                               ? Icons.hub_rounded
                               : Icons.dns_rounded,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${n['id']}${n['id'] == mesh['local_node'] ? ' (s node)' : ''}${n['is_central'] == true ? ' · central' : ''}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
-                          '${n['url'] ?? ''} · last seen ${_date(n['last_seen'])}',
+                        subtitle: AdminText(
+                          state.context.l10n.lastSeen("${n['url'] ?? ''}", _date(n['last_seen'])),
                         ),
                         trailing: AdminStatusPill(
                           '${n['status'] ?? 'unknown'}',
@@ -433,8 +433,8 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
     final groups = <String, List<Map<String, dynamic>>>{};
     for (final p in shown) {
       final key = '${p['type']}' == 'adapter'
-          ? 'Adapters · ${p['category'] ?? 'other'}'
-          : 'Action namespaces';
+          ? state.context.l10n.adapters("${p['category'] ?? 'other'}")
+          : state.context.l10n.actionNamespaces;
       (groups[key] ??= []).add(p);
     }
     final errors = plugins.where((p) => p['last_error'] != null).length;
@@ -447,13 +447,13 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
           minTileWidth: 180,
           children: [
             AdminStatCard(
-              label: 'Loaded',
+              label: state.context.l10n.loaded,
               value: '$loadedCount / ${plugins.length}',
               icon: Icons.extension_rounded,
               progress: plugins.isEmpty ? 0 : loadedCount / plugins.length,
             ),
             AdminStatCard(
-              label: 'Active adapters',
+              label: state.context.l10n.activeAdapters,
               value: '${active.length}',
               hint: active.entries
                   .map((e) => '${e.key}: ${e.value}')
@@ -462,7 +462,7 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
               tone: AppColors.cyanOf(state.context),
             ),
             AdminStatCard(
-              label: 'Errors',
+              label: state.context.l10n.errors,
               value: '$errors',
               icon: Icons.error_rounded,
               tone: errors > 0 ? AppColors.dangerOf(state.context) : AppColors.successOf(state.context),
@@ -472,7 +472,7 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
         const SizedBox(height: 18),
         AdminSearchField(
           controller: state.search,
-          hint: 'Search namespaces and adapters',
+          hint: state.context.l10n.searchNamespacesAndAdapters,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -480,23 +480,23 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
           selected: state.filter,
           onSelected: (v) => state.setState(() => state.filter = v),
           options: [
-            AdminFilterOption('all', 'All', count: plugins.length),
+            AdminFilterOption('all', state.context.l10n.all, count: plugins.length),
             AdminFilterOption(
               'namespace',
-              'Namespaces',
+              state.context.l10n.namespaces,
               icon: Icons.api_rounded,
               count: plugins.where((p) => '${p['type']}' != 'adapter').length,
             ),
             AdminFilterOption(
               'adapter',
-              'Adapters',
+              state.context.l10n.adapters2,
               icon: Icons.cable_rounded,
               count: plugins.where((p) => '${p['type']}' == 'adapter').length,
             ),
             if (errors > 0)
               AdminFilterOption(
                 'error',
-                'With errors',
+                state.context.l10n.withErrors,
                 icon: Icons.error_outline_rounded,
                 count: errors,
               ),
@@ -517,11 +517,11 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                           ? Icons.cable_rounded
                           : Icons.api_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${p['name']}${p['version'] == null ? '' : '  v${p['version']}'}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         _stringList(p['provides']).join(', '),
                         p['state_changed'] == null
@@ -535,7 +535,7 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                     actions: [
                       if (p['category'] != null &&
                           active['${p['category']}'] == p['name'])
-                        const _Tag('Active', icon: Icons.radio_button_checked)
+                        _Tag(state.context.l10n.active, icon: Icons.radio_button_checked)
                       else if (p['category'] != null)
                         TextButton(
                           onPressed: () => state.widget.onDirectAction(
@@ -543,7 +543,7 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                             'plugins_set_active',
                             {'category': p['category'], 'plugin': p['name']},
                           ),
-                          child: const Text('Make active'),
+                          child: AdminText(state.context.l10n.makeActive),
                         ),
                       AdminStatusPill(
                         '${p['last_error'] == null ? p['state'] : 'error'}',
@@ -560,9 +560,9 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
                         onChanged: (on) async {
                           if (!on &&
                               !await state._confirm(
-                                'Unload ${p['name']}?',
-                                'Its actions stop answering until it is loaded again.',
-                                'Unload',
+                                state.context.l10n.unload("${p['name']}"),
+                                state.context.l10n.itsActionsStopAnsweringUntilIt,
+                                state.context.l10n.unload2,
                               )) {
                             return;
                           }
@@ -581,9 +581,9 @@ Widget _buildNodePluginsPage(_AppPageContentState state) {
           const SizedBox(height: 14),
         ],
         if (groups.isEmpty)
-          const AdminEmptyState(
-            'No modules match',
-            'Try a different namespace or adapter name.',
+          AdminEmptyState(
+            state.context.l10n.noModulesMatch,
+            state.context.l10n.tryADifferentNamespaceOrAdapter,
             icon: Icons.extension_off_rounded,
           ),
       ],
@@ -637,22 +637,22 @@ Widget _buildLogsPage(_AppPageContentState state) {
             selected: state.filter,
             onSelected: (v) => state.setState(() => state.filter = v),
             options: [
-              AdminFilterOption('all', 'All', count: all.length),
+              AdminFilterOption('all', state.context.l10n.all, count: all.length),
               AdminFilterOption(
                 'log',
-                'Info',
+                state.context.l10n.info,
                 count: count('log'),
                 icon: Icons.info_outline_rounded,
               ),
               AdminFilterOption(
                 'warn',
-                'Warnings',
+                state.context.l10n.warnings,
                 count: count('warn'),
                 icon: Icons.warning_amber_rounded,
               ),
               AdminFilterOption(
                 'error',
-                'Errors',
+                state.context.l10n.errors,
                 count: count('error'),
                 icon: Icons.error_outline_rounded,
               ),
@@ -661,12 +661,12 @@ Widget _buildLogsPage(_AppPageContentState state) {
           [
             state._liveChip('3s'),
             IconButton.filledTonal(
-              tooltip: 'Copy filtered log',
+              tooltip: state.context.l10n.copyFilteredLog,
               onPressed: () async {
                 await Clipboard.setData(ClipboardData(text: dump));
                 if (state.mounted) {
                   ScaffoldMessenger.of(state.context).showSnackBar(
-                    const SnackBar(content: Text('Filtered log copied')),
+                    SnackBar(content: AdminText(state.context.l10n.filteredLogCopied)),
                   );
                 }
               },
@@ -677,7 +677,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
         if (recent.isNotEmpty) ...[
           const SizedBox(height: 14),
           AdminSectionCard(
-            title: 'Events per minute',
+            title: state.context.l10n.eventsPerMinute,
             icon: Icons.insights_rounded,
             child: AdminColumnChart(
               height: 84,
@@ -708,7 +708,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
         const SizedBox(height: 14),
         AdminSearchField(
           controller: state.search,
-          hint: 'Filter by text…',
+          hint: state.context.l10n.filterByText,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 14),
@@ -741,7 +741,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
                       ],
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
+                        child: AdminText(
                           '${rows.length} lines${all.length >= 500 ? ' · showing latest' : ''}',
                           style: TextStyle(
                             color: Theme.of(
@@ -758,8 +758,8 @@ Widget _buildLogsPage(_AppPageContentState state) {
                 Expanded(
                   child: rows.isEmpty
                       ? Center(
-                          child: Text(
-                            'No lines yet for this filter. Reproduce the problem, then refresh.',
+                          child: AdminText(
+                            state.context.l10n.noLinesYetForThisFilter,
                             style: TextStyle(
                               color: Theme.of(
                                 state.context,
@@ -799,8 +799,8 @@ Widget _buildLogsPage(_AppPageContentState state) {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          'Updated ${TimeOfDay.now().format(state.context)}${state.live ? ' · live every 3s' : ' · paused'}',
+        AdminText(
+          state.live ? state.context.l10n.updatedAtLive(TimeOfDay.now().format(state.context)) : state.context.l10n.updatedAtPaused(TimeOfDay.now().format(state.context)),
           style: state._muted(),
         ),
       ],
@@ -818,7 +818,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
         values.isEmpty
         ? Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(empty, style: state._muted()),
+            child: AdminText(empty, style: state._muted()),
           )
         : Column(
             children: [
@@ -828,19 +828,19 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
                     '${_map(row['project'])['name'] ?? row['id']}',
                     icon: Icons.computer_rounded,
                   ),
-                  title: Text(
+                  title: AdminText(
                     '${_map(row['project'])['name'] ?? row['machine'] ?? row['name'] ?? 'Unknown machine'}',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: SelectableText(
-                    '${row['id']} · started ${_date(row['started_at'] ?? row['created_at'])}',
+                    state.context.l10n.started2("${row['id']}", _date(row['started_at'] ?? row['created_at'])),
                   ),
                   actions: [
                     const AdminStatusPill('running'),
                     if (_map(row['project']).isNotEmpty)
                       TextButton(
                         onPressed: () => state._showProject(_map(row['project'])),
-                        child: const Text('Open project'),
+                        child: AdminText(state.context.l10n.openProject),
                       )
                     else
                       TextButton.icon(
@@ -849,7 +849,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
                           Icons.power_settings_new_rounded,
                           size: 18,
                         ),
-                        label: const Text('Terminate'),
+                        label: AdminText(state.context.l10n.terminate),
                       ),
                   ],
                 ),
@@ -863,23 +863,23 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'Running now',
+              title: state.context.l10n.runningNow,
               icon: Icons.computer_rounded,
               subtitle:
-                  'Every one is billed by ${response['provider'] ?? 'the provider'}.',
+                  state.context.l10n.everyOneIsBilledByProvider('${response['provider'] ?? state.context.l10n.theProvider}'),
               child: AdminDonutPanel(
                 size: 132,
                 center: '${rows.length}',
                 caption: 'machines',
-                emptyLabel: 'None running',
+                emptyLabel: state.context.l10n.noneRunning,
                 slices: [
                   AdminChartSlice(
-                    "Projects' computers",
+                    state.context.l10n.projectsComputers,
                     mine.length.toDouble(),
                     AppColors.successOf(state.context),
                   ),
                   AdminChartSlice(
-                    'Not used by a project',
+                    state.context.l10n.notUsedByAProject,
                     stray.length.toDouble(),
                     AppColors.warningOf(state.context),
                   ),
@@ -887,11 +887,11 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
               ),
             ),
             AdminStatCard(
-              label: 'Not used by a project',
+              label: state.context.l10n.notUsedByAProject,
               value: '${stray.length}',
               hint: stray.isEmpty
-                  ? 'Every running machine belongs to a project.'
-                  : 'Running without a project: check these',
+                  ? state.context.l10n.everyRunningMachineBelongsToA
+                  : state.context.l10n.runningWithoutAProjectCheckThese,
               icon: Icons.report_problem_rounded,
               tone: stray.isEmpty ? AppColors.successOf(state.context) : AppColors.warningOf(state.context),
             ),
@@ -900,20 +900,20 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
         if (stray.isNotEmpty) ...[
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Not used by a project',
+            title: state.context.l10n.notUsedByAProject,
             icon: Icons.report_problem_rounded,
             subtitle:
-                'These run at the provider but no project on this node uses them.',
+                state.context.l10n.theseRunAtTheProviderBut,
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-            child: list(stray, 'None'),
+            child: list(stray, state.context.l10n.none),
           ),
         ],
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: "Projects' computers",
+          title: state.context.l10n.projectsComputers,
           icon: Icons.folder_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-          child: list(mine, 'No project computer is running right now.'),
+          child: list(mine, state.context.l10n.noProjectComputerIsRunningRight),
         ),
       ],
     );
@@ -924,20 +924,18 @@ Future<void> _buildTerminateSandbox(_AppPageContentState state, Map<String, dyna
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.power_settings_new_rounded),
-        title: const Text('Terminate this machine?'),
-        content: Text(
-          '${row['machine'] ?? row['name'] ?? row['id']} runs at the provider '
-          'without a project on this node. Terminating it stops its billing '
-          'and deletes it; this cannot be undone.',
+        title: AdminText(context.l10n.terminateThisMachine),
+        content: AdminText(
+          context.l10n.runsAtTheProviderWithoutA("${row['machine'] ?? row['name'] ?? row['id']}"),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Terminate'),
+            child: AdminText(context.l10n.terminate),
           ),
         ],
       ),
@@ -972,7 +970,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
         values.isEmpty
         ? Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(empty, style: state._muted()),
+            child: AdminText(empty, style: state._muted()),
           )
         : Column(
             children: [
@@ -982,7 +980,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
                     '${_map(v['project'])['name'] ?? v['name'] ?? v['id']}',
                     icon: Icons.storage_rounded,
                   ),
-                  title: Text(
+                  title: AdminText(
                     '${_map(v['project'])['name'] ?? v['name'] ?? v['id']}',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
@@ -997,7 +995,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
                     if (_map(v['project']).isNotEmpty)
                       TextButton(
                         onPressed: () => state._showProject(_map(v['project'])),
-                        child: const Text('Open project'),
+                        child: AdminText(state.context.l10n.openProject),
                       ),
                   ],
                 ),
@@ -1011,7 +1009,7 @@ Widget _buildStoragePage(_AppPageContentState state) {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'Volumes',
+              title: state.context.l10n.volumes,
               icon: Icons.storage_rounded,
               subtitle: '${response['provider'] ?? 'Provider'} storage',
               child: AdminDonutPanel(
@@ -1020,12 +1018,12 @@ Widget _buildStoragePage(_AppPageContentState state) {
                 caption: 'volumes',
                 slices: [
                   AdminChartSlice(
-                    "Holding a project's files",
+                    state.context.l10n.holdingAProjectSFiles,
                     usedAll.toDouble(),
                     AppColors.successOf(state.context),
                   ),
                   AdminChartSlice(
-                    'With no project',
+                    state.context.l10n.withNoProject,
                     (all.length - usedAll).toDouble(),
                     AppColors.warningOf(state.context),
                   ),
@@ -1033,9 +1031,9 @@ Widget _buildStoragePage(_AppPageContentState state) {
               ),
             ),
             AdminStatCard(
-              label: 'With no project',
+              label: state.context.l10n.withNoProject,
               value: '${all.length - usedAll}',
-              hint: "Left from deleted projects, or not this node's",
+              hint: state.context.l10n.leftFromDeletedProjectsOrNot,
               icon: Icons.cleaning_services_rounded,
               tone: all.length == usedAll
                   ? AppColors.successOf(state.context)
@@ -1046,25 +1044,25 @@ Widget _buildStoragePage(_AppPageContentState state) {
         const SizedBox(height: 18),
         AdminSearchField(
           controller: state.search,
-          hint: 'Search by project, volume name or id',
+          hint: state.context.l10n.searchByProjectVolumeNameOr,
           onChanged: (_) => state.setState(() {}),
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Projects (${used.length})',
+          title: state.context.l10n.projects(used.length),
           icon: Icons.folder_rounded,
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-          child: list(used, "No volume holds a project's files."),
+          child: list(used, state.context.l10n.noVolumeHoldsAProjectS),
         ),
         if (unused.isNotEmpty) ...[
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'No project (${unused.length})',
+            title: state.context.l10n.noProject(unused.length),
             icon: Icons.cleaning_services_rounded,
             subtitle:
-                'Nothing on this node uses these. Remove them at the provider only after checking they are not needed.',
+                state.context.l10n.nothingOnThisNodeUsesThese,
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-            child: list(unused, 'None'),
+            child: list(unused, state.context.l10n.none),
           ),
         ],
       ],
@@ -1110,18 +1108,18 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
           minTileWidth: 260,
           children: [
             AdminStatCard(
-              label: 'Shown in the market',
+              label: state.context.l10n.shownInTheMarket,
               value: '${enabled.length}',
-              hint: 'Tap a category below to turn it on or off.',
+              hint: state.context.l10n.tapACategoryBelowToTurn,
               icon: Icons.category_rounded,
               progress: (builtIn.length + custom.length) == 0
                   ? 0
                   : enabled.length / (builtIn.length + custom.length),
             ),
             AdminStatCard(
-              label: 'Custom',
+              label: state.context.l10n.custom,
               value: '${custom.length}',
-              hint: 'Added for this node',
+              hint: state.context.l10n.addedForThisNode,
               icon: Icons.new_label_rounded,
               tone: AppColors.cyanOf(state.context),
             ),
@@ -1131,14 +1129,14 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
         state._toolbar(
           AdminSearchField(
             controller: state.search,
-            hint: 'Filter categories',
+            hint: state.context.l10n.filterCategories,
             onChanged: (_) => state.setState(() {}),
           ),
           [
             FilledButton.icon(
               onPressed: () => state._addCategory(enabled),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add category'),
+              label: AdminText(state.context.l10n.addCategory),
             ),
           ],
         ),
@@ -1146,7 +1144,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
         AdminSectionCard(
           title: 'Built-in',
           icon: Icons.inventory_2_rounded,
-          subtitle: 'Selected categories are offered when listing an agent.',
+          subtitle: state.context.l10n.selectedCategoriesAreOfferedWhenListing,
           child: Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -1156,7 +1154,7 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
                   FilterChip(
                     selected: enabled.contains(e.key),
                     avatar: Icon(e.value, size: 18),
-                    label: Text(label(e.key)),
+                    label: AdminText(label(e.key)),
                     onSelected: (_) => toggle(e.key),
                   ),
             ],
@@ -1164,13 +1162,13 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
         ),
         const SizedBox(height: 14),
         AdminSectionCard(
-          title: 'Custom',
+          title: state.context.l10n.custom,
           icon: Icons.new_label_rounded,
           child: custom.where(match).isEmpty
-              ? Text(
+              ? AdminText(
                   custom.isEmpty
-                      ? 'No custom categories yet. Add one for a niche your node serves.'
-                      : 'No custom category matches.',
+                      ? state.context.l10n.noCustomCategoriesYetAddOne
+                      : state.context.l10n.noCustomCategoryMatches,
                   style: state._muted(),
                 )
               : Wrap(
@@ -1180,14 +1178,14 @@ Widget _buildCategoriesPage(_AppPageContentState state) {
                     for (final id in custom)
                       if (match(id))
                         InputChip(
-                          label: Text(label(id)),
+                          label: AdminText(label(id)),
                           avatar: Icon(
                             Icons.label_rounded,
                             size: 18,
                             color: scheme.primary,
                           ),
                           deleteIcon: const Icon(Icons.close_rounded, size: 18),
-                          deleteButtonTooltipMessage: 'Remove',
+                          deleteButtonTooltipMessage: state.context.l10n.remove,
                           onDeleted: () => toggle(id),
                         ),
                   ],
@@ -1209,7 +1207,7 @@ Future<void> _buildAddCategory(_AppPageContentState state, List<String> enabled)
       builder: (context) => StatefulBuilder(
         builder: (context, setDialog) => AlertDialog(
           icon: const Icon(Icons.new_label_rounded),
-          title: const Text('Add category'),
+          title: AdminText(context.l10n.addCategory),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1219,29 +1217,29 @@ Future<void> _buildAddCategory(_AppPageContentState state, List<String> enabled)
                 autofocus: true,
                 onChanged: (_) => setDialog(() {}),
                 onSubmitted: (_) => Navigator.pop(context, controller.text),
-                decoration: const InputDecoration(
-                  labelText: 'Name',
-                  hintText: 'e.g. Real estate',
+                decoration: InputDecoration(
+                  labelText: context.l10n.name,
+                  hintText: context.l10n.eGRealEstate,
                 ),
               ),
               const SizedBox(height: 12),
               if (slug(controller.text).isNotEmpty)
                 Chip(
                   avatar: const Icon(Icons.label_rounded, size: 18),
-                  label: Text(slug(controller.text)),
+                  label: AdminText(slug(controller.text)),
                 ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: slug(controller.text).isEmpty
                   ? null
                   : () => Navigator.pop(context, controller.text),
-              child: const Text('Add'),
+              child: AdminText(context.l10n.add2),
             ),
           ],
         ),

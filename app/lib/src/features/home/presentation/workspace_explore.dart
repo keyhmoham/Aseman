@@ -4,7 +4,7 @@ part of 'workspace_screen.dart';
 /// tests and anything that needs to tell it from the page under it).
 const exploreKey = ValueKey('explore');
 
-/// Opens Explore from the feed: a search across Aseman with no space scope,
+/// Opens Explore from the feed: a search across Buddy with no space scope,
 /// so it has no "in this space" tab. [onOpenSpace] opens a space the user is
 /// a member of by name.
 Future<void> showExplore(
@@ -23,7 +23,7 @@ Future<void> showExplore(
     onOpenSpace: onOpenSpace,
   ),
   maxWidth: 920,
-  barrierLabel: 'Close explore',
+  barrierLabel: context.l10n.closeExplore,
 );
 
 class _SearchPanel extends StatefulWidget {
@@ -123,10 +123,10 @@ class _SearchPanelState extends State<_SearchPanel>
               Expanded(
                 child: Text(
                   widget.feed
-                      ? 'Explore'
+                      ? context.l10n.explore
                       : compact
-                      ? 'Discover'
-                      : 'Search & discover',
+                      ? context.l10n.discover
+                      : context.l10n.searchDiscover,
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
@@ -147,8 +147,8 @@ class _SearchPanelState extends State<_SearchPanel>
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search),
               hintText: _local
-                  ? 'Search ${widget.workspace}…'
-                  : 'Search all of Aseman…',
+                  ? context.l10n.search3(widget.workspace)
+                  : context.l10n.searchAllOfBuddy,
             ),
           ),
           const SizedBox(height: 9),
@@ -185,7 +185,7 @@ class _SearchPanelState extends State<_SearchPanel>
             SegmentedTabBar(
               controller: tabs,
               compact: compact,
-              labels: ['In ${widget.workspace}', 'Explore Aseman'],
+              labels: [context.l10n.inLabel(widget.workspace), context.l10n.exploreBuddy],
               icons: const [Icons.hub_outlined, Icons.travel_explore_rounded],
             ),
           ],
@@ -211,7 +211,7 @@ class _SearchSectionNav extends StatelessWidget {
       width: box.maxWidth,
       selectedIndex: selected,
       onTap: onSelect,
-      labels: sections,
+      labels: [for (final s in sections) context.l10n.data(s)],
       icons: [for (final section in sections) _sectionIcon(section)],
     ),
   );
@@ -418,7 +418,7 @@ class _SearchResultsState extends State<_SearchResults> {
               subtitle: [
                 if ('${sp['description'] ?? ''}'.isNotEmpty)
                   '${sp['description']}',
-                sp['member'] == false ? 'Public space' : 'Your space',
+                sp['member'] == false ? context.l10n.publicSpace : context.l10n.yourSpace,
               ].join(' · '),
               payload: sp,
               avatar: '${sp['avatar'] ?? ''}',
@@ -450,7 +450,7 @@ class _SearchResultsState extends State<_SearchResults> {
               c.title,
               id: c.spaceId,
               subtitle: c.lastBody.isEmpty
-                  ? 'Direct chat'
+                  ? context.l10n.directChat
                   : markupPreview(c.lastBody),
               payload: c,
               avatar: c.peer?.avatar ?? '',
@@ -470,7 +470,7 @@ class _SearchResultsState extends State<_SearchResults> {
               l.name,
               id: l.botId,
               subtitle: l.description.isEmpty
-                  ? 'In the market · ${l.kindLabel}'
+                  ? context.l10n.inTheMarket(l.kindLabel)
                   : l.description,
               payload: l,
               avatar: l.avatar,
@@ -484,7 +484,7 @@ class _SearchResultsState extends State<_SearchResults> {
   /// A post's text after its first line, for the card's blurb.
   static String _afterFirstLine(String body) {
     final rest = body.trim().split('\n').skip(1).join(' ').trim();
-    return rest.isEmpty ? 'From your Following feed' : rest;
+    return rest.isEmpty ? appL10n.fromYourFollowingFeed : rest;
   }
 
   static String _firstLine(String body) {
@@ -508,7 +508,7 @@ class _SearchResultsState extends State<_SearchResults> {
         _PostPreview(post: payload, dependencies: deps),
         maxWidth: 640,
         maxHeight: 700,
-        barrierLabel: 'Close post',
+        barrierLabel: context.l10n.closePost,
       );
     }
     if (widget.section == 'Spaces' &&
@@ -540,7 +540,7 @@ class _SearchResultsState extends State<_SearchResults> {
     return null;
   }
 
-  /// One page of results inside a space or across Aseman.
+  /// One page of results inside a space or across Buddy.
   Future<List<_SearchHit>> _fetchTitles(
     AppDependencies deps,
     int offset,
@@ -677,11 +677,11 @@ class _SearchResultsState extends State<_SearchResults> {
   }
 
   static String _feedScope(String section) => switch (section) {
-    'Spaces' => 'Your spaces and public spaces',
-    'Posts' => 'Posts of the people you follow and your spaces',
-    'Chats' => 'Your direct chats, by who they are with',
-    'Agents' || 'Apps' => 'From the market',
-    _ => 'Discover across the platform',
+    'Spaces' => appL10n.yourSpacesAndPublicSpaces,
+    'Posts' => appL10n.postsOfThePeopleYouFollow,
+    'Chats' => appL10n.yourDirectChatsByWhoThey,
+    'Agents' || 'Apps' => appL10n.fromTheMarket,
+    _ => appL10n.discoverAcrossThePlatform,
   };
 
   static bool _fileMatchesSection(Map<String, dynamic> file, String section) {
@@ -735,7 +735,7 @@ class _SearchResultsState extends State<_SearchResults> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      section,
+                      context.l10n.data(section),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
@@ -745,8 +745,8 @@ class _SearchResultsState extends State<_SearchResults> {
                       widget.feed
                           ? _feedScope(section)
                           : widget.global
-                          ? 'Discover across the platform'
-                          : 'Results from ${widget.workspace} workspace',
+                          ? context.l10n.discoverAcrossThePlatform
+                          : context.l10n.resultsFromWorkspace(widget.workspace),
                       style: const TextStyle(fontSize: 10),
                     ),
                   ],
@@ -756,7 +756,7 @@ class _SearchResultsState extends State<_SearchResults> {
                 Chip(
                   avatar: const Icon(Icons.auto_awesome_rounded, size: 13),
                   label: Text(
-                    '$count found',
+                    context.l10n.countFound(count),
                     style: const TextStyle(fontSize: 9),
                   ),
                 ),
@@ -768,10 +768,10 @@ class _SearchResultsState extends State<_SearchResults> {
             builder: (context) {
               if (_loading) return const SkeletonList();
               if (_items.isEmpty) {
-                return const PanelEmpty(
+                return PanelEmpty(
                   icon: Icons.search_off_rounded,
-                  title: 'No matching results',
-                  message: 'Try another query or clear filters.',
+                  title: context.l10n.noMatchingResults,
+                  message: context.l10n.tryAnotherQueryOrClearFilters,
                 );
               }
               return ListView.builder(
@@ -905,7 +905,7 @@ class _SearchPostCardState extends State<_SearchPostCard> {
 class _SearchMediaCard extends StatelessWidget {
   const _SearchMediaCard({required this.file, required this.service});
   final UploadedFile file;
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   Widget build(BuildContext context) {
@@ -914,11 +914,11 @@ class _SearchMediaCard extends StatelessWidget {
     final kind = file.isGif
         ? 'GIF'
         : file.isImage
-        ? 'Image'
+        ? context.l10n.image
         : file.isVideo
-        ? 'Video'
+        ? context.l10n.video
         : file.isPlayableAudio
-        ? 'Audio'
+        ? context.l10n.audio2
         : type.kind.name[0].toUpperCase() + type.kind.name.substring(1);
     final when = file.createdAt == null ? '' : _timeAgo(file.createdAt!);
     return Material(
@@ -1113,18 +1113,18 @@ class _SearchResultCard extends StatelessWidget {
   }
 
   String _description() => switch (section) {
-    'Users' => 'Person on Aseman',
-    'Agents' => 'Agent',
-    'Apps' => 'App',
-    'Rooms' => 'Room',
-    'Workspaces' || 'Spaces' => 'Space',
-    'Documents' => 'Document',
-    'Messages' => 'Message',
-    'Links' => 'Link',
-    'Media' => 'Media',
+    'Users' => appL10n.personOnBuddy,
+    'Agents' => appL10n.agent,
+    'Apps' => appL10n.app,
+    'Rooms' => appL10n.room2,
+    'Workspaces' || 'Spaces' => appL10n.space,
+    'Documents' => appL10n.document,
+    'Messages' => appL10n.message2,
+    'Links' => appL10n.link2,
+    'Media' => appL10n.media,
     'GIFs' => 'GIF',
-    'Posts' => 'Post',
-    _ => 'Result',
+    'Posts' => appL10n.post,
+    _ => appL10n.result,
   };
   bool get _hasProfile => const [
     'Users',
@@ -1148,19 +1148,19 @@ class _PostPreview extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 14, 8, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 8, 4),
           child: Row(
             children: [
               Icon(Icons.article_outlined, color: scheme.primary),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Post',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                  context.l10n.post,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                 ),
               ),
               IconButton(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
               ),

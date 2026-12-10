@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/data/models/post.dart';
-import 'package:aseman/src/data/models/profile.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/shared/widgets/avatar.dart';
-import 'package:aseman/src/shared/widgets/avatar_editor.dart';
-import 'package:aseman/src/shared/widgets/avatar_face.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/data/models/post.dart';
+import 'package:buddy/src/data/models/profile.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/shared/widgets/avatar.dart';
+import 'package:buddy/src/shared/widgets/avatar_editor.dart';
+import 'package:buddy/src/shared/widgets/avatar_face.dart';
 
 const fileId = '00000000000000010000000000000001';
 
-AsemanService _service() =>
-    AsemanService(AsemanApiClient(baseUrl: 'https://node.example'));
+BuddyService _service() =>
+    BuddyService(BuddyApiClient(baseUrl: 'https://node.example'));
 
 void main() {
   test('an avatar reference resolves onto its stored picture', () {

@@ -21,16 +21,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/plugins"
 )
 
 // Prefix is where nginx mounts the gateway.
-const Prefix = "/_aseman/v1"
+const Prefix = "/_buddy/v1"
 
 // Verifier proves a Decillion identity.
 type Verifier interface {

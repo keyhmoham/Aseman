@@ -1,8 +1,8 @@
-import 'package:aseman/src/core/theme/app_surfaces.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/aseman_tokens.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/shared/widgets/glass_surface.dart';
+import 'package:buddy/src/core/theme/app_surfaces.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/buddy_tokens.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/shared/widgets/glass_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,7 +34,7 @@ void main() {
 
   testWidgets('light modal glass stays translucent', (tester) async {
     final theme = AppTheme.fromPack(DefaultThemePacks.sky, Brightness.light);
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     await tester.pumpWidget(
       MaterialApp(
         theme: theme,
@@ -55,7 +55,7 @@ void main() {
     final theme = AppTheme.fromPack(DefaultThemePacks.sky, Brightness.dark);
     // The pack's card recipe is rounded, so a plain card would be too.
     expect(
-      theme.extension<AsemanTokens>()!.control('card').radius,
+      theme.extension<BuddyTokens>()!.control('card').radius,
       greaterThan(0),
     );
     await tester.pumpWidget(

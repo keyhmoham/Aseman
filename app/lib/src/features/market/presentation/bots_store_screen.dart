@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/shell_layout.dart';
@@ -41,13 +42,13 @@ class BotsStoreScreen extends StatelessWidget {
     final compact = MediaQuery.sizeOf(context).width < Breakpoints.compact;
     final tabs = storeTabsOf(context);
     final resolved = tabs.isEmpty
-        ? const [
+        ? [
             ShellTabMeta(
-                FeatureSlots.storeLibrary, 'Library', Icons.grid_view_rounded),
-            ShellTabMeta(FeatureSlots.storeDiscover, 'Discover',
+                FeatureSlots.storeLibrary, context.l10n.libraryLabel, Icons.grid_view_rounded),
+            ShellTabMeta(FeatureSlots.storeDiscover, context.l10n.discover,
                 Icons.travel_explore_rounded),
             ShellTabMeta(
-                FeatureSlots.storeThemes, 'Themes', Icons.palette_rounded),
+                FeatureSlots.storeThemes, context.l10n.themes, Icons.palette_rounded),
           ]
         : tabs;
     return DefaultTabController(
@@ -103,7 +104,7 @@ class _StoreBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final title = Text(
-      'Decillion Store',
+      context.l10n.decillionStore,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -114,13 +115,13 @@ class _StoreBar extends StatelessWidget {
     final mark = Icon(Icons.storefront_rounded, size: 18, color: scheme.primary);
     final sections = SegmentedTabBar(
       alignment: Alignment.centerLeft,
-      labels: [for (final t in tabs) t.label],
+      labels: [for (final t in tabs) context.l10n.data(t.label)],
       icons: [for (final t in tabs) t.icon],
     );
     final close = onClose == null
         ? null
         : IconButton(
-            tooltip: 'Close',
+            tooltip: context.l10n.close,
             onPressed: onClose,
             icon: const Icon(Icons.close_rounded),
           );

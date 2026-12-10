@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
@@ -46,12 +47,12 @@ class GadgetsEdgeHandle extends StatelessWidget {
     return Positioned.fill(
       child: SafeArea(
         child: Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: Tooltip(
-              message: 'Gadgets',
+              message: context.l10n.gadgets,
               child: Semantics(
                 button: true,
-                label: 'Manage gadgets',
+                label: context.l10n.manageGadgets,
                 child: Builder(
                   builder: (anchor) => GestureDetector(
                     onTap: () => showGadgetManager(
@@ -232,7 +233,7 @@ class _GadgetManagerState extends State<GadgetManager> {
       messenger?.showSnackBar(SnackBar(content: Text('${p.name} removed')));
     } catch (e) {
       messenger?.showSnackBar(
-          SnackBar(content: Text('Could not remove ${p.name}: $e')));
+          SnackBar(content: Text(context.l10n.couldNotRemove(p.name, e))));
     }
   }
 
@@ -262,39 +263,37 @@ class _GadgetManagerState extends State<GadgetManager> {
       if (_c.error != null && all.isEmpty)
         _Notice(
           icon: Icons.cloud_off_rounded,
-          title: 'Could not load your gadgets',
+          title: context.l10n.couldNotLoadYourGadgets,
           body: '${_c.error}',
           action: FilledButton.tonal(
               onPressed: () => _c.refresh(force: true),
-              child: const Text('Retry')),
+              child: Text(context.l10n.retry)),
         )
       else if (all.isEmpty && !_c.loading)
-        const _Notice(
+        _Notice(
           icon: Icons.auto_awesome_rounded,
-          title: 'No gadgets yet',
+          title: context.l10n.noGadgetsYet,
           body:
-              'Ask your Decillion assistant, or an agent in a workspace, to make you one — '
-              'a tracker, a board, a dashboard. It shows up here, ready to '
-              'float on screen or tuck away.',
+              context.l10n.askYourDecillionAssistantOrAn,
         )
       else if (universal.isEmpty && space.isEmpty)
         _Notice(
           icon: Icons.filter_alt_off_rounded,
-          title: 'Nothing ${_filterLabel(_filter).toLowerCase()}',
-          body: 'Try another filter to see the rest of your gadgets.',
+          title: context.l10n.nothing(_filterLabel(_filter).toLowerCase()),
+          body: context.l10n.tryAnotherFilterToSeeThe,
         ),
       if (universal.isNotEmpty) ...[
-        const _SectionLabel(
+        _SectionLabel(
             icon: Icons.public_rounded,
-            label: 'Universal',
-            hint: 'Your account · everywhere'),
+            label: context.l10n.universal,
+            hint: context.l10n.yourAccountEverywhere),
         for (final p in universal) _tile(p),
       ],
       if (space.isNotEmpty) ...[
-        const _SectionLabel(
+        _SectionLabel(
             icon: Icons.workspaces_rounded,
-            label: 'This workspace',
-            hint: 'Shared with its members'),
+            label: context.l10n.thisWorkspace,
+            hint: context.l10n.sharedWithItsMembers),
         for (final p in space) _tile(p),
       ],
     ];
@@ -306,7 +305,7 @@ class _GadgetManagerState extends State<GadgetManager> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 10, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 10, 6),
             child: Row(children: [
               Container(
                 width: 40,
@@ -320,16 +319,16 @@ class _GadgetManagerState extends State<GadgetManager> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Gadgets',
-                        style: TextStyle(
+                    Text(context.l10n.gadgets,
+                        style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -.2)),
                     const SizedBox(height: 2),
                     Text(
                       all.isEmpty
-                          ? 'Made for you in Creator mode'
-                          : '$open on screen · $docked minimised',
+                          ? context.l10n.madeForYouInCreatorMode
+                          : context.l10n.onScreenMinimised(open, docked),
                       style: TextStyle(
                           fontSize: 12, color: scheme.onSurfaceVariant),
                     ),
@@ -338,7 +337,7 @@ class _GadgetManagerState extends State<GadgetManager> {
               ),
               if (open > 0)
                 IconButton(
-                  tooltip: 'Minimise all',
+                  tooltip: context.l10n.minimiseAll,
                   onPressed: _minimiseAll,
                   icon: const Icon(Icons.close_fullscreen_rounded, size: 19),
                 ),
@@ -351,7 +350,7 @@ class _GadgetManagerState extends State<GadgetManager> {
                           child: CircularProgressIndicator(strokeWidth: 2)),
                     )
                   : IconButton(
-                      tooltip: 'Refresh',
+                      tooltip: context.l10n.refresh,
                       onPressed: () => unawaited(_c.refresh(force: true)),
                       icon: const Icon(Icons.refresh_rounded, size: 20),
                     ),
@@ -393,9 +392,9 @@ class _GadgetManagerState extends State<GadgetManager> {
   }
 
   static String _filterLabel(_Filter f) => switch (f) {
-        _Filter.all => 'All',
-        _Filter.onScreen => 'On screen',
-        _Filter.minimised => 'Minimised',
+        _Filter.all => appL10n.all,
+        _Filter.onScreen => appL10n.onScreen,
+        _Filter.minimised => appL10n.minimised,
       };
 
   Widget _tile(GadgetInfo p) {
@@ -481,10 +480,10 @@ class _GadgetTile extends StatelessWidget {
   final VoidCallback? onRemove;
 
   String get _where {
-    if (gadget.appWide) return 'Floats over home';
+    if (gadget.appWide) return appL10n.floatsOverHome;
     return switch (gadget.placement) {
-      GadgetPlacement.page => 'Own page',
-      _ => 'Floats on workspace',
+      GadgetPlacement.page => appL10n.ownPage,
+      _ => appL10n.floatsOnWorkspace,
     };
   }
 
@@ -493,32 +492,32 @@ class _GadgetTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(AppShape.innerOf(context));
     final (String status, Color tone) = switch (mode) {
-      GadgetMode.open => ('On screen', AppColors.successOf(context)),
-      GadgetMode.docked => ('Minimised', scheme.primary),
-      null => ('Page', scheme.primary),
+      GadgetMode.open => (appL10n.data('On screen'), AppColors.successOf(context)),
+      GadgetMode.docked => (appL10n.data('Minimised'), scheme.primary),
+      null => (appL10n.data('Page'), scheme.primary),
     };
     final (IconData primaryIcon, String primaryTip) = switch (mode) {
-      GadgetMode.open => (Icons.minimize_rounded, 'Minimise'),
-      null => (Icons.open_in_new_rounded, 'Open'),
+      GadgetMode.open => (Icons.minimize_rounded, appL10n.data('Minimise')),
+      null => (Icons.open_in_new_rounded, appL10n.data('Open')),
       GadgetMode.docked =>
-        (Icons.open_in_full_rounded, 'Show on screen'),
+        (Icons.open_in_full_rounded, appL10n.data('Show on screen')),
     };
     final onScreen = mode == GadgetMode.open;
 
     final menu = <PopupMenuEntry<String>>[
       if (onMinimise != null)
-        const PopupMenuItem(
+        PopupMenuItem(
             value: 'minimise',
-            child: _MenuRow(Icons.minimize_rounded, 'Minimise')),
+            child: _MenuRow(Icons.minimize_rounded, context.l10n.minimise)),
       if (onOpenPage != null && mode != null)
-        const PopupMenuItem(
+        PopupMenuItem(
             value: 'page',
-            child: _MenuRow(Icons.open_in_new_rounded, 'Open as page')),
+            child: _MenuRow(Icons.open_in_new_rounded, context.l10n.openAsPage)),
       if (mine && onRemove != null) ...[
         const PopupMenuDivider(),
         PopupMenuItem(
             value: 'remove',
-            child: _MenuRow(Icons.delete_outline_rounded, 'Remove',
+            child: _MenuRow(Icons.delete_outline_rounded, context.l10n.remove,
                 color: scheme.error)),
       ],
     ];
@@ -541,7 +540,7 @@ class _GadgetTile extends StatelessWidget {
         child: InkWell(
           onTap: onPrimary,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 4, 10),
             child: Row(children: [
               Container(
                 width: 40,
@@ -559,7 +558,7 @@ class _GadgetTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(gadget.name.isEmpty ? 'Untitled gadget' : gadget.name,
+                    Text(gadget.name.isEmpty ? context.l10n.untitledGadget : gadget.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -577,7 +576,7 @@ class _GadgetTile extends StatelessWidget {
                       _Meta(label: status, color: tone, dot: onScreen),
                       _Meta(label: _where, color: scheme.onSurfaceVariant),
                       if (gadget.web)
-                        _Meta(label: 'Web', color: scheme.tertiary),
+                        _Meta(label: context.l10n.web, color: scheme.tertiary),
                     ]),
                   ],
                 ),
@@ -590,7 +589,7 @@ class _GadgetTile extends StatelessWidget {
               ),
               if (menu.isNotEmpty)
                 AppPopupMenuButton<String>(
-                  tooltip: 'More',
+                  tooltip: context.l10n.more,
                   icon: const Icon(Icons.more_vert_rounded, size: 20),
                   itemBuilder: (_) => menu,
                   onSelected: (v) {

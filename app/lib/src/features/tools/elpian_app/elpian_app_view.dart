@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_pack.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../elpian/elpian.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../../desk/presentation/frontend_presentation.dart';
@@ -32,7 +32,7 @@ class ElpianAppView extends StatefulWidget {
     this.onAsleep,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String page;
   final String entry;
 
@@ -191,7 +191,7 @@ class _ElpianAppViewState extends State<ElpianAppView> {
   Map<String, dynamic> _environment(BuildContext context) {
     final theme = Theme.of(context);
     final s = theme.colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     String hex(Color c) =>
         '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
     final session = widget.service.session;

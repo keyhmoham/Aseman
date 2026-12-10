@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../domain/feed_post.dart';
 import 'rich_post_parser.dart';
@@ -14,14 +15,14 @@ Future<bool> confirmDeletePost(BuildContext context) async {
     context: context,
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.delete_outline_rounded),
-      title: const Text('Delete this post?'),
-      content: const Text(
-        'It disappears from every feed it is in. Posts others shared from it keep their copy.',
+      title: Text(context.l10n.deleteThisPost),
+      content: Text(
+        context.l10n.itDisappearsFromEveryFeedIt,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
@@ -29,7 +30,7 @@ Future<bool> confirmDeletePost(BuildContext context) async {
             foregroundColor: Theme.of(context).colorScheme.onError,
           ),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Delete'),
+          child: Text(context.l10n.delete2),
         ),
       ],
     ),
@@ -107,7 +108,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
     final scheme = Theme.of(context).colorScheme;
     return AlertDialog(
       icon: Icon(Icons.flag_rounded, color: scheme.error),
-      title: const Text('Report post'),
+      title: Text(context.l10n.reportPost),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -115,7 +116,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "The node's admins review every report. The author is not told who reported them.",
+                context.l10n.theNodeSAdminsReviewEvery,
                 style: TextStyle(
                   fontSize: 12.5,
                   color: scheme.onSurfaceVariant,
@@ -128,7 +129,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
                   child: Material(
                     color: _reason == key
                         ? scheme.errorContainer.withValues(alpha: .55)
-                        : AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+                        : AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                       side: BorderSide(
@@ -193,9 +194,9 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
                 maxLines: 3,
                 minLines: 1,
                 maxLength: 1000,
-                decoration: const InputDecoration(
-                  labelText: 'Details (optional)',
-                  hintText: 'Anything that helps the admins decide',
+                decoration: InputDecoration(
+                  labelText: context.l10n.detailsOptional,
+                  hintText: context.l10n.anythingThatHelpsTheAdminsDecide,
                 ),
               ),
             ],
@@ -205,7 +206,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton.icon(
           style: FilledButton.styleFrom(
@@ -219,7 +220,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
                   note: _note.text.trim(),
                 )),
           icon: const Icon(Icons.send_rounded, size: 18),
-          label: const Text('Report'),
+          label: Text(context.l10n.report),
         ),
       ],
     );
@@ -237,7 +238,7 @@ String postShareText(FeedPost post) {
     if (handle.isNotEmpty && handle != who) '($handle)',
   ].join(' ');
   final text = markupPlainText(post.body);
-  return '$byline on Aseman:\n\n$text';
+  return appL10n.onBuddy3(byline, text);
 }
 
 /// Opens the platform's share sheet (the share intent on Android, the
@@ -256,15 +257,15 @@ Future<void> sharePostExternally(BuildContext context, FeedPost post) async {
     await SharePlus.instance.share(
       ShareParams(
         text: text,
-        subject: 'A post on Aseman',
+        subject: context.l10n.aPostOnBuddy,
         sharePositionOrigin: origin,
       ),
     );
   } catch (_) {
     await Clipboard.setData(ClipboardData(text: text));
     messenger?.showSnackBar(
-      const SnackBar(
-        content: Text('Sharing is not available here; the post was copied'),
+      SnackBar(
+        content: Text(context.l10n.sharingIsNotAvailableHereThe2),
       ),
     );
   }

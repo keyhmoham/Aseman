@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../data/models/messenger.dart';
 import '../../../data/repositories/messenger_repository.dart';
@@ -69,7 +70,7 @@ class MessengerPluginHost extends ChangeNotifier implements ChatSyncPlugins {
         final code = await api.pluginCode(info.id);
         // The hash is of the code. A code that is not what the server said it is, is not run.
         if (sha256.convert(utf8.encode(code)).toString() != info.hash) {
-          failures[info.id] = 'the code does not match its hash';
+          failures[info.id] = appL10n.theCodeDoesNotMatchIts;
           continue;
         }
         final runtime = await _factory(info.id, code);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_shape.dart';
 import '../../shared/widgets/audio_waveform.dart';
 import 'voice_model.dart';
@@ -144,7 +145,7 @@ class _VoiceRecorderBarState extends State<VoiceRecorderBar> {
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Discard voice message',
+            tooltip: context.l10n.discardVoiceMessage,
             onPressed: widget.onCancel,
             icon: const Icon(Icons.delete_outline_rounded, color: _red),
           ),
@@ -188,7 +189,7 @@ class _VoiceRecorderBarState extends State<VoiceRecorderBar> {
                     : Row(
                         children: [
                           IconButton(
-                            tooltip: _playing ? 'Pause' : 'Play',
+                            tooltip: _playing ? context.l10n.pause : context.l10n.play,
                             onPressed: _togglePreview,
                             icon: Icon(
                               _playing
@@ -221,12 +222,12 @@ class _VoiceRecorderBarState extends State<VoiceRecorderBar> {
           ),
           if (_recording)
             IconButton(
-              tooltip: 'Stop and listen before sending',
+              tooltip: context.l10n.stopAndListenBeforeSending,
               onPressed: widget.onStop,
               icon: const Icon(Icons.stop_circle_rounded, color: _red),
             ),
           IconButton.filled(
-            tooltip: 'Send voice message',
+            tooltip: context.l10n.sendVoiceMessage,
             onPressed: widget.onSend,
             style: IconButton.styleFrom(
               shape: RoundedRectangleBorder(

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // Errors a group change can fail with.

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../shared/widgets/overlay_panels.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
+import '../../shared/widgets/glass_surface.dart';
+import '../../shared/widgets/overlay_panels.dart';
 import 'assistant_common.dart';
 import 'governance_views.dart';
 import 'responsibilities_view.dart';
-import '../../shared/widgets/glass_surface.dart';
 
 /// A project's agents settings: what they own (responsibilities), what they
 /// were shown (demonstrations), who holds the computer, where it may
@@ -38,7 +39,7 @@ class ProjectAgentsPanel extends StatelessWidget {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(title.isEmpty ? 'Agents' : '$title · Agents'),
+          title: Text(title.isEmpty ? context.l10n.agents : context.l10n.agents2(title)),
           bottom: TabBar(
             isScrollable: true,
             tabs: [for (final t in tabs) Tab(text: t)],
@@ -122,27 +123,27 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
     final keep = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Keep this skill'),
+        title: Text(context.l10n.keepThisSkill),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: title,
-                decoration: const InputDecoration(labelText: 'Title'),
+                decoration: InputDecoration(labelText: context.l10n.title),
               ),
               TextField(
                 controller: instructions,
                 minLines: 6,
                 maxLines: 14,
-                decoration: const InputDecoration(
-                  labelText: 'Steps the agent follows',
+                decoration: InputDecoration(
+                  labelText: context.l10n.stepsTheAgentFollows,
                 ),
               ),
               TextField(
                 controller: at,
-                decoration: const InputDecoration(
-                  labelText: 'Run daily at (HH:MM, optional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.runDailyAtHhMmOptional,
                 ),
               ),
             ],
@@ -151,11 +152,11 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Keep'),
+            child: Text(context.l10n.keep),
           ),
         ],
       ),
@@ -166,7 +167,7 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
         'title': title.text.trim(),
         'instructions': instructions.text.trim(),
         if (at.text.trim().isNotEmpty) 'at': at.text.trim(),
-      }, 'Saved as a skill');
+      }, context.l10n.savedAsASkill);
     }
     title.dispose();
     instructions.dispose();
@@ -179,32 +180,32 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Do a task once on the project computer while the Decillion assistant records it; an agent drafts a skill you review, then does it for you.',
+        Text(
+          context.l10n.doATaskOnceOnThe,
         ),
         const SizedBox(height: 8),
         if (recording.isEmpty)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: () => _do(
                 'demo_start',
                 const {},
-                'Recording: work on the project computer, then stop here',
+                context.l10n.recordingWorkOnTheProjectComputer,
               ),
               icon: const Icon(Icons.fiber_manual_record_rounded),
-              label: const Text('Start recording'),
+              label: Text(context.l10n.startRecording),
             ),
           )
         else
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: () => _do('demo_stop', {
                 'id': recording.first['id'],
-              }, 'Drafting a skill from it'),
+              }, context.l10n.draftingASkillFromIt),
               icon: const Icon(Icons.stop_rounded),
-              label: const Text('Stop and draft a skill'),
+              label: Text(context.l10n.stopAndDraftASkill),
             ),
           ),
         const SizedBox(height: 8),
@@ -212,13 +213,13 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
           AppCard(
             margin: const EdgeInsets.only(bottom: 8),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 6, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     '${d['title'] ?? ''}'.isEmpty
-                        ? 'Demonstration'
+                        ? context.l10n.demonstration
                         : '${d['title']}',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
@@ -240,13 +241,13 @@ class _DemonstrationsViewState extends State<DemonstrationsView> {
                       if (d['status'] == 'drafted')
                         TextButton(
                           onPressed: () => _save(d),
-                          child: const Text('Review and keep'),
+                          child: Text(context.l10n.reviewAndKeep),
                         ),
                       if (d['status'] != 'saved')
                         TextButton(
                           onPressed: () =>
-                              _do('demo_discard', {'id': d['id']}, 'Discarded'),
-                          child: const Text('Discard'),
+                              _do('demo_discard', {'id': d['id']}, context.l10n.discarded),
+                          child: Text(context.l10n.discard),
                         ),
                     ],
                   ),
@@ -314,24 +315,24 @@ class _ComputerControlViewState extends State<ComputerControlView> {
       children: [
         Text(switch (status) {
           'controlled' =>
-            'You (or a teammate) hold the computer: the agents wait.',
-          'requested' => 'An agent asked for a person: ${h['reason'] ?? ''}',
+            context.l10n.youOrATeammateHoldThe,
+          'requested' => context.l10n.anAgentAskedForAPerson("${h['reason'] ?? ''}"),
           '' => '',
-          _ => 'The agents hold the computer.',
+          _ => context.l10n.theAgentsHoldTheComputer,
         }),
         const SizedBox(height: 8),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: status == 'controlled'
               ? FilledButton.icon(
                   onPressed: () => _do('control_release'),
                   icon: const Icon(Icons.smart_toy_outlined),
-                  label: const Text('Hand back to the agents'),
+                  label: Text(context.l10n.handBackToTheAgents),
                 )
               : FilledButton.icon(
                   onPressed: status.isEmpty ? null : () => _do('control_take'),
                   icon: const Icon(Icons.mouse_outlined),
-                  label: const Text('Take control'),
+                  label: Text(context.l10n.takeControl),
                 ),
         ),
       ],

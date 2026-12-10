@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Stable feature slot ids themes may place. Unknown ids are ignored.
 abstract final class FeatureSlots {
-  /// The Decillion (Aseman) assistant's chat / desk page. The phone home's
+  /// The Decillion (Buddy) assistant's chat / desk page. The phone home's
   /// first tab and the tab it opens on. It is deliberately not in [known]:
   /// it is part of the app, not something a theme places, reorders or hides.
   static const homeAssistant = 'home.assistant';

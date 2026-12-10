@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'default_theme_packs.dart';
 import 'theme_pack.dart';
 
@@ -11,8 +11,8 @@ import 'theme_pack.dart';
 /// Decorative accents follow the selected palette (unified by default). Status
 /// colours (success / warning / danger) stay semantic.
 abstract final class ThemeRoles {
-  static AsemanTokens? _tokens(BuildContext context) =>
-      AsemanTokens.maybeOf(context);
+  static BuddyTokens? _tokens(BuildContext context) =>
+      BuddyTokens.maybeOf(context);
 
   /// Accent for a named UI part (falls back to the palette accent).
   static Color partAccent(BuildContext context, ThemePartId part) {

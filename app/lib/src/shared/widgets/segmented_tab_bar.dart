@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_surfaces.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/design_language.dart';
 import '../../core/theme/theme_chrome.dart';
 
@@ -99,7 +99,7 @@ class _SegmentedTabBarState extends State<SegmentedTabBar>
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final tabs = _controller(context);
     final labels = widget.labels;
     final icons = widget.icons;

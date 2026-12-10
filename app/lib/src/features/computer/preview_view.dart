@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../core/utils/context_extensions.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../desk/presentation/desk_controller.dart';
 import '../desk/presentation/web/web_page_frame.dart';
@@ -38,7 +39,7 @@ class PublishedPreview {
     final title = '${m['title'] ?? ''}';
     return PublishedPreview(
       id: '${m['id'] ?? ''}',
-      title: title.isEmpty ? 'Port $port' : title,
+      title: title.isEmpty ? appL10n.port(port) : title,
       port: port,
       page: '${m['url'] ?? ''}',
       // Nodes before `kind` named the desktop's and apps' proxies only.
@@ -67,7 +68,7 @@ class PublishedPreview {
 /// preview's app when needed, then shows it.
 Future<void> openPreview(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String spaceId,
   required String page,
   required String title,
@@ -147,7 +148,7 @@ class LivePreview extends StatefulWidget {
     this.frameless = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The gateway path: /v1/proxy/<id>/….
   final String page;
@@ -188,7 +189,7 @@ class _LivePreviewState extends State<LivePreview> {
   Timer? _keepAlive;
   bool _wasAwake = false;
 
-  String get _name => widget.title.isEmpty ? 'the page' : widget.title;
+  String get _name => widget.title.isEmpty ? context.l10n.thePage : widget.title;
 
   @override
   void initState() {
@@ -243,8 +244,8 @@ class _LivePreviewState extends State<LivePreview> {
         setState(() {
           _phase = _Phase.unavailable;
           _problem = m['can_start'] == true
-              ? '$_name did not start on the computer.'
-              : 'Nothing is answering for $_name yet. Ask the team to start it, then try again.';
+              ? context.l10n.didNotStartOnTheComputer(_name)
+              : context.l10n.nothingIsAnsweringForYetAsk(_name);
           _log = '${m['log'] ?? ''}';
         });
         return;
@@ -260,7 +261,7 @@ class _LivePreviewState extends State<LivePreview> {
       }
       setState(() {
         _phase = _Phase.unavailable;
-        _problem = 'The computer could not be woken: ${_short(e)}';
+        _problem = context.l10n.theComputerCouldNotBeWoken(_short(e));
       });
     }
   }
@@ -294,7 +295,7 @@ class _LivePreviewState extends State<LivePreview> {
     final url = _browserUrl;
     if (url == null ||
         !await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      if (mounted) context.showMessage('Could not open the browser.');
+      if (mounted) context.showMessage(context.l10n.couldNotOpenTheBrowser);
     }
   }
 
@@ -336,15 +337,15 @@ class _LivePreviewState extends State<LivePreview> {
       ),
       _Phase.preparing => _Preparing(
         step: _computer == null || _computer!.state == ComputerState.awake
-            ? 'Starting $_name…'
-            : 'Waking the computer…',
+            ? context.l10n.starting2(_name)
+            : context.l10n.wakingTheComputer,
         detail: _computer == null || _computer!.state == ComputerState.awake
-            ? 'Making sure it is running and reachable.'
-            : 'It slept while nothing used it. This takes a few seconds.',
+            ? context.l10n.makingSureItIsRunningAnd
+            : context.l10n.itSleptWhileNothingUsedIt,
       ),
       _Phase.unavailable => _Problem(
         icon: Icons.cloud_off_rounded,
-        title: 'Not available right now',
+        title: context.l10n.notAvailableRightNow,
         text: _problem,
         log: _log,
         primary: ('Try again', _prepare),
@@ -352,8 +353,8 @@ class _LivePreviewState extends State<LivePreview> {
       ),
       _Phase.asleep => _Problem(
         icon: Icons.bedtime_outlined,
-        title: 'The computer fell asleep',
-        text: 'Nothing was using it, so it went to sleep. Its files are kept.',
+        title: context.l10n.theComputerFellAsleep,
+        text: context.l10n.nothingWasUsingItSoIt,
         primary: ('Wake and reconnect', _prepare),
       ),
     };
@@ -366,7 +367,7 @@ class _LivePreviewState extends State<LivePreview> {
         children: [
           Container(
             height: 56,
-            padding: const EdgeInsets.only(left: 16, right: 4),
+            padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
             decoration: BoxDecoration(
               color: scheme.surfaceContainer,
               border: Border(
@@ -383,7 +384,7 @@ class _LivePreviewState extends State<LivePreview> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.title.isEmpty ? 'Preview' : widget.title,
+                        widget.title.isEmpty ? context.l10n.preview : widget.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -397,7 +398,7 @@ class _LivePreviewState extends State<LivePreview> {
                             ComputerStateLight(_computer!.state, size: 6),
                             const SizedBox(width: 5),
                             Text(
-                              'Computer ${_computer!.state.label.toLowerCase()}',
+                              context.l10n.computer2(_computer!.state.label.toLowerCase()),
                               style: TextStyle(
                                 fontSize: 11,
                                 color: scheme.onSurfaceVariant,
@@ -409,19 +410,19 @@ class _LivePreviewState extends State<LivePreview> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Reload',
+                  tooltip: context.l10n.reload,
                   visualDensity: VisualDensity.compact,
                   onPressed: _prepare,
                   icon: const Icon(Icons.refresh_rounded, size: 20),
                 ),
                 IconButton(
-                  tooltip: 'Open in the browser',
+                  tooltip: context.l10n.openInTheBrowser,
                   visualDensity: VisualDensity.compact,
                   onPressed: _openInBrowser,
                   icon: const Icon(Icons.open_in_new_rounded, size: 19),
                 ),
                 IconButton(
-                  tooltip: 'Close',
+                  tooltip: context.l10n.close,
                   visualDensity: VisualDensity.compact,
                   onPressed: widget.onClose,
                   icon: const Icon(Icons.close_rounded, size: 21),
@@ -594,7 +595,7 @@ class PreviewThumbnail extends StatelessWidget {
     required this.state,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final PublishedPreview preview;
   final ComputerState state;
 
@@ -605,7 +606,7 @@ class PreviewThumbnail extends StatelessWidget {
     Widget dot(Color c) => Container(
       width: 6,
       height: 6,
-      margin: const EdgeInsets.only(right: 4),
+      margin: const EdgeInsetsDirectional.only(end: 4),
       decoration: BoxDecoration(color: c, shape: BoxShape.circle),
     );
     return Container(
@@ -632,7 +633,7 @@ class PreviewThumbnail extends StatelessWidget {
                   child: Container(
                     height: 12,
                     padding: const EdgeInsets.symmetric(horizontal: 6),
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(6),
@@ -679,8 +680,8 @@ class _DarkPage extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: const BoxDecoration(
       gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+        begin: AlignmentDirectional.topStart,
+        end: AlignmentDirectional.bottomEnd,
         colors: [Color(0xFF0D1117), Color(0xFF07090C)],
       ),
     ),
@@ -709,8 +710,8 @@ class _DarkPage extends StatelessWidget {
                 state.changing
                     ? state.label
                     : state == ComputerState.awake
-                    ? 'Opens in the app'
-                    : 'Asleep · wakes when opened',
+                    ? context.l10n.opensInTheApp
+                    : context.l10n.asleepWakesWhenOpened,
                 style: const TextStyle(color: Color(0x99E8ECEF), fontSize: 10),
               ),
             ],
@@ -724,7 +725,7 @@ class _DarkPage extends StatelessWidget {
 /// Copies a preview's address (without the sign-in it is opened with).
 Future<void> copyPreviewLink(
   BuildContext context,
-  AsemanService service,
+  BuddyService service,
   String page,
 ) async {
   final url = Uri.parse(service.proxyUrl(page));
@@ -737,5 +738,5 @@ Future<void> copyPreviewLink(
   await Clipboard.setData(
     ClipboardData(text: bare.toString().replaceFirst(RegExp(r'\?$'), '')),
   );
-  if (context.mounted) context.showMessage('Link copied');
+  if (context.mounted) context.showMessage(context.l10n.linkCopied);
 }

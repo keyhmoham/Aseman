@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/default_theme_packs.dart';
 import '../../../core/theme/design_language.dart';
-import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/shell_layout.dart';
+import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_pack.dart';
 import '../../../core/theme/theme_pack_controller.dart';
 import '../../../core/theme/theme_ui_spec.dart';
@@ -53,7 +54,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
   void initState() {
     super.initState();
     _tabs = TabController(length: 3, vsync: this);
-    _name = TextEditingController(text: 'My theme');
+    _name = TextEditingController(text: context.l10n.myTheme);
     _description = TextEditingController(text: _draft.meta.description);
     _json = TextEditingController(text: _encode(_draft));
   }
@@ -172,7 +173,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
           content: Text(
-              'Preview: ${pack.language.label} · ${pack.meta.name}')),
+              context.l10n.preview2(pack.language.label, context.l10n.dataLoose(pack.meta.name)))),
     );
   }
 
@@ -240,7 +241,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacing.lg,
               AppSpacing.lg,
               AppSpacing.md,
@@ -258,13 +259,13 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Theme Studio',
+                        context.l10n.themeStudio,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
                       ),
                       Text(
-                        'Design languages · control recipes · shell layout',
+                        context.l10n.designLanguagesControlRecipesShellLayout,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: scheme.onSurfaceVariant,
                             ),
@@ -282,10 +283,10 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: SegmentedButton<int>(
-              segments: const [
-                ButtonSegment(value: 0, label: Text('Language'), icon: Icon(Icons.auto_awesome_rounded)),
-                ButtonSegment(value: 1, label: Text('Controls'), icon: Icon(Icons.widgets_outlined)),
-                ButtonSegment(value: 2, label: Text('JSON'), icon: Icon(Icons.data_object_rounded)),
+              segments: [
+                ButtonSegment(value: 0, label: Text(context.l10n.language), icon: const Icon(Icons.auto_awesome_rounded)),
+                ButtonSegment(value: 1, label: Text(context.l10n.controls), icon: const Icon(Icons.widgets_outlined)),
+                const ButtonSegment(value: 2, label: Text('JSON'), icon: Icon(Icons.data_object_rounded)),
               ],
               selected: {_tabs.index},
               onSelectionChanged: (v) {
@@ -304,10 +305,10 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
                 AppSpacing.xxl,
               ),
               children: [
-                const AppFieldLabel('Name'),
+                AppFieldLabel(context.l10n.name),
                 TextField(controller: _name),
                 const SizedBox(height: AppSpacing.sm),
-                const AppFieldLabel('Description'),
+                AppFieldLabel(context.l10n.description),
                 TextField(controller: _description, maxLines: 2),
                 const SizedBox(height: AppSpacing.md),
                 if (_tabs.index == 0) ..._languageTab(scheme),
@@ -320,8 +321,8 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
                 const SizedBox(height: AppSpacing.md),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Publish to Store'),
-                  subtitle: const Text('Submit for marketplace review'),
+                  title: Text(context.l10n.publishToStore),
+                  subtitle: Text(context.l10n.submitForMarketplaceReview),
                   trailing: PackSwitch(
                     value: _publish,
                     onChanged: (v) => setState(() => _publish = v),
@@ -333,12 +334,12 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
                   children: [
                     OutlinedButton(
                       onPressed: _busy ? null : _preview,
-                      child: const Text('Preview on device'),
+                      child: Text(context.l10n.previewOnDevice),
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     FilledButton(
                       onPressed: _busy ? null : _save,
-                      child: Text(_busy ? 'Saving…' : 'Save theme'),
+                      child: Text(_busy ? context.l10n.saving : context.l10n.saveTheme),
                     ),
                   ],
                 ),
@@ -351,23 +352,23 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
   }
 
   List<Widget> _languageTab(ColorScheme scheme) => [
-        const AppFieldLabel('Start from builtin'),
+        AppFieldLabel(context.l10n.startFromBuiltin),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
             for (final pack in DefaultThemePacks.all)
               ChoiceChip(
-                label: Text(pack.meta.name),
+                label: Text(context.l10n.dataLoose(pack.meta.name)),
                 selected: _baseId == pack.id,
                 onSelected: (_) => _loadBase(pack.id),
               ),
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
-        const AppFieldLabel('Design language'),
+        AppFieldLabel(context.l10n.designLanguage),
         Text(
-          'Presets reshape buttons, chips, inputs, cards, sheets, FABs and menus. Pick Custom to keep recipes and edit them in Controls.',
+          context.l10n.presetsReshapeButtonsChipsInputsCards,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -386,12 +387,9 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
-        const AppFieldLabel('Part colours'),
+        AppFieldLabel(context.l10n.partColours),
         Text(
-          'By default one Settings accent colours every decorative UI part. '
-          'Turn off Unified accent to give nav, feed, desk, and others their '
-          'own accents. Status colours (success / warning / danger) stay '
-          'semantic either way.',
+          context.l10n.byDefaultOneSettingsAccentColours,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -399,11 +397,11 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
         const SizedBox(height: AppSpacing.sm),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Unified accent'),
+          title: Text(context.l10n.unifiedAccent),
           subtitle: Text(
             _draft.parts.unified
-                ? 'All coloured parts share the selected palette accent'
-                : 'Per-part overrides are active',
+                ? context.l10n.allColouredPartsShareTheSelected
+                : context.l10n.perPartOverridesAreActive,
           ),
           trailing: PackSwitch(
             value: _draft.parts.unified,
@@ -455,13 +453,9 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
             ),
         ],
         const SizedBox(height: AppSpacing.lg),
-        const AppFieldLabel('UI composition'),
+        AppFieldLabel(context.l10n.uiComposition),
         Text(
-          'Disable built-in shell / chrome slots or attach Elpian panels '
-          '(replace, before, after, wrap). Live programs use `code` / '
-          '`program` with `Decillion.api(ns, action, body)` against the core '
-          'client. New sections go in `ui.islands` (home tabs, profile, '
-          'pages). Wrap trees may embed the built-in via `ThemeHostChild`.',
+          context.l10n.disableBuiltInShellChromeSlots,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -473,7 +467,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Disabled slots',
+                context.l10n.disabledSlots,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -508,7 +502,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Elpian panel on home.you (example)',
+                context.l10n.elpianPanelOnHomeYouExample,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -520,7 +514,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
                   final surfaces =
                       Map<String, ThemeSurfaceSpec>.from(_draft.ui.surfaces);
                   if (on) {
-                    surfaces[FeatureSlots.homeYou] = ThemeSurfaceSpec(
+                    surfaces[FeatureSlots.homeYou] = const ThemeSurfaceSpec(
                       slot: FeatureSlots.homeYou,
                       mode: ThemeSurfaceMode.after,
                       elpian: ThemeElpianSource(
@@ -554,87 +548,85 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        const AppFieldLabel('Live preview'),
+        AppFieldLabel(context.l10n.livePreview2),
         _LanguagePreview(pack: _draft),
       ];
 
   List<Widget> _controlsTab(ColorScheme scheme) => [
-        const AppFieldLabel('Button recipe'),
+        AppFieldLabel(context.l10n.buttonRecipe),
         _RecipeEditor(
           recipe: _draft.language.button,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               button: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.md),
-        const AppFieldLabel('Card recipe'),
+        AppFieldLabel(context.l10n.cardRecipe),
         _RecipeEditor(
           recipe: _draft.language.card,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               card: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.md),
-        const AppFieldLabel('Toggle recipe'),
+        AppFieldLabel(context.l10n.toggleRecipe),
         _RecipeEditor(
           recipe: _draft.language.toggle,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               toggle: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.md),
-        const AppFieldLabel('FAB recipe'),
+        AppFieldLabel(context.l10n.fabRecipe),
         _RecipeEditor(
           recipe: _draft.language.fab,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               fab: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.md),
-        const AppFieldLabel('Input recipe'),
+        AppFieldLabel(context.l10n.inputRecipe),
         _RecipeEditor(
           recipe: _draft.language.input,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               input: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.md),
-        const AppFieldLabel('Chat bubble recipe'),
+        AppFieldLabel(context.l10n.chatBubbleRecipe),
         _RecipeEditor(
           recipe: _draft.language.chatBubble,
           onChanged: (r) => _setDraft(_draft.copyWith(
             language: _draft.language.copyWith(
               id: DesignLanguage.custom,
-              label: 'Custom',
+              label: context.l10n.custom,
               chatBubble: r,
             ),
           )),
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
-          'Tip: use the JSON tab for full richness — gradients, per-state '
-          'hovered/pressed/selected styles, typography, iconography, extras '
-          'slots, and global graphics (grain/sheen/vignette).',
+          context.l10n.tipUseTheJsonTabFor,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -644,7 +636,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
       ];
 
   List<Widget> _jsonTab(ColorScheme scheme) => [
-        const AppFieldLabel('decillion.theme/v1 JSON'),
+        AppFieldLabel(context.l10n.decillionThemeV1Json),
         TextField(
           controller: _json,
           maxLines: 18,
@@ -657,11 +649,11 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
         ),
         const SizedBox(height: AppSpacing.sm),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: _syncJsonIntoDraft,
             icon: const Icon(Icons.sync_rounded),
-            label: const Text('Apply JSON to draft'),
+            label: Text(context.l10n.applyJsonToDraft),
           ),
         ),
       ];
@@ -683,7 +675,7 @@ class _LanguagePreview extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${pack.language.label} · ${pack.meta.name}',
+              '${pack.language.label} · ${context.l10n.dataLoose(pack.meta.name)}',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -694,24 +686,24 @@ class _LanguagePreview extends StatelessWidget {
               runSpacing: AppSpacing.sm,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                FilledButton(onPressed: () {}, child: const Text('Primary')),
-                OutlinedButton(onPressed: () {}, child: const Text('Outline')),
-                TextButton(onPressed: () {}, child: const Text('Text')),
-                const Chip(label: Text('Chip')),
+                FilledButton(onPressed: () {}, child: Text(context.l10n.primary)),
+                OutlinedButton(onPressed: () {}, child: Text(context.l10n.outline)),
+                TextButton(onPressed: () {}, child: Text(context.l10n.text)),
+                Chip(label: Text(context.l10n.chip)),
                 SkyFab(onPressed: () {}, icon: Icons.add_rounded, mini: true),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            const TextField(
+            TextField(
               decoration: InputDecoration(
-                labelText: 'Input field',
-                hintText: 'Typed in this language',
+                labelText: context.l10n.inputField,
+                hintText: context.l10n.typedInThisLanguage,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
             SoftCard(
               child: Text(
-                'Card / panel chrome follows the language fill, radius and border.',
+                context.l10n.cardPanelChromeFollowsTheLanguage,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -803,8 +795,8 @@ class _PartAccentRow extends StatelessWidget {
         title: Text('${part.label} accent'),
         content: TextField(
           controller: controller,
-          decoration: const InputDecoration(
-            labelText: 'Hex colour',
+          decoration: InputDecoration(
+            labelText: context.l10n.hexColour,
             hintText: '#RRGGBB',
           ),
           autofocus: true,
@@ -812,18 +804,18 @@ class _PartAccentRow extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, null),
-            child: const Text('Clear'),
+            child: Text(context.l10n.clear),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
               final parsed = parseColor(controller.text.trim());
               Navigator.pop(context, parsed ?? color ?? fallback);
             },
-            child: const Text('Apply'),
+            child: Text(context.l10n.apply),
           ),
         ],
       ),
@@ -843,7 +835,7 @@ class _PartAccentRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: SoftCard(
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,
           AppSpacing.sm,
           AppSpacing.sm,
@@ -873,11 +865,11 @@ class _PartAccentRow extends StatelessWidget {
                 if (color != null)
                   TextButton(
                     onPressed: () => onChanged(null),
-                    child: const Text('Reset'),
+                    child: Text(context.l10n.reset),
                   ),
                 TextButton(
                   onPressed: () => _editHex(context),
-                  child: const Text('Hex'),
+                  child: Text(context.l10n.hex),
                 ),
               ],
             ),
@@ -913,7 +905,7 @@ class _PartAccentRow extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'Using palette accent',
+                  context.l10n.usingPaletteAccent,
                   style: TextStyle(
                     fontSize: 11,
                     color: scheme.onSurfaceVariant,
@@ -966,20 +958,20 @@ class _RecipeEditor extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text('Radius ${recipe.radius.toStringAsFixed(0)}'),
+          Text(context.l10n.radius(recipe.radius.toStringAsFixed(0))),
           Slider(
             value: recipe.radius.clamp(0, 48),
             max: 48,
             onChanged: (v) => onChanged(recipe.copyWith(radius: v)),
           ),
-          Text('Border ${recipe.borderWidth.toStringAsFixed(0)}'),
+          Text(context.l10n.border(recipe.borderWidth.toStringAsFixed(0))),
           Slider(
             value: recipe.borderWidth.clamp(0, 4),
             max: 4,
             divisions: 8,
             onChanged: (v) => onChanged(recipe.copyWith(borderWidth: v)),
           ),
-          Text('Elevation ${recipe.elevation.toStringAsFixed(0)}'),
+          Text(context.l10n.elevation(recipe.elevation.toStringAsFixed(0))),
           Slider(
             value: recipe.elevation.clamp(0, 12),
             max: 12,
@@ -988,7 +980,7 @@ class _RecipeEditor extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Ink',
+            context.l10n.ink,
             style: Theme.of(context).textTheme.labelMedium,
           ),
           Wrap(
@@ -1004,8 +996,7 @@ class _RecipeEditor extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Motion · press ${recipe.motion.pressScale.toStringAsFixed(2)} · '
-            '${recipe.motion.durationMs}ms',
+            context.l10n.motionPressMs(recipe.motion.pressScale.toStringAsFixed(2), recipe.motion.durationMs),
           ),
           Slider(
             value: recipe.motion.pressScale.clamp(0.85, 1.0),
@@ -1017,7 +1008,7 @@ class _RecipeEditor extends StatelessWidget {
               ),
             ),
           ),
-          Text('Glow ${recipe.effects.glow.toStringAsFixed(0)}'),
+          Text(context.l10n.glow(recipe.effects.glow.toStringAsFixed(0))),
           Slider(
             value: recipe.effects.glow.clamp(0, 32),
             max: 32,
@@ -1027,7 +1018,7 @@ class _RecipeEditor extends StatelessWidget {
               ),
             ),
           ),
-          Text('Sheen ${recipe.effects.sheen.toStringAsFixed(2)}'),
+          Text(context.l10n.sheen(recipe.effects.sheen.toStringAsFixed(2))),
           Slider(
             value: recipe.effects.sheen.clamp(0, 1),
             max: 1,
@@ -1037,7 +1028,7 @@ class _RecipeEditor extends StatelessWidget {
               ),
             ),
           ),
-          Text('Opacity ${recipe.effects.opacity.toStringAsFixed(2)}'),
+          Text(context.l10n.opacity(recipe.effects.opacity.toStringAsFixed(2))),
           Slider(
             value: recipe.effects.opacity.clamp(0.2, 1),
             min: 0.2,

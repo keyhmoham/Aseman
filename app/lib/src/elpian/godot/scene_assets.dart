@@ -32,7 +32,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 
 import 'godot_controller.dart';
 import 'godot_object.dart';

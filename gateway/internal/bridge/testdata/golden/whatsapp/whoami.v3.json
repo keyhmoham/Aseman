@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@whatsappbot:aseman.local",
+ "bridge_bot": "@whatsappbot:buddy.local",
  "command_prefix": "!wa",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Scan a QR code to pair the bridge to your WhatsApp account",

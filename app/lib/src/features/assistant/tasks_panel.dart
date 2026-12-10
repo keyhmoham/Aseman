@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_roles.dart';
@@ -19,7 +20,7 @@ Future<void> showTasksPanel(
       context,
       TasksPanel(dependencies: dependencies),
       maxWidth: 820,
-      barrierLabel: 'Close tasks',
+      barrierLabel: context.l10n.closeTasks,
     );
 
 /// A person's Tasks: what their agents suggested, are working on, need from
@@ -123,23 +124,23 @@ class _TasksPanelState extends State<TasksPanel> {
           children: [
             PanelHeader(
               icon: Icons.task_alt_rounded,
-              title: 'Tasks',
+              title: context.l10n.tasks,
               subtitle: needsYou > 0
-                  ? '$needsYou need${needsYou == 1 ? 's' : ''} you · $working working'
+                  ? context.l10n.needYouWorking(needsYou, needsYou == 1 ? 's' : '', working)
                   : working > 0
-                      ? '$working in motion · $suggested suggested'
-                      : 'What your agents are doing and what needs you',
+                      ? context.l10n.inMotionSuggested(working, suggested)
+                      : context.l10n.whatYourAgentsAreDoingAnd,
               onClose: () => Navigator.of(context).maybePop(),
               actions: [
                 IconButton.filledTonal(
-                  tooltip: 'Refresh',
+                  tooltip: context.l10n.refresh,
                   onPressed: _reload,
                   icon: const Icon(Icons.refresh_rounded),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: _research,
                   icon: const Icon(Icons.travel_explore_rounded, size: 18),
-                  label: Text(compact ? 'Look' : 'Look now'),
+                  label: Text(compact ? context.l10n.look : context.l10n.lookNow),
                 ),
               ],
             ),
@@ -242,13 +243,13 @@ class _PulseStrip extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  total == 0 ? 'Quiet board' : '$total on the board',
+                  total == 0 ? context.l10n.quietBoard : context.l10n.onTheBoard(total),
                   style: const TextStyle(
                       fontWeight: FontWeight.w800, fontSize: 14),
                 ),
                 const Spacer(),
                 Text(
-                  'Live',
+                  context.l10n.live2,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -297,7 +298,7 @@ class _PulseStrip extends StatelessWidget {
               runSpacing: 8,
               children: [
                 _MiniStat(
-                  label: 'Needs you',
+                  label: context.l10n.needsYou,
                   count: needsYou,
                   color: scheme.error,
                   selected: selected == 'needs_you',
@@ -305,7 +306,7 @@ class _PulseStrip extends StatelessWidget {
                       selected == 'needs_you' ? null : 'needs_you'),
                 ),
                 _MiniStat(
-                  label: 'Working',
+                  label: context.l10n.working2,
                   count: working,
                   color: scheme.primary,
                   selected: selected == 'working',
@@ -313,7 +314,7 @@ class _PulseStrip extends StatelessWidget {
                       onSelect(selected == 'working' ? null : 'working'),
                 ),
                 _MiniStat(
-                  label: 'Suggested',
+                  label: context.l10n.suggested,
                   count: suggested,
                   color: scheme.tertiary,
                   selected: selected == 'suggested',
@@ -321,7 +322,7 @@ class _PulseStrip extends StatelessWidget {
                       selected == 'suggested' ? null : 'suggested'),
                 ),
                 _MiniStat(
-                  label: 'Done',
+                  label: context.l10n.done,
                   count: done,
                   color: scheme.outline,
                   selected: selected == 'resolved',
@@ -453,14 +454,14 @@ class _EmptyTasks extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            filtered ? 'Nothing in this view' : 'A clear board',
+            filtered ? context.l10n.nothingInThisView : context.l10n.aClearBoard,
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           Text(
             filtered
-                ? 'Try another filter, or look for new suggestions.'
-                : 'Your agents suggest tasks here as they notice things, and every task you start shows its progress.',
+                ? context.l10n.tryAnotherFilterOrLookFor
+                : context.l10n.yourAgentsSuggestTasksHereAs,
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
           ),
@@ -516,7 +517,7 @@ class BriefCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Your brief · ${content['day'] ?? brief['day'] ?? ''}',
+                  context.l10n.yourBrief("${content['day'] ?? brief['day'] ?? ''}"),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     color: fg,
@@ -528,7 +529,7 @@ class BriefCard extends StatelessWidget {
           if (needs.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'Needs you',
+              context.l10n.needsYou,
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: fg,
@@ -547,7 +548,7 @@ class BriefCard extends StatelessWidget {
           if (calendar.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'Today',
+              context.l10n.today,
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: fg,
@@ -556,14 +557,14 @@ class BriefCard extends StatelessWidget {
             for (final e in calendar)
               _line(
                 '${e['summary']}',
-                e['all_day'] == true ? 'All day' : time(e['start']),
+                e['all_day'] == true ? context.l10n.allDay : time(e['start']),
                 fg,
               ),
           ],
           if (tasks.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'Tasks',
+              context.l10n.tasks,
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: fg,
@@ -576,7 +577,7 @@ class BriefCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'A quiet day: nothing needs you.',
+                context.l10n.aQuietDayNothingNeedsYou,
                 style: TextStyle(color: fg),
               ),
             ),
@@ -637,13 +638,13 @@ class TaskTile extends StatelessWidget {
           Icons.rate_review_outlined
         ),
       'failed' => ('Failed', scheme.error, Icons.error_outline_rounded),
-      'working' => ('Working', scheme.primary, Icons.autorenew_rounded),
+      'working' => (appL10n.data('Working'), scheme.primary, Icons.autorenew_rounded),
       'suggested' => (
-          'Suggested',
+          appL10n.data('Suggested'),
           scheme.tertiary,
           Icons.lightbulb_outline_rounded
         ),
-      'resolved' => ('Done', scheme.outline, Icons.check_circle_outline_rounded),
+      'resolved' => (appL10n.data('Done'), scheme.outline, Icons.check_circle_outline_rounded),
       _ => ('Task', scheme.onSurfaceVariant, Icons.task_alt_rounded),
     };
   }
@@ -662,7 +663,7 @@ class TaskTile extends StatelessWidget {
       alpha: .7,
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -721,18 +722,18 @@ class TaskTile extends StatelessWidget {
                         if (status == 'suggested') ...[
                           FilledButton(
                             onPressed: () => _do(context, 'task_start'),
-                            child: const Text('Start'),
+                            child: Text(context.l10n.start),
                           ),
                           TextButton(
                             onPressed: () => _do(context, 'task_hide'),
-                            child: const Text('Hide'),
+                            child: Text(context.l10n.hideLabel),
                           ),
                         ],
                         if (status == 'needs_input')
                           FilledButton(
                             onPressed: () async {
                               final text =
-                                  await askText(context, 'Answer', lines: 3);
+                                  await askText(context, context.l10n.answer3, lines: 3);
                               if (text != null &&
                                   text.trim().isNotEmpty &&
                                   context.mounted) {
@@ -741,24 +742,24 @@ class TaskTile extends StatelessWidget {
                                 });
                               }
                             },
-                            child: const Text('Answer'),
+                            child: Text(context.l10n.answer3),
                           ),
                         if (status == 'ready_for_review' ||
                             status == 'failed' ||
                             status == 'needs_input')
                           FilledButton.tonal(
                             onPressed: () => _do(context, 'task_resolve'),
-                            child: const Text('Resolve'),
+                            child: Text(context.l10n.resolve),
                           ),
                         if (status == 'failed' && task['retryable'] == true)
                           OutlinedButton(
                             onPressed: () => _do(context, 'task_start'),
-                            child: const Text('Try again'),
+                            child: Text(context.l10n.tryAgain),
                           ),
                         if (status == 'resolved')
                           TextButton(
                             onPressed: () => _do(context, 'task_reopen'),
-                            child: const Text('Reopen'),
+                            child: Text(context.l10n.reopen),
                           ),
               ],
             ),
@@ -826,7 +827,7 @@ class _SuggestionBannerState extends State<SuggestionBanner> {
       color: ThemeRoles.selectedFill(context),
       borderRadius: BorderRadius.circular(14),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
         child: Row(
           children: [
             Icon(
@@ -849,10 +850,10 @@ class _SuggestionBannerState extends State<SuggestionBanner> {
             ),
             TextButton(
               onPressed: () => _do('task_start'),
-              child: const Text('Start'),
+              child: Text(context.l10n.start),
             ),
             IconButton(
-              tooltip: 'Hide',
+              tooltip: context.l10n.hideLabel,
               onPressed: () => _do('task_hide'),
               icon: const Icon(Icons.close_rounded, size: 18),
             ),

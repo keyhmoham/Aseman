@@ -1,7 +1,7 @@
-import 'package:aseman/src/core/theme/app_surfaces.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/aseman_tokens.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/app_surfaces.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/buddy_tokens.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,7 +12,7 @@ void main() {
   ]) {
     test('$name theme gives every modal surface the same colour and scrim', () {
       // The pack's tokens set the overlay opacity (Sky: its own per mode).
-      final tokens = theme.extension<AsemanTokens>();
+      final tokens = theme.extension<BuddyTokens>();
       final overlay = AppSurfaces.overlay(theme.colorScheme, tokens: tokens);
       expect(theme.dialogTheme.backgroundColor, overlay);
       // Sheets / drawers paint [GlassSurface] themselves; chrome stays clear.
@@ -192,7 +192,7 @@ void main() {
 
   test('light glass stays translucent', () {
     final theme = AppTheme.fromPack(DefaultThemePacks.sky, Brightness.light);
-    final tokens = theme.extension<AsemanTokens>()!;
+    final tokens = theme.extension<BuddyTokens>()!;
     final scheme = theme.colorScheme;
     // The opacities are the pack's (Sky light: cards .96, modal chrome .88).
     expect(AppSurfaces.card(scheme, tokens: tokens).a, tokens.cardAlpha);

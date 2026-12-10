@@ -1,13 +1,13 @@
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/layout/split_pane.dart';
-import 'package:aseman/src/features/desk/presentation/compact_desk.dart';
-import 'package:aseman/src/features/desk/presentation/free_desk.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/layout/split_pane.dart';
+import 'package:buddy/src/features/desk/presentation/compact_desk.dart';
+import 'package:buddy/src/features/desk/presentation/free_desk.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 /// The desktop panes of the dashboard tabs: each pair of neighbors is joined
 /// by one handle that resizes it, the chat/desk pairs can trade places, and
@@ -31,7 +31,7 @@ void main() {
 
   Future<void> openDesktop(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -40,7 +40,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(FakeAsemanService())),
+      BuddyApp(dependencies: AppDependencies.withService(FakeBuddyService())),
     );
     await tester.pumpAndSettle();
   }

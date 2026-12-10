@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
 )
 
 const buyer int64 = 77
@@ -36,7 +36,7 @@ func TestACheckoutNeverTakesAPriceFromTheClient(t *testing.T) {
 	if co.Payment.PriceToman != 500_000 || co.Payment.Credits != 500 || co.Payment.Status != "pending" {
 		t.Fatalf("%+v", co.Payment)
 	}
-	if !strings.HasPrefix(co.StartURL, "https://ble.ir/aseman_pay_bot?start=") || co.BotURL != "https://ble.ir/aseman_pay_bot" {
+	if !strings.HasPrefix(co.StartURL, "https://ble.ir/buddy_pay_bot?start=") || co.BotURL != "https://ble.ir/buddy_pay_bot" {
 		t.Fatalf("links: %q %q", co.BotURL, co.StartURL)
 	}
 	if param := strings.SplitN(co.StartURL, "start=", 2)[1]; len(co.Code) != 9 || co.Code[4] != '-' || len(param) != 8 || strings.Contains(param, "-") {
@@ -426,7 +426,7 @@ func TestBareStartAndOtherCommandsGetHelp(t *testing.T) {
 	if !strings.Contains(r.bale.lastText(), "سلام") {
 		t.Fatalf("%q", r.bale.lastText())
 	}
-	r.say(t, buyer, 2, "/help@aseman_pay_bot")
+	r.say(t, buyer, 2, "/help@buddy_pay_bot")
 	if !strings.Contains(r.bale.lastText(), "کد") {
 		t.Fatalf("%q", r.bale.lastText())
 	}
@@ -483,7 +483,7 @@ func TestRunLearnsTheBotThenServesUpdatesInOrderAndConfirmsThem(t *testing.T) {
 	r := newRig(t, nil)
 	r.svc.setBot("")
 	co, _ := func() (*Checkout, error) {
-		r.svc.setBot("aseman_pay_bot")
+		r.svc.setBot("buddy_pay_bot")
 		c, e := r.svc.Checkout(r.ctx, acct, "c500")
 		r.svc.setBot("")
 		return c, e
@@ -505,7 +505,7 @@ func TestRunLearnsTheBotThenServesUpdatesInOrderAndConfirmsThem(t *testing.T) {
 	waitFor(t, func() bool { return r.cards.wallet(acct) == 5_000_000 })
 	cancel()
 	<-done
-	if r.svc.botName() != "aseman_pay_bot" {
+	if r.svc.botName() != "buddy_pay_bot" {
 		t.Fatal("the bot's name was not learned")
 	}
 	r.bale.mu.Lock()
@@ -567,7 +567,7 @@ func TestRunKeepsTryingWhenBaleIsUnreachable(t *testing.T) {
 	r.bale.mu.Lock()
 	r.bale.meErr = nil
 	r.bale.mu.Unlock()
-	waitFor(t, func() bool { return r.svc.botName() == "aseman_pay_bot" })
+	waitFor(t, func() bool { return r.svc.botName() == "buddy_pay_bot" })
 	cancel()
 	<-done
 }

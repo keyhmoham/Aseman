@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
 import '../../core/deferred/deferred_loader.dart';
+import '../../core/l10n/l10n.dart';
 import '../../data/models/space.dart';
 import 'agent_desk_page.dart' deferred as agent_desk;
 import 'agent_reply.dart';
@@ -24,7 +25,7 @@ class BridgedChatView extends StatelessWidget {
     final repo = dependencies.messengers;
     final api = dependencies.messengerApi;
     if (repo == null || api == null) {
-      return const Scaffold(body: Center(child: Text('Messengers are not available on this server.')));
+      return Scaffold(body: Center(child: Text(context.l10n.messengersAreNotAvailableOnThis)));
     }
     return BridgedChatPage(
       repo: repo,

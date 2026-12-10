@@ -1,5 +1,5 @@
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/elpian/html_widgets/html_embedded_content.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/html_widgets/html_embedded_content.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

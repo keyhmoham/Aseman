@@ -7,6 +7,7 @@ library;
 import 'dart:convert' show jsonDecode, jsonEncode;
 
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// The kinds of blocks the designer edits.
 enum DesignKind {
@@ -32,20 +33,20 @@ enum DesignKind {
 /// How each kind is named and drawn in the designer's palette.
 extension DesignKindInfo on DesignKind {
   String get label => switch (this) {
-    DesignKind.paragraph => 'Text',
-    DesignKind.heading => 'Heading',
-    DesignKind.bullets => 'Bullet list',
-    DesignKind.numbers => 'Numbered list',
-    DesignKind.quote => 'Quote',
-    DesignKind.code => 'Code',
-    DesignKind.table => 'Table',
-    DesignKind.chart => 'Chart',
-    DesignKind.image => 'Image',
-    DesignKind.video => 'Video',
-    DesignKind.audio => 'Audio',
-    DesignKind.card => 'Info card',
-    DesignKind.divider => 'Divider',
-    DesignKind.raw => 'Custom markup',
+    DesignKind.paragraph => appL10n.text,
+    DesignKind.heading => appL10n.heading,
+    DesignKind.bullets => appL10n.bulletList,
+    DesignKind.numbers => appL10n.numberedList,
+    DesignKind.quote => appL10n.quote,
+    DesignKind.code => appL10n.code,
+    DesignKind.table => appL10n.table,
+    DesignKind.chart => appL10n.chart,
+    DesignKind.image => appL10n.image,
+    DesignKind.video => appL10n.video,
+    DesignKind.audio => appL10n.audio2,
+    DesignKind.card => appL10n.infoCard,
+    DesignKind.divider => appL10n.divider,
+    DesignKind.raw => appL10n.customMarkup,
   };
 
   IconData get icon => switch (this) {

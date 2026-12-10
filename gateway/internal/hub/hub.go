@@ -19,10 +19,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/store"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // Errors the API maps to statuses.
@@ -116,7 +116,7 @@ func (h *Hub) User(ctx context.Context, account string) (*User, error) {
 	registered := false
 	h.Store.View(account, func(s *store.User) { registered = s.Registered })
 	if !registered {
-		if err := h.M.Register(ctx, "aseman_"+account); err != nil {
+		if err := h.M.Register(ctx, "buddy_"+account); err != nil {
 			return nil, err
 		}
 		if err := h.Store.Update(account, func(s *store.User) { s.Registered = true }); err != nil {
@@ -342,7 +342,7 @@ func (u *User) apply(r *matrix.SyncResponse) {
 func (u *User) acceptInvites(invites map[string]json.RawMessage) int {
 	joined := 0
 	for roomID, raw := range invites {
-		if inviter := inviterOf(raw, u.MXID); inviter != "" && !strings.HasPrefix(inviter, "@aseman_") {
+		if inviter := inviterOf(raw, u.MXID); inviter != "" && !strings.HasPrefix(inviter, "@buddy_") {
 			ctx, cancel := context.WithTimeout(u.ctx, 20*time.Second)
 			if err := u.mx.Join(ctx, roomID); err != nil {
 				u.h.Log.Warn("could not accept a bridge invitation", "room", roomID, "error", err)

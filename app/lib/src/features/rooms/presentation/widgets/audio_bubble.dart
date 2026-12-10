@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../shared/widgets/audio_waveform.dart';
 
@@ -201,7 +202,7 @@ class _AudioBubbleState extends State<AudioBubble> {
           ),
           const SizedBox(height: 3),
           Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(_failed ? 'Cannot play here' : _time,
+            Text(_failed ? context.l10n.cannotPlayHere : _time,
                 style: TextStyle(
                     fontSize: 11,
                     color: muted,

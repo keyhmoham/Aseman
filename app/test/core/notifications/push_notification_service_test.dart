@@ -1,13 +1,13 @@
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/notifications/push_notification_service.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/notifications/push_notification_service.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _RecordingService extends AsemanService {
-  _RecordingService() : super(AsemanApiClient(baseUrl: 'http://localhost'));
+class _RecordingService extends BuddyService {
+  _RecordingService() : super(BuddyApiClient(baseUrl: 'http://localhost'));
 
   final calls = <String>[];
   final bodies = <Map<String, dynamic>>[];
@@ -33,7 +33,7 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-            const MethodChannel('aseman/push_notifications'), null);
+            const MethodChannel('buddy/push_notifications'), null);
   });
 
   test('push notifications are unsupported on web-like desktop hosts', () {
@@ -48,7 +48,7 @@ void main() {
     final nativeCalls = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-      const MethodChannel('aseman/push_notifications'),
+      const MethodChannel('buddy/push_notifications'),
       (call) async {
         nativeCalls.add(call.method);
         if (call.method == 'requestToken' || call.method == 'currentToken') {
@@ -82,7 +82,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-      const MethodChannel('aseman/push_notifications'),
+      const MethodChannel('buddy/push_notifications'),
       (call) async {
         if (call.method == 'requestToken') return 'fcm-token';
         return null;
@@ -102,7 +102,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-      const MethodChannel('aseman/push_notifications'),
+      const MethodChannel('buddy/push_notifications'),
       (call) async => null,
     );
     final backend = _RecordingService();

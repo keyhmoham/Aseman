@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
 )
 
 const (
@@ -94,7 +94,7 @@ func (f *fakeBale) GetMe(context.Context) (User, error) {
 	if f.meErr != nil {
 		return User{}, f.meErr
 	}
-	return User{ID: 1, IsBot: true, Username: "aseman_pay_bot"}, nil
+	return User{ID: 1, IsBot: true, Username: "buddy_pay_bot"}, nil
 }
 
 func (f *fakeBale) GetUpdates(ctx context.Context, offset int64, _, _ int) ([]Update, error) {
@@ -235,7 +235,7 @@ func newRig(t *testing.T, stock map[string]int64) *rig {
 	bale, cards := &fakeBale{}, newCards(stock)
 	svc := New(testConfig(), Deps{Store: led, Bale: bale, Cards: cards, Log: quiet(), Now: clk.now})
 	svc.sleep = func(ctx context.Context, d time.Duration) { clk.add(d); time.Sleep(time.Millisecond) }
-	svc.setBot("aseman_pay_bot")
+	svc.setBot("buddy_pay_bot")
 	return &rig{svc: svc, bale: bale, cards: cards, st: st, led: led, clk: clk, ctx: context.Background()}
 }
 

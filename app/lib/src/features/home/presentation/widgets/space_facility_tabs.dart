@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/theme_chrome.dart';
 import '../../../../core/utils/context_extensions.dart';
 import '../../../../data/models/bot.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/bot_avatar.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../../shared/widgets/panel_empty.dart';
@@ -81,19 +82,18 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
       context: context,
       builder: (dialog) => AlertDialog(
         icon: const Icon(Icons.restart_alt_rounded),
-        title: const Text('Replace the computer?'),
-        content: const Text(
-          'It is rebuilt from the latest image. Everything in its files is '
-          'kept; programs running on it stop.',
+        title: Text(context.l10n.replaceTheComputer),
+        content: Text(
+          context.l10n.itIsRebuiltFromTheLatest,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Replace'),
+            child: Text(context.l10n.replace),
           ),
         ],
       ),
@@ -128,7 +128,7 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                loaded ? state.label : 'Connecting…',
+                loaded ? state.label : context.l10n.connecting,
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
@@ -140,14 +140,14 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
         const SizedBox(height: 3),
         Text(
           !loaded
-              ? 'Reading the computer…'
+              ? context.l10n.readingTheComputer
               : awake && info.idleTimeout > Duration.zero
-              ? 'Sleeps after ${_minutes(info.idleTimeout)} with nothing using it.'
+              ? context.l10n.sleepsAfterWithNothingUsingIt(_minutes(info.idleTimeout))
               : state == ComputerState.none
-              ? 'Wake it to start the project’s computer.'
+              ? context.l10n.wakeItToStartTheProject
               : state.off
-              ? 'Its files are kept while it sleeps.'
-              : 'This takes a few seconds.',
+              ? context.l10n.itsFilesAreKeptWhileIt
+              : context.l10n.thisTakesAFewSeconds,
           style: TextStyle(fontSize: 10.5, color: scheme.onSurfaceVariant),
         ),
         if (_computer.error != null && loaded) ...[
@@ -158,7 +158,7 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
               const SizedBox(width: 5),
               Expanded(
                 child: Text(
-                  'Reconnecting to the node…',
+                  context.l10n.reconnectingToTheNode,
                   style: TextStyle(fontSize: 10.5, color: scheme.error),
                 ),
               ),
@@ -169,7 +169,7 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
         FilledButton.icon(
           onPressed: _open,
           icon: const Icon(Icons.open_in_full_rounded, size: 17),
-          label: const Text('Open'),
+          label: Text(context.l10n.open),
         ),
         const SizedBox(height: 8),
         Row(
@@ -187,7 +187,7 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
                       : Icons.power_settings_new_rounded,
                   size: 17,
                 ),
-                label: Text(awake ? 'Sleep' : 'Wake up'),
+                label: Text(awake ? context.l10n.sleep : context.l10n.wakeUp),
               ),
             ),
             const SizedBox(width: 8),
@@ -197,7 +197,7 @@ class _SpaceComputerTabState extends State<SpaceComputerTab> {
                     ? null
                     : _replace,
                 icon: const Icon(Icons.restart_alt_rounded, size: 17),
-                label: const Text('Replace'),
+                label: Text(context.l10n.replace),
               ),
             ),
           ],
@@ -250,7 +250,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
   bool _preview = false;
 
   String get _path =>
-      _agent.isEmpty ? 'AGENTS.md' : '.decillion/agents/$_agent/AGENTS.md';
+      _agent.isEmpty ? 'AGENTS.md' : context.l10n.decillionAgentsAgentsMd(_agent);
   bool get _dirty => !_loading && _text.text != _saved;
 
   @override
@@ -313,9 +313,9 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
         timeout: const Duration(minutes: 5),
       );
       _saved = content;
-      if (mounted) context.showMessage('Memory saved');
+      if (mounted) context.showMessage(context.l10n.memorySaved);
     } catch (e) {
-      if (mounted) context.showMessage('Save failed: $e');
+      if (mounted) context.showMessage(context.l10n.saveFailed(e));
     }
     if (mounted) {
       setState(() {
@@ -336,16 +336,16 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
       final leave = await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
-          title: const Text('Discard your changes?'),
-          content: const Text('These notes have changes that are not saved.'),
+          title: Text(context.l10n.discardYourChanges),
+          content: Text(context.l10n.theseNotesHaveChangesThatAre),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialog, false),
-              child: const Text('Keep editing'),
+              child: Text(context.l10n.keepEditing),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(dialog, true),
-              child: const Text('Discard'),
+              child: Text(context.l10n.discard),
             ),
           ],
         ),
@@ -370,8 +370,8 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
         children: [
           Text(
             agent == null
-                ? 'What every agent here knows: conventions, decisions, where things are.'
-                : 'What ${agent.name} keeps for itself.',
+                ? context.l10n.whatEveryAgentHereKnowsConventions
+                : context.l10n.whatKeepsForItself(agent.name),
             style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
           ),
           if (widget.agents.isNotEmpty) ...[
@@ -381,7 +381,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
               runSpacing: 6,
               children: [
                 _WhoseChip(
-                  label: 'Shared',
+                  label: context.l10n.shared,
                   icon: Icons.groups_2_outlined,
                   selected: _agent.isEmpty,
                   onTap: () => _choose(''),
@@ -416,7 +416,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
                     child: Row(
                       children: [
                         Icon(
@@ -438,12 +438,12 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                               ),
                               Text(
                                 _loading
-                                    ? 'Loading…'
+                                    ? context.l10n.loading2
                                     : _saving
-                                    ? 'Saving…'
+                                    ? context.l10n.saving
                                     : _dirty
-                                    ? 'Unsaved changes'
-                                    : 'Saved',
+                                    ? context.l10n.unsavedChanges
+                                    : context.l10n.saved,
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   color: _dirty
@@ -455,7 +455,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                           ),
                         ),
                         IconButton(
-                          tooltip: _preview ? 'Edit' : 'Preview',
+                          tooltip: _preview ? context.l10n.edit : context.l10n.preview,
                           visualDensity: VisualDensity.compact,
                           iconSize: 18,
                           isSelected: _preview,
@@ -482,7 +482,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                         ? (_text.text.trim().isEmpty
                               ? Center(
                                   child: Text(
-                                    'Nothing written yet.',
+                                    context.l10n.nothingWrittenYet,
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: scheme.onSurfaceVariant,
@@ -524,7 +524,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
               if (_dirty) ...[
                 TextButton(
                   onPressed: _saving ? null : _discard,
-                  child: const Text('Discard'),
+                  child: Text(context.l10n.discard),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -541,7 +541,7 @@ class _SpaceMemoryTabState extends State<SpaceMemoryTab> {
                           _dirty ? Icons.save_outlined : Icons.check_rounded,
                           size: 17,
                         ),
-                  label: Text(_dirty ? 'Save' : 'Saved'),
+                  label: Text(_dirty ? context.l10n.save : context.l10n.saved),
                 ),
               ),
             ],
@@ -685,19 +685,18 @@ class _SpacePreviewsTabState extends State<SpacePreviewsTab> {
       context: context,
       builder: (dialog) => AlertDialog(
         icon: const Icon(Icons.link_off_rounded),
-        title: Text('Remove ${p.title}?'),
-        content: const Text(
-          'Its link stops working. The app itself keeps running on the '
-          'computer and can be published again.',
+        title: Text(context.l10n.remove5(p.title)),
+        content: Text(
+          context.l10n.itsLinkStopsWorkingTheApp,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Remove'),
+            child: Text(context.l10n.remove),
           ),
         ],
       ),
@@ -711,7 +710,7 @@ class _SpacePreviewsTabState extends State<SpacePreviewsTab> {
       );
       setState(() => _previews = [..._previews]..remove(p));
     } catch (e) {
-      if (mounted) context.showMessage('Remove failed: $e');
+      if (mounted) context.showMessage(context.l10n.removeFailed(e));
     }
   }
 
@@ -724,7 +723,7 @@ class _SpacePreviewsTabState extends State<SpacePreviewsTab> {
         FilledButton.tonalIcon(
           onPressed: _publish,
           icon: const Icon(Icons.add_link_rounded, size: 17),
-          label: const Text('Publish a port'),
+          label: Text(context.l10n.publishAPort),
         ),
         const SizedBox(height: 10),
         Expanded(
@@ -737,14 +736,14 @@ class _SpacePreviewsTabState extends State<SpacePreviewsTab> {
                   onRefresh: reload,
                   child: _previews.isEmpty
                       ? ListView(
-                          children: const [
-                            SizedBox(height: 24),
+                          children: [
+                            const SizedBox(height: 24),
                             PanelEmpty(
                               compact: true,
                               icon: Icons.web_asset_rounded,
-                              title: 'No previews yet',
+                              title: context.l10n.noPreviewsYet,
                               message:
-                                  'When an app runs on the computer, publish its port to open it here. Agents publish what they build too.',
+                                  context.l10n.whenAnAppRunsOnThe,
                             ),
                           ],
                         )
@@ -776,7 +775,7 @@ class _PreviewCard extends StatelessWidget {
     required this.onOpen,
     required this.onRemove,
   });
-  final AsemanService service;
+  final BuddyService service;
   final PublishedPreview preview;
   final ComputerState state;
   final VoidCallback onOpen;
@@ -821,7 +820,7 @@ class _PreviewCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Port ${preview.port}',
+                          context.l10n.port(preview.port),
                           style: TextStyle(
                             fontSize: 10,
                             color: scheme.onSurfaceVariant,
@@ -836,31 +835,31 @@ class _PreviewCard extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                     ),
-                    child: const Text('Open'),
+                    child: Text(context.l10n.open),
                   ),
                   AppPopupMenuButton<String>(
-                    tooltip: 'More',
+                    tooltip: context.l10n.more,
                     iconSize: 19,
                     padding: EdgeInsets.zero,
                     onSelected: (v) => switch (v) {
                       'copy' => copyPreviewLink(context, service, preview.page),
                       _ => onRemove(),
                     },
-                    itemBuilder: (_) => const [
+                    itemBuilder: (_) => [
                       PopupMenuItem(
                         value: 'copy',
                         child: ListTile(
                           dense: true,
-                          leading: Icon(Icons.link_rounded),
-                          title: Text('Copy link'),
+                          leading: const Icon(Icons.link_rounded),
+                          title: Text(context.l10n.copyLink),
                         ),
                       ),
                       PopupMenuItem(
                         value: 'remove',
                         child: ListTile(
                           dense: true,
-                          leading: Icon(Icons.link_off_rounded),
-                          title: Text('Remove'),
+                          leading: const Icon(Icons.link_off_rounded),
+                          title: Text(context.l10n.remove),
                         ),
                       ),
                     ],
@@ -878,7 +877,7 @@ class _PreviewCard extends StatelessWidget {
 /// Publishes a port of the computer: what is served there gets a link.
 class _PublishDialog extends StatefulWidget {
   const _PublishDialog({required this.service, required this.spaceId});
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
   @override
   State<_PublishDialog> createState() => _PublishDialogState();
@@ -939,17 +938,16 @@ class _PublishDialogState extends State<_PublishDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     icon: const Icon(Icons.add_link_rounded),
-    title: const Text('Publish a port'),
+    title: Text(context.l10n.publishAPort),
     content: SizedBox(
       width: 340,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Gives what an app serves on the computer a private link that '
-            'members of this space can open.',
-            style: TextStyle(fontSize: 12.5),
+          Text(
+            context.l10n.givesWhatAnAppServesOn,
+            style: const TextStyle(fontSize: 12.5),
           ),
           const SizedBox(height: 14),
           TextField(
@@ -957,8 +955,8 @@ class _PublishDialogState extends State<_PublishDialog> {
             autofocus: true,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: const InputDecoration(
-              labelText: 'Port',
+            decoration: InputDecoration(
+              labelText: context.l10n.port2,
               hintText: '3000',
             ),
             onSubmitted: (_) => _submit(),
@@ -966,9 +964,9 @@ class _PublishDialogState extends State<_PublishDialog> {
           const SizedBox(height: 10),
           TextField(
             controller: _name,
-            decoration: const InputDecoration(
-              labelText: 'Name (optional)',
-              hintText: 'My app',
+            decoration: InputDecoration(
+              labelText: context.l10n.nameOptional,
+              hintText: context.l10n.myApp,
             ),
             onSubmitted: (_) => _submit(),
           ),
@@ -988,7 +986,7 @@ class _PublishDialogState extends State<_PublishDialog> {
     actions: [
       TextButton(
         onPressed: _busy ? null : () => Navigator.pop(context),
-        child: const Text('Cancel'),
+        child: Text(context.l10n.cancel),
       ),
       FilledButton(
         onPressed: _busy ? null : _submit,
@@ -998,7 +996,7 @@ class _PublishDialogState extends State<_PublishDialog> {
                 height: 16,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Text('Publish'),
+            : Text(context.l10n.publish),
       ),
     ],
   );

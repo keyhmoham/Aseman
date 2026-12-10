@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:aseman/src/data/models/llm_provider.dart';
+import 'package:buddy/src/data/models/llm_provider.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 /// Backend responses shaped like the node's admin actions, with long values
 /// so layout problems surface in tests rather than in production.
@@ -158,14 +158,14 @@ Map<String, dynamic> adminFixtures() {
       'nodes': [
         {
           'id': 'node-a',
-          'url': 'https://node-a.aseman.example.com',
+          'url': 'https://node-a.buddy.example.com',
           'status': 'healthy',
           'is_central': true,
           'last_seen': now
         },
         {
           'id': 'node-b',
-          'url': 'https://node-b.aseman.example.com',
+          'url': 'https://node-b.buddy.example.com',
           'status': 'unreachable',
           'last_seen': now
         },
@@ -404,11 +404,11 @@ Map<String, dynamic> adminFixtures() {
       'volumes': [
         {
           'id': 'vol_0123456789abcdef',
-          'name': 'aseman-space-1',
+          'name': 'buddy-space-1',
           'project': {'id': 'space-1', 'name': 'Atlas Collective research space'},
           'created_at': now,
         },
-        {'id': 'vol_orphan_0123', 'name': 'aseman-old', 'created_at': now},
+        {'id': 'vol_orphan_0123', 'name': 'buddy-old', 'created_at': now},
       ]
     },
     'settings.get': {
@@ -490,7 +490,7 @@ Map<String, dynamic> adminFixtures() {
 }
 
 /// Fake service answering every admin action from [fixtures].
-class AdminFakeService extends FakeAsemanService {
+class AdminFakeService extends FakeBuddyService {
   AdminFakeService(this.fixtures);
   final Map<String, dynamic> fixtures;
 

@@ -31,5 +31,5 @@ Cells: 1 hardware check · 2 install · 3 configuration · 4 build the dataset �
 7 smoke test · 8 train · 9 metrics · 10 merge · 11 serve with vLLM · 12 Cloudflare tunnel ·
 13 end-to-end API test.
 
-Cells 2–10 are built from `colab/kaggle/` in the Aseman repository (`python3 colab/build_notebook.py`). Edit those files,
+Cells 2–10 are built from `colab/kaggle/` in the Buddy repository (`python3 colab/build_notebook.py`). Edit those files,
 not this notebook.

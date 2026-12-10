@@ -14,5 +14,5 @@ void main() {
   if (kIsWeb) {
     unawaited(BrowserContextMenu.disableContextMenu());
   }
-  runApp(AsemanApp(dependencies: AppDependencies.create()));
+  runApp(BuddyApp(dependencies: AppDependencies.create()));
 }

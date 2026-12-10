@@ -1,4 +1,4 @@
-import 'package:aseman/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/elpian.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../agui/agui.dart';
 import '../../../../app_dependencies.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -16,7 +17,7 @@ import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/agent_humanoid.dart';
 import '../../../../data/models/bot.dart';
 import '../../../../data/models/space.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/avatar.dart';
 import '../../../../shared/widgets/bot_avatar.dart';
 import '../../../../shared/widgets/mini_tag.dart';
@@ -27,6 +28,8 @@ import '../../../assistant/assistant.dart';
 import '../../../home/presentation/widgets/routines_panel.dart';
 import '../../../search_feed/presentation/post_editor.dart';
 import '../../../search_feed/presentation/rich_post_content.dart';
+import '../../../tools/connect/mcp_login_card.dart';
+import '../../../tools/domain/mcp_directory.dart';
 import '../../../voice/voice_model.dart';
 import '../../../voice/voice_recorder.dart';
 import '../../../voice/voice_recorder_bar.dart';
@@ -34,8 +37,6 @@ import '../../domain/room_work.dart';
 import '../room_chat_scroll.dart';
 import '../room_work_controller.dart';
 import 'attachment_bubble.dart';
-import '../../../tools/connect/mcp_login_card.dart';
-import '../../../tools/domain/mcp_directory.dart';
 import 'forward_message_sheet.dart';
 import 'message_edit_history.dart';
 import 'room_threads.dart';
@@ -204,7 +205,7 @@ class RoomChat extends StatefulWidget {
   /// Direct (person-to-person) chat.
   final bool direct;
 
-  /// Personal Aseman chat (self-chat).
+  /// Personal Buddy chat (self-chat).
   final bool saved;
 
   /// When the list header is hidden, the host reads these to keep Work and
@@ -497,9 +498,9 @@ class _RoomChatState extends State<RoomChat> {
     final error = await work.stopAll();
     if (error != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Some work could not be stopped: only the person who asked for it or a project manager can stop it.',
+            context.l10n.someWorkCouldNotBeStopped,
           ),
         ),
       );
@@ -513,7 +514,7 @@ class _RoomChatState extends State<RoomChat> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not answer: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotAnswer(e))));
       }
     }
   }
@@ -592,8 +593,8 @@ class _RoomChatState extends State<RoomChat> {
     final agents = widget.mentionable;
     if (agents.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No agents in this workspace to mention.'),
+        SnackBar(
+          content: Text(context.l10n.noAgentsInThisWorkspaceTo),
         ),
       );
       return;
@@ -607,11 +608,11 @@ class _RoomChatState extends State<RoomChat> {
           height: 360,
           child: Column(
             children: [
-              const Padding(
-                padding: EdgeInsets.all(16),
+              Padding(
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Mention an agent',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                  context.l10n.mentionAnAgent,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
                 ),
               ),
               Expanded(
@@ -762,23 +763,23 @@ class _RoomChatState extends State<RoomChat> {
     final canWrite = widget.onSend != null && widget.composerNotice == null;
     final canSocial = widget.dependencies != null && m.id.isNotEmpty;
     final actions = <(IconData, String, String)>[
-      if (canWrite) (Icons.reply_rounded, 'Reply', 'reply'),
-      if (canSocial) (Icons.add_reaction_outlined, 'React', 'react'),
+      if (canWrite) (Icons.reply_rounded, appL10n.data('Reply'), 'reply'),
+      if (canSocial) (Icons.add_reaction_outlined, appL10n.data('React'), 'react'),
       if (widget.dependencies != null &&
           (m.body.trim().isNotEmpty || m.attachments.isNotEmpty))
-        (Icons.forward_rounded, 'Forward', 'forward'),
-      if (m.body.trim().isNotEmpty) (Icons.copy_rounded, 'Copy text', 'copy'),
+        (Icons.forward_rounded, appL10n.data('Forward'), 'forward'),
+      if (m.body.trim().isNotEmpty) (Icons.copy_rounded, appL10n.data('Copy text'), 'copy'),
       if (mine && widget.onEdit != null && canWrite && m.body.trim().isNotEmpty)
-        (Icons.edit_outlined, 'Edit', 'edit'),
+        (Icons.edit_outlined, appL10n.data('Edit'), 'edit'),
       if (m.edited && widget.dependencies != null)
-        (Icons.history_rounded, 'Edit history', 'history'),
+        (Icons.history_rounded, appL10n.data('Edit history'), 'history'),
       if (canSocial && !mine && m.attachments.isNotEmpty)
-        (Icons.bookmark_add_outlined, 'Keep files', 'keep'),
-      if (canSocial) (Icons.visibility_off_outlined, 'Hide for me', 'hide'),
+        (Icons.bookmark_add_outlined, appL10n.data('Keep files'), 'keep'),
+      if (canSocial) (Icons.visibility_off_outlined, appL10n.data('Hide for me'), 'hide'),
       if ((mine || widget.canModerate) && widget.onDelete != null)
-        (Icons.delete_outline_rounded, 'Delete for everyone', 'delete'),
+        (Icons.delete_outline_rounded, appL10n.data('Delete for everyone'), 'delete'),
       if (!mine && widget.onReport != null)
-        (Icons.flag_outlined, 'Report', 'report'),
+        (Icons.flag_outlined, appL10n.data('Report'), 'report'),
     ];
     if (actions.isEmpty) return;
     final picked = await showAppPicker<String>(
@@ -819,7 +820,7 @@ class _RoomChatState extends State<RoomChat> {
         if (mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(const SnackBar(content: Text('Copied')));
+          ).showSnackBar(SnackBar(content: Text(context.l10n.copied)));
         }
       case 'edit':
         setState(() {
@@ -854,16 +855,16 @@ class _RoomChatState extends State<RoomChat> {
           context: context,
           builder: (context) => AlertDialog(
             icon: const Icon(Icons.delete_outline_rounded),
-            title: const Text('Delete this message?'),
-            content: const Text('It is removed for everyone in the chat.'),
+            title: Text(context.l10n.deleteThisMessage),
+            content: Text(context.l10n.itIsRemovedForEveryoneIn),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Delete'),
+                child: Text(context.l10n.delete2),
               ),
             ],
           ),
@@ -914,13 +915,13 @@ class _RoomChatState extends State<RoomChat> {
         setState(() => _myReaction[m.id] = emoji);
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Reacted $emoji')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.reacted(emoji))));
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not react: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotReact(e))));
       }
     }
   }
@@ -938,13 +939,13 @@ class _RoomChatState extends State<RoomChat> {
         setState(() => _hiddenHere.add(m.id));
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Hidden for you')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.hiddenForYou)));
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not hide: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotHide(e))));
       }
     }
   }
@@ -965,13 +966,13 @@ class _RoomChatState extends State<RoomChat> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Kept in your storage')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.keptInYourStorage)));
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not keep files: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotKeepFiles(e))));
       }
     }
   }
@@ -1017,7 +1018,7 @@ class _RoomChatState extends State<RoomChat> {
     final who = _isMine(target) ? 'yourself' : _senderOf(target).name;
     return Container(
       margin: const EdgeInsets.fromLTRB(4, 2, 4, 6),
-      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
@@ -1036,7 +1037,7 @@ class _RoomChatState extends State<RoomChat> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  editing != null ? 'Edit message' : 'Reply to $who',
+                  editing != null ? context.l10n.editMessage : context.l10n.replyTo(who),
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
@@ -1056,7 +1057,7 @@ class _RoomChatState extends State<RoomChat> {
             ),
           ),
           IconButton(
-            tooltip: editing != null ? 'Cancel edit' : 'Cancel reply',
+            tooltip: editing != null ? context.l10n.cancelEdit : context.l10n.cancelReply,
             visualDensity: VisualDensity.compact,
             onPressed: () => setState(() {
               if (_editing != null) input.clear();
@@ -1076,10 +1077,10 @@ class _RoomChatState extends State<RoomChat> {
     var body = parsed.caption.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (body.isEmpty && parsed.surface != null) {
       final title = parsed.surface!.title.trim();
-      body = title.isNotEmpty ? title : 'Interactive UI';
+      body = title.isNotEmpty ? title : appL10n.interactiveUi;
     }
     if (body.isNotEmpty) return body;
-    return m.attachments.isEmpty ? 'Message' : '📎 Attachment';
+    return m.attachments.isEmpty ? appL10n.message2 : appL10n.attachment2;
   }
 
   /// The picture of [m]'s sender: as the node sent it with the message, else
@@ -1150,7 +1151,7 @@ class _RoomChatState extends State<RoomChat> {
       return (
         name: m.senderName.isNotEmpty && m.senderId != widget.me
             ? m.senderName
-            : 'Decillion assistant',
+            : appL10n.data('Decillion assistant'),
         agent: true,
       );
     }
@@ -1182,7 +1183,7 @@ class _RoomChatState extends State<RoomChat> {
         children: [
           if (original != null)
             Text(
-              _isMine(original) ? 'You' : _senderOf(original).name,
+              _isMine(original) ? context.l10n.you : _senderOf(original).name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1192,7 +1193,7 @@ class _RoomChatState extends State<RoomChat> {
               ),
             ),
           Text(
-            original == null ? 'An earlier message' : _quoteText(original),
+            original == null ? context.l10n.anEarlierMessage : _quoteText(original),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -1222,7 +1223,7 @@ class _RoomChatState extends State<RoomChat> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Add to message',
+                context.l10n.addToMessage,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
@@ -1234,21 +1235,21 @@ class _RoomChatState extends State<RoomChat> {
                 spacing: 10,
                 runSpacing: 10,
                 children: [
-                  _attachOption(Icons.photo_rounded, 'Photo / GIF', () {
+                  _attachOption(Icons.photo_rounded, context.l10n.photoGif, () {
                     Navigator.pop(context);
                     _pickFile(_imageTypes);
                   }),
-                  _attachOption(Icons.videocam_rounded, 'Video', () {
+                  _attachOption(Icons.videocam_rounded, context.l10n.video, () {
                     Navigator.pop(context);
                     _pickFile(_videoTypes);
                   }),
-                  _attachOption(Icons.audiotrack_rounded, 'Audio file', () {
+                  _attachOption(Icons.audiotrack_rounded, context.l10n.audioFile, () {
                     Navigator.pop(context);
                     _pickFile(_audioTypes);
                   }),
                   _attachOption(
                     Icons.insert_drive_file_rounded,
-                    'Document',
+                    context.l10n.document,
                     () {
                       Navigator.pop(context);
                       _pickFile(_documentTypes);
@@ -1258,7 +1259,7 @@ class _RoomChatState extends State<RoomChat> {
                   // context; the agent works in it there.
                   _attachOption(
                     Icons.folder_shared_rounded,
-                    'Project folder',
+                    context.l10n.projectFolder,
                     () {
                       Navigator.pop(context);
                       _attachFolder();
@@ -1266,7 +1267,7 @@ class _RoomChatState extends State<RoomChat> {
                   ),
                   _attachOption(
                     Icons.auto_awesome_rounded,
-                    'Design a message',
+                    context.l10n.designAMessage,
                     () {
                       Navigator.pop(context);
                       _openDesigner();
@@ -1308,16 +1309,16 @@ class _RoomChatState extends State<RoomChat> {
     );
   }
 
-  static const _imageTypes = [
+  static List<XTypeGroup> get _imageTypes => [
     XTypeGroup(
-      label: 'Images',
+      label: appL10n.data('Images'),
       mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
       extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp'],
     ),
   ];
-  static const _videoTypes = [
+  static List<XTypeGroup> get _videoTypes => [
     XTypeGroup(
-      label: 'Videos',
+      label: appL10n.data('Videos'),
       mimeTypes: [
         'video/mp4',
         'video/quicktime',
@@ -1328,9 +1329,9 @@ class _RoomChatState extends State<RoomChat> {
       extensions: ['mp4', 'mov', 'webm', 'ogv', 'avi', 'mkv'],
     ),
   ];
-  static const _audioTypes = [
+  static List<XTypeGroup> get _audioTypes => [
     XTypeGroup(
-      label: 'Audio',
+      label: appL10n.data('Audio'),
       mimeTypes: [
         'audio/mpeg',
         'audio/mp4',
@@ -1356,9 +1357,9 @@ class _RoomChatState extends State<RoomChat> {
       ],
     ),
   ];
-  static const _documentTypes = [
+  static List<XTypeGroup> get _documentTypes => [
     XTypeGroup(
-      label: 'Documents',
+      label: appL10n.data('Documents'),
       mimeTypes: [
         'application/pdf',
         'text/plain',
@@ -1429,7 +1430,7 @@ class _RoomChatState extends State<RoomChat> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Read failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.readFailed(e))));
     }
   }
 
@@ -1537,9 +1538,9 @@ class _RoomChatState extends State<RoomChat> {
       if (!voiceLongEnough(file.durationMs)) {
         await _cancelVoiceMessage();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'That was too short. Tap the mic and speak, then send.',
+              context.l10n.thatWasTooShortTapThe,
             ),
           ),
         );
@@ -1554,7 +1555,7 @@ class _RoomChatState extends State<RoomChat> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Record failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.recordFailed(e))));
     }
   }
 
@@ -1586,7 +1587,7 @@ class _RoomChatState extends State<RoomChat> {
         if (!mounted) return;
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Record failed: $e')));
+        ).showSnackBar(SnackBar(content: Text(context.l10n.recordFailed(e))));
         return;
       }
     }
@@ -1595,9 +1596,9 @@ class _RoomChatState extends State<RoomChat> {
       await _cancelVoiceMessage();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'That was too short. Tap the mic and speak, then send.',
+            context.l10n.thatWasTooShortTapThe,
           ),
         ),
       );
@@ -1624,7 +1625,7 @@ class _RoomChatState extends State<RoomChat> {
       );
       await _uploadDraft(draft);
       if (!draft.uploaded || draft.fileId.isEmpty) {
-        throw StateError(draft.error ?? 'Upload failed');
+        throw StateError(draft.error ?? appL10n.uploadFailed);
       }
       await widget.onSend?.call('', const [], [
         draft.fileId,
@@ -1635,7 +1636,7 @@ class _RoomChatState extends State<RoomChat> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Voice send failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.voiceSendFailed(e))));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -1716,7 +1717,7 @@ class _RoomChatState extends State<RoomChat> {
                         ),
                       ),
                       Text(
-                        'ready to send',
+                        context.l10n.readyToSend,
                         style: TextStyle(
                           fontSize: 8,
                           color: AppColors.successOf(context),
@@ -1940,7 +1941,7 @@ class _RoomChatState extends State<RoomChat> {
     if (waiting > 0) {
       return _WorkingIndicator(
         agent: work!.queued.first.botName,
-        detail: 'waiting to start',
+        detail: context.l10n.waitingToStart,
         waiting: waiting - 1,
       );
     }
@@ -1957,12 +1958,12 @@ class _RoomChatState extends State<RoomChat> {
     final scheme = Theme.of(context).colorScheme;
     final names = widget.typing;
     final who = names.length == 1
-        ? '${names.first} is typing…'
+        ? context.l10n.isTyping(names.first)
         : names.length == 2
-        ? '${names[0]} and ${names[1]} are typing…'
-        : 'Several people are typing…';
+        ? context.l10n.andAreTyping(names[0], names[1])
+        : context.l10n.severalPeopleAreTyping;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(42, 8, 12, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(42, 8, 12, 4),
       child: Text(
         who,
         style: TextStyle(
@@ -1979,7 +1980,7 @@ class _RoomChatState extends State<RoomChat> {
     final deps = widget.dependencies;
     final count = widget.messages.where((m) => m.kind != 'log').length;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 12),
       child: LayoutBuilder(
         builder: (context, constraints) => Row(
           children: [
@@ -2024,7 +2025,7 @@ class _RoomChatState extends State<RoomChat> {
                   const SizedBox(height: 2),
                   if (widget.threadTitle.isNotEmpty)
                     Text(
-                      'Thread · ${widget.threadTitle}',
+                      context.l10n.thread(widget.threadTitle),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -2036,7 +2037,7 @@ class _RoomChatState extends State<RoomChat> {
                   else
                     Text(
                       widget.subtitle ??
-                          (count == 0 ? 'Live room' : '$count messages'),
+                          (count == 0 ? appL10n.data('Live room') : appL10n.messagesCountPlural(count)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -2085,8 +2086,8 @@ class _RoomChatState extends State<RoomChat> {
         widget.onThread != null &&
         deps != null;
     final threadsLabel = widget.threadTitle.isEmpty
-        ? 'Threads'
-        : 'Threads (in “${widget.threadTitle}”)';
+        ? context.l10n.threads
+        : context.l10n.threadsIn(widget.threadTitle);
     Future<void> openThreads() async {
       final picked = await showRoomThreads(
         context,
@@ -2118,7 +2119,7 @@ class _RoomChatState extends State<RoomChat> {
     if (compact) {
       return [
         PopupMenuButton<VoidCallback>(
-          tooltip: 'Room actions',
+          tooltip: context.l10n.roomActions,
           icon: const Icon(Icons.more_horiz_rounded, size: 20),
           onSelected: (run) => run(),
           itemBuilder: (_) => [
@@ -2135,21 +2136,21 @@ class _RoomChatState extends State<RoomChat> {
             PopupMenuItem(
               value: openWork ?? () {},
               enabled: openWork != null,
-              child: const ListTile(
+              child: ListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.history_rounded, size: 18),
-                title: Text('Work'),
+                leading: const Icon(Icons.history_rounded, size: 18),
+                title: Text(context.l10n.work),
               ),
             ),
             PopupMenuItem(
               value: openRoutines ?? () {},
               enabled: openRoutines != null,
-              child: const ListTile(
+              child: ListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.schedule_rounded, size: 18),
-                title: Text('Routines'),
+                leading: const Icon(Icons.schedule_rounded, size: 18),
+                title: Text(context.l10n.routines),
               ),
             ),
           ],
@@ -2169,14 +2170,14 @@ class _RoomChatState extends State<RoomChat> {
         const SizedBox(width: 4),
       ],
       IconButton.filledTonal(
-        tooltip: 'Work',
+        tooltip: context.l10n.work,
         visualDensity: VisualDensity.compact,
         onPressed: openWork,
         icon: const Icon(Icons.history_rounded, size: 18),
       ),
       const SizedBox(width: 4),
       IconButton.filledTonal(
-        tooltip: 'Routines',
+        tooltip: context.l10n.routines,
         visualDensity: VisualDensity.compact,
         onPressed: openRoutines,
         icon: const Icon(Icons.schedule_rounded, size: 18),
@@ -2269,7 +2270,7 @@ class _RoomChatState extends State<RoomChat> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Wrap(
                     spacing: 6,
                     runSpacing: 6,
@@ -2281,7 +2282,7 @@ class _RoomChatState extends State<RoomChat> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 2, 6, 4),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Wrap(
                     spacing: 6,
                     runSpacing: 4,
@@ -2357,12 +2358,12 @@ class _RoomChatState extends State<RoomChat> {
     final actions = [
       _composerAction(
         Icons.add_rounded,
-        'Attach file',
+        context.l10n.attachFile,
         canAttach ? (ctx) => _showAttachSheet(ctx) : null,
       ),
       _composerAction(
         Icons.alternate_email_rounded,
-        'Mention an agent',
+        context.l10n.mentionAnAgent,
         (ctx) => _pickMention(ctx),
       ),
     ];
@@ -2377,8 +2378,8 @@ class _RoomChatState extends State<RoomChat> {
       style: const TextStyle(fontSize: 15),
       decoration: InputDecoration(
         hintText: (_work?.questions.isNotEmpty ?? false)
-            ? 'Answer ${_work!.questions.first.agent}…'
-            : widget.hint,
+            ? context.l10n.answer2(_work!.questions.first.agent)
+            : context.l10n.data(widget.hint),
         hintMaxLines: 1,
         filled: false,
         isDense: true,
@@ -2400,7 +2401,7 @@ class _RoomChatState extends State<RoomChat> {
     final Widget send;
     if (stop) {
       send = IconButton.filled(
-        tooltip: 'Stop the work in progress',
+        tooltip: context.l10n.stopTheWorkInProgress,
         style: _composerSendStyle(
           backgroundColor: scheme.error,
           foregroundColor: scheme.onError,
@@ -2411,14 +2412,14 @@ class _RoomChatState extends State<RoomChat> {
     } else if (recordVoice) {
       // Empty composer: filled mic records a voice note (not STT).
       send = IconButton.filled(
-        tooltip: 'Record a voice message',
+        tooltip: context.l10n.recordAVoiceMessage,
         style: _composerSendStyle(),
         onPressed: _sending ? null : () => unawaited(_startVoiceMessage()),
         icon: const Icon(Icons.mic_rounded, size: 20),
       );
     } else {
       send = IconButton.filled(
-        tooltip: 'Send',
+        tooltip: context.l10n.send,
         style: _composerSendStyle(),
         onPressed: _sending ? null : () => _submit(input.text),
         icon: _sending
@@ -2493,7 +2494,7 @@ class _RoomChatState extends State<RoomChat> {
     }
     final known = widget.memberNames[id];
     if (known != null && known.isNotEmpty) return (name: known, agent: false);
-    if (id.isEmpty) return (name: 'Unknown', agent: false);
+    if (id.isEmpty) return (name: appL10n.data('Unknown'), agent: false);
     return (
       name: id.length > 8 ? 'Member ${id.substring(id.length - 4)}' : id,
       agent: false,
@@ -2510,7 +2511,7 @@ class _RoomChatState extends State<RoomChat> {
     if (m.kind == 'tool') {
       return const SizedBox.shrink();
     }
-    // Agentic-flow content (aseman's plans, dispatches, tool/sandbox outputs)
+    // Agentic-flow content (buddy's plans, dispatches, tool/sandbox outputs)
     // renders as a collapsible log section rather than a chat bubble.
     if (m.kind == 'log') {
       return _LogSection(
@@ -2582,7 +2583,7 @@ class _RoomChatState extends State<RoomChat> {
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: _ProxyOpenButton(
-                  title: _proxyTitle(m.body) ?? 'Sandbox service',
+                  title: _proxyTitle(m.body) ?? context.l10n.sandboxService,
                   service: deps.service,
                   page: _proxyPathIn(m.body) ?? '',
                 ),
@@ -2619,7 +2620,7 @@ class _RoomChatState extends State<RoomChat> {
                   Icon(
                     seen ? Icons.done_all_rounded : Icons.done_rounded,
                     size: 13,
-                    semanticLabel: seen ? 'Seen' : 'Sent',
+                    semanticLabel: seen ? context.l10n.seen : context.l10n.sent,
                     color: seen ? scheme.primary : fg.withValues(alpha: .65),
                   ),
                 ],
@@ -2696,7 +2697,7 @@ class _RoomChatState extends State<RoomChat> {
                 children: [
                   if (!mine && !continued)
                     Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 3),
+                      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 3),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -2970,7 +2971,7 @@ class _ProxyOpenButton extends StatelessWidget {
   });
 
   final String title;
-  final AsemanService service;
+  final BuddyService service;
   final String page;
 
   Future<void> _open(BuildContext context) async {
@@ -2979,9 +2980,9 @@ class _ProxyOpenButton extends StatelessWidget {
     } catch (_) {
       if (context.mounted)
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Could not open preview. Try again or download the delivered files.',
+              context.l10n.couldNotOpenPreviewTryAgain,
             ),
           ),
         );
@@ -2993,7 +2994,7 @@ class _ProxyOpenButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final target = workspacePageTarget(context);
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Material(
         color: scheme.primary,
         borderRadius: AppShape.borderRadius(context, 12),
@@ -3018,9 +3019,9 @@ class _ProxyOpenButton extends StatelessWidget {
                 Flexible(
                   child: Text(
                     switch (target) {
-                      WorkspacePageTarget.desk => 'Open on the desk',
-                      WorkspacePageTarget.screen => 'Open page',
-                      WorkspacePageTarget.browser => 'Open in browser',
+                      WorkspacePageTarget.desk => context.l10n.openOnTheDesk,
+                      WorkspacePageTarget.screen => context.l10n.openPage,
+                      WorkspacePageTarget.browser => context.l10n.openInBrowser,
                     },
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -3066,13 +3067,13 @@ class _NoMessages extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 14),
-            const Text(
-              'No messages yet',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            Text(
+              context.l10n.noMessagesYet,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(
-              'Say hello, or mention an agent with @ to put it to work.',
+              context.l10n.sayHelloOrMentionAnAgent,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
             ),
@@ -3115,7 +3116,7 @@ class _EditedLabel extends StatelessWidget {
     );
     if (onTap == null) return label;
     return Tooltip(
-      message: 'View edit history',
+      message: context.l10n.viewEditHistory,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(6),
@@ -3169,9 +3170,9 @@ class _WorkingIndicatorState extends State<_WorkingIndicator>
     final scheme = Theme.of(context).colorScheme;
     final draft = widget.draft.trim();
     final detail = draft.isNotEmpty
-        ? 'writing'
+        ? context.l10n.data('writing')
         : widget.detail.trim().isEmpty
-        ? 'working'
+        ? context.l10n.data('working')
         : widget.detail.trim();
     final muted = TextStyle(
       fontSize: 12,
@@ -3179,10 +3180,10 @@ class _WorkingIndicatorState extends State<_WorkingIndicator>
       color: scheme.onSurfaceVariant,
     );
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 560),
-        margin: const EdgeInsets.only(top: 10, left: 38),
+        margin: const EdgeInsetsDirectional.only(top: 10, start: 38),
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -3212,7 +3213,7 @@ class _WorkingIndicatorState extends State<_WorkingIndicator>
                 _WorkingDots(controller: _controller, color: scheme.primary),
                 if (widget.waiting > 0) ...[
                   const SizedBox(width: 8),
-                  Text('+${widget.waiting} waiting', style: muted),
+                  Text(context.l10n.waiting2(widget.waiting), style: muted),
                 ],
               ],
             ),
@@ -3285,14 +3286,14 @@ class _WorkingDots extends StatelessWidget {
 String _logTitle(String body) {
   final first = body.trim().split('\n').first.trim();
   final lower = first.toLowerCase();
-  if (first.startsWith('📋')) return 'Dispatching';
-  if (lower.contains('execution plan') || lower.startsWith('1.')) return 'Plan';
+  if (first.startsWith('📋')) return appL10n.dispatching;
+  if (lower.contains('execution plan') || lower.startsWith('1.')) return appL10n.plan;
   if (first.startsWith('###')) {
     final t = first.replaceAll('#', '').trim();
-    return t.isEmpty ? 'Agent contribution' : t;
+    return t.isEmpty ? appL10n.agentContribution : t;
   }
   if (first.startsWith('exit=') || lower.contains('error'))
-    return 'Sandbox output';
+    return appL10n.sandboxOutput;
   return first.length > 48 ? first.substring(0, 48) + '…' : first;
 }
 
@@ -3330,7 +3331,7 @@ class _LogSection extends StatelessWidget {
             onTap: onToggle,
             borderRadius: BorderRadius.circular(AppShape.controlOf(context)),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 10, 8),
               child: Row(
                 children: [
                   Container(
@@ -3378,7 +3379,7 @@ class _LogSection extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
               child: body.trim().isEmpty
                   ? Text(
-                      '(no output)',
+                      context.l10n.noOutput,
                       style: TextStyle(
                         fontSize: 11,
                         color: scheme.onSurfaceVariant,

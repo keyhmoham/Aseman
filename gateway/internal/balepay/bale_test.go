@@ -39,7 +39,7 @@ func TestTheClientSpeaksBalesBotAPI(t *testing.T) {
 	c, seen := fakeTapi(t, func(method string, body map[string]any) (int, string) {
 		switch method {
 		case "getMe":
-			return 200, `{"ok":true,"result":{"id":9,"is_bot":true,"first_name":"Aseman","username":"aseman_pay_bot"}}`
+			return 200, `{"ok":true,"result":{"id":9,"is_bot":true,"first_name":"Buddy","username":"buddy_pay_bot"}}`
 		case "getUpdates":
 			return 200, `{"ok":true,"result":[
 			 {"update_id":41,"message":{"message_id":3,"from":{"id":77},"chat":{"id":77,"type":"private"},"text":"/start ABCD2345"}},
@@ -53,7 +53,7 @@ func TestTheClientSpeaksBalesBotAPI(t *testing.T) {
 	})
 	ctx := context.Background()
 	me, err := c.GetMe(ctx)
-	if err != nil || me.Username != "aseman_pay_bot" {
+	if err != nil || me.Username != "buddy_pay_bot" {
 		t.Fatalf("%+v %v", me, err)
 	}
 	ups, err := c.GetUpdates(ctx, 41, 50, 20)

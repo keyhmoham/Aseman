@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app_dependencies.dart';
-import '../../../core/theme/app_shape.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/glass_surface.dart';
@@ -115,7 +115,7 @@ abstract class _FormState<T extends _Form> extends State<T> {
   Widget build(BuildContext context) {
     if (error.isNotEmpty && data == null) {
       return AdminEmptyState(
-        'Could not load',
+        context.l10n.couldNotLoad,
         error,
         icon: Icons.cloud_off_rounded,
       );
@@ -155,7 +155,7 @@ Widget _copyable(BuildContext context, String label, String value) {
     child: GlassSurface(
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -163,7 +163,7 @@ Widget _copyable(BuildContext context, String label, String value) {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AdminText(
                     label,
                     style: TextStyle(
                       fontSize: 12,
@@ -185,12 +185,12 @@ Widget _copyable(BuildContext context, String label, String value) {
             ),
             if (value.trim().isNotEmpty)
               IconButton(
-                tooltip: 'Copy',
+                tooltip: context.l10n.copy,
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: value));
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Copied')),
+                    SnackBar(content: AdminText(context.l10n.copied)),
                   );
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
@@ -227,21 +227,18 @@ class _HostAccessAdminState extends _FormState<_HostAccessAdmin> {
       final sure = await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Let agents use people\'s own computers?'),
-          content: const Text(
-            'People could then connect their computer through the desktop app and let their '
-            'agents run commands and change files in folders they share there. Every command and write is still '
-            'decided by the policy and confirmed on the computer, but this reaches outside the project computers. '
-            'Turn it on only if your organization accepts that.',
+          title: AdminText(context.l10n.letAgentsUsePeopleSOwn),
+          content: AdminText(
+            context.l10n.peopleCouldThenConnectTheirComputer,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: AdminText(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Turn on'),
+              child: AdminText(context.l10n.turnOn),
             ),
           ],
         ),
@@ -264,20 +261,20 @@ class _HostAccessAdminState extends _FormState<_HostAccessAdmin> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AdminSectionCard(
-          title: 'Host access',
+          title: context.l10n.hostAccess,
           icon: Icons.computer_rounded,
           subtitle:
-              'By default agents work only on project computers. Letting them reach people’s own computers through the desktop app is the highest access this node can give.',
+              context.l10n.byDefaultAgentsWorkOnlyOn,
           child: Column(
             children: [
               AppSwitchCard(
                 icon: on
                     ? Icons.warning_amber_rounded
                     : Icons.shield_outlined,
-                title: 'Agents may use people’s own computers',
+                title: context.l10n.agentsMayUsePeopleSOwn,
                 subtitle: on
-                    ? 'On · $connected computers connected. Turning it off disconnects them all.'
-                    : 'Off (the default). Agents stay on project computers only.',
+                    ? context.l10n.onComputersConnectedTurningItOff('$connected')
+                    : context.l10n.offTheDefaultAgentsStayOn,
                 value: on,
                 onChanged: _set,
               ),
@@ -322,7 +319,7 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
         title: 'Google',
         icon: Icons.mail_outline_rounded,
         subtitle:
-            'People connect their own Gmail and Calendar with this OAuth client. Their agents read for triage and the morning brief, draft replies and ask before sending.',
+            context.l10n.peopleConnectTheirOwnGmailAnd,
         trailing: enabled
             ? const AdminStatusPill('live')
             : const AdminStatusPill('disabled'),
@@ -335,47 +332,47 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
                 child: GlassSurface(
                   color: ThemeRoles.selectedFill(context),
                   borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
-                  child: const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Text(
-                      'Talking to a fake Google (DECILLION_FAKE_GOOGLE_URL): for development only.',
-                      style: TextStyle(fontSize: 13),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: AdminText(
+                      context.l10n.talkingToAFakeGoogleDecillion,
+                      style: const TextStyle(fontSize: 13),
                     ),
                   ),
                 ),
               ),
             _copyable(
               context,
-              'Authorized redirect URI (add it to the OAuth client)',
+              context.l10n.authorizedRedirectUriAddItTo,
               '${d['redirect_uri'] ?? ''}',
             ),
             _copyable(
               context,
-              'Scopes',
+              context.l10n.scopes,
               jsonStrings(d['scopes']).join('\n'),
             ),
             const SizedBox(height: 4),
             AppSwitchCard(
               icon: Icons.hub_rounded,
-              title: 'Offer Google to people',
+              title: context.l10n.offerGoogleToPeople,
               subtitle: enabled
-                  ? 'Shown in Apps so people can connect their account.'
-                  : 'Hidden until you turn it on and save a client.',
+                  ? context.l10n.shownInAppsSoPeopleCan
+                  : context.l10n.hiddenUntilYouTurnItOn,
               value: enabled,
               onChanged: (v) => setState(() => enabled = v),
             ),
             const SizedBox(height: 14),
-            _field(clientId, 'Client ID'),
+            _field(clientId, context.l10n.clientId2),
             _field(
               secret,
-              'Client secret',
+              context.l10n.clientSecret,
               secret: true,
               help: d['has_secret'] == true
-                  ? 'Saved. Leave empty to keep it.'
+                  ? context.l10n.savedLeaveEmptyToKeepIt
                   : null,
             ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: FilledButton.icon(
                 onPressed: () => call('google', 'admin_set', {
                   'enabled': enabled,
@@ -383,7 +380,7 @@ class _GoogleAdminState extends _FormState<_GoogleAdmin> {
                   if (secret.text.isNotEmpty) 'client_secret': secret.text,
                 }, 'Saved').then((_) => secret.clear()),
                 icon: const Icon(Icons.save_rounded, size: 18),
-                label: const Text('Save Google'),
+                label: AdminText(context.l10n.saveGoogle),
               ),
             ),
           ],
@@ -465,8 +462,8 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'People link their Telegram, Slack, Teams or phone number in Settings → Connections, then talk to their agents, answer approvals and get their brief there.',
+        AdminText(
+          context.l10n.peopleLinkTheirTelegramSlackTeams,
           style: TextStyle(
             fontSize: 13,
             height: 1.35,
@@ -480,10 +477,10 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
           trailing: jsonMap(d['telegram'])['enabled'] == true
               ? const AdminStatusPill('live')
               : const AdminStatusPill('disabled'),
-          child: Text(
+          child: AdminText(
             jsonMap(d['telegram'])['enabled'] == true
-                ? 'The bot @${jsonMap(d['telegram'])['app_id']} is set up in the node\'s environment.'
-                : 'Set DECILLION_TELEGRAM_BOT_TOKEN, DECILLION_TELEGRAM_BOT_USERNAME and DECILLION_TELEGRAM_WEBHOOK_SECRET on the node to offer Telegram.',
+                ? context.l10n.theBotIsSetUpIn("${jsonMap(d['telegram'])['app_id']}")
+                : context.l10n.setDecillionTelegramBotTokenDecillion,
           ),
         ),
         const SizedBox(height: 12),
@@ -499,10 +496,10 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
               children: [
                 AppSwitchCard(
                   icon: p.value.$2,
-                  title: 'On',
+                  title: context.l10n.onLabel,
                   subtitle: (enabled[p.key] ?? false)
-                      ? 'People can link this channel.'
-                      : 'Not offered until you turn it on and save.',
+                      ? context.l10n.peopleCanLinkThisChannel
+                      : context.l10n.notOfferedUntilYouTurnIt,
                   value: enabled[p.key] ?? false,
                   onChanged: (v) => setState(() => enabled[p.key] = v),
                 ),
@@ -517,30 +514,30 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
                                     ? 'has_secret'
                                     : 'has_token'] ==
                                 true)
-                        ? 'Saved. Leave empty to keep it.'
+                        ? context.l10n.savedLeaveEmptyToKeepIt
                         : f.$4,
                   ),
                 if (p.key == 'slack') ...[
                   _copyable(
                     context,
-                    'Event subscriptions URL',
+                    context.l10n.eventSubscriptionsUrl,
                     '$base${endpoints['slack'] ?? ''}',
                   ),
                   _copyable(
                     context,
-                    'Interactivity URL',
+                    context.l10n.interactivityUrl,
                     '$base${endpoints['slack_actions'] ?? ''}',
                   ),
                 ] else
                   _copyable(
                     context,
                     p.key == 'teams'
-                        ? 'Messaging endpoint'
-                        : 'Incoming message webhook',
+                        ? context.l10n.messagingEndpoint
+                        : context.l10n.incomingMessageWebhook,
                     '$base${endpoints[p.key] ?? ''}',
                   ),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: FilledButton.icon(
                     onPressed: () {
                       final body = <String, dynamic>{
@@ -558,7 +555,7 @@ class _ChannelsAdminState extends _FormState<_ChannelsAdmin> {
                       });
                     },
                     icon: const Icon(Icons.save_rounded, size: 18),
-                    label: Text('Save ${p.value.$1}'),
+                    label: AdminText(context.l10n.save2(p.value.$1)),
                   ),
                 ),
               ],
@@ -584,8 +581,8 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
 
   Future<void> _add(Map<String, dynamic> b) async {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-      content: Text('Connector hubs are not on this Decillion API'),
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: AdminText(context.l10n.connectorHubsAreNotOnThis),
     ));
   }
 
@@ -593,14 +590,14 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
   Widget body(Map<String, dynamic> d) {
     final brokers = jsonList(d['brokers']);
     return AdminSectionCard(
-      title: 'Composio and Arcade',
+      title: context.l10n.composioAndArcade,
       icon: Icons.extension_rounded,
       subtitle:
-          'Connector hubs bring hundreds of apps through one MCP server. The node’s key is sent with every call, and each person’s id, so everyone uses their own connected accounts.',
+          context.l10n.connectorHubsBringHundredsOfApps,
       child: brokers.isEmpty
-          ? const AdminEmptyState(
-              'No connector hubs',
-              'Presets from the node appear here when available.',
+          ? AdminEmptyState(
+              context.l10n.noConnectorHubs,
+              context.l10n.presetsFromTheNodeAppearHere,
               icon: Icons.extension_outlined,
             )
           : Column(
@@ -611,7 +608,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                     child: GlassSurface(
                       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 14),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -634,7 +631,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
+                                  AdminText(
                                     '${b['name']}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w800,
@@ -642,7 +639,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  Text(
+                                  AdminText(
                                     '${b['site']}',
                                     style: TextStyle(
                                       fontSize: 12,
@@ -653,7 +650,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                     ),
                                   ),
                                   const SizedBox(height: 6),
-                                  Text(
+                                  AdminText(
                                     '${b['description']}',
                                     style: TextStyle(
                                       fontSize: 13,
@@ -665,7 +662,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                                   ),
                                   if ('${b['docs'] ?? ''}'.isNotEmpty) ...[
                                     const SizedBox(height: 4),
-                                    Text(
+                                    AdminText(
                                       'Docs: ${b['docs']}',
                                       style: TextStyle(
                                         fontSize: 11,
@@ -681,7 +678,7 @@ class _BrokersAdminState extends _FormState<_BrokersAdmin> {
                             const SizedBox(width: 8),
                             FilledButton.tonal(
                               onPressed: () => _add(b),
-                              child: const Text('Add'),
+                              child: AdminText(context.l10n.add2),
                             ),
                           ],
                         ),
@@ -721,27 +718,27 @@ class _SsoAdminState extends _FormState<_SsoAdmin> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AdminSectionCard(
-          title: 'Single sign-on',
+          title: context.l10n.singleSignOn,
           icon: Icons.verified_user_rounded,
           subtitle:
-              'OpenID Connect providers (Okta, Entra ID, Google Workspace, Keycloak…). People of a provider’s email domains sign in through it; with “Required”, only through it.',
+              context.l10n.openidConnectProvidersOktaEntraId,
           trailing: FilledButton.tonalIcon(
             onPressed: _edit,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Add'),
+            label: AdminText(context.l10n.add2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _copyable(
                 context,
-                'Redirect URI (register it with the provider)',
+                context.l10n.redirectUriRegisterItWithThe,
                 '${d['redirect_uri'] ?? ''}',
               ),
               if (providers.isEmpty)
-                const AdminEmptyState(
-                  'No providers yet',
-                  'Add an OpenID Connect provider so people can sign in with your directory.',
+                AdminEmptyState(
+                  context.l10n.noProvidersYet,
+                  context.l10n.addAnOpenidConnectProviderSo,
                   icon: Icons.verified_user_outlined,
                 )
               else
@@ -754,11 +751,11 @@ class _SsoAdminState extends _FormState<_SsoAdmin> {
                           ? Icons.verified_user_rounded
                           : Icons.pause_circle_outline_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${p['name']} (${p['slug']})',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         jsonStrings(p['domains']).join(', '),
                         if (p['required'] == true) 'required',
@@ -772,7 +769,7 @@ class _SsoAdminState extends _FormState<_SsoAdmin> {
                           p['enabled'] == true ? 'active' : 'disabled',
                         ),
                         IconButton(
-                          tooltip: 'Remove',
+                          tooltip: context.l10n.remove,
                           icon: const Icon(Icons.delete_outline_rounded),
                           onPressed: () => call(
                             'enterprise',
@@ -841,8 +838,8 @@ class _ProviderDialogState extends State<_ProviderDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(
-          widget.p.isEmpty ? 'Add a provider' : 'Edit ${widget.p['name']}',
+        title: AdminText(
+          widget.p.isEmpty ? context.l10n.addAProvider : context.l10n.edit2("${widget.p['name']}"),
         ),
         content: SizedBox(
           width: 460,
@@ -850,34 +847,34 @@ class _ProviderDialogState extends State<_ProviderDialog> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _field(slug, 'Slug', help: 'Short id, e.g. okta'),
-                _field(name, 'Name shown on the sign-in button'),
-                _field(issuer, 'Issuer URL', help: 'e.g. https://acme.okta.com'),
-                _field(clientId, 'Client ID'),
+                _field(slug, context.l10n.slug, help: context.l10n.shortIdEGOkta),
+                _field(name, context.l10n.nameShownOnTheSignIn),
+                _field(issuer, context.l10n.issuerUrl, help: context.l10n.eGHttpsAcmeOktaCom),
+                _field(clientId, context.l10n.clientId2),
                 _field(
                   secret,
-                  'Client secret',
+                  context.l10n.clientSecret,
                   secret: true,
-                  help: widget.p.isEmpty ? null : 'Leave empty to keep it',
+                  help: widget.p.isEmpty ? null : context.l10n.leaveEmptyToKeepIt,
                 ),
-                _field(domains, 'Email domains', help: 'Comma separated'),
-                _field(groupsClaim, 'Groups claim'),
+                _field(domains, context.l10n.emailDomains, help: context.l10n.commaSeparated),
+                _field(groupsClaim, context.l10n.groupsClaim),
                 _field(
                   adminGroups,
-                  'Administrator groups',
-                  help: 'Members become administrators',
+                  context.l10n.administratorGroups,
+                  help: context.l10n.membersBecomeAdministrators,
                 ),
                 const SizedBox(height: 4),
                 AppSwitchCard(
-                  title: 'Required for these domains',
-                  subtitle: 'People on these domains can only sign in this way.',
+                  title: context.l10n.requiredForTheseDomains,
+                  subtitle: context.l10n.peopleOnTheseDomainsCanOnly,
                   value: required,
                   onChanged: (v) => setState(() => required = v),
                 ),
                 const SizedBox(height: 8),
                 AppSwitchCard(
-                  title: 'On',
-                  subtitle: 'Offer this provider on the sign-in screen.',
+                  title: context.l10n.onLabel,
+                  subtitle: context.l10n.offerThisProviderOnTheSign,
                   value: enabled,
                   onChanged: (v) => setState(() => enabled = v),
                 ),
@@ -888,7 +885,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, {
@@ -904,7 +901,7 @@ class _ProviderDialogState extends State<_ProviderDialog> {
               'required': required,
               'enabled': enabled,
             }),
-            child: const Text('Save'),
+            child: AdminText(context.l10n.save),
           ),
         ],
       );
@@ -959,15 +956,15 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
     await showAppDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('SCIM token'),
+        title: AdminText(context.l10n.scimToken),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _copyable(context, 'Base URL', '${out['base_url']}'),
+            _copyable(context, context.l10n.baseUrl, '${out['base_url']}'),
             _copyable(
               context,
-              'Bearer token (shown once; the old one stops working)',
+              context.l10n.bearerTokenShownOnceTheOld,
               '${out['token']}',
             ),
           ],
@@ -975,7 +972,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+            child: AdminText(context.l10n.done),
           ),
         ],
       ),
@@ -985,13 +982,13 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
   Future<void> _org([Map<String, dynamic> o = const {}]) async {
     final name = await askText(
       context,
-      'Organization name',
+      context.l10n.organizationName,
       initial: '${o['name'] ?? ''}',
     );
     if (name == null || name.trim().isEmpty || !mounted) return;
     final domains = await askText(
       context,
-      'Email domains (comma separated)',
+      context.l10n.emailDomainsCommaSeparated,
       initial: jsonStrings(o['domains']).join(', '),
     );
     if (domains == null || !mounted) return;
@@ -1011,48 +1008,48 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AdminSectionCard(
-          title: 'Directory (SCIM 2.0)',
+          title: context.l10n.directoryScim20,
           icon: Icons.sync_alt_rounded,
           subtitle:
-              'Your identity provider creates, updates and offboards people here. Offboarding disables the account, ends its sessions, revokes its connections and stops its computers.',
+              context.l10n.yourIdentityProviderCreatesUpdatesAnd,
           trailing: OutlinedButton.icon(
             onPressed: _newToken,
             icon: const Icon(Icons.key_rounded, size: 18),
-            label: const Text('New token'),
+            label: AdminText(context.l10n.newToken),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _copyable(context, 'Base URL', '${d['scim_base_url'] ?? ''}'),
+              _copyable(context, context.l10n.baseUrl, '${d['scim_base_url'] ?? ''}'),
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: AdminStatusPill(
-                  d['scim_configured'] == true ? 'active' : 'needs setup',
+                  d['scim_configured'] == true ? 'active' : context.l10n.needsSetup,
                 ),
               ),
               _field(
                 adminGroups,
-                'Administrator groups',
-                help: 'Directory groups whose members are administrators',
+                context.l10n.administratorGroups,
+                help: context.l10n.directoryGroupsWhoseMembersAreAdministrators,
               ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Organizations',
+          title: context.l10n.organizations,
           icon: Icons.apartment_rounded,
           subtitle:
-              'People are placed in their organization by email domain, sharing its project.',
+              context.l10n.peopleArePlacedInTheirOrganization,
           trailing: TextButton.icon(
             onPressed: _org,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Add'),
+            label: AdminText(context.l10n.add2),
           ),
           child: orgs.isEmpty
-              ? const AdminEmptyState(
-                  'No organizations',
-                  'Add one so people land in a shared project by email domain.',
+              ? AdminEmptyState(
+                  context.l10n.noOrganizations,
+                  context.l10n.addOneSoPeopleLandIn,
                   icon: Icons.apartment_outlined,
                 )
               : Column(
@@ -1065,14 +1062,14 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                           '${o['name'] ?? 'Org'}',
                           icon: Icons.apartment_rounded,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${o['name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(jsonStrings(o['domains']).join(', ')),
+                        subtitle: AdminText(jsonStrings(o['domains']).join(', ')),
                         onTap: () => _org(o),
                         trailing: IconButton(
-                          tooltip: 'Remove',
+                          tooltip: context.l10n.remove,
                           icon: const Icon(Icons.delete_outline_rounded),
                           onPressed: () => call(
                             'enterprise',
@@ -1087,32 +1084,32 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'Workload identity (SPIFFE)',
+          title: context.l10n.workloadIdentitySpiffe,
           icon: Icons.fingerprint_rounded,
           subtitle:
-              'The agent runtime proves who it is with a JWT-SVID before the node runs its calls.',
+              context.l10n.theAgentRuntimeProvesWhoIt,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _field(trustDomain, 'Trust domain', help: 'e.g. aseman.internal'),
+              _field(trustDomain, context.l10n.trustDomain, help: context.l10n.eGBuddyInternal),
               _field(
                 bundleUrl,
-                'JWKS bundle URL',
-                help: 'e.g. http://spire-oidc:8008/keys',
+                context.l10n.jwksBundleUrl,
+                help: context.l10n.eGHttpSpireOidc8008,
               ),
-              _field(audience, 'Audience'),
+              _field(audience, context.l10n.audience),
               AppSwitchCard(
                 icon: Icons.verified_outlined,
-                title: 'Require it',
+                title: context.l10n.requireIt,
                 subtitle: spiffeRequired
-                    ? 'Calls without a valid SVID are refused.'
-                    : 'Optional for now.',
+                    ? context.l10n.callsWithoutAValidSvidAre
+                    : context.l10n.optionalForNow,
                 value: spiffeRequired,
                 onChanged: (v) => setState(() => spiffeRequired = v),
               ),
               const SizedBox(height: 14),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: FilledButton.icon(
                   onPressed: () => call('enterprise', 'settings_set', {
                     'scim_admin_groups': _list(adminGroups.text),
@@ -1122,7 +1119,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                     'spiffe_required': spiffeRequired,
                   }, 'Saved'),
                   icon: const Icon(Icons.save_rounded, size: 18),
-                  label: const Text('Save directory settings'),
+                  label: AdminText(context.l10n.saveDirectorySettings),
                 ),
               ),
             ],
@@ -1130,13 +1127,13 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
         ),
         const SizedBox(height: 16),
         AdminSectionCard(
-          title: 'People from the directory',
+          title: context.l10n.peopleFromTheDirectory,
           icon: Icons.people_rounded,
-          subtitle: '${people.length} provisioned accounts',
+          subtitle: context.l10n.provisionedAccounts(people.length),
           child: people.isEmpty
-              ? const AdminEmptyState(
-                  'No directory people yet',
-                  'Accounts appear here once your identity provider syncs them.',
+              ? AdminEmptyState(
+                  context.l10n.noDirectoryPeopleYet,
+                  context.l10n.accountsAppearHereOnceYourIdentity,
                   icon: Icons.person_off_outlined,
                 )
               : Column(
@@ -1151,11 +1148,11 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                               ? Icons.person_rounded
                               : Icons.person_off_outlined,
                         ),
-                        title: Text(
+                        title: AdminText(
                           '${p['user_name']}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: Text(
+                        subtitle: AdminText(
                           [
                             p['email'],
                             jsonStrings(p['groups']).join(', '),
@@ -1168,20 +1165,20 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                                     context: context,
                                     builder: (context) => AlertDialog(
                                       title:
-                                          Text('Offboard ${p['user_name']}?'),
-                                      content: const Text(
-                                        'Disables the account now, ends its sessions, revokes its connections and stops its computers.',
+                                          AdminText(context.l10n.offboard("${p['user_name']}")),
+                                      content: AdminText(
+                                        context.l10n.disablesTheAccountNowEndsIts,
                                       ),
                                       actions: [
                                         TextButton(
                                           onPressed: () =>
                                               Navigator.pop(context, false),
-                                          child: const Text('Cancel'),
+                                          child: AdminText(context.l10n.cancel),
                                         ),
                                         FilledButton(
                                           onPressed: () =>
                                               Navigator.pop(context, true),
-                                          child: const Text('Offboard'),
+                                          child: AdminText(context.l10n.offboard2),
                                         ),
                                       ],
                                     ),
@@ -1192,7 +1189,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
                                     }, 'Offboarded');
                                   }
                                 },
-                                child: const Text('Offboard'),
+                                child: AdminText(context.l10n.offboard2),
                               )
                             : const AdminStatusPill('disabled'),
                       ),

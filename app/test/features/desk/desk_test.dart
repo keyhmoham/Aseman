@@ -1,12 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/features/desk/data/desk_api.dart';
-import 'package:aseman/src/features/desk/presentation/desk_controller.dart';
-import 'package:aseman/src/features/desk/presentation/card_window.dart';
-import 'package:aseman/src/features/desk/presentation/floating_desk.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/features/desk/data/desk_api.dart';
+import 'package:buddy/src/features/desk/presentation/desk_controller.dart';
+import 'package:buddy/src/features/desk/presentation/card_window.dart';
+import 'package:buddy/src/features/desk/presentation/floating_desk.dart';
 
 Finder windowChrome(String tooltip) => find.byWidgetPredicate(
   (widget) => widget is WindowChromeButton && widget.tooltip == tooltip,

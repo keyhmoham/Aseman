@@ -76,7 +76,7 @@ class ThemeElpianSource {
   /// Program URL (`https://…`) or Flutter asset path to load.
   final String program;
 
-  /// When true, prepend the Aseman Elpian SDK before [code]/[program].
+  /// When true, prepend the Buddy Elpian SDK before [code]/[program].
   final bool sdk;
 
   bool get isEmpty =>

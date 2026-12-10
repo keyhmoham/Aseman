@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/app_inputs.dart' show AppChoice;
 import '../../shared/widgets/overlay_panels.dart';
 import '../../shared/widgets/settings_kit.dart';
@@ -48,7 +49,7 @@ class ConnectionsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LoadedPanel(
-    title: 'Connections',
+    title: context.l10n.connections,
     embedded: embedded,
     load: _load,
     build: (context, data, reload) {
@@ -58,12 +59,11 @@ class ConnectionsPanel extends StatelessWidget {
         return _embeddedBody(context, channels, settings, reload);
       }
       final children = <Widget>[
-        const PanelSection(
-          title: 'Gmail, Calendar and other accounts',
+        PanelSection(
+          title: context.l10n.gmailCalendarAndOtherAccounts,
           children: [
             Text(
-              'Accounts are apps: add Google (or another app) to a project from its Apps, '
-              'and connect your own account there. Connecting Google adds it to your home project.',
+              context.l10n.accountsAreAppsAddGoogleOr,
             ),
           ],
         ),
@@ -86,13 +86,13 @@ class ConnectionsPanel extends StatelessWidget {
         .where((k) => offered[k] == true)
         .toList();
     return PanelSection(
-      title: 'Telegram, Slack, Teams and SMS',
+      title: context.l10n.telegramSlackTeamsAndSms,
       subtitle:
-          'Talk to your agents, answer approvals and get your brief where you already are.',
+          context.l10n.talkToYourAgentsAnswerApprovals,
       children: [
         if (available.isEmpty)
-          const Text(
-            'None set up on this node: an administrator adds them under Admin → Channels.',
+          Text(
+            context.l10n.noneSetUpOnThisNode,
           ),
         for (final b in bindings)
           SwitchListTile(
@@ -101,7 +101,7 @@ class ConnectionsPanel extends StatelessWidget {
             title: Text(
               '${_channelNames[b['provider']] ?? b['provider']} · ${'${b['name'] ?? ''}'.isNotEmpty ? b['name'] : b['external']}',
             ),
-            subtitle: const Text('Send me briefs and finished tasks here'),
+            subtitle: Text(context.l10n.sendMeBriefsAndFinishedTasks),
             value: b['notify'] == true,
             onChanged: (v) async {
               final out = await runAction(
@@ -116,7 +116,7 @@ class ConnectionsPanel extends StatelessWidget {
           ),
         for (final b in bindings)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () async {
                 final out = await runAction(
@@ -130,16 +130,16 @@ class ConnectionsPanel extends StatelessWidget {
                 if (out != null) await reload();
               },
               child: Text(
-                'Unlink ${_channelNames[b['provider']] ?? b['provider']}',
+                context.l10n.unlink("${_channelNames[b['provider']] ?? b['provider']}"),
               ),
             ),
           ),
         if (available.isNotEmpty)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
               icon: const Icon(Icons.add_link_rounded),
-              label: const Text('Link an account'),
+              label: Text(context.l10n.linkAnAccount),
               onPressed: () => _linkAccount(context, available, reload),
             ),
           ),
@@ -178,34 +178,31 @@ class ConnectionsPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsCard(
-          caption: 'Gmail, Calendar and other accounts',
+          caption: context.l10n.gmailCalendarAndOtherAccounts,
           child: Text(
-            'Accounts are apps: add Google (or another app) to a project from '
-            'its Apps, and connect your own account there. Connecting Google '
-            'adds it to your home project.',
+            context.l10n.accountsAreAppsAddGoogleOr,
             style: TextStyle(height: 1.45, color: scheme.onSurfaceVariant),
           ),
         ),
         if (hasChannels)
           SettingsGroup(
-            caption: 'Telegram, Slack, Teams and SMS',
+            caption: context.l10n.telegramSlackTeamsAndSms,
             footer: bindings.isEmpty && available.isNotEmpty
-                ? 'Talk to your agents, answer approvals and get your brief '
-                      'where you already are.'
+                ? context.l10n.talkToYourAgentsAnswerApprovals
                 : null,
             children: [
               if (available.isEmpty && bindings.isEmpty)
-                const SettingsEmpty(
+                SettingsEmpty(
                   icon: Icons.forum_outlined,
-                  title: 'No channels on this node',
-                  message: 'An administrator adds them under Admin → Channels.',
+                  title: context.l10n.noChannelsOnThisNode,
+                  message: context.l10n.anAdministratorAddsThemUnderAdmin,
                 ),
               for (final b in bindings) ...[
                 QuietSwitchTile(
                   icon: Icons.forum_outlined,
                   label:
                       '${nameOf(b)} · ${'${b['name'] ?? ''}'.isNotEmpty ? b['name'] : b['external']}',
-                  subtitle: 'Send me briefs and finished tasks here',
+                  subtitle: context.l10n.sendMeBriefsAndFinishedTasks,
                   value: b['notify'] == true,
                   onChanged: (v) async {
                     final out = await runAction(
@@ -221,7 +218,7 @@ class ConnectionsPanel extends StatelessWidget {
                 QuietTile(
                   icon: Icons.link_off_rounded,
                   danger: true,
-                  label: 'Unlink ${nameOf(b)}',
+                  label: context.l10n.unlink2(nameOf(b)),
                   onTap: () async {
                     final out = await runAction(
                       context,
@@ -238,7 +235,7 @@ class ConnectionsPanel extends StatelessWidget {
               if (available.isNotEmpty)
                 QuietTile(
                   icon: Icons.add_link_rounded,
-                  label: 'Link an account',
+                  label: context.l10n.linkAnAccount,
                   subtitle: available.map((k) => _channelNames[k]).join(', '),
                   onTap: () => _linkAccount(context, available, reload),
                 ),
@@ -246,37 +243,36 @@ class ConnectionsPanel extends StatelessWidget {
           ),
         if (proactive.isNotEmpty)
           SettingsGroup(
-            caption: 'On its own',
+            caption: context.l10n.onItsOwn,
             footer:
-                '${'${proactive['last_result'] ?? ''}'.isNotEmpty ? 'Last look: ${proactive['last_result']}\n' : ''}'
-                'What your assistant does while you are away. It only reads: '
-                'anything else waits for you.',
+                '${'${proactive['last_result'] ?? ''}'.isNotEmpty ? context.l10n.lastLookResult('${proactive['last_result']}') : ''}'
+                '${context.l10n.whatYourAssistantDoesAway}',
             children: [
               QuietSwitchTile(
                 icon: Icons.wb_twilight_rounded,
-                label: 'Morning brief',
+                label: context.l10n.morningBrief,
                 subtitle:
-                    'Once a day: what needs you, today’s calendar and your tasks',
+                    context.l10n.onceADayWhatNeedsYou,
                 value: proactive['brief_off'] != true,
                 onChanged: (v) => saveProactive({'brief_off': !v}),
               ),
               QuietSwitchTile(
                 icon: Icons.travel_explore_rounded,
-                label: 'Background research',
-                subtitle: 'Look for things worth doing and suggest them',
+                label: context.l10n.backgroundResearch,
+                subtitle: context.l10n.lookForThingsWorthDoingAnd,
                 value: proactive['research'] == true,
                 onChanged: (v) => saveProactive({'research': v}),
               ),
               if (proactive['research'] == true)
                 SettingsChoiceRow<int>(
                   icon: Icons.schedule_rounded,
-                  label: 'Look every',
+                  label: context.l10n.lookEvery,
                   value: hours,
-                  choices: const [
-                    AppChoice(3, '3 hours'),
-                    AppChoice(6, '6 hours'),
-                    AppChoice(12, '12 hours'),
-                    AppChoice(24, 'Once a day'),
+                  choices: [
+                    AppChoice(3, context.l10n.n3Hours),
+                    AppChoice(6, context.l10n.n6Hours),
+                    AppChoice(12, context.l10n.n12Hours),
+                    AppChoice(24, context.l10n.onceADay),
                   ],
                   onChanged: (h) => saveProactive({'interval_hours': h}),
                 ),
@@ -296,14 +292,13 @@ class ConnectionsPanel extends StatelessWidget {
     await showAppDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Link an account'),
+        title: Text(context.l10n.linkAnAccount),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Send this to the Aseman app in ${available.map((k) => _channelNames[k]).join(', ')} '
-              'within ${out['expires_in_minutes'] ?? 10} minutes:',
+              context.l10n.sendThisToTheBuddyApp(available.map((k) => _channelNames[k]).join(', '), "${out['expires_in_minutes'] ?? 10}"),
             ),
             const SizedBox(height: 12),
             SelectableText(
@@ -316,7 +311,7 @@ class ConnectionsPanel extends StatelessWidget {
             ),
             if ('${out['url'] ?? ''}'.isNotEmpty) ...[
               const SizedBox(height: 12),
-              const Text('Or, for Telegram, open this link and press Start:'),
+              Text(context.l10n.orForTelegramOpenThisLink),
               const SizedBox(height: 4),
               SelectableText('${out['url']}'),
             ],
@@ -325,7 +320,7 @@ class ConnectionsPanel extends StatelessWidget {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+            child: Text(context.l10n.done),
           ),
         ],
       ),
@@ -350,24 +345,24 @@ class ConnectionsPanel extends StatelessWidget {
 
     final hours = (s['interval_hours'] as num?)?.toInt() ?? 6;
     return PanelSection(
-      title: 'On its own',
+      title: context.l10n.onItsOwn,
       subtitle:
-          'What your assistant does while you are away. It only reads: anything else waits for you.',
+          context.l10n.whatYourAssistantDoesWhileYou2,
       children: [
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Morning brief'),
-          subtitle: const Text(
-            'Once a day: what needs you, today\'s calendar and your tasks',
+          title: Text(context.l10n.morningBrief),
+          subtitle: Text(
+            context.l10n.onceADayWhatNeedsYou2,
           ),
           value: s['brief_off'] != true,
           onChanged: (v) => save({'brief_off': !v}),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Background research'),
+          title: Text(context.l10n.backgroundResearch),
           subtitle: Text(
-            'Every $hours hours, look for things worth doing and suggest them',
+            context.l10n.everyHoursLookForThingsWorth(hours),
           ),
           value: s['research'] == true,
           onChanged: (v) => save({'research': v}),
@@ -388,7 +383,7 @@ class ConnectionsPanel extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              'Last look: ${s['last_result']}',
+              context.l10n.lastLook("${s['last_result']}"),
               style: const TextStyle(fontSize: 12),
             ),
           ),

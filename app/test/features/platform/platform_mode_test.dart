@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/session_controller.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/platform/platform_mode.dart';
-import 'package:aseman/src/data/repositories/market_repository.dart';
-import 'package:aseman/src/data/repositories/room_repository.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/features/platform/platform_home.dart';
-import 'package:aseman/src/features/tools/elpian_app/elpian_app_view.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/session_controller.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/platform/platform_mode.dart';
+import 'package:buddy/src/data/repositories/market_repository.dart';
+import 'package:buddy/src/data/repositories/room_repository.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/features/platform/platform_home.dart';
+import 'package:buddy/src/features/tools/elpian_app/elpian_app_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 /// Records what each auth call sent and answers like the node.
-class _AuthClient extends AsemanApiClient {
+class _AuthClient extends BuddyApiClient {
   _AuthClient() : super(baseUrl: 'http://localhost:8080');
 
   final sent = <String, Map<String, dynamic>>{};
@@ -52,7 +52,7 @@ class _AuthClient extends AsemanApiClient {
 }
 
 /// A service whose platform has [info] (or cannot be reached: null).
-class _PlatformService extends FakeAsemanService {
+class _PlatformService extends FakeBuddyService {
   _PlatformService(this.info);
 
   PlatformInfo? info;
@@ -84,7 +84,7 @@ class _PlatformService extends FakeAsemanService {
 void main() {
   tearDown(() => PlatformMode.debugSlug = null);
 
-  test('main Aseman unless a valid platform slug is configured', () {
+  test('main Buddy unless a valid platform slug is configured', () {
     expect(PlatformMode.active, isFalse);
     expect(PlatformMode.authField, isEmpty);
     PlatformMode.debugSlug = 'Acme';
@@ -96,7 +96,7 @@ void main() {
 
   test('a platform client signs in to the platform and keeps it', () async {
     final client = _AuthClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     await service.login(account: 'shopper', password: 'pw');
     expect(client.sent['auth.login']!.containsKey('platform'), isFalse);
@@ -120,7 +120,7 @@ void main() {
   });
 
   test('the frontend address is a gateway path, signed in', () {
-    final service = AsemanService(AsemanApiClient(baseUrl: 'https://node.test'))
+    final service = BuddyService(BuddyApiClient(baseUrl: 'https://node.test'))
       ..client.session = const Session(
           accountId: 'u7', handle: 'shopper', token: 'tok', privateKey: '', publicKey: '');
     expect(service.proxyUrl('/v1/platforms/acme/app/'),

@@ -136,16 +136,16 @@ func TestIssueRefusesWeakSecretsAndBadAccounts(t *testing.T) {
 }
 
 func TestMXIDRoundTrip(t *testing.T) {
-	m := MXID(acct, "aseman.test")
-	if m != "@aseman_"+acct+":aseman.test" {
+	m := MXID(acct, "buddy.test")
+	if m != "@buddy_"+acct+":buddy.test" {
 		t.Fatal(m)
 	}
-	if id, ok := AccountOf(m, "aseman.test"); !ok || id != acct {
+	if id, ok := AccountOf(m, "buddy.test"); !ok || id != acct {
 		t.Fatal("round trip failed")
 	}
-	for _, bad := range []string{"@telegram_x:aseman.test", "@aseman_zz:aseman.test", "@aseman_" + acct + ":other"} {
-		if _, ok := AccountOf(bad, "aseman.test"); ok {
-			t.Fatalf("%s must not be an Aseman account", bad)
+	for _, bad := range []string{"@telegram_x:buddy.test", "@buddy_zz:buddy.test", "@buddy_" + acct + ":other"} {
+		if _, ok := AccountOf(bad, "buddy.test"); ok {
+			t.Fatalf("%s must not be a Buddy account", bad)
 		}
 	}
 }

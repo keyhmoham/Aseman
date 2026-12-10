@@ -1,8 +1,8 @@
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/elpian/css/stylesheet.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/css/stylesheet.dart';
 // flutter_test also exports an `EventDispatcher` (its pointer-event helper),
 // so Elpian's is reached through a prefix here.
-import 'package:aseman/src/elpian/core/event_dispatcher.dart' as ed;
+import 'package:buddy/src/elpian/core/event_dispatcher.dart' as ed;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/features/home/presentation/widgets/space_facility_tabs.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/features/home/presentation/widgets/space_facility_tabs.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 import '../../navigation.dart';
 
 /// Answers the facility tabs' actions and records what they sent.
-class _Service extends FakeAsemanService {
+class _Service extends FakeBuddyService {
   final calls = <String>[];
   final written = <String, String>{};
   final operations = <String>[];
@@ -127,7 +127,7 @@ void main() {
       tester,
       SpaceComputerTab(
         dependencies: AppDependencies.withService(service),
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
       ),
     );
     // Asleep: a dark screen, and the buttons to wake, replace and open it.
@@ -164,7 +164,7 @@ void main() {
       tester,
       SpaceComputerTab(
         dependencies: AppDependencies.withService(service),
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
       ),
     );
     expect(find.text('Wake up'), findsOneWidget);
@@ -187,7 +187,7 @@ void main() {
       tester,
       SpaceComputerTab(
         dependencies: AppDependencies.withService(service),
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
       ),
     );
     await tester.tap(find.text('Open'));
@@ -217,9 +217,9 @@ void main() {
       tester,
       SpaceMemoryTab(
         dependencies: AppDependencies.withService(service),
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         agents: await service
-            .fetchSpaceBots(FakeAsemanService.atlasId)
+            .fetchSpaceBots(FakeBuddyService.atlasId)
             .then((b) => b.where((x) => x.isAgent).toList()),
       ),
     );
@@ -249,7 +249,7 @@ void main() {
       tester,
       SpacePreviewsTab(
         dependencies: AppDependencies.withService(_Service()..state = 'asleep'),
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
       ),
     );
     expect(find.text('Publish a port'), findsOneWidget);
@@ -265,7 +265,7 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -273,7 +273,7 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(_Service())),
+      BuddyApp(dependencies: AppDependencies.withService(_Service())),
     );
     await tester.pumpAndSettle();
     await openSpaceRoom(tester);

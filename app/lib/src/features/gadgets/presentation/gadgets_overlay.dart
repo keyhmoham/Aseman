@@ -9,7 +9,7 @@ import 'gadget_manager.dart';
 import 'gadgets_controller.dart';
 
 /// App-wide host for account-scoped App UI gadgets as universal floating
-/// gadgets. Mounted above the shell navigator (see [AsemanApp]) so gadgets
+/// gadgets. Mounted above the shell navigator (see [BuddyApp]) so gadgets
 /// and the [GadgetsEdgeHandle] persist across every home tab (Chats /
 /// Explore / You) and every pushed workspace route — one shared layer, not
 /// per-tab.

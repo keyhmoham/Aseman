@@ -1,13 +1,13 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/features/gadgets/presentation/gadgets_controller.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/features/gadgets/presentation/gadgets_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 void main() {
   test('the newest surface decides the space; closing it hands it back', () {
     final controller = GadgetsController(
-      AppDependencies.withService(FakeAsemanService()),
+      AppDependencies.withService(FakeBuddyService()),
     );
     addTearDown(controller.dispose);
 
@@ -28,7 +28,7 @@ void main() {
 
   test('releasing a surface under the current one changes nothing', () {
     final controller = GadgetsController(
-      AppDependencies.withService(FakeAsemanService()),
+      AppDependencies.withService(FakeBuddyService()),
     );
     addTearDown(controller.dispose);
     final under = controller.lease('atlas');

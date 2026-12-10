@@ -1,8 +1,8 @@
 # 4. Configuration (the only cell you normally edit)
 MODEL_ID = 'Qwen/Qwen3.5-4B'
-REPO = 'https://github.com/keyhmoham/Aseman.git'
+REPO = 'https://github.com/keyhmoham/Buddy.git'
 BRANCH = 'main'
-DATA_DIR = '/content/Aseman/datasets/decillion-dsh-agentic'
+DATA_DIR = '/content/Buddy/datasets/decillion-dsh-agentic'
 
 BIG_GPU = GPU_MEM_GB >= 35
 MAX_SEQ_LEN = 16384 if BIG_GPU else 8192

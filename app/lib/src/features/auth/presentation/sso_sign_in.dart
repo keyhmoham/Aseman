@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// Single sign-on with the organization's identity provider (OIDC).
 ///
@@ -44,7 +45,7 @@ Future<void> signInWithSso(BuildContext context, AppDependencies deps, String em
   }
   if (!_inAppWebView) {
     await launchUrl(url, mode: LaunchMode.externalApplication);
-    throw 'Finish signing in in your browser; the web app opens signed in.';
+    throw context.l10n.finishSigningInInYourBrowser;
   }
   if (!context.mounted) return;
   final done = await Navigator.of(context).push<Uri>(
@@ -89,7 +90,7 @@ class _SsoWebViewState extends State<_SsoWebView> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Single sign-on')),
+        appBar: AppBar(title: Text(context.l10n.singleSignOn)),
         body: WebViewWidget(controller: controller),
       );
 }

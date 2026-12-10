@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../data/models/messenger.dart';
 import '../tools/ui_kit/qr_encoder.dart';
 
@@ -113,7 +114,7 @@ class QrView extends StatelessWidget {
       return SizedBox(width: size, height: size, child: const Center(child: CircularProgressIndicator()));
     }
     return Semantics(
-      label: 'QR code to scan with your phone',
+      label: context.l10n.qrCodeToScanWithYour,
       child: Container(
         padding: const EdgeInsets.all(10),
         color: Colors.white,
@@ -144,11 +145,11 @@ class _QrPainter extends CustomPainter {
 
 /// A short label for an account state.
 String loginStateLabel(MessengerLogin l) => switch (l.state) {
-      'CONNECTED' => 'Connected',
-      'CONNECTING' => 'Connecting…',
-      'TRANSIENT_DISCONNECT' => 'Reconnecting…',
-      'BAD_CREDENTIALS' => 'Sign in again',
-      'LOGGED_OUT' => 'Signed out',
-      '' => 'Unknown',
+      'CONNECTED' => appL10n.connected,
+      'CONNECTING' => appL10n.connecting,
+      'TRANSIENT_DISCONNECT' => appL10n.reconnecting,
+      'BAD_CREDENTIALS' => appL10n.signInAgain,
+      'LOGGED_OUT' => appL10n.signedOut,
+      '' => appL10n.unknown,
       _ => l.state.toLowerCase().replaceAll('_', ' '),
     };

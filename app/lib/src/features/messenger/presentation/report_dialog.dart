@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 
 /// Why something is reported (`spaces.message_report` / `users.dm_report`).
@@ -17,7 +18,7 @@ const reportReasons = <(String, String)>[
 /// Asks why a message (or a whole chat, when [messageId] is empty) is being
 /// reported and sends the report to the node's admins. Returns whether a
 /// report was sent. Direct chats use [peer] → `users.dm_report`.
-Future<bool> reportToAdmins(BuildContext context, AsemanService service,
+Future<bool> reportToAdmins(BuildContext context, BuddyService service,
     {String spaceId = '',
     String roomId = '',
     String peer = '',
@@ -27,7 +28,7 @@ Future<bool> reportToAdmins(BuildContext context, AsemanService service,
       ? await showDockedPanel<(String, String)>(
           context: context,
           width: 420,
-          barrierLabel: 'Close report',
+          barrierLabel: context.l10n.closeReport,
           builder: (_) => _ReportDialog(chat: messageId.isEmpty, docked: true),
         )
       : await showAppDialog<(String, String)>(
@@ -44,14 +45,14 @@ Future<bool> reportToAdmins(BuildContext context, AsemanService service,
           messageId: messageId, reason: result.$1, note: result.$2);
     }
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Reported. The admins will take a look.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(context.l10n.reportedTheAdminsWillTakeA)));
     }
     return true;
   } catch (e) {
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Could not report: $e')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.couldNotReport(e))));
     }
     return false;
   }
@@ -89,8 +90,8 @@ class _ReportDialogState extends State<_ReportDialog> {
         children: [
           Text(
               widget.chat
-                  ? 'The node\'s admins will see the latest messages of this chat.'
-                  : 'The node\'s admins will see this message and the ones before it.',
+                  ? context.l10n.theNodeSAdminsWillSee
+                  : context.l10n.theNodeSAdminsWillSee2,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
           const SizedBox(height: 8),
           RadioGroup<String>(
@@ -110,18 +111,18 @@ class _ReportDialogState extends State<_ReportDialog> {
               maxLength: 1000,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(
-                  labelText: 'Anything to add (optional)',
-                  border: OutlineInputBorder()))
+              decoration: InputDecoration(
+                  labelText: context.l10n.anythingToAddOptional,
+                  border: const OutlineInputBorder()))
         ]);
     final actions = [
       TextButton(
-          onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          onPressed: () => Navigator.pop(context), child: Text(context.l10n.cancel)),
       FilledButton(
           onPressed: _reason == null
               ? null
               : () => Navigator.pop(context, (_reason!, _note.text)),
-          child: const Text('Report'))
+          child: Text(context.l10n.report))
     ];
     if (widget.docked) {
       return Material(
@@ -137,7 +138,7 @@ class _ReportDialogState extends State<_ReportDialog> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      widget.chat ? 'Report this chat' : 'Report this message',
+                      widget.chat ? context.l10n.reportThisChat : context.l10n.reportThisMessage,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
@@ -154,7 +155,7 @@ class _ReportDialogState extends State<_ReportDialog> {
     }
     return AlertDialog(
         icon: const Icon(Icons.flag_outlined),
-        title: Text(widget.chat ? 'Report this chat' : 'Report this message'),
+        title: Text(widget.chat ? context.l10n.reportThisChat : context.l10n.reportThisMessage),
         content: SizedBox(width: 420, child: SingleChildScrollView(child: form)),
         actions: actions);
   }

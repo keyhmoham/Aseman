@@ -1,5 +1,5 @@
-import 'package:aseman/src/features/search_feed/presentation/markup_document.dart';
-import 'package:aseman/src/features/search_feed/presentation/rich_post_parser.dart';
+import 'package:buddy/src/features/search_feed/presentation/markup_document.dart';
+import 'package:buddy/src/features/search_feed/presentation/rich_post_parser.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

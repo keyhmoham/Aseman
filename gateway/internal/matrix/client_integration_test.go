@@ -11,14 +11,14 @@ import (
 )
 
 // These run against a real Synapse that has the gateway appservice
-// registered (exclusive namespace @aseman_.*). They are skipped unless
-// ASEMAN_TEST_SYNAPSE (base URL), ASEMAN_TEST_AS_TOKEN and
-// ASEMAN_TEST_SERVER_NAME are set.
+// registered (exclusive namespace @buddy_.*). They are skipped unless
+// BUDDY_TEST_SYNAPSE (base URL), BUDDY_TEST_AS_TOKEN and
+// BUDDY_TEST_SERVER_NAME are set.
 func realClient(t *testing.T) (*Client, string) {
 	t.Helper()
-	base, tok, server := os.Getenv("ASEMAN_TEST_SYNAPSE"), os.Getenv("ASEMAN_TEST_AS_TOKEN"), os.Getenv("ASEMAN_TEST_SERVER_NAME")
+	base, tok, server := os.Getenv("BUDDY_TEST_SYNAPSE"), os.Getenv("BUDDY_TEST_AS_TOKEN"), os.Getenv("BUDDY_TEST_SERVER_NAME")
 	if base == "" || tok == "" || server == "" {
-		t.Skip("set ASEMAN_TEST_SYNAPSE, ASEMAN_TEST_AS_TOKEN and ASEMAN_TEST_SERVER_NAME to run against a real Synapse")
+		t.Skip("set BUDDY_TEST_SYNAPSE, BUDDY_TEST_AS_TOKEN and BUDDY_TEST_SERVER_NAME to run against a real Synapse")
 	}
 	return New(base, tok), server
 }
@@ -28,7 +28,7 @@ func TestRealSynapseMasqueradeLifecycle(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	suffix := strings.ToLower(strings.ReplaceAll(time.Now().Format("150405.000"), ".", ""))
-	aLocal, bLocal := "aseman_it"+suffix+"a", "aseman_it"+suffix+"b"
+	aLocal, bLocal := "buddy_it"+suffix+"a", "buddy_it"+suffix+"b"
 	if err := c.Register(ctx, aLocal); err != nil {
 		t.Fatal(err)
 	}

@@ -1,4 +1,4 @@
-import 'package:aseman/src/core/layout/split_pane.dart';
+import 'package:buddy/src/core/layout/split_pane.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

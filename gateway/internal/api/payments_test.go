@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/balepay"
+	"github.com/keyhmoham/buddy/gateway/internal/balepay"
 )
 
 // fakePay stands in for the Bale payment service and records who asked.
@@ -16,7 +16,7 @@ type fakePay struct {
 }
 
 func (f *fakePay) Info() balepay.Info {
-	return balepay.Info{Enabled: true, Currency: "IRT", Bot: "aseman_pay_bot", Packs: []balepay.PackView{{ID: "c500", Credits: 500, PriceToman: 500000}}}
+	return balepay.Info{Enabled: true, Currency: "IRT", Bot: "buddy_pay_bot", Packs: []balepay.PackView{{ID: "c500", Credits: 500, PriceToman: 500000}}}
 }
 
 func (f *fakePay) Checkout(_ context.Context, account, pack string) (*balepay.Checkout, error) {
@@ -29,7 +29,7 @@ func (f *fakePay) Checkout(_ context.Context, account, pack string) (*balepay.Ch
 	}
 	return &balepay.Checkout{
 		Payment: balepay.View{ID: "p1", Status: "pending", Credits: 500, PriceToman: 500000, ExpiresAt: time.Unix(2_000_000_000, 0).UTC()},
-		Code:    "ABCD-2345", Bot: "aseman_pay_bot", BotURL: "https://ble.ir/aseman_pay_bot", StartURL: "https://ble.ir/aseman_pay_bot?start=ABCD2345",
+		Code:    "ABCD-2345", Bot: "buddy_pay_bot", BotURL: "https://ble.ir/buddy_pay_bot", StartURL: "https://ble.ir/buddy_pay_bot?start=ABCD2345",
 	}, nil
 }
 
@@ -62,7 +62,7 @@ func TestACheckoutIsForTheSignedInAccountOnly(t *testing.T) {
 	tok := r.login(t, acctA)
 
 	code, out := r.do(t, "GET", "/payments/bale", tok, nil)
-	if code != 200 || out["enabled"] != true || out["bot"] != "aseman_pay_bot" {
+	if code != 200 || out["enabled"] != true || out["bot"] != "buddy_pay_bot" {
 		t.Fatalf("%d %v", code, out)
 	}
 	// Whatever the body says, the account is the session's: a client cannot buy for, or look at, another account's payment through a field.

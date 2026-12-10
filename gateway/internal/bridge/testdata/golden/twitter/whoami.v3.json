@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@twitterbot:aseman.local",
+ "bridge_bot": "@twitterbot:buddy.local",
  "command_prefix": "!twitter",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Log in with your X account using your cookies",

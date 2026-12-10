@@ -2,18 +2,18 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 
 /// Coordinates the device push token (APNs on iOS, FCM on Android) with the
 /// signed-in backend account.
 class PushNotificationService {
   PushNotificationService(this.service);
 
-  static const _channel = MethodChannel('aseman/push_notifications');
-  static const _tokenKey = 'aseman.push.token';
-  static const _enabledKey = 'aseman.push.enabled';
+  static const _channel = MethodChannel('buddy/push_notifications');
+  static const _tokenKey = 'buddy.push.token';
+  static const _enabledKey = 'buddy.push.enabled';
 
-  final AsemanService service;
+  final BuddyService service;
 
   static bool get supported =>
       !kIsWeb &&

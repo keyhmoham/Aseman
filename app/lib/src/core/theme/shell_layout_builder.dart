@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'shell_layout.dart';
 import 'theme_ui_spec.dart';
 
@@ -31,9 +31,9 @@ class ShellSlotRegistry {
   }
 }
 
-/// Reads [AsemanTokens.shell] for the active pack (defaults to Sky shell).
+/// Reads [BuddyTokens.shell] for the active pack (defaults to Sky shell).
 ShellLayoutSpec shellOf(BuildContext context) =>
-    AsemanTokens.maybeOf(context)?.shell ?? const ShellLayoutSpec();
+    BuddyTokens.maybeOf(context)?.shell ?? const ShellLayoutSpec();
 
 /// Label + icon metadata for known home phone tabs.
 class ShellTabMeta {
@@ -85,7 +85,7 @@ class ShellTabMeta {
 }
 
 List<String> _enabled(BuildContext context, Iterable<String> slots) {
-  final ui = AsemanTokens.maybeOf(context)?.ui;
+  final ui = BuddyTokens.maybeOf(context)?.ui;
   if (ui == null || ui.disabled.isEmpty) return slots.toList();
   return [for (final s in slots) if (!ui.isDisabled(s)) s];
 }
@@ -113,7 +113,7 @@ List<ShellTabMeta> settingsSectionsOf(BuildContext context) {
 /// The assistant is always the first tab, whatever the theme's `phone_tabs`
 /// or `disabled` list say: themes arrange the tabs after it.
 List<ShellTabMeta> homePhoneTabsOf(BuildContext context) {
-  final ui = AsemanTokens.maybeOf(context)?.ui ?? const ThemeUiSpec();
+  final ui = BuddyTokens.maybeOf(context)?.ui ?? const ThemeUiSpec();
   final tabs = _enabled(context, shellOf(context).home.resolvedPhoneTabs);
   final out = <ShellTabMeta>[ShellTabMeta.assistant];
   for (final id in tabs) {
@@ -138,7 +138,7 @@ List<ShellTabMeta> homePhoneTabsOf(BuildContext context) {
 
 /// Ordered profile menu entry slot ids from the active shell (+ theme islands).
 List<String> profileEntriesOf(BuildContext context) {
-  final ui = AsemanTokens.maybeOf(context)?.ui ?? const ThemeUiSpec();
+  final ui = BuddyTokens.maybeOf(context)?.ui ?? const ThemeUiSpec();
   final entries = _enabled(context, shellOf(context).profile.resolvedEntries);
   final out = [...entries];
   for (final island in ui.islandsFor(ThemeIslandPlacement.profile)) {

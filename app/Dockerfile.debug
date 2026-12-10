@@ -18,19 +18,19 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 # it's resolver+variable based (api.decillion.conf.template), so it needs no
 # DNS to validate, unlike api.local.conf's literal proxy_pass. Always
 # re-rendered for real at container start.
-COPY deploy/api.local.conf /etc/nginx/aseman-api.local.conf
-COPY deploy/api.decillion.conf.template /etc/nginx/aseman-api.decillion.template
-COPY deploy/render-api-conf.sh /usr/local/bin/aseman-render-api-conf
-RUN chmod 755 /usr/local/bin/aseman-render-api-conf \
-    && /usr/local/bin/aseman-render-api-conf
+COPY deploy/api.local.conf /etc/nginx/buddy-api.local.conf
+COPY deploy/api.decillion.conf.template /etc/nginx/buddy-api.decillion.template
+COPY deploy/render-api-conf.sh /usr/local/bin/buddy-render-api-conf
+RUN chmod 755 /usr/local/bin/buddy-render-api-conf \
+    && /usr/local/bin/buddy-render-api-conf
 
-COPY deploy/nginx.debug.conf /etc/nginx/aseman-debug.conf
+COPY deploy/nginx.debug.conf /etc/nginx/buddy-debug.conf
 RUN mkdir -p /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi \
-    && nginx -t -c /etc/nginx/aseman-debug.conf
+    && nginx -t -c /etc/nginx/buddy-debug.conf
 
-COPY tool/debug_server.sh /usr/local/bin/aseman-debug-server
-RUN chmod 755 /usr/local/bin/aseman-debug-server
+COPY tool/debug_server.sh /usr/local/bin/buddy-debug-server
+RUN chmod 755 /usr/local/bin/buddy-debug-server
 
 WORKDIR /src
 EXPOSE 8080
-ENTRYPOINT ["/usr/local/bin/aseman-debug-server"]
+ENTRYPOINT ["/usr/local/bin/buddy-debug-server"]

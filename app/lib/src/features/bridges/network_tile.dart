@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/design_language.dart';
 import '../../core/theme/theme_chrome.dart';
 import 'platform_traits.dart';
@@ -36,7 +36,7 @@ class NetworkTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final inkKind = tokens?.control('button').ink ?? tokens?.language.interaction.ink ?? InkKind.ripple;
     final accent = PlatformTraits.of(network).color;
     final row = Padding(

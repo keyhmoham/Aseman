@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
 import 'app_brand.dart';
@@ -36,13 +37,13 @@ class FeaturePage extends StatelessWidget {
     final heading = _Heading(title, subtitle, icon: icon);
     final body = Column(children: [
       Padding(
-        padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, AppSpacing.md),
+        padding: EdgeInsetsDirectional.fromSTEB(pad.left, pad.top, pad.right, AppSpacing.md),
         child: compact
             ? Row(children: [
                 if (onBack != null)
                   IconButton(
                       onPressed: onBack,
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                       icon: const Icon(Icons.arrow_back_rounded))
                 else
                   const AppBrand(compact: true),
@@ -53,7 +54,7 @@ class FeaturePage extends StatelessWidget {
                 if (onBack != null) ...[
                   IconButton(
                       onPressed: onBack,
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                       icon: const Icon(Icons.arrow_back_rounded)),
                   const SizedBox(width: AppSpacing.xs),
                 ],
@@ -63,8 +64,8 @@ class FeaturePage extends StatelessWidget {
       ),
       if (compact)
         Padding(
-            padding: EdgeInsets.fromLTRB(pad.left, 0, pad.right, AppSpacing.sm + 2),
-            child: Align(alignment: Alignment.centerLeft, child: heading)),
+            padding: EdgeInsetsDirectional.fromSTEB(pad.left, 0, pad.right, AppSpacing.sm + 2),
+            child: Align(alignment: AlignmentDirectional.centerStart, child: heading)),
       Expanded(child: child),
     ]);
     return Material(

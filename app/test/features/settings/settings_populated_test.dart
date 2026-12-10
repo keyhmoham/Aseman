@@ -1,22 +1,22 @@
 import 'dart:io';
 
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/features/settings/presentation/settings_screen.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import '../admin/admin_fixtures.dart' show loadFonts;
 
 final _shots = Platform.environment['UI_SHOTS'];
 
 /// A service whose account, wallet, approvals, channels and sessions hold
 /// real-looking rows, so the settings pages render with content.
-class _RichService extends FakeAsemanService {
+class _RichService extends FakeBuddyService {
   @override
   Future<dynamic> invokeAction(
     String namespace,
@@ -224,7 +224,7 @@ void main() {
         token: 'x',
         privateKey: '',
         publicKey: '',
-        homeSpaceId: FakeAsemanService.homeId,
+        homeSpaceId: FakeBuddyService.homeId,
       ),
     );
     await tester.pumpWidget(
@@ -287,7 +287,7 @@ void main() {
         token: 'x',
         privateKey: '',
         publicKey: '',
-        homeSpaceId: FakeAsemanService.homeId,
+        homeSpaceId: FakeBuddyService.homeId,
       ),
     );
     await tester.pumpWidget(

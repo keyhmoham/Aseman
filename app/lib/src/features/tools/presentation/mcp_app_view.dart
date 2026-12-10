@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../data/tools_api.dart';
 import '../mcp_app/mcp_app_frame.dart';
@@ -108,7 +109,7 @@ class _McpAppViewState extends State<McpAppView> {
           ? (app['resource'] as Map).cast<String, dynamic>()
           : <String, dynamic>{};
       final html = htmlOf(resource);
-      if (html == null) throw StateError('the app sent nothing to show');
+      if (html == null) throw StateError(context.l10n.theAppSentNothingToShow);
       if (!mounted) return;
       setState(() {
         _html = html;
@@ -148,8 +149,8 @@ class _McpAppViewState extends State<McpAppView> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.error_outline_rounded, color: scheme.error),
             const SizedBox(height: 8),
-            const Text('The app could not open',
-                style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(context.l10n.theAppCouldNotOpen,
+                style: const TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
             Text('$_error',
                 textAlign: TextAlign.center,
@@ -157,7 +158,7 @@ class _McpAppViewState extends State<McpAppView> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
             const SizedBox(height: 12),
-            FilledButton.tonal(onPressed: _load, child: const Text('Retry')),
+            FilledButton.tonal(onPressed: _load, child: Text(context.l10n.retry)),
           ]),
         ),
       );

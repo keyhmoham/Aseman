@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
@@ -163,7 +164,7 @@ class AdminStatCard extends StatelessWidget {
             const SizedBox(width: 10),
           ],
           Expanded(
-            child: Text(label,
+            child: Text(context.l10n.dataLoose(label),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -188,9 +189,9 @@ class AdminStatCard extends StatelessWidget {
                 child: child),
           ),
           layoutBuilder: (current, previous) => Stack(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               children: [...previous, if (current != null) current]),
-          child: Text(value,
+          child: Text(context.l10n.dataLoose(value),
               key: ValueKey(value),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -207,7 +208,7 @@ class AdminStatCard extends StatelessWidget {
         ],
         if (hint != null) ...[
           const SizedBox(height: 8),
-          Text(hint!,
+          Text(context.l10n.dataLoose(hint!),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -251,7 +252,7 @@ class AdminSectionCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppShape.cardOf(context)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 14, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 14, 0),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             if (icon != null) ...[
               Icon(icon, size: 20, color: scheme.primary),
@@ -261,7 +262,7 @@ class AdminSectionCard extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
+                    Text(context.l10n.dataLoose(title),
                         style: TextStyle(
                             color: scheme.onSurface,
                             fontSize: 16,
@@ -269,7 +270,7 @@ class AdminSectionCard extends StatelessWidget {
                             letterSpacing: -.1)),
                     if (subtitle != null) ...[
                       const SizedBox(height: 3),
-                      Text(subtitle!,
+                      Text(context.l10n.dataLoose(subtitle!),
                           style: TextStyle(
                               color: scheme.onSurfaceVariant,
                               fontSize: 12,
@@ -324,7 +325,7 @@ class AdminHeroCard extends StatelessWidget {
             Icon(icon, color: foreground, size: 28),
             const SizedBox(height: 10),
           ],
-          Text(title,
+          Text(context.l10n.dataLoose(title),
               style: TextStyle(
                   color: foreground,
                   fontSize: 26,
@@ -332,7 +333,7 @@ class AdminHeroCard extends StatelessWidget {
                   letterSpacing: -.5,
                   fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
-          Text(message,
+          Text(context.l10n.dataLoose(message),
               style: TextStyle(
                   color: foreground.withValues(alpha: .82),
                   fontSize: 14,
@@ -375,7 +376,7 @@ class AdminStatusPill extends StatelessWidget {
     final color = adminToneColor(context, adminTone(normalized));
     final label = normalized.isEmpty ? 'unknown' : normalized;
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 10, 4),
       decoration: BoxDecoration(
           color: color.withValues(alpha: .15),
           borderRadius: BorderRadius.circular(999)),
@@ -386,7 +387,7 @@ class AdminStatusPill extends StatelessWidget {
             decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 6),
         Flexible(
-          child: Text('${label[0].toUpperCase()}${label.substring(1)}',
+          child: Text(context.l10n.dataLoose('${label[0].toUpperCase()}${label.substring(1)}'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -473,13 +474,13 @@ class AdminSearchField extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             prefixIcon: const Padding(
-              padding: EdgeInsets.only(left: 6),
+              padding: EdgeInsetsDirectional.only(start: 6),
               child: Icon(Icons.search_rounded, size: 21),
             ),
             suffixIcon: controller.text.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: 'Clear',
+                    tooltip: context.l10n.clear,
                     onPressed: () {
                       controller.clear();
                       onChanged?.call('');
@@ -545,7 +546,7 @@ class AdminFilterChips<T> extends StatelessWidget {
             // A long label shortens instead of overflowing a narrow screen.
             label: Row(mainAxisSize: MainAxisSize.min, children: [
               Flexible(
-                  child: Text(option.label,
+                  child: Text(context.l10n.dataLoose(option.label),
                       maxLines: 1, overflow: TextOverflow.ellipsis)),
               if (option.count != null) ...[
                 const SizedBox(width: 6),
@@ -572,7 +573,7 @@ class AdminFilterChips<T> extends StatelessWidget {
 
 class AdminTableColumn {
   const AdminTableColumn(this.label,
-      {this.width = 150, this.align = TextAlign.left});
+      {this.width = 150, this.align = TextAlign.start});
   final String label;
   final double width;
   final TextAlign align;
@@ -628,9 +629,9 @@ class AdminDataTable extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Align(
-                alignment: col.align == TextAlign.right
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft,
+                alignment: col.align == TextAlign.end
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
                 child: child,
               ),
             ),
@@ -652,7 +653,7 @@ class AdminDataTable extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
               child: Row(children: [
                 for (final col in columns)
-                  cell(Text(col.label), col, header: true),
+                  cell(Text(context.l10n.dataLoose(col.label)), col, header: true),
               ]),
             ),
             if (rows.isEmpty)
@@ -663,7 +664,7 @@ class AdminDataTable extends StatelessWidget {
                     Icon(Icons.inbox_outlined,
                         size: 26, color: scheme.onSurfaceVariant),
                     const SizedBox(height: 8),
-                    Text(empty,
+                    Text(context.l10n.dataLoose(empty),
                         style: TextStyle(color: scheme.onSurfaceVariant)),
                   ]),
                 ),
@@ -736,13 +737,13 @@ class AdminLiveChart extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
-            child: Text(label,
+            child: Text(context.l10n.dataLoose(label),
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: scheme.onSurface)),
           ),
-          Text(value,
+          Text(context.l10n.dataLoose(value),
               style: TextStyle(
                   color: tone,
                   fontSize: 26,
@@ -751,7 +752,7 @@ class AdminLiveChart extends StatelessWidget {
         ]),
         // On its own line so long readings wrap instead of overflowing.
         if (subtitle != null)
-          Text(subtitle!,
+          Text(context.l10n.dataLoose(subtitle!),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
@@ -761,7 +762,7 @@ class AdminLiveChart extends StatelessWidget {
           width: double.infinity,
           child: samples.isEmpty
               ? Center(
-                  child: Text('Waiting for samples…',
+                  child: Text(context.l10n.waitingForSamples,
                       style: TextStyle(color: scheme.onSurfaceVariant)))
               : CustomPaint(
                   painter: _LineChartPainter(
@@ -901,7 +902,7 @@ class AdminDonutChart extends StatelessWidget {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               if (center != null)
                 FittedBox(
-                  child: Text(center!,
+                  child: Text(context.l10n.dataLoose(center!),
                       style: TextStyle(
                           fontSize: size * .17,
                           letterSpacing: -.5,
@@ -909,7 +910,7 @@ class AdminDonutChart extends StatelessWidget {
                           color: scheme.onSurface)),
                 ),
               if (caption != null)
-                Text(caption!,
+                Text(context.l10n.dataLoose(caption!),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -998,12 +999,12 @@ class AdminLegend extends StatelessWidget {
                     color: s.color, borderRadius: BorderRadius.circular(4))),
             const SizedBox(width: 10),
             Expanded(
-                child: Text(s.label,
+                child: Text(context.l10n.dataLoose(s.label),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 13))),
             const SizedBox(width: 8),
-            Text(s.display ?? _plain(s.value),
+            Text(context.l10n.dataLoose(s.display ?? _plain(s.value)),
                 style:
                     const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
             if (showShare)
@@ -1011,7 +1012,7 @@ class AdminLegend extends StatelessWidget {
                 width: 46,
                 child: Text(
                     total <= 0 ? '0%' : '${(s.value / total * 100).round()}%',
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.end,
                     style: TextStyle(
                         fontSize: 12, color: scheme.onSurfaceVariant)),
               ),
@@ -1080,7 +1081,7 @@ class AdminBarList extends StatelessWidget {
     if (shown.isEmpty || top <= 0) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Text(empty, style: TextStyle(color: scheme.onSurfaceVariant)),
+        child: Text(context.l10n.dataLoose(empty), style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
     return Column(children: [
@@ -1091,13 +1092,13 @@ class AdminBarList extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
-                  child: Text(item.label,
+                  child: Text(context.l10n.dataLoose(item.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontSize: 13, fontWeight: FontWeight.w600))),
               const SizedBox(width: 8),
-              Text(item.display ?? _plain(item.value),
+              Text(context.l10n.dataLoose(item.display ?? _plain(item.value)),
                   style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -1168,9 +1169,9 @@ class AdminStackedBar extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: s.color, borderRadius: BorderRadius.circular(3))),
             const SizedBox(width: 6),
-            Text('${s.label} ',
+            Text('${context.l10n.dataLoose(s.label)} ',
                 style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
-            Text(s.display ?? _plain(s.value),
+            Text(context.l10n.dataLoose(s.display ?? _plain(s.value)),
                 style:
                     const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
           ]),
@@ -1229,14 +1230,14 @@ class AdminGauge extends StatelessWidget {
             padding: EdgeInsets.all(thickness + 4),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               FittedBox(
-                child: Text(display ?? '${(v * 100).round()}%',
+                child: Text(context.l10n.dataLoose(display ?? '${(v * 100).round()}%'),
                     style: TextStyle(
                         fontSize: size * .2,
                         letterSpacing: -.5,
                         fontWeight: FontWeight.w800,
                         color: scheme.onSurface)),
               ),
-              Text(label,
+              Text(context.l10n.dataLoose(label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style:
@@ -1347,7 +1348,7 @@ class AdminColumnChart extends StatelessWidget {
                                   i == columns.length - 1 ||
                                   i == columns.length ~/ 2)
                               ? FittedBox(
-                                  child: Text(columns[i].label,
+                                  child: Text(context.l10n.dataLoose(columns[i].label),
                                       style: TextStyle(
                                           fontSize: 10,
                                           color: scheme.onSurfaceVariant)))
@@ -1386,11 +1387,11 @@ class AdminEmptyState extends StatelessWidget {
                 size: 30, color: ThemeRoles.wellInk(context)),
           ),
           const SizedBox(height: 14),
-          Text(title,
+          Text(context.l10n.dataLoose(title),
               style:
                   const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text(body,
+          Text(context.l10n.dataLoose(body),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
         ]),
@@ -1412,27 +1413,27 @@ class AdminKeyValue extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (color != null) ...[
             Container(
-                margin: const EdgeInsets.only(top: 4, right: 10),
+                margin: const EdgeInsetsDirectional.only(top: 4, end: 10),
                 width: 10,
                 height: 10,
                 decoration: BoxDecoration(
                     color: color, borderRadius: BorderRadius.circular(3))),
           ],
           Expanded(
-              child: Text(label,
+              child: Text(context.l10n.dataLoose(label),
                   style: TextStyle(
                       fontSize: 13,
                       color: Theme.of(context).colorScheme.onSurfaceVariant))),
           const SizedBox(width: 16),
           Flexible(
             child: Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               // Its own storage key: inside an ExpansionTile the text's
               // scroll offset would otherwise share the tile's saved state.
               child: KeyedSubtree(
                 key: PageStorageKey<String>('kv:$label'),
                 child: SelectableText(value.isEmpty ? '—' : value,
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.end,
                     style: TextStyle(
                         fontSize: 13,
                         fontFamily: mono ? 'monospace' : null,
@@ -1480,4 +1481,42 @@ String _plain(double value) {
   return value == value.roundToDouble()
       ? value.round().toString()
       : value.toStringAsFixed(1);
+}
+
+/// `Text` for the admin console: runs the string through the loose Persian
+/// lookup so composite lines ("125 credits", "1 waiting · bank") and status
+/// words are translated, and passes everything else through unchanged.
+class AdminText extends StatelessWidget {
+  const AdminText(
+    this.data, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.overflow,
+    this.maxLines,
+    this.softWrap,
+    this.semanticsLabel,
+    this.textDirection,
+  });
+
+  final String data;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final TextOverflow? overflow;
+  final int? maxLines;
+  final bool? softWrap;
+  final String? semanticsLabel;
+  final TextDirection? textDirection;
+
+  @override
+  Widget build(BuildContext context) => Text(
+        context.l10n.dataLoose(data),
+        style: style,
+        textAlign: textAlign,
+        overflow: overflow,
+        maxLines: maxLines,
+        softWrap: softWrap,
+        semanticsLabel: semanticsLabel,
+        textDirection: textDirection,
+      );
 }

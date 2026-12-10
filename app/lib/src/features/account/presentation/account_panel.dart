@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/notifications/push_notification_service.dart';
 import '../../../data/models/bale_pay.dart';
@@ -47,10 +48,12 @@ enum AccountArea {
       'Sign-in identity, password and account controls',
       [_Endpoint('auth', 'me'), _Endpoint('auth', 'config')]);
 
-  const AccountArea(this.label, this.icon, this.description, this.loads);
-  final String label;
+  const AccountArea(this._label, this.icon, this._description, this.loads);
+  final String _label;
+  String get label => appL10n.data(_label);
   final IconData icon;
-  final String description;
+  final String _description;
+  String get description => appL10n.data(_description);
   final List<_Endpoint> loads;
 }
 
@@ -177,12 +180,12 @@ class _AccountPanelState extends State<AccountPanel> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(changed
-              ? 'Notifications ${enabled ? 'enabled' : 'disabled'}'
-              : 'Notification permission was not granted')));
+              ? context.l10n.notifications2(enabled ? 'enabled' : 'disabled')
+              : context.l10n.notificationPermissionWasNotGranted)));
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Notification update failed: $error')));
+            SnackBar(content: Text(context.l10n.notificationUpdateFailed(error))));
       }
     }
   }
@@ -220,7 +223,7 @@ class _AccountPanelState extends State<AccountPanel> {
         actions: [
           IconButton(
               onPressed: load,
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
               icon: const Icon(Icons.refresh_rounded))
         ],
       ),

@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../desk/data/desk_api.dart';
 import '../../desk/presentation/desk_controller.dart';
 import '../../desk/presentation/tool_avatar.dart';
@@ -41,7 +42,7 @@ class WorkspaceController extends ChangeNotifier {
   /// The screen supplies this so it can read [GadgetsScope] from context.
   final VoidCallback? onAttachGadgets;
 
-  AsemanService get _service => dependencies.service;
+  BuddyService get _service => dependencies.service;
 
   String workspace;
 
@@ -212,7 +213,7 @@ class WorkspaceController extends ChangeNotifier {
       await loadSpaceBots();
       return null;
     } catch (e) {
-      return 'Add failed: $e';
+      return appL10n.addFailed(e);
     }
   }
 
@@ -226,7 +227,7 @@ class WorkspaceController extends ChangeNotifier {
       await loadSpaceBots();
       return null;
     } catch (e) {
-      return 'Remove failed: $e';
+      return appL10n.removeFailed(e);
     }
   }
 

@@ -18,7 +18,7 @@
 //   renderMessage({message, chat})  -> {above: [node], body: node|null, below: [node], media: {...}} or null
 //   onAction({handler, data, message, chat}) -> {actions: [...]} (see the host's action list)
 //   composerActions({chat}) -> [{id, label, icon, action}]
-// A node is {type, props, events?}; the host draws it with Aseman's own widgets.
+// A node is {type, props, events?}; the host draws it with Buddy's own widgets.
 
 function tag(text, icon, tone) {
   return { type: 'ChatTag', props: { text: text, icon: icon || '', tone: tone || 'info' } };

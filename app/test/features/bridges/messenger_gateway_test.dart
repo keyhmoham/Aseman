@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/data/models/messenger.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/data/models/messenger.dart';
 import 'package:crypto/crypto.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +50,7 @@ void main() {
       session: () => session,
       client: MockClient((req) async {
         seen.add('${req.method} ${req.url.path} ${req.headers['Authorization'] ?? '-'}');
-        if (req.url.path == '/_aseman/v1/session') {
+        if (req.url.path == '/_buddy/v1/session') {
           final body = (jsonDecode(req.body) as Map).cast<String, dynamic>();
           expect((body['proof'] as Map).keys, containsAll(['authorization', 'nonce', 'timestamp', 'signature']));
           return json(200, {'token': 'gw-token', 'expires_at': DateTime.now().add(const Duration(minutes: 30)).toUtc().toIso8601String()});
@@ -60,7 +60,7 @@ void main() {
     );
     await gw.chats();
     await gw.chats();
-    expect(seen, ['POST /_aseman/v1/session -', 'GET /_aseman/v1/chats Bearer gw-token', 'GET /_aseman/v1/chats Bearer gw-token']);
+    expect(seen, ['POST /_buddy/v1/session -', 'GET /_buddy/v1/chats Bearer gw-token', 'GET /_buddy/v1/chats Bearer gw-token']);
   });
 
   test('an expired gateway session is renewed once and the call repeated', () async {
@@ -136,12 +136,12 @@ void main() {
     await gw.setAgentAccess('chat1', true);
     await gw.history('chat1', before: 'tok', limit: 20);
     expect(log, [
-      r'POST /_aseman/v1/chats/chat1/messages {"text":"hello","reply_to":"$r","txn":"tx-1"}',
-      'POST /_aseman/v1/logins/telegram.P/step {"step_id":"step.one","type":"user_input","data":{"code":"123"}}',
-      r'PUT /_aseman/v1/chats/chat1/messages/%24e/reactions/%F0%9F%91%8D {}',
-      r'DELETE /_aseman/v1/chats/chat1/messages/%24e/reactions/%F0%9F%91%8D ',
-      'PUT /_aseman/v1/chats/chat1/agent-access {"allow":true}',
-      'GET /_aseman/v1/chats/chat1/messages?limit=20&before=tok ',
+      r'POST /_buddy/v1/chats/chat1/messages {"text":"hello","reply_to":"$r","txn":"tx-1"}',
+      'POST /_buddy/v1/logins/telegram.P/step {"step_id":"step.one","type":"user_input","data":{"code":"123"}}',
+      r'PUT /_buddy/v1/chats/chat1/messages/%24e/reactions/%F0%9F%91%8D {}',
+      r'DELETE /_buddy/v1/chats/chat1/messages/%24e/reactions/%F0%9F%91%8D ',
+      'PUT /_buddy/v1/chats/chat1/agent-access {"allow":true}',
+      'GET /_buddy/v1/chats/chat1/messages?limit=20&before=tok ',
     ]);
   });
 
@@ -152,7 +152,7 @@ void main() {
       session: () => session,
       client: MockClient((_) async => json(200, {'token': 'tok123', 'expires_at': DateTime.now().add(const Duration(hours: 1)).toUtc().toIso8601String()})),
     );
-    expect(await gw.mediaUrl('media/abc'), 'https://app.example.com/_aseman/v1/media/abc?token=tok123');
+    expect(await gw.mediaUrl('media/abc'), 'https://app.example.com/_buddy/v1/media/abc?token=tok123');
     expect(await gw.mediaUrl(''), '');
   });
 

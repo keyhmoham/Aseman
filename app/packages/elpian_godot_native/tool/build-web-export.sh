@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the HTML5 export that makes `Scene3D` a live Godot viewport on the
-# web (Aseman's web build, and — through the Elpian engine page — the Expo
+# web (Buddy's web build, and — through the Elpian engine page — the Expo
 # client on the web and on phones).
 #
 #   tool/build-web-export.sh [OUT_DIR]        (default: ../web-export)
@@ -15,7 +15,7 @@
 #   4. writes OUT_DIR: the export's files (no .html) and godot_config.json,
 #      the engine config the page glue boots from (taken from the export).
 #
-# Then either `tool/install-web-export.sh OUT_DIR app/web` (Aseman) or give
+# Then either `tool/install-web-export.sh OUT_DIR app/web` (Buddy) or give
 # OUT_DIR to the Expo client's build (ELPIAN_GODOT_EXPORT=OUT_DIR, or copy it
 # to elpian-engine/vendor/godot).
 set -euo pipefail

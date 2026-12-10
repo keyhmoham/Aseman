@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/elpian/widgets/elpian_expressive.dart';
-import 'package:aseman/src/elpian/widgets/elpian_icon.dart';
-import 'package:aseman/src/elpian/widgets/elpian_material.dart';
-import 'package:aseman/src/features/tools/ui_kit/kit.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/elpian/widgets/elpian_expressive.dart';
+import 'package:buddy/src/elpian/widgets/elpian_icon.dart';
+import 'package:buddy/src/elpian/widgets/elpian_material.dart';
+import 'package:buddy/src/features/tools/ui_kit/kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

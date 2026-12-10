@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../domain/desk_board.dart';
 import '../domain/desk_models.dart';
 import 'board/board_geometry.dart';
@@ -395,7 +396,7 @@ class _FreeDeskState extends State<FreeDesk>
         id: '',
         kind: DeskItemKind.text,
         rect: Rect.fromLTWH(p.dx - 20, p.dy - 14, 200, 32),
-        text: 'Text',
+        text: context.l10n.text,
         color: _colorFor(DeskItemKind.text),
       ),
     );
@@ -767,21 +768,21 @@ class _FreeDeskState extends State<FreeDesk>
     final text = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Arrow label'),
+        title: Text(context.l10n.arrowLabel),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'What the arrow means'),
+          decoration: InputDecoration(hintText: context.l10n.whatTheArrowMeans),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -1007,7 +1008,7 @@ class _FreeDeskState extends State<FreeDesk>
                           size: 16,
                           color: scheme.error,
                         ),
-                        label: const Text('Desk unavailable'),
+                        label: Text(context.l10n.deskUnavailable),
                       ),
                     ),
                 ],
@@ -1419,13 +1420,13 @@ class _FreeDeskState extends State<FreeDesk>
       BoardBarButton(
         key: const ValueKey('board-undo'),
         icon: Icons.undo_rounded,
-        tooltip: 'Undo (Ctrl+Z)',
+        tooltip: context.l10n.undoCtrlZ,
         onPressed: c.canUndo ? () => unawaited(c.undo()) : null,
       ),
       BoardBarButton(
         key: const ValueKey('board-redo'),
         icon: Icons.redo_rounded,
-        tooltip: 'Redo (Ctrl+Shift+Z)',
+        tooltip: context.l10n.redoCtrlShiftZ,
         onPressed: c.canRedo ? () => unawaited(c.redo()) : null,
       ),
     ]);
@@ -1435,7 +1436,7 @@ class _FreeDeskState extends State<FreeDesk>
       borderRadius: BorderRadius.circular(8),
       onTap: () => _glideTo(Offset(0, widget.topInset), 1),
       child: Tooltip(
-        message: 'Reset zoom',
+        message: context.l10n.resetZoom,
         child: SizedBox(
           width: 44,
           height: 40,
@@ -1452,7 +1453,7 @@ class _FreeDeskState extends State<FreeDesk>
     final fit = BoardBarButton(
       key: const ValueKey('board-fit'),
       icon: Icons.fit_screen_outlined,
-      tooltip: 'Show everything',
+      tooltip: context.l10n.showEverything,
       onPressed: _fit,
     );
     // A phone zooms with two fingers: its pill keeps the level (tap to
@@ -1462,7 +1463,7 @@ class _FreeDeskState extends State<FreeDesk>
         BoardBarButton(
           key: const ValueKey('board-zoom-out'),
           icon: Icons.remove_rounded,
-          tooltip: 'Zoom out',
+          tooltip: context.l10n.zoomOut,
           onPressed: () => _zoomBy(1 / 1.25),
         ),
       reset,
@@ -1470,7 +1471,7 @@ class _FreeDeskState extends State<FreeDesk>
         BoardBarButton(
           key: const ValueKey('board-zoom-in'),
           icon: Icons.add_rounded,
-          tooltip: 'Zoom in',
+          tooltip: context.l10n.zoomIn,
           onPressed: () => _zoomBy(1.25),
         ),
       fit,
@@ -1501,8 +1502,8 @@ class _FreeDeskState extends State<FreeDesk>
                 avatar: const Icon(Icons.auto_awesome_rounded, size: 16),
                 label: Text(
                   narrow
-                      ? 'New, out of view · Show'
-                      : 'New on the board, out of view · Show',
+                      ? context.l10n.newOutOfViewShow
+                      : context.l10n.newOnTheBoardOutOf,
                 ),
                 onPressed: _fit,
               ),
@@ -1582,7 +1583,7 @@ class _FreeDeskState extends State<FreeDesk>
     final pins = c.state.pins;
     return PopupMenuButton<Object>(
       key: const ValueKey('board-apps'),
-      tooltip: 'Apps on this board',
+      tooltip: context.l10n.appsOnThisBoard,
       icon: Icon(
         Icons.widgets_outlined,
         size: 20,
@@ -1599,9 +1600,9 @@ class _FreeDeskState extends State<FreeDesk>
       },
       itemBuilder: (_) => [
         if (all.isEmpty && pins.isEmpty)
-          const PopupMenuItem<Object>(
+          PopupMenuItem<Object>(
             enabled: false,
-            child: Text('No apps yet — ask an agent, or open one from the library'),
+            child: Text(context.l10n.noAppsYetAskAnAgent),
           ),
         for (final w in all)
           PopupMenuItem<Object>(
@@ -1617,7 +1618,7 @@ class _FreeDeskState extends State<FreeDesk>
                 const SizedBox(width: 10),
                 Flexible(
                   child: Text(
-                    w.label.isEmpty ? 'Window' : w.label,
+                    w.label.isEmpty ? context.l10n.window : w.label,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -1634,7 +1635,7 @@ class _FreeDeskState extends State<FreeDesk>
                 const SizedBox(width: 10),
                 Flexible(
                   child: Text(
-                    'Open ${p.label.isEmpty ? 'pinned app' : p.label}',
+                    context.l10n.openNamed(p.label.isEmpty ? context.l10n.pinnedApp : p.label),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

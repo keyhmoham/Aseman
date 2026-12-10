@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/llm_provider.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
@@ -231,7 +232,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           widget.initial?.skills.where((s) => s['name'] == c).firstOrNull ??
               {
                 'name': c,
-                'description': 'Agent capability: $c',
+                'description': context.l10n.agentCapability(c),
                 'tools': const <String>[],
               },
       ],
@@ -252,38 +253,38 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
   @override
   Widget build(BuildContext context) => AppFormFrame(
         icon: editing ? Icons.edit_outlined : Icons.smart_toy_outlined,
-        title: editing ? 'Edit agent' : 'Create agent',
+        title: editing ? context.l10n.editAgent : context.l10n.createAgent,
         subtitle: editing
-            ? 'Changes apply to its next conversation; its computer is recreated with them.'
-            : 'An assistant that works in your rooms with its own model and instructions.',
-        submit: editing ? 'Save changes' : 'Create',
+            ? context.l10n.changesApplyToItsNextConversation
+            : context.l10n.anAssistantThatWorksInYour,
+        submit: editing ? context.l10n.saveChanges : context.l10n.create,
         onSubmit: () {
           final result = _submit();
           if (result == null) {
-            ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
-                content: Text('Please complete the required fields.')));
+            ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+                content: Text(context.l10n.pleaseCompleteTheRequiredFields)));
             return;
           }
           Navigator.pop(context, result);
         },
         children: [
-          _field(context, 'Name', name,
-              hint: 'e.g. Nova Helper', autofocus: true),
-          _field(context, 'Description', description,
-              hint: 'What does it do?', maxLines: 2),
+          _field(context, context.l10n.name, name,
+              hint: context.l10n.eGNovaHelper, autofocus: true),
+          _field(context, context.l10n.description, description,
+              hint: context.l10n.whatDoesItDo, maxLines: 2),
           ..._agentFields(context),
           _resourcesFields(context),
         ],
       );
 
   List<Widget> _agentFields(BuildContext context) => [
-        _field(context, 'Instructions', instructions,
-            hint: 'Describe the agent’s role, goals and constraints…',
+        _field(context, context.l10n.instructions, instructions,
+            hint: context.l10n.describeTheAgentSRoleGoals,
             maxLines: 5),
         ..._llmFields(context),
         AppAmountField(
-          label: 'Steps per task',
-          hint: 'How many tool calls and replies it may take before stopping.',
+          label: context.l10n.stepsPerTask,
+          hint: context.l10n.howManyToolCallsAndReplies,
           value: maxTurns.toDouble(),
           min: 1,
           max: 30,
@@ -295,21 +296,21 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           onChanged: (v) => setState(() => maxTurns = v.round()),
         ),
         AppChoiceField<int>(
-          label: 'Reply length',
-          hint: 'The most tokens one reply may use.',
+          label: context.l10n.replyLength,
+          hint: context.l10n.theMostTokensOneReplyMay,
           value: maxTokens,
           onChanged: (v) => setState(() => maxTokens = v),
           choices: [
-            const AppChoice(1000, 'Short · 1K'),
-            const AppChoice(2000, 'Normal · 2K'),
-            const AppChoice(4000, 'Long · 4K'),
-            const AppChoice(8000, 'Very long · 8K'),
+            AppChoice(1000, context.l10n.short1k),
+            AppChoice(2000, context.l10n.normal2k),
+            AppChoice(4000, context.l10n.long4k),
+            AppChoice(8000, context.l10n.veryLong8k),
             if (!const [1000, 2000, 4000, 8000].contains(maxTokens))
-              AppChoice(maxTokens, 'Custom · $maxTokens'),
+              AppChoice(maxTokens, context.l10n.custom2(maxTokens)),
           ],
         ),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const AppFieldLabel('Capabilities'),
+          AppFieldLabel(context.l10n.capabilities),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -323,7 +324,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
               ])
                 FilterChip(
                   avatar: Icon(icon, size: 17),
-                  label: Text(label),
+                  label: Text(context.l10n.data(label)),
                   selected: capabilities.contains(label),
                   onSelected: (sel) => setState(() {
                     if (sel) {
@@ -355,9 +356,8 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           ),
           child: Text(
             catalogError != null
-                ? 'Could not load LLM models: $catalogError'
-                : 'No LLM provider is configured on this node yet. The node '
-                    'admin must add one in Admin console → LLM.',
+                ? context.l10n.couldNotLoadLlmModels('$catalogError')
+                : context.l10n.noLlmProviderIsConfiguredOn,
             style: const TextStyle(fontSize: 13),
           ),
         ),
@@ -368,7 +368,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
     return [
       if (catalog.length > 1)
         AppChoiceField<String>(
-          label: 'Provider',
+          label: context.l10n.provider,
           value: providerId,
           onChanged: (v) => setState(() {
             providerId = v;
@@ -381,11 +381,10 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           ],
         ),
       AppChoiceField<String>(
-        label: 'Model',
+        label: context.l10n.model,
         hint: selected == null
             ? null
-            : '${formatLedgerUsdPerMillion(selected.inputPrice)} input · '
-                '${formatLedgerUsdPerMillion(selected.outputPrice)} output per 1M tokens',
+            : context.l10n.inputOutputPer1mTokens(formatLedgerUsdPerMillion(selected.inputPrice), formatLedgerUsdPerMillion(selected.outputPrice)),
         value: model,
         onChanged: (v) => setState(() => model = v),
         choices: [
@@ -400,9 +399,9 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppChoiceField<int>(
-            label: 'Computer size',
+            label: context.l10n.computerSize,
             hint:
-                'What its machine is created with; bigger costs more per minute.',
+                context.l10n.whatItsMachineIsCreatedWith,
             value: cpu,
             onChanged: (v) => setState(() => cpu = v),
             choices: [
@@ -412,7 +411,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           ),
           const SizedBox(height: 18),
           AppChoiceField<int>(
-            label: 'Memory',
+            label: context.l10n.memory,
             value: memory,
             onChanged: (v) => setState(() => memory = v),
             choices: [
@@ -423,7 +422,7 @@ class _CreateBotDialogState extends State<_CreateBotDialog> {
           ),
           const SizedBox(height: 18),
           AppChoiceField<int>(
-            label: 'Disk',
+            label: context.l10n.disk,
             value: disk,
             onChanged: (v) => setState(() => disk = v),
             choices: [

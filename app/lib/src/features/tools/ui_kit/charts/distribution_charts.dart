@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../palette.dart';
 import '../values.dart';
 import 'cartesian_chart.dart' show ChartSelect;
@@ -82,12 +83,12 @@ class BoxPlotChart extends StatelessWidget {
           return VizHit(i,
               header: b.label,
               items: [
-                LegendItem('Max', b.color, value: f(b.max)),
+                LegendItem(context.l10n.max, b.color, value: f(b.max)),
                 LegendItem('Q3', b.color, value: f(b.q3)),
-                LegendItem('Median', b.color, value: f(b.median)),
+                LegendItem(context.l10n.median, b.color, value: f(b.median)),
                 LegendItem('Q1', b.color, value: f(b.q1)),
-                LegendItem('Min', b.color, value: f(b.min)),
-                if (b.outliers.isNotEmpty) LegendItem('Outliers', p.other, value: '${b.outliers.length}'),
+                LegendItem(context.l10n.min3, b.color, value: f(b.min)),
+                if (b.outliers.isNotEmpty) LegendItem(context.l10n.outliers, p.other, value: '${b.outliers.length}'),
               ],
               detail: {'row': b.row, 'label': b.label, 'median': b.median, 'q1': b.q1, 'q3': b.q3, 'min': b.min, 'max': b.max});
         },
@@ -597,7 +598,7 @@ class CalendarHeatmap extends StatelessWidget {
                   final v = byDay[dayKey(d)];
                   return VizHit(cr.$1 * 7 + cr.$2,
                       header: formatValue(d.toIso8601String(), 'date'),
-                      items: [LegendItem('Value', shade(v?.$1 ?? 0), value: formatValue(v?.$1 ?? 0, format))],
+                      items: [LegendItem(context.l10n.value, shade(v?.$1 ?? 0), value: formatValue(v?.$1 ?? 0, format))],
                       detail: {'date': dayKey(d), 'value': v?.$1 ?? 0, if (v != null) 'row': v.$2});
                 },
               ),
@@ -606,12 +607,12 @@ class CalendarHeatmap extends StatelessWidget {
         }),
         const SizedBox(height: 6),
         Row(mainAxisSize: MainAxisSize.min, children: [
-          Text('Less', style: VizText.label(p)),
+          Text(context.l10n.less, style: VizText.label(p)),
           const SizedBox(width: 6),
           for (final v in [0.0, .25, .5, .75, 1.0])
             Container(width: 11, height: 11, margin: const EdgeInsets.only(right: 3), decoration: BoxDecoration(color: shade(v * maxV + (v == 0 ? 0 : 1e-9)), borderRadius: BorderRadius.circular(3))),
           const SizedBox(width: 3),
-          Text('More', style: VizText.label(p)),
+          Text(context.l10n.more, style: VizText.label(p)),
         ]),
       ]),
     );
@@ -639,7 +640,7 @@ class _CalHeatPainter extends CustomPainter {
     for (var c = 0; c < weeks; c++) {
       final weekStart = start.add(Duration(days: c * 7));
       if (weekStart.month != lastMonth) {
-        if (c < weeks - 1 || lastMonth == -1) paintText(canvas, monthNames[weekStart.month - 1].substring(0, 3), Offset(labelW + c * cell, 0), style);
+        if (c < weeks - 1 || lastMonth == -1) paintText(canvas, appL10n.data(monthNames[weekStart.month - 1].substring(0, 3)), Offset(labelW + c * cell, 0), style);
         lastMonth = weekStart.month;
       }
       for (var r = 0; r < 7; r++) {
@@ -730,7 +731,7 @@ class WordCloud extends StatelessWidget {
           layout(s);
           for (var i = 0; i < shown.length; i++) {
             if (shown[i].rect != Rect.zero && shown[i].rect.contains(pos)) {
-              return VizHit(i, header: shown[i].text, items: [LegendItem('Weight', shown[i].color, value: formatValue(shown[i].value, null))], detail: {'text': shown[i].text, 'value': shown[i].value, 'row': shown[i].row});
+              return VizHit(i, header: shown[i].text, items: [LegendItem(context.l10n.weight, shown[i].color, value: formatValue(shown[i].value, null))], detail: {'text': shown[i].text, 'value': shown[i].value, 'row': shown[i].row});
             }
           }
           return null;

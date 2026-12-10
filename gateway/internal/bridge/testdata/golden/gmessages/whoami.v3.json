@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@gmessagesbot:aseman.local",
+ "bridge_bot": "@gmessagesbot:buddy.local",
  "command_prefix": "!gm",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Log in with your Google account and pair by tapping an emoji on your phone",

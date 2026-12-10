@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'theme_chrome.dart';
 
 /// Corner radii shared by every surface in the app.
 ///
 /// Prefer [cardOf] / [innerOf] / [controlOf] / [fabOf] in widgets so installed
 /// theme packs can reshape chrome. The constants remain as Sky defaults and
-/// sentinel values SoftCard remaps through [AsemanTokens].
+/// sentinel values SoftCard remaps through [BuddyTokens].
 abstract final class AppShape {
   /// Cards, dialogs, bottom sheets and floating panels.
   static const card = 28.0;
@@ -25,17 +25,17 @@ abstract final class AppShape {
   static double innerOf(BuildContext context) => context.radiusInner;
   static double controlOf(BuildContext context) => context.radiusControl;
   static double fabOf(BuildContext context) {
-    final t = AsemanTokens.maybeOf(context);
+    final t = BuddyTokens.maybeOf(context);
     return t?.control('fab').radius ?? t?.radiusFab ?? fab;
   }
 
   static double fabSmallOf(BuildContext context) {
-    final t = AsemanTokens.maybeOf(context);
+    final t = BuddyTokens.maybeOf(context);
     return t?.radiusFabSmall ?? fabSmall;
   }
 
   static double fabLargeOf(BuildContext context) {
-    final t = AsemanTokens.maybeOf(context);
+    final t = BuddyTokens.maybeOf(context);
     return t?.radiusFabLarge ?? fabLarge;
   }
 
@@ -48,7 +48,7 @@ abstract final class AppShape {
       radius == fabSmall ||
       radius == fabLarge;
 
-  static double _packBase(AsemanTokens t, double base) {
+  static double _packBase(BuddyTokens t, double base) {
     if (base == card) return t.control('card').radius;
     if (base == inner) return t.radiusInner;
     if (base == control) return t.radiusControl;
@@ -63,7 +63,7 @@ abstract final class AppShape {
   /// also remap so feature screens that never used [AppShape] still follow
   /// installed themes.
   static double resolve(BuildContext context, double radius) {
-    final t = AsemanTokens.maybeOf(context);
+    final t = BuddyTokens.maybeOf(context);
     if (t == null) return radius;
     if (isSentinel(radius)) return _packBase(t, radius);
 

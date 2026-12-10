@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../data/desk_api.dart';
 import '../domain/desk_board.dart';
 import '../domain/desk_models.dart';
@@ -265,7 +266,7 @@ class DeskController extends ChangeNotifier {
     fileTool,
     kind: fileKind,
     args: {'file_id': fileId},
-    title: title.isEmpty ? 'File' : title,
+    title: title.isEmpty ? appL10n.file : title,
     size: size ?? const Size(720, 480),
   );
 
@@ -274,7 +275,7 @@ class DeskController extends ChangeNotifier {
   Future<String?> openComputer({Size? size}) => open(
     computerTool,
     kind: computerKind,
-    title: 'Computer',
+    title: appL10n.computer,
     size: size ?? const Size(960, 660),
   );
 

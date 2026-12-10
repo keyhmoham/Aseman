@@ -2,12 +2,13 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
-import '../../../shared/widgets/overlay_panels.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../core/utils/context_extensions.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
+import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../data/workspace_files.dart';
 import '../domain/file_types.dart';
@@ -30,7 +31,7 @@ class WorkspaceFileTree extends StatefulWidget {
     this.selected = '',
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
   final ValueChanged<WorkspaceEntry> onOpen;
 
@@ -112,13 +113,13 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
   Future<void> _newFile(String folder) async {
     final name = await askFileName(
       context,
-      title: 'New file',
-      action: 'Create',
+      title: context.l10n.newFile,
+      action: context.l10n.create,
       hint: 'notes.md',
     );
     if (name == null || !mounted) return;
     if (_taken(folder, name)) {
-      context.showMessage('$name is already there.');
+      context.showMessage(context.l10n.isAlreadyThere(name));
       return;
     }
     final path = '$folder/$name';
@@ -134,13 +135,13 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
   Future<void> _newFolder(String folder) async {
     final name = await askFileName(
       context,
-      title: 'New folder',
-      action: 'Create',
+      title: context.l10n.newFolder,
+      action: context.l10n.create,
       hint: 'docs',
     );
     if (name == null || !mounted) return;
     if (_taken(folder, name)) {
-      context.showMessage('$name is already there.');
+      context.showMessage(context.l10n.isAlreadyThere(name));
       return;
     }
     final made = await runWorkspaceChange(
@@ -157,7 +158,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
     for (final file in picked) {
       if (await file.length() > _uploadLimit) {
         if (mounted) {
-          context.showMessage('${file.name} is too large to upload here.');
+          context.showMessage(context.l10n.isTooLargeToUploadHere(file.name));
         }
         continue;
       }
@@ -173,7 +174,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
       if (!mounted) return;
     }
     if (count > 0) {
-      context.showMessage(count == 1 ? 'Uploaded' : 'Uploaded $count files');
+      context.showMessage(count == 1 ? context.l10n.uploaded : context.l10n.uploadedFiles(count));
       await _changed(folder);
     }
   }
@@ -181,14 +182,14 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
   Future<void> _rename(WorkspaceEntry e) async {
     final name = await askFileName(
       context,
-      title: 'Rename',
-      action: 'Rename',
+      title: context.l10n.rename,
+      action: context.l10n.rename,
       initial: e.name,
     );
     if (name == null || name == e.name || !mounted) return;
     final folder = _parentOf(e.path);
     if (_taken(folder, name)) {
-      context.showMessage('$name is already there.');
+      context.showMessage(context.l10n.isAlreadyThere(name));
       return;
     }
     final to = '$folder/$name';
@@ -225,26 +226,26 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
   List<PopupMenuEntry<VoidCallback>> _folderItems(String folder) => [
     PopupMenuItem(
       value: () => _newFile(folder),
-      child: const ListTile(
+      child: ListTile(
         dense: true,
-        leading: Icon(Icons.note_add_outlined),
-        title: Text('New file'),
+        leading: const Icon(Icons.note_add_outlined),
+        title: Text(context.l10n.newFile),
       ),
     ),
     PopupMenuItem(
       value: () => _newFolder(folder),
-      child: const ListTile(
+      child: ListTile(
         dense: true,
-        leading: Icon(Icons.create_new_folder_outlined),
-        title: Text('New folder'),
+        leading: const Icon(Icons.create_new_folder_outlined),
+        title: Text(context.l10n.newFolder),
       ),
     ),
     PopupMenuItem(
       value: () => _upload(folder),
-      child: const ListTile(
+      child: ListTile(
         dense: true,
-        leading: Icon(Icons.upload_file_rounded),
-        title: Text('Upload files'),
+        leading: const Icon(Icons.upload_file_rounded),
+        title: Text(context.l10n.uploadFiles),
       ),
     ),
   ];
@@ -265,26 +266,26 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
         ] else
           PopupMenuItem(
             value: () => widget.onOpen(e),
-            child: const ListTile(
+            child: ListTile(
               dense: true,
-              leading: Icon(Icons.open_in_new_rounded),
-              title: Text('Open'),
+              leading: const Icon(Icons.open_in_new_rounded),
+              title: Text(context.l10n.open),
             ),
           ),
         PopupMenuItem(
           value: () => _rename(e),
-          child: const ListTile(
+          child: ListTile(
             dense: true,
-            leading: Icon(Icons.drive_file_rename_outline_rounded),
-            title: Text('Rename'),
+            leading: const Icon(Icons.drive_file_rename_outline_rounded),
+            title: Text(context.l10n.rename),
           ),
         ),
         PopupMenuItem(
           value: () => _delete(e),
-          child: const ListTile(
+          child: ListTile(
             dense: true,
-            leading: Icon(Icons.delete_outline_rounded),
-            title: Text('Delete'),
+            leading: const Icon(Icons.delete_outline_rounded),
+            title: Text(context.l10n.delete2),
           ),
         ),
       ],
@@ -319,7 +320,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
         return;
       }
       if (entries.isEmpty && folder != WorkspaceFiles.root) {
-        rows.add(_Row.message(depth, 'Empty folder'));
+        rows.add(_Row.message(depth, context.l10n.emptyFolder));
       }
       for (final e in entries) {
         // What holds a folder made while the computer slept.
@@ -357,14 +358,14 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
               ),
             ),
             AppPopupMenuButton<VoidCallback>(
-              tooltip: 'New',
+              tooltip: context.l10n.newLabel2,
               icon: const Icon(Icons.add_rounded, size: 18),
               style: IconButton.styleFrom(visualDensity: VisualDensity.compact),
               onSelected: (action) => action(),
               itemBuilder: (_) => _folderItems(WorkspaceFiles.root),
             ),
             IconButton(
-              tooltip: 'Collapse folders',
+              tooltip: context.l10n.collapseFolders,
               visualDensity: VisualDensity.compact,
               onPressed: _expanded.isEmpty
                   ? null
@@ -372,7 +373,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
               icon: const Icon(Icons.unfold_less_rounded, size: 17),
             ),
             IconButton(
-              tooltip: 'Refresh files',
+              tooltip: context.l10n.refreshFiles,
               visualDensity: VisualDensity.compact,
               onPressed: _refresh,
               icon: const Icon(Icons.refresh_rounded, size: 17),
@@ -401,8 +402,8 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
               ? _Note(
                   icon: Icons.folder_open_outlined,
                   text:
-                      'No files yet. Files agents and people make in the workspace show up here.',
-                  action: ('New file', () => _newFile(WorkspaceFiles.root)),
+                      context.l10n.noFilesYetFilesAgentsAnd,
+                  action: (appL10n.data('New file'), () => _newFile(WorkspaceFiles.root)),
                 )
               : RefreshIndicator(
                   onRefresh: _refresh,
@@ -423,10 +424,10 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
     final e = row.entry;
     if (e == null) {
       return Padding(
-        padding: EdgeInsets.fromLTRB(indent + 22, 6, 8, 6),
+        padding: EdgeInsetsDirectional.fromSTEB(indent + 22, 6, 8, 6),
         child: row.loading
             ? const Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: SkeletonLine(width: 120, height: 10),
               )
             : Text(
@@ -447,7 +448,7 @@ class _WorkspaceFileTreeState extends State<WorkspaceFileTree> {
       onTap: () => e.isDirectory ? _toggle(e) : widget.onOpen(e),
       onMenu: (at) => _menu(e, at),
       builder: (hovered, menuButton) => Padding(
-        padding: EdgeInsets.fromLTRB(indent, 5, hovered ? 2 : 8, 5),
+        padding: EdgeInsetsDirectional.fromSTEB(indent, 5, hovered ? 2 : 8, 5),
         child: Row(
           children: [
             SizedBox(
@@ -527,7 +528,7 @@ class _HoverRowState extends State<_HoverRow> {
         width: 26,
         height: 20,
         child: IconButton(
-          tooltip: 'More',
+          tooltip: context.l10n.more,
           padding: EdgeInsets.zero,
           iconSize: 16,
           onPressed: () {
@@ -599,7 +600,7 @@ class _Note extends StatelessWidget {
               style: TextStyle(fontSize: 10, color: scheme.onSurfaceVariant),
             ),
             if (onRetry != null)
-              TextButton(onPressed: onRetry, child: const Text('Try again')),
+              TextButton(onPressed: onRetry, child: Text(context.l10n.tryAgain)),
             if (action != null) ...[
               const SizedBox(height: 8),
               FilledButton.tonalIcon(

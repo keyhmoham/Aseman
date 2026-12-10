@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
 )
 
 // Ledger keeps the payments. *store.Store is the real one.
@@ -233,22 +233,22 @@ func (s *Service) setBot(name string) {
 
 // What the bot says. Persian first: it is what Bale's people read.
 const (
-	msgWelcome = "سلام! 👋\nبرای خرید اعتبار آسمان، از داخل برنامهٔ آسمان گزینهٔ «خرید اعتبار با بله» را بزنید تا به همین‌جا بیایید. اگر برنامه کدی نشان داد، همان کد را برای من بفرستید."
-	msgHelp    = "برای خرید اعتبار، از برنامهٔ آسمان درخواست خرید بدهید و کدی که نشان می‌دهد را اینجا بفرستید."
-	msgBadCode = "این کد معتبر نیست یا منقضی شده است. از برنامهٔ آسمان دوباره درخواست خرید بدهید."
+	msgWelcome = "سلام! 👋\nبرای خرید اعتبار بادی، از داخل برنامهٔ بادی گزینهٔ «خرید اعتبار با بله» را بزنید تا به همین‌جا بیایید. اگر برنامه کدی نشان داد، همان کد را برای من بفرستید."
+	msgHelp    = "برای خرید اعتبار، از برنامهٔ بادی درخواست خرید بدهید و کدی که نشان می‌دهد را اینجا بفرستید."
+	msgBadCode = "این کد معتبر نیست یا منقضی شده است. از برنامهٔ بادی دوباره درخواست خرید بدهید."
 	msgTooMany = "تعداد تلاش‌ها زیاد بود؛ چند دقیقه دیگر دوباره امتحان کنید."
 	msgPaidAlr = "این خرید قبلاً پرداخت شده است."
 	msgInvFail = "ارسال صورت‌حساب انجام نشد. چند لحظه دیگر کد را دوباره بفرستید."
-	msgPaidBut = "پرداخت شما ثبت شد؛ افزودن اعتبار به حساب آسمان تا چند دقیقهٔ دیگر انجام می‌شود."
+	msgPaidBut = "پرداخت شما ثبت شد؛ افزودن اعتبار به حساب بادی تا چند دقیقهٔ دیگر انجام می‌شود."
 	// answers to the pre-checkout question, shown to the buyer by Bale
-	msgPreBad     = "این صورت‌حساب معتبر نیست. از برنامهٔ آسمان دوباره شروع کنید."
-	msgPreExpired = "این صورت‌حساب منقضی شده است. از برنامهٔ آسمان دوباره شروع کنید."
+	msgPreBad     = "این صورت‌حساب معتبر نیست. از برنامهٔ بادی دوباره شروع کنید."
+	msgPreExpired = "این صورت‌حساب منقضی شده است. از برنامهٔ بادی دوباره شروع کنید."
 	msgPreOther   = "این صورت‌حساب برای حساب بلهٔ دیگری صادر شده است."
 	msgPreTemp    = "خطای موقتی رخ داد؛ چند لحظه دیگر دوباره تلاش کنید."
 )
 
 func creditedText(credits int64) string {
-	return fmt.Sprintf("✅ پرداخت شما انجام شد و %d اعتبار به حساب آسمان شما اضافه شد.", credits)
+	return fmt.Sprintf("✅ پرداخت شما انجام شد و %d اعتبار به حساب بادی شما اضافه شد.", credits)
 }
 
 // HandleUpdate does what one update from Bale asks. It returns an error only
@@ -343,8 +343,8 @@ func (s *Service) claim(ctx context.Context, m *Message, code string) error {
 	}
 	sent, err := s.bale.SendInvoice(ctx, Invoice{
 		ChatID:        m.Chat.ID,
-		Title:         "اعتبار آسمان",
-		Description:   fmt.Sprintf("خرید %d اعتبار برای حساب آسمان شما", p.Credits),
+		Title:         "اعتبار بادی",
+		Description:   fmt.Sprintf("خرید %d اعتبار برای حساب بادی شما", p.Credits),
 		Payload:       p.ID,
 		ProviderToken: s.cfg.PayToken,
 		Prices:        []LabeledPrice{{Label: fmt.Sprintf("%d اعتبار", p.Credits), Amount: p.PriceRial}},
@@ -587,7 +587,7 @@ func (s *Service) identify(ctx context.Context) bool {
 		}
 		var api *APIError
 		if errors.As(err, &api) && api.Unauthorized() {
-			s.log.Error("Bale refused ASEMAN_BALE_BOT_TOKEN: check the bot token (not the payment token)", "error", err)
+			s.log.Error("Bale refused BUDDY_BALE_BOT_TOKEN: check the bot token (not the payment token)", "error", err)
 		} else if ctx.Err() == nil {
 			s.log.Warn("Bale could not be reached to start payments", "error", err)
 		}
@@ -618,7 +618,7 @@ func (s *Service) poll(ctx context.Context) {
 			var api *APIError
 			switch {
 			case errors.As(err, &api) && api.Unauthorized():
-				s.log.Error("Bale refused ASEMAN_BALE_BOT_TOKEN while polling", "error", err)
+				s.log.Error("Bale refused BUDDY_BALE_BOT_TOKEN while polling", "error", err)
 				wait = time.Minute
 			case errors.As(err, &api) && strings.Contains(strings.ToLower(api.Description), "webhook"):
 				s.log.Error("this bot has a webhook set, so Bale will not give it updates: remove the webhook or use a bot of its own for payments", "error", err)

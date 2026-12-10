@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/skeleton.dart';
 import 'admin_widgets.dart';
 
-/// Admin: what people asked their Aseman / chat assistant.
+/// Admin: what people asked their Buddy / chat assistant.
 Widget adminAILogPage(AppDependencies deps) => _Padded(_AILogPage(deps));
 
 /// Admin: site email templates + preview.
@@ -90,20 +91,19 @@ class _AILogPageState extends State<_AILogPage> {
     showAppDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('AI log entry'),
+        title: AdminText(context.l10n.aiLogEntry),
         content: SizedBox(
           width: 520,
           child: SingleChildScrollView(
             child: SelectableText(
-              'Prompt:\n${r['prompt'] ?? ''}\n\n'
-              'Answer:\n${r['answer'] ?? r['result'] ?? ''}',
+              context.l10n.promptAnswer("${r['prompt'] ?? ''}", "${r['answer'] ?? r['result'] ?? ''}"),
             ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
+            child: AdminText(context.l10n.close),
           ),
         ],
       ),
@@ -117,10 +117,10 @@ class _AILogPageState extends State<_AILogPage> {
       children: [
         AdminSearchField(
           controller: _q,
-          hint: 'Search prompt or answer',
+          hint: context.l10n.searchPromptOrAnswer,
           onChanged: (_) => setState(() {}),
           trailing: IconButton.filledTonal(
-            tooltip: 'Search',
+            tooltip: context.l10n.search2,
             onPressed: _loading ? null : _load,
             icon: const Icon(Icons.search_rounded),
           ),
@@ -130,23 +130,23 @@ class _AILogPageState extends State<_AILogPage> {
           const SkeletonList(itemCount: 5)
         else if (_error != null)
           AdminEmptyState(
-            'Could not load AI log',
+            context.l10n.couldNotLoadAiLog,
             _error!,
             icon: Icons.cloud_off_rounded,
           )
         else if (_rows.isEmpty)
-          const AdminEmptyState(
-            'No AI log rows',
-            'Questions people ask their Aseman appear here.',
+          AdminEmptyState(
+            context.l10n.noAiLogRows,
+            context.l10n.questionsPeopleAskTheirBuddyAppear,
             icon: Icons.history_edu_outlined,
           )
         else
           AdminSectionCard(
-            title: 'Recent AI activity',
+            title: context.l10n.recentAiActivity,
             icon: Icons.history_edu_rounded,
-            subtitle: '${_rows.length} most recent entries',
+            subtitle: context.l10n.mostRecentEntries(_rows.length),
             trailing: IconButton(
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
               onPressed: _loading ? null : _load,
               icon: const Icon(Icons.refresh_rounded),
             ),
@@ -159,13 +159,13 @@ class _AILogPageState extends State<_AILogPage> {
                       '${r['handle'] ?? r['kind'] ?? 'AI'}',
                       icon: Icons.auto_awesome_rounded,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${r['prompt'] ?? r['plan'] ?? 'Ask'}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       [
                         if ('${r['handle'] ?? ''}'.isNotEmpty)
                           '@${r['handle']}',
@@ -239,7 +239,7 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
       await showAppDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text(title),
+          title: AdminText(title),
           content: SizedBox(
             width: 560,
             child: SingleChildScrollView(
@@ -252,14 +252,14 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Close'),
+              child: AdminText(context.l10n.close),
             ),
           ],
         ),
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AdminText('$e')));
     }
   }
 
@@ -268,24 +268,24 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
     if (_loading) return const SkeletonList(itemCount: 4);
     if (_error != null) {
       return AdminEmptyState(
-        'Could not load templates',
+        context.l10n.couldNotLoadTemplates,
         _error!,
         icon: Icons.cloud_off_rounded,
       );
     }
     return AdminSectionCard(
-      title: 'Email templates',
+      title: context.l10n.emailTemplates,
       icon: Icons.email_rounded,
-      subtitle: 'Site emails the node may send. Preview with sample values.',
+      subtitle: context.l10n.siteEmailsTheNodeMaySend,
       trailing: IconButton(
-        tooltip: 'Refresh',
+        tooltip: context.l10n.refresh,
         onPressed: _load,
         icon: const Icon(Icons.refresh_rounded),
       ),
       child: _templates.isEmpty
-          ? const AdminEmptyState(
-              'No templates configured',
-              'When the node registers site emails they appear here.',
+          ? AdminEmptyState(
+              context.l10n.noTemplatesConfigured,
+              context.l10n.whenTheNodeRegistersSiteEmails,
               icon: Icons.email_outlined,
             )
           : Column(
@@ -297,11 +297,11 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
                       '${t['name'] ?? t['key'] ?? 'Email'}',
                       icon: Icons.mark_email_read_outlined,
                     ),
-                    title: Text(
+                    title: AdminText(
                       '${t['name'] ?? t['key'] ?? 'Email'}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                    subtitle: AdminText(
                       '${t['description'] ?? (t['content'] is Map ? (t['content'] as Map)['subject'] : '')}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -311,7 +311,7 @@ class _EmailTemplatesPageState extends State<_EmailTemplatesPage> {
                         '${t['key'] ?? ''}',
                         '${t['name'] ?? t['key'] ?? 'Preview'}',
                       ),
-                      child: const Text('Preview'),
+                      child: AdminText(context.l10n.preview),
                     ),
                   ),
               ],

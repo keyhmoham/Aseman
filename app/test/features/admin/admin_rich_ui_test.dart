@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/features/account/presentation/account_hub_content.dart';
-import 'package:aseman/src/features/account/presentation/account_panel.dart';
-import 'package:aseman/src/features/admin/presentation/admin_page_content.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/features/admin/presentation/admin_widgets.dart';
+import 'package:buddy/src/features/account/presentation/account_hub_content.dart';
+import 'package:buddy/src/features/account/presentation/account_panel.dart';
+import 'package:buddy/src/features/admin/presentation/admin_page_content.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/features/admin/presentation/admin_widgets.dart';
 
 void main() {
   Future<void> pumpWide(WidgetTester tester, Widget child) async {

@@ -36,7 +36,7 @@ class CodeView extends StatelessWidget {
     final gutter = Theme.of(context).colorScheme.onSurfaceVariant;
     final numbers = Text(
       [for (var i = 1; i <= lines; i++) '$i'].join('\n'),
-      textAlign: TextAlign.right,
+      textAlign: TextAlign.end,
       strutStyle: strut,
       style: base.copyWith(color: gutter.withValues(alpha: .55)),
     );
@@ -77,13 +77,13 @@ class CodeView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.only(left: 10, right: 12),
+              padding: const EdgeInsetsDirectional.only(start: 10, end: 12),
               child: numbers,
             ),
             Expanded(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.only(right: 16),
+                padding: const EdgeInsetsDirectional.only(end: 16),
                 child: SelectableText.rich(
                   TextSpan(style: base, children: highlighted(text, palette)),
                   strutStyle: strut,

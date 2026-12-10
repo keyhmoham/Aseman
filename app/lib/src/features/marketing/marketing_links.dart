@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../../shared/widgets/panel_header.dart';
 import '../../shared/widgets/panel_scaffold.dart';
@@ -15,7 +16,7 @@ Future<void> showMarketingPage(
       PanelScaffold(
         header: PanelHeader(
           title: title,
-          subtitle: 'About Aseman',
+          subtitle: context.l10n.aboutBuddy,
           icon: Icons.info_outline_rounded,
         ),
         body: ListView(
@@ -29,7 +30,7 @@ Future<void> showMarketingPage(
     );
 
 const pricingBlurb =
-    'Aseman is free to start. Buy credits for agent work, models and compute. '
+    'Buddy is free to start. Buy credits for agent work, models and compute. '
     'Granted and purchased credits appear in your wallet; projects spend from '
     'the balance of whoever pays for the work.';
 
@@ -50,13 +51,13 @@ class MarketingLinkRow extends StatelessWidget {
       children: [
         TextButton(
           onPressed: () => showMarketingPage(context,
-              title: 'Pricing', body: pricingBlurb),
-          child: const Text('Pricing'),
+              title: context.l10n.pricing, body: pricingBlurb),
+          child: Text(context.l10n.pricing),
         ),
         TextButton(
           onPressed: () => showMarketingPage(context,
-              title: 'How it works', body: howItWorksBlurb),
-          child: const Text('How it works'),
+              title: context.l10n.howItWorks, body: howItWorksBlurb),
+          child: Text(context.l10n.howItWorks),
         ),
       ],
     );

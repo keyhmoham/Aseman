@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_shape.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_sign_in.dart';
@@ -14,7 +15,7 @@ import 'mcp_sign_in.dart';
 /// whether it is connected.
 Future<bool> connectMcpTool(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String botId,
   required String spaceId,
   required String name,
@@ -58,7 +59,7 @@ bool personalApp(String auth) => auth == 'user' || auth == 'account';
 /// Returns whether it is connected.
 Future<bool> connectAppAccount(
   BuildContext context,
-  AsemanService service,
+  BuddyService service,
   Map<String, dynamic> connect, {
   required String name,
 }) async {
@@ -90,12 +91,12 @@ Future<bool> connectAppAccount(
   await showAppDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text('Connect your $label'),
-      content: Text('Sign in to $name in your browser, then come back.'),
+      title: Text(context.l10n.connectYour(label)),
+      content: Text(context.l10n.signInToInYourBrowser(name)),
       actions: [
         FilledButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Done'),
+          child: Text(context.l10n.done),
         ),
       ],
     ),
@@ -116,7 +117,7 @@ Future<bool> connectAppAccount(
 /// everyone shares).
 Future<bool> connectMcpToolIfNeeded(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String botId,
   required String spaceId,
   required String name,
@@ -281,8 +282,8 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
       icon: const Icon(Icons.link_rounded),
       title: Text(
         widget.reconnect
-            ? 'Reconnect ${widget.name}'
-            : 'Connect ${widget.name}',
+            ? context.l10n.reconnect2(widget.name)
+            : context.l10n.connect3(widget.name),
       ),
       content: SizedBox(
         width: 460,
@@ -292,19 +293,19 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Each person connects their own ${widget.name} account. Agents and you then use it in this project as you.',
+                context.l10n.eachPersonConnectsTheirOwnAccount(widget.name),
                 style: TextStyle(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               if (!_tokenMode) ...[
                 if (redirect != null) ...[
                   Text(
-                    'This provider needs an OAuth client you create. Give it this redirect address, then paste the client id.',
+                    context.l10n.thisProviderNeedsAnOauthClient,
                     style: TextStyle(color: scheme.onSurface),
                   ),
                   const SizedBox(height: 8),
                   Container(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
@@ -321,7 +322,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Copy redirect address',
+                          tooltip: context.l10n.copyRedirectAddress,
                           onPressed: () =>
                               Clipboard.setData(ClipboardData(text: redirect)),
                           icon: const Icon(Icons.copy_rounded, size: 18),
@@ -332,18 +333,18 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _clientId,
-                    decoration: const InputDecoration(
-                      labelText: 'Client id',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.clientId,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: _clientSecret,
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Client secret (if it has one)',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.clientSecretIfItHasOne,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -359,7 +360,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.login_rounded),
-                    label: Text('Sign in with ${widget.name}'),
+                    label: Text(context.l10n.signInWith(widget.name)),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -371,7 +372,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                             _tokenMode = true;
                             _error = null;
                           }),
-                    child: const Text('Use a key or token instead'),
+                    child: Text(context.l10n.useAKeyOrTokenInstead),
                   ),
                 ),
               ] else ...[
@@ -382,8 +383,8 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                     children: [
                       Text(
                         fields.username
-                            ? 'Use the login ${widget.name} gave you.'
-                            : 'This app has no sign-in page: it takes a key from its settings.',
+                            ? context.l10n.useTheLoginGaveYou(widget.name)
+                            : context.l10n.thisAppHasNoSignIn,
                         style: TextStyle(color: scheme.onSurface),
                       ),
                       const SizedBox(height: 10),
@@ -391,9 +392,9 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                         TextField(
                           controller: _username,
                           autofocus: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Username',
-                            border: OutlineInputBorder(),
+                          decoration: InputDecoration(
+                            labelText: context.l10n.username,
+                            border: const OutlineInputBorder(),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -406,7 +407,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                           labelText: fields.label,
                           hintText: fields.hint,
                           helperText:
-                              'It is checked with the app, then kept encrypted on the node, for your account only.',
+                              context.l10n.itIsCheckedWithTheApp,
                           border: const OutlineInputBorder(),
                         ),
                       ),
@@ -414,10 +415,10 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                         const SizedBox(height: 10),
                         TextField(
                           controller: _header,
-                          decoration: const InputDecoration(
-                            labelText: 'Header (optional)',
-                            hintText: 'Authorization',
-                            border: OutlineInputBorder(),
+                          decoration: InputDecoration(
+                            labelText: context.l10n.headerOptional,
+                            hintText: context.l10n.authorization,
+                            border: const OutlineInputBorder(),
                           ),
                         ),
                       ],
@@ -429,7 +430,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                   width: double.infinity,
                   child: FilledButton(
                     onPressed: _busy ? null : _saveToken,
-                    child: Text(_busy ? 'Checking…' : 'Connect'),
+                    child: Text(_busy ? context.l10n.checking : context.l10n.connect),
                   ),
                 ),
                 if (!widget.startWithKey)
@@ -441,7 +442,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
                               _tokenMode = false;
                               _error = null;
                             }),
-                      child: const Text('Sign in instead'),
+                      child: Text(context.l10n.signInInstead),
                     ),
                   ),
               ],
@@ -456,7 +457,7 @@ class _McpConnectDialogState extends State<McpConnectDialog> {
       actions: [
         TextButton(
           onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: const Text('Not now'),
+          child: Text(context.l10n.notNow),
         ),
       ],
     );

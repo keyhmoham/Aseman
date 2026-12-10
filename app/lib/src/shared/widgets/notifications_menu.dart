@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_chrome.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../data/models/app_notification.dart';
 import 'avatar.dart';
-import 'avatar_face.dart';
 import 'overlay_panels.dart';
 import 'panel_empty.dart';
 import 'segmented_tab_bar.dart';
@@ -48,7 +48,7 @@ Future<void> showNotificationsMenu(
       context: context,
       width: 400,
       edge: DockedEdge.leading,
-      barrierLabel: 'Close notifications',
+      barrierLabel: context.l10n.closeNotifications,
       builder: (panelContext) => _NotificationsBody(
         dependencies: dependencies,
         onSelect: (n) => Navigator.pop(panelContext, n),
@@ -172,20 +172,20 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
     final unread = list == null ? 0 : list.where((n) => !n.read).length;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 12, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 12, 8),
         child: SkySectionHeader(
           icon: Icons.notifications_none_rounded,
-          title: 'Notifications',
+          title: context.l10n.notifications,
           subtitle: tab == 0
-              ? 'Mentions, replies and updates'
-              : 'Project invitations waiting on you',
+              ? context.l10n.mentionsRepliesAndUpdates
+              : context.l10n.projectInvitationsWaitingOnYou,
           dense: true,
           actions: [
             if (tab == 0 && unread > 0)
-              SoftMetaChip(label: '$unread new', accent: scheme.primary),
+              SoftMetaChip(label: context.l10n.newCountChip(unread), accent: scheme.primary),
             if (tab == 1 && pending > 0)
               SoftMetaChip(
-                  label: '$pending pending', accent: scheme.tertiary),
+                  label: context.l10n.pendingCountChip(pending), accent: scheme.tertiary),
           ],
         ),
       ),
@@ -193,7 +193,7 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
         child: SegmentedTabBar(
           compact: true,
-          labels: const ['All', 'Invites'],
+          labels: [appL10n.data('All'), appL10n.data('Invites')],
           icons: const [
             Icons.notifications_none_rounded,
             Icons.mark_email_unread_outlined,
@@ -220,19 +220,19 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
     List<AppNotification>? list,
   ) {
     if (failed) {
-      return const PanelEmpty(
+      return PanelEmpty(
           icon: Icons.cloud_off_outlined,
-          title: 'Could not load',
-          message: 'Notifications could not be loaded. Try again shortly.');
+          title: context.l10n.couldNotLoad,
+          message: context.l10n.notificationsCouldNotBeLoadedTry);
     }
     if (list == null) {
       return const SkeletonList(itemCount: 4);
     }
     if (list.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
           icon: Icons.notifications_none_outlined,
-          title: "You're all caught up",
-          message: 'New mentions, invites, and replies will show up here.');
+          title: context.l10n.youReAllCaughtUp,
+          message: context.l10n.newMentionsInvitesAndRepliesWill);
     }
     return ListView.separated(
       shrinkWrap: true,
@@ -247,10 +247,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
 
   Widget _invitesContent(BuildContext context) {
     if (invitesFailed) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.cloud_off_outlined,
-        title: 'Could not load',
-        message: 'Invitations could not be loaded. Try again shortly.',
+        title: context.l10n.couldNotLoad,
+        message: context.l10n.invitationsCouldNotBeLoadedTry,
       );
     }
     final rows = invites;
@@ -258,10 +258,10 @@ class _NotificationsBodyState extends State<_NotificationsBody> {
       return const SkeletonList(itemCount: 3);
     }
     if (rows.isEmpty) {
-      return const PanelEmpty(
+      return PanelEmpty(
         icon: Icons.mark_email_read_outlined,
-        title: 'No invitations',
-        message: 'New project invitations will appear here.',
+        title: context.l10n.noInvitations,
+        message: context.l10n.newProjectInvitationsWillAppearHere,
       );
     }
     return ListView.builder(
@@ -354,7 +354,7 @@ class _InviteTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Invited by @$handle · ${_date(invite['created_at'])}',
+                        context.l10n.invitedBy(handle, _date(invite['created_at'])),
                         style: TextStyle(
                           fontSize: 13,
                           color: scheme.onSurfaceVariant,
@@ -371,14 +371,14 @@ class _InviteTile extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: busy ? null : onDecline,
-                    child: const Text('Decline'),
+                    child: Text(context.l10n.decline),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: FilledButton(
                     onPressed: busy ? null : onAccept,
-                    child: const Text('Accept'),
+                    child: Text(context.l10n.accept),
                   ),
                 ),
               ],
@@ -395,10 +395,10 @@ class _InviteTile extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final d = DateTime.now().difference(parsed);
-    if (d.inMinutes < 1) return 'just now';
-    if (d.inHours < 1) return '${d.inMinutes}m ago';
-    if (d.inDays < 1) return '${d.inHours}h ago';
-    if (d.inDays < 7) return '${d.inDays}d ago';
+    if (d.inMinutes < 1) return appL10n.justNow;
+    if (d.inHours < 1) return appL10n.mAgo(d.inMinutes);
+    if (d.inDays < 1) return appL10n.hAgo(d.inHours);
+    if (d.inDays < 7) return appL10n.dAgo2(d.inDays);
     return '${parsed.year}-${parsed.month.toString().padLeft(2, '0')}-${parsed.day.toString().padLeft(2, '0')}';
   }
 }
@@ -441,7 +441,7 @@ class _NotificationTile extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
-                child: Text(note.title.isEmpty ? 'Aseman' : note.title,
+                child: Text(note.title.isEmpty ? 'Buddy' : note.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

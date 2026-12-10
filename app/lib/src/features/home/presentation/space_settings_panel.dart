@@ -5,10 +5,11 @@ import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/theme_roles.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
+import '../../../core/theme/theme_roles.dart';
 import '../../../core/utils/context_extensions.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/models/space.dart';
@@ -144,7 +145,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _loading = false);
-      context.showMessage('Could not load workspace settings.');
+      context.showMessage(context.l10n.couldNotLoadWorkspaceSettings);
     }
   }
 
@@ -169,9 +170,9 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     try {
       await widget.dependencies.service
           .invokeAction('finance', 'budget_set', body: body);
-      if (mounted) context.showMessage('Budget saved.');
+      if (mounted) context.showMessage(context.l10n.budgetSaved2);
     } catch (e) {
-      if (mounted) context.showMessage('Budget failed: $e');
+      if (mounted) context.showMessage(context.l10n.budgetFailed(e));
     }
   }
 
@@ -185,7 +186,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
   Future<void> _save() async {
     final name = _name.text.trim();
     if (name.isEmpty) {
-      context.showMessage('Workspace name cannot be empty.');
+      context.showMessage(context.l10n.workspaceNameCannotBeEmpty);
       return;
     }
     setState(() => _busy = true);
@@ -212,11 +213,11 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
         _busy = false;
       });
       widget.onUpdated?.call(_space);
-      context.showMessage('Workspace settings saved.');
+      context.showMessage(context.l10n.workspaceSettingsSaved);
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('Save failed: $e');
+      context.showMessage(context.l10n.saveFailed(e));
     }
   }
 
@@ -242,15 +243,15 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('Create room failed: $e');
+      context.showMessage(context.l10n.createRoomFailed(e));
     }
   }
 
   Future<void> _deleteRoom(WorkspaceRoom room) async {
     final ok = await _confirm(
-      title: 'Delete “${room.name}”?',
-      message: 'This deletes the room and its messages. This cannot be undone.',
-      confirmLabel: 'Delete room',
+      title: context.l10n.delete5(room.name),
+      message: context.l10n.thisDeletesTheRoomAndIts,
+      confirmLabel: context.l10n.deleteRoom,
       destructive: true,
     );
     if (ok != true || !mounted) return;
@@ -258,10 +259,10 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
       await widget.dependencies.service.deleteRoom(room.id);
       if (!mounted) return;
       setState(() => _rooms = _rooms.where((r) => r.id != room.id).toList());
-      context.showMessage('Room deleted.');
+      context.showMessage(context.l10n.roomDeleted);
     } catch (e) {
       if (!mounted) return;
-      context.showMessage('Delete failed: $e');
+      context.showMessage(context.l10n.deleteFailed(e));
     }
   }
 
@@ -284,11 +285,11 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
         _members = members;
         _busy = false;
       });
-      context.showMessage('@${invitee.handle} invited to ${_space.name}.');
+      context.showMessage(context.l10n.invitedTo(invitee.handle, _space.name));
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('Invite failed: $e');
+      context.showMessage(context.l10n.inviteFailed(e));
     }
   }
 
@@ -306,19 +307,19 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
               m,
         ];
       });
-      context.showMessage('Role updated.');
+      context.showMessage(context.l10n.roleUpdated);
     } catch (e) {
       if (!mounted) return;
-      context.showMessage('Role update failed: $e');
+      context.showMessage(context.l10n.roleUpdateFailed(e));
     }
   }
 
   Future<void> _removeMember(Map<String, dynamic> member) async {
-    final handle = member['handle'] as String? ?? 'this member';
+    final handle = member['handle'] as String? ?? context.l10n.thisMember;
     final ok = await _confirm(
-      title: 'Remove @$handle?',
-      message: 'They will lose access to ${_space.name} and its rooms.',
-      confirmLabel: 'Remove member',
+      title: context.l10n.remove4(handle),
+      message: context.l10n.theyWillLoseAccessToAnd(_space.name),
+      confirmLabel: context.l10n.removeMember,
       destructive: true,
     );
     if (ok != true || !mounted) return;
@@ -329,10 +330,10 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
       setState(() => _members = _members
           .where((m) => m['member_id'] != member['member_id'])
           .toList());
-      context.showMessage('@$handle removed.');
+      context.showMessage(context.l10n.removed(handle));
     } catch (e) {
       if (!mounted) return;
-      context.showMessage('Remove failed: $e');
+      context.showMessage(context.l10n.removeFailed(e));
     }
   }
 
@@ -340,11 +341,10 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
 
   Future<void> _leave() async {
     final ok = await _confirm(
-      title: 'Leave ${_space.name}?',
+      title: context.l10n.leave2(_space.name),
       message:
-          'You will lose access to this workspace, its rooms and its agents. '
-          'You can rejoin later if you are invited again.',
-      confirmLabel: 'Leave workspace',
+          context.l10n.youWillLoseAccessToThis,
+      confirmLabel: context.l10n.leaveWorkspace,
       destructive: true,
     );
     if (ok != true || !mounted) return;
@@ -353,22 +353,21 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
       await widget.dependencies.service.leaveSpace(_space.id);
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('You left ${_space.name}.');
+      context.showMessage(context.l10n.youLeft(_space.name));
       widget.onExit?.call();
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('Leave failed: $e');
+      context.showMessage(context.l10n.leaveFailed(e));
     }
   }
 
   Future<void> _delete() async {
     final ok = await _confirm(
-      title: 'Delete ${_space.name}?',
+      title: context.l10n.delete(_space.name),
       message:
-          'This permanently deletes the workspace, its rooms, files, posts '
-          'and agents. This cannot be undone.',
-      confirmLabel: 'Delete workspace',
+          context.l10n.thisPermanentlyDeletesTheWorkspaceIts,
+      confirmLabel: context.l10n.deleteWorkspace,
       destructive: true,
     );
     if (ok != true || !mounted) return;
@@ -377,12 +376,12 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
       await widget.dependencies.service.deleteSpace(_space.id);
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('${_space.name} was deleted.');
+      context.showMessage(context.l10n.wasDeleted(_space.name));
       widget.onExit?.call();
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      context.showMessage('Delete failed: $e');
+      context.showMessage(context.l10n.deleteFailed(e));
     }
   }
 
@@ -407,7 +406,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     return SafeArea(
         child: Column(children: [
       Padding(
-          padding: const EdgeInsets.fromLTRB(24, 18, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 18, 12, 12),
           child: Row(children: [
             AppAvatar(_space.initials,
                 color: colors.primary,
@@ -417,8 +416,8 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  const Text('Workspace settings',
-                      style: TextStyle(
+                  Text(context.l10n.workspaceSettings,
+                      style: const TextStyle(
                           fontSize: 24,
                           letterSpacing: -.4,
                           fontWeight: FontWeight.w800)),
@@ -430,13 +429,13 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                 ])),
             if (_busy)
               const Padding(
-                  padding: EdgeInsets.only(right: 8),
+                  padding: EdgeInsetsDirectional.only(end: 8),
                   child: SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2))),
             IconButton.filledTonal(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded)),
           ])),
@@ -477,12 +476,12 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
   Widget _overviewCard(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return _Section(
-      title: 'Overview',
+      title: context.l10n.overview,
       icon: Icons.info_outline_rounded,
       trailing: _dirty
           ? FilledButton(
               onPressed: _busy ? null : _save,
-              child: const Text('Save changes'))
+              child: Text(context.l10n.saveChanges))
           : null,
       child: Column(children: [
         Row(children: [
@@ -490,7 +489,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
             service: widget.dependencies.service,
             avatar: _space.avatar,
             initials: _space.initials,
-            subject: 'workspace picture',
+            subject: context.l10n.workspacePicture,
             enabled: _canManage,
             onChanged: _setAvatar,
           ),
@@ -498,9 +497,9 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
           Expanded(
               child: TextField(
             controller: _name,
-            decoration: const InputDecoration(
-              labelText: 'Workspace name',
-              prefixIcon: Icon(Icons.badge_outlined),
+            decoration: InputDecoration(
+              labelText: context.l10n.workspaceName,
+              prefixIcon: const Icon(Icons.badge_outlined),
             ),
           )),
         ]),
@@ -509,9 +508,9 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
           controller: _desc,
           minLines: 2,
           maxLines: 4,
-          decoration: const InputDecoration(
-            labelText: 'Description',
-            prefixIcon: Icon(Icons.notes_rounded),
+          decoration: InputDecoration(
+            labelText: context.l10n.description,
+            prefixIcon: const Icon(Icons.notes_rounded),
             alignLabelWithHint: true,
           ),
         ),
@@ -519,9 +518,9 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.smart_toy_outlined),
-          title: const Text('Agents'),
-          subtitle: const Text(
-              'Responsibilities, demonstrations, the computer, its network, credentials, policy and audit'),
+          title: Text(context.l10n.agents),
+          subtitle: Text(
+              context.l10n.responsibilitiesDemonstrationsTheComputerIts),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => openPanel(
               context,
@@ -533,15 +532,15 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
         const SizedBox(height: 6),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Public workspace'),
-          subtitle: const Text(
-              'Anyone can discover and join. Private spaces require an invite.'),
+          title: Text(context.l10n.publicWorkspace),
+          subtitle: Text(
+              context.l10n.anyoneCanDiscoverAndJoinPrivate),
           value: _public,
           onChanged: _isOwner ? _setPublic : null,
         ),
         if (!_isOwner)
           Text(
-            'Only the workspace owner can change visibility.',
+            context.l10n.onlyTheWorkspaceOwnerCanChange,
             style: TextStyle(fontSize: 10, color: colors.onSurfaceVariant),
           ),
         const SizedBox(height: 6),
@@ -553,12 +552,12 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                   : Theme.of(context).colorScheme.onSurfaceVariant),
           if (_space.home) MiniTag('HOME', AppColors.primaryOf(context)),
           MiniTag(
-              'OWNER · ${_profile?.ownerHandle ?? ''}',
+              context.l10n.owner2(_profile?.ownerHandle ?? ''),
               _isOwner
                   ? AppColors.cyanOf(context)
                   : Theme.of(context).colorScheme.onSurfaceVariant),
           if (_myRole.isNotEmpty)
-            MiniTag('YOUR ROLE · ${_myRole.toUpperCase()}', AppColors.warningOf(context)),
+            MiniTag(context.l10n.yourRole(context.l10n.dataLoose(_myRole)), AppColors.warningOf(context)),
         ]),
       ]),
     );
@@ -569,7 +568,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
   Widget _statsCard(BuildContext context) {
     final p = _profile;
     return _Section(
-      title: 'At a glance',
+      title: context.l10n.atAGlance,
       icon: Icons.insights_rounded,
       child: p == null
           ? const Row(children: [
@@ -585,23 +584,23 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
               children: [
                 _StatTile(
                     icon: Icons.group_outlined,
-                    label: 'Members',
+                    label: context.l10n.members,
                     value: p.memberCount),
                 _StatTile(
                     icon: Icons.forum_outlined,
-                    label: 'Rooms',
+                    label: context.l10n.rooms,
                     value: p.roomCount),
                 _StatTile(
                     icon: Icons.smart_toy_outlined,
-                    label: 'Agents',
+                    label: context.l10n.agents,
                     value: p.agentCount),
                 _StatTile(
                     icon: Icons.dynamic_feed_outlined,
-                    label: 'Posts',
+                    label: context.l10n.posts,
                     value: p.postCount),
                 _StatTile(
                     icon: Icons.folder_outlined,
-                    label: 'Files',
+                    label: context.l10n.files,
                     value: p.fileCount),
               ],
             ),
@@ -613,17 +612,17 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
   Widget _roomsCard(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return _Section(
-      title: 'Rooms',
+      title: context.l10n.rooms,
       icon: Icons.forum_outlined,
       trailing: _canManage
           ? IconButton.filledTonal(
               visualDensity: VisualDensity.compact,
-              tooltip: 'New room',
+              tooltip: context.l10n.newRoom,
               onPressed: _busy ? null : _createRoom,
               icon: const Icon(Icons.add_rounded, size: 19))
           : null,
       child: _rooms.isEmpty
-          ? Text('No rooms yet.',
+          ? Text(context.l10n.noRoomsYet,
               style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant))
           : Column(children: [
               for (final room in _rooms)
@@ -636,7 +635,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                   subtitle: room.topic.isEmpty ? null : Text(room.topic),
                   trailing: _canManage
                       ? IconButton(
-                          tooltip: 'Delete room',
+                          tooltip: context.l10n.deleteRoom,
                           visualDensity: VisualDensity.compact,
                           onPressed: _busy ? null : () => _deleteRoom(room),
                           icon: const Icon(Icons.delete_outline_rounded,
@@ -654,16 +653,16 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     final colors = Theme.of(context).colorScheme;
     final humanMembers = _members.where((m) => m['kind'] != 'bot').toList();
     return _Section(
-      title: 'Members',
+      title: context.l10n.members,
       icon: Icons.people_outline_rounded,
       trailing: IconButton.filledTonal(
         visualDensity: VisualDensity.compact,
-        tooltip: 'Invite member',
+        tooltip: context.l10n.inviteMember,
         onPressed: _busy ? null : _invite,
         icon: const Icon(Icons.person_add_alt_1_rounded, size: 19),
       ),
       child: humanMembers.isEmpty
-          ? Text('No members yet — invite someone to collaborate.',
+          ? Text(context.l10n.noMembersYetInviteSomeoneTo,
               style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant))
           : Column(children: [
               for (final m in humanMembers)
@@ -689,31 +688,32 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     final totalOut = (_usage['total_out'] as num?)?.toInt() ?? 0;
     final totalCost = (_usage['total_cost'] as num?)?.toInt() ?? 0;
     return _Section(
-      title: 'LLM usage',
+      title: context.l10n.llmUsage,
       icon: Icons.bolt_rounded,
       trailing: _canManage
           ? TextButton.icon(
               onPressed: _busy ? null : _setBudget,
               icon: const Icon(Icons.tune_rounded, size: 17),
-              label: const Text('Set budget'))
+              label: Text(context.l10n.setBudget))
           : null,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (totalIn > 0 || totalOut > 0)
           Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                '$totalIn in / $totalOut out tokens'
-                '${totalCost > 0 ? ' · ${formatLedgerCredits(totalCost, exact: true)}' : ''}',
+                totalCost > 0
+                    ? context.l10n.tokensInOutCost('$totalIn', '$totalOut', formatLedgerCredits(totalCost, exact: true))
+                    : context.l10n.tokensInOut('$totalIn', '$totalOut'),
                 style:
                     const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
               )),
         if (rooms.isEmpty)
-          Text('No token usage yet.',
+          Text(context.l10n.noTokenUsageYet,
               style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant))
         else ...[
-          _usageBreakdown('Per room chat', rooms),
+          _usageBreakdown(context.l10n.perRoomChat, rooms),
           const SizedBox(height: 14),
-          _usageBreakdown('Per agent', agents),
+          _usageBreakdown(context.l10n.perAgent, agents),
         ],
       ]),
     );
@@ -736,7 +736,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12))),
                 Text(
-                  '${_usageTokens(row, true)} in / ${_usageTokens(row, false)} out',
+                  context.l10n.inOut2(_usageTokens(row, true), _usageTokens(row, false)),
                   style:
                       TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
                 ),
@@ -752,7 +752,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
     final label = row['label'] as String? ?? '';
     final key = row['key'] as String? ?? '';
     if (label.isNotEmpty && label != '_') return label;
-    return key == '_' ? 'Workspace' : 'Room';
+    return key == '_' ? context.l10n.workspace : context.l10n.room2;
   }
 
   int _usageTokens(Map<dynamic, dynamic> row, bool isIn) {
@@ -776,14 +776,13 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
           Icon(Icons.warning_amber_rounded,
               color: AppColors.dangerOf(context), size: 20),
           const SizedBox(width: 10),
-          const Text('Danger zone',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+          Text(context.l10n.dangerZone,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
         ]),
         const SizedBox(height: 12),
         if (_isOwner) ...[
           Text(
-            'Delete this workspace forever. All rooms, files, posts and '
-            'agents will be removed. This cannot be undone.',
+            context.l10n.deleteThisWorkspaceForeverAllRooms,
             style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant),
           ),
           const SizedBox(height: 14),
@@ -795,12 +794,11 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                     foregroundColor: Colors.white),
                 onPressed: _busy ? null : _delete,
                 icon: const Icon(Icons.delete_forever_rounded, size: 18),
-                label: const Text('Delete workspace'),
+                label: Text(context.l10n.deleteWorkspace),
               )),
         ] else ...[
           Text(
-            'Leave this workspace. You will lose access to its rooms and '
-            'agents. The workspace remains available to its other members.',
+            context.l10n.leaveThisWorkspaceYouWillLose,
             style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant),
           ),
           const SizedBox(height: 14),
@@ -812,7 +810,7 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
                     foregroundColor: Colors.white),
                 onPressed: _busy ? null : _leave,
                 icon: const Icon(Icons.logout_rounded, size: 18),
-                label: const Text('Leave workspace'),
+                label: Text(context.l10n.leaveWorkspace),
               )),
         ],
       ]),
@@ -954,7 +952,7 @@ class _MemberTile extends StatelessWidget {
       ),
       trailing: canManage && !isOwner && !isMe
           ? AppPopupMenuButton<String>(
-              tooltip: 'Manage member',
+              tooltip: context.l10n.manageMember,
               onSelected: (value) {
                 if (value == 'remove') {
                   onRemove();
@@ -963,16 +961,16 @@ class _MemberTile extends StatelessWidget {
                 }
               },
               itemBuilder: (_) => [
-                const PopupMenuItem(
-                    value: 'member', child: Text('Set as member')),
-                const PopupMenuItem(
-                    value: 'admin', child: Text('Set as admin')),
-                const PopupMenuItem(
-                    value: 'guest', child: Text('Set as guest')),
+                PopupMenuItem(
+                    value: 'member', child: Text(context.l10n.setAsMember)),
+                PopupMenuItem(
+                    value: 'admin', child: Text(context.l10n.setAsAdmin)),
+                PopupMenuItem(
+                    value: 'guest', child: Text(context.l10n.setAsGuest)),
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   value: 'remove',
-                  child: Text('Remove from workspace',
+                  child: Text(context.l10n.removeFromWorkspace,
                       style: TextStyle(color: AppColors.dangerOf(context))),
                 ),
               ],
@@ -1036,7 +1034,7 @@ class _InviteDialogState extends State<_InviteDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Invite to workspace'),
+      title: Text(context.l10n.inviteToWorkspace),
       content: SizedBox(
         width: 380,
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1044,9 +1042,9 @@ class _InviteDialogState extends State<_InviteDialog> {
             controller: controller,
             autofocus: true,
             onChanged: _search,
-            decoration: const InputDecoration(
-                labelText: 'Search by handle',
-                prefixIcon: Icon(Icons.search_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.searchByHandle,
+                prefixIcon: const Icon(Icons.search_rounded)),
           ),
           const SizedBox(height: 14),
           if (_searching)
@@ -1093,7 +1091,7 @@ class _InviteDialogState extends State<_InviteDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
           onPressed: _inviteeId == null
               ? null
@@ -1107,7 +1105,7 @@ class _InviteDialogState extends State<_InviteDialog> {
                           handle: user['handle'] as String? ?? '',
                           role: _role));
                 },
-          child: const Text('Send invite'),
+          child: Text(context.l10n.sendInvite),
         ),
       ],
     );
@@ -1153,7 +1151,7 @@ class _PromptDialogState extends State<_PromptDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
           onPressed: () {
             final v = controller.text.trim();
@@ -1183,5 +1181,5 @@ Future<void> showSpaceSettings(
         onUpdated: onUpdated,
       ),
       maxWidth: 720,
-      barrierLabel: 'Workspace settings',
+      barrierLabel: context.l10n.workspaceSettings,
     );

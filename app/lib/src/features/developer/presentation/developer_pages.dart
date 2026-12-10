@@ -30,8 +30,8 @@ class _OverviewState extends _LoadedState<_Overview> {
   }
 
   Future<void> _fund() async {
-    final raw = await _ask(context, 'Add funds', 'Amount in dollars',
-        hint: '10', action: 'Add');
+    final raw = await _ask(context, context.l10n.addFunds, context.l10n.amountInDollars,
+        hint: '10', action: context.l10n.add2);
     final usd = double.tryParse('${raw ?? ''}'.trim());
     if (usd == null || usd <= 0) return;
     await change(
@@ -40,8 +40,8 @@ class _OverviewState extends _LoadedState<_Overview> {
 
   Future<void> _cap() async {
     final settings = _map(data['settings']);
-    final raw = await _ask(context, 'Monthly spending cap',
-        'Dollars a month (0: no cap)',
+    final raw = await _ask(context, context.l10n.monthlySpendingCap,
+        context.l10n.dollarsAMonth0NoCap,
         initial: _num(settings['accountMonthlyCap']) > 0
             ? compactDecimal(ledgerToUsd(_num(settings['accountMonthlyCap'])))
             : '');
@@ -54,7 +54,7 @@ class _OverviewState extends _LoadedState<_Overview> {
   }
 
   Future<void> _rename() async {
-    final name = await _ask(context, 'Rename organization', 'Name');
+    final name = await _ask(context, context.l10n.renameOrganization, context.l10n.name);
     if (name == null || name.trim().isEmpty) return;
     try {
       await call('org_rename', {'name': name.trim()});
@@ -65,9 +65,9 @@ class _OverviewState extends _LoadedState<_Overview> {
   }
 
   Future<void> _delete() async {
-    if (!await _confirm(context, 'Delete this organization?',
-        'Its keys stop working and its balance returns to you.',
-        action: 'Delete')) {
+    if (!await _confirm(context, context.l10n.deleteThisOrganization,
+        context.l10n.itsKeysStopWorkingAndIts,
+        action: context.l10n.delete2)) {
       return;
     }
     try {
@@ -87,7 +87,7 @@ class _OverviewState extends _LoadedState<_Overview> {
     final owner = widget.role == 'owner';
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'Calling the API',
+        title: context.l10n.callingTheApi,
         icon: Icons.link_rounded,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (kDeveloperApiBase.isNotEmpty) ...[
@@ -99,7 +99,7 @@ class _OverviewState extends _LoadedState<_Overview> {
                           fontSize: 13,
                           color: Theme.of(context).colorScheme.onSurface))),
               IconButton(
-                  tooltip: 'Copy base URL',
+                  tooltip: context.l10n.copyBaseUrl,
                   onPressed: () => Clipboard.setData(
                       const ClipboardData(text: kDeveloperApiBase)),
                   icon: const Icon(Icons.copy_rounded, size: 18)),
@@ -107,42 +107,42 @@ class _OverviewState extends _LoadedState<_Overview> {
             const SizedBox(height: AppSpacing.xs),
           ],
           Text(
-              'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more${kDeveloperApiBase.isEmpty ? " on your node's developer host" : ""}.',
+              context.l10n.modelsOpenAiCompatibleCalls(kDeveloperApiBase.isEmpty ? context.l10n.onYourNodesDeveloperHost : ''),
               style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   height: 1.35)),
           const SizedBox(height: AppSpacing.sm),
           Text(
-              'Platform: POST /v1/platform/{namespace}/{action} with the same key to drive spaces, bots, tools, desk, messenger, finance, themes and the rest of the product (everything except node administration). Grant the key Platform access under API keys.',
+              context.l10n.platformPostV1PlatformNamespaceAction,
               style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   height: 1.35)),
         ]),
       ),
       _Card(
-        title: 'Money',
+        title: context.l10n.money,
         icon: Icons.account_balance_wallet_outlined,
         trailing: Wrap(spacing: 8, children: [
           if (!widget.personal)
             FilledButton.tonalIcon(
                 onPressed: _fund,
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Add funds')),
-          OutlinedButton(onPressed: _cap, child: const Text('Monthly cap')),
+                label: Text(context.l10n.addFunds)),
+          OutlinedButton(onPressed: _cap, child: Text(context.l10n.monthlyCap)),
         ]),
         child: Wrap(spacing: 24, runSpacing: 16, children: [
-          _Figure('Balance', _usd(wallet['balance']),
-              hint: widget.personal ? 'Your own wallet' : 'This organization'),
-          _Figure('This month', _usd(settings['spentMonth']),
-              hint: cap > 0 ? 'of a ${_usd(cap)} cap' : 'No cap'),
-          _Figure('Last 30 days', _usd(total['spend']),
+          _Figure(context.l10n.balance, _usd(wallet['balance']),
+              hint: widget.personal ? context.l10n.yourOwnWallet : context.l10n.thisOrganization),
+          _Figure(context.l10n.thisMonth2, _usd(settings['spentMonth']),
+              hint: cap > 0 ? context.l10n.ofACap(_usd(cap)) : context.l10n.noCap),
+          _Figure(context.l10n.last30Days, _usd(total['spend']),
               hint:
-                  '${_count(total['requests'])} requests · ${_count(total['errors'])} failed'),
+                  context.l10n.requestsFailed2(_count(total['requests']), _count(total['errors']))),
         ]),
       ),
       if (_maps(wallet['entries']).isNotEmpty)
         _Card(
-          title: 'Recent movements',
+          title: context.l10n.recentMovements,
           child: Column(children: [
             for (final e in _maps(wallet['entries']).take(10))
               ListTile(
@@ -157,11 +157,11 @@ class _OverviewState extends _LoadedState<_Overview> {
         ),
       if (!widget.personal && owner)
         _Card(
-          title: 'Organization',
+          title: context.l10n.organization,
           child: Wrap(spacing: 8, children: [
-            OutlinedButton(onPressed: _rename, child: const Text('Rename')),
+            OutlinedButton(onPressed: _rename, child: Text(context.l10n.rename)),
             OutlinedButton(
-                onPressed: _delete, child: const Text('Delete organization')),
+                onPressed: _delete, child: Text(context.l10n.deleteOrganization)),
           ]),
         ),
     ]);
@@ -194,7 +194,7 @@ class _KeysState extends _LoadedState<_Keys> {
   String _platformName(dynamic id) {
     if ('${id ?? ''}'.isEmpty) return '';
     final p = _platforms.firstWhere((p) => p['id'] == id,
-        orElse: () => {'name': 'a deleted platform'});
+        orElse: () => {'name': context.l10n.aDeletedPlatform});
     return '${p['name']}';
   }
 
@@ -203,11 +203,11 @@ class _KeysState extends _LoadedState<_Keys> {
     final picked = await showAppDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text('Platform of ${k['name']}'),
+        title: Text(context.l10n.platformOf("${k['name']}")),
         children: [
           SimpleDialogOption(
               onPressed: () => Navigator.pop(context, ''),
-              child: const Text('None')),
+              child: Text(context.l10n.none)),
           for (final p in _platforms)
             SimpleDialogOption(
                 onPressed: () => Navigator.pop(context, '${p['id']}'),
@@ -246,13 +246,13 @@ class _KeysState extends _LoadedState<_Keys> {
     final keys = _maps(data['keys']);
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'API keys',
+        title: context.l10n.apiKeys,
         trailing: FilledButton.icon(
             onPressed: _create,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('New key')),
+            label: Text(context.l10n.newKey)),
         child: keys.isEmpty
-            ? _empty(context, 'No keys yet. Make one to call the API.')
+            ? _empty(context, context.l10n.noKeysYetMakeOneTo)
             : Column(children: [
                 for (final k in keys)
                   ListTile(
@@ -265,35 +265,35 @@ class _KeysState extends _LoadedState<_Keys> {
                       '${k['prefix']}…${k['last4']} · ${k['status']}',
                       if (_platformName(k['platform']).isNotEmpty)
                         'on ${_platformName(k['platform'])}',
-                      '${_usd(k['spentMonth'])} this month · ${_count(k['requests'])} requests · last used ${_date(k['lastUsedAt'])}',
+                      context.l10n.thisMonthRequestsLastUsed(_usd(k['spentMonth']), _count(k['requests']), _date(k['lastUsedAt'])),
                     ].join(' · ')),
                     trailing: AppPopupMenuButton<String>(
-                      tooltip: 'Key options',
+                      tooltip: context.l10n.keyOptions,
                       onSelected: (v) async {
                         if (v == 'platform') await _bind(k);
                         if (v == 'revoke' &&
-                            await _confirm(context, 'Revoke ${k['name']}?',
-                                'Calls with it stop working at once.',
-                                action: 'Revoke')) {
+                            await _confirm(context, context.l10n.revoke2("${k['name']}"),
+                                context.l10n.callsWithItStopWorkingAt,
+                                action: context.l10n.revoke)) {
                           await change(() => call('key_revoke', {'id': k['id']}));
                         }
                         if (v == 'delete' &&
                             context.mounted &&
-                            await _confirm(context, 'Delete ${k['name']}?',
-                                'It is removed with its history.',
-                                action: 'Delete')) {
+                            await _confirm(context, context.l10n.delete("${k['name']}"),
+                                context.l10n.itIsRemovedWithItsHistory,
+                                action: context.l10n.delete2)) {
                           await change(() => call('key_delete', {'id': k['id']}));
                         }
                       },
                       itemBuilder: (_) => [
                         if (k['status'] == 'active' && _platforms.isNotEmpty)
-                          const PopupMenuItem(
-                              value: 'platform', child: Text('Platform…')),
+                          PopupMenuItem(
+                              value: 'platform', child: Text(context.l10n.platform2)),
                         if (k['status'] == 'active')
-                          const PopupMenuItem(
-                              value: 'revoke', child: Text('Revoke')),
-                        const PopupMenuItem(
-                            value: 'delete', child: Text('Delete')),
+                          PopupMenuItem(
+                              value: 'revoke', child: Text(context.l10n.revoke)),
+                        PopupMenuItem(
+                            value: 'delete', child: Text(context.l10n.delete2)),
                       ],
                     ),
                   ),
@@ -309,9 +309,9 @@ Future<void> _showSecret(BuildContext context, String secret) =>
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.key_rounded),
-        title: const Text('Copy your key now'),
+        title: Text(context.l10n.copyYourKeyNow),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('It is shown only this once.'),
+          Text(context.l10n.itIsShownOnlyThisOnce2),
           const SizedBox(height: 12),
           SelectableText(secret,
               style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
@@ -320,10 +320,10 @@ Future<void> _showSecret(BuildContext context, String secret) =>
           TextButton.icon(
               onPressed: () => Clipboard.setData(ClipboardData(text: secret)),
               icon: const Icon(Icons.copy_rounded, size: 18),
-              label: const Text('Copy')),
+              label: Text(context.l10n.copy)),
           FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Done')),
+              child: Text(context.l10n.done)),
         ],
       ),
     );
@@ -382,7 +382,7 @@ class _KeyDialogState extends State<_KeyDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('New API key'),
+        title: Text(context.l10n.newApiKey),
         content: SizedBox(
           width: 460,
           child: SingleChildScrollView(
@@ -392,10 +392,10 @@ class _KeyDialogState extends State<_KeyDialog> {
                 children: [
                   TextField(
                       controller: _name,
-                      decoration: const InputDecoration(
-                          labelText: 'Name',
-                          hintText: 'Production server',
-                          border: OutlineInputBorder())),
+                      decoration: InputDecoration(
+                          labelText: context.l10n.name,
+                          hintText: context.l10n.productionServer,
+                          border: const OutlineInputBorder())),
                   const SizedBox(height: 16),
                   for (final e in levels.entries) ...[
                     AppChoiceField<String>(
@@ -411,11 +411,11 @@ class _KeyDialogState extends State<_KeyDialog> {
                   ],
                   if (widget.platforms.isNotEmpty) ...[
                     AppChoiceField<String>(
-                      label: 'Platform',
+                      label: context.l10n.platform,
                       value: platform,
                       onChanged: (v) => setState(() => platform = v),
                       choices: [
-                        const AppChoice('', 'None'),
+                        AppChoice('', context.l10n.none),
                         for (final p in widget.platforms)
                           AppChoice('${p['id']}', '${p['name']}'),
                       ],
@@ -428,19 +428,19 @@ class _KeyDialogState extends State<_KeyDialog> {
                             controller: _cap,
                             keyboardType: const TextInputType.numberWithOptions(
                                 decimal: true),
-                            decoration: const InputDecoration(
-                                labelText: 'Monthly cap (\$)',
+                            decoration: InputDecoration(
+                                labelText: context.l10n.monthlyCap2,
                                 hintText: 'none',
-                                border: OutlineInputBorder()))),
+                                border: const OutlineInputBorder()))),
                     const SizedBox(width: 12),
                     Expanded(
                         child: TextField(
                             controller: _rpm,
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'Requests a minute',
+                            decoration: InputDecoration(
+                                labelText: context.l10n.requestsAMinute,
                                 hintText: 'default',
-                                border: OutlineInputBorder()))),
+                                border: const OutlineInputBorder()))),
                   ]),
                 ]),
           ),
@@ -448,7 +448,7 @@ class _KeyDialogState extends State<_KeyDialog> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(context, {
                     'name': _name.text.trim(),
@@ -462,7 +462,7 @@ class _KeyDialogState extends State<_KeyDialog> {
                     },
                     if (platform.isNotEmpty) 'platform': platform,
                   }),
-              child: const Text('Create key')),
+              child: Text(context.l10n.createKey)),
         ],
       );
 }
@@ -485,7 +485,7 @@ class _UsageState extends _LoadedState<_Usage> {
   Widget _rows(String title, List<_Json> rows) => _Card(
         title: title,
         child: rows.isEmpty
-            ? _empty(context, 'Nothing yet.')
+            ? _empty(context, context.l10n.nothingYet)
             : Column(children: [
                 for (final r in rows)
                   ListTile(
@@ -493,7 +493,7 @@ class _UsageState extends _LoadedState<_Usage> {
                     contentPadding: EdgeInsets.zero,
                     title: Text('${r['name']}'),
                     subtitle: Text(
-                        '${_count(r['requests'])} requests · ${_count(r['tokens'])} tokens'),
+                        context.l10n.requestsTokens(_count(r['requests']), _count(r['tokens']))),
                     trailing: Text(_usd(r['spend']),
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                   ),
@@ -518,15 +518,15 @@ class _UsageState extends _LoadedState<_Usage> {
       ]),
       const SizedBox(height: 12),
       _Card(
-        title: 'Last $days days',
+        title: context.l10n.lastDays(days),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 24, runSpacing: 16, children: [
-            _Figure('Spend', _usd(total['spend'])),
-            _Figure('Requests', _count(total['requests']),
+            _Figure(context.l10n.spend, _usd(total['spend'])),
+            _Figure(context.l10n.requests, _count(total['requests']),
                 hint: '${_count(total['errors'])} failed'),
-            _Figure('Tokens',
+            _Figure(context.l10n.tokens,
                 '${_count(total['tokensIn'])} / ${_count(total['tokensOut'])}',
-                hint: 'in / out'),
+                hint: context.l10n.inOut),
           ]),
           if (points.isNotEmpty) ...[
             const SizedBox(height: 16),
@@ -549,9 +549,9 @@ class _UsageState extends _LoadedState<_Usage> {
           ],
         ]),
       ),
-      _rows('By model', _maps(data['byModel'])),
-      _rows('By key', _maps(data['byKey'])),
-      _rows('By service', _maps(data['byService'])),
+      _rows(context.l10n.byModel, _maps(data['byModel'])),
+      _rows(context.l10n.byKey, _maps(data['byKey'])),
+      _rows(context.l10n.byService, _maps(data['byService'])),
     ]);
   }
 }
@@ -591,18 +591,18 @@ class _LogsState extends _LoadedState<_Logs> {
           width: 640,
           child: SingleChildScrollView(
             child: SelectableText(
-                'Status ${l['status']} · ${l['latencyMs']} ms · ${_usd(l['cost'])}\n'
-                'Model ${l['model'] ?? '—'}${l['requestedModel'] != null && l['requestedModel'] != l['model'] ? ' (asked for ${l['requestedModel']})' : ''}\n'
-                'Key ${l['keyName']} · ${_date(l['at'])}\n'
-                '${'${l['error'] ?? ''}'.isEmpty ? '' : 'Error ${l['error']}\n'}'
-                '\nRequest\n${pretty(l['request'])}\n\nResponse\n${pretty(l['response'])}',
+                '${context.l10n.logStatusLine('${l['status']}', '${l['latencyMs']}', _usd(l['cost']))}\n'
+                '${context.l10n.logModelLine('${l['model'] ?? '—'}', l['requestedModel'] != null && l['requestedModel'] != l['model'] ? context.l10n.logAskedFor('${l['requestedModel']}') : '')}\n'
+                '${context.l10n.logKeyLine('${l['keyName']}', _date(l['at']))}\n'
+                '${'${l['error'] ?? ''}'.isEmpty ? '' : '${context.l10n.logErrorLine('${l['error']}')}\n'}'
+                '\n${context.l10n.logRequestTitle}\n${pretty(l['request'])}\n\n${context.l10n.logResponseTitle}\n${pretty(l['response'])}',
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
           ),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close')),
+              child: Text(context.l10n.close)),
         ],
       ),
     );
@@ -618,9 +618,9 @@ class _LogsState extends _LoadedState<_Logs> {
           child: TextField(
             controller: query,
             onSubmitted: (_) => reload(),
-            decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search_rounded),
-                hintText: 'Search path, model or key'),
+            decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search_rounded),
+                hintText: context.l10n.searchPathModelOrKey),
           ),
         ),
         const SizedBox(width: 8),
@@ -630,15 +630,15 @@ class _LogsState extends _LoadedState<_Logs> {
             setState(() => status = v ?? '');
             reload();
           },
-          items: const [
-            DropdownMenuItem(value: '', child: Text('All')),
-            DropdownMenuItem(value: 'success', child: Text('Succeeded')),
-            DropdownMenuItem(value: 'error', child: Text('Failed')),
+          items: [
+            DropdownMenuItem(value: '', child: Text(context.l10n.all)),
+            DropdownMenuItem(value: 'success', child: Text(context.l10n.succeeded)),
+            DropdownMenuItem(value: 'error', child: Text(context.l10n.failed)),
           ],
         ),
       ]),
       const SizedBox(height: 12),
-      if (logs.isEmpty) _empty(context, 'No requests yet.'),
+      if (logs.isEmpty) _empty(context, context.l10n.noRequestsYet),
       for (final l in logs)
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -650,7 +650,7 @@ class _LogsState extends _LoadedState<_Logs> {
               color: _num(l['status']) >= 400 ? scheme.error : scheme.primary),
           title: Text('${l['method']} ${l['path']}'),
           subtitle: Text(
-              '${_date(l['at'])} · ${l['model'] ?? '—'} · ${l['keyName']} · ${l['latencyMs']} ms'),
+              context.l10n.ms(_date(l['at']), "${l['model'] ?? '—'}", "${l['keyName']}", "${l['latencyMs']}")),
           trailing: Text(_usd(l['cost'])),
         ),
     ]);
@@ -703,9 +703,9 @@ class _ModelsState extends _LoadedState<_Models> {
       TextField(
           controller: search,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search_rounded),
-              hintText: 'Search models')),
+          decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search_rounded),
+              hintText: context.l10n.searchModels)),
       const SizedBox(height: 10),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final t in ['all', ...types])
@@ -715,7 +715,7 @@ class _ModelsState extends _LoadedState<_Models> {
               onSelected: (_) => setState(() => type = t)),
       ]),
       const SizedBox(height: 10),
-      if (shown.isEmpty) _empty(context, 'No models match.'),
+      if (shown.isEmpty) _empty(context, context.l10n.noModelsMatch),
       for (final m in shown)
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -729,7 +729,7 @@ class _ModelsState extends _LoadedState<_Models> {
               for (final p in _maps(e['prices'])) price(p),
           ].join(' · ')),
           trailing: IconButton(
-              tooltip: 'Copy model id',
+              tooltip: context.l10n.copyModelId,
               onPressed: () =>
                   Clipboard.setData(ClipboardData(text: '${m['id']}')),
               icon: const Icon(Icons.copy_rounded, size: 18)),
@@ -793,16 +793,16 @@ class _PlaygroundState extends _LoadedState<_Playground> {
     final r = result;
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'Try a model',
+        title: context.l10n.tryAModel,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (chat.isEmpty)
-            _empty(context, 'No language model is offered yet.')
+            _empty(context, context.l10n.noLanguageModelIsOfferedYet)
           else
             DropdownButtonFormField<String>(
               initialValue: model,
               isExpanded: true,
-              decoration: const InputDecoration(
-                  labelText: 'Model', border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                  labelText: context.l10n.model, border: const OutlineInputBorder()),
               items: [
                 for (final m in chat)
                   DropdownMenuItem(
@@ -817,8 +817,8 @@ class _PlaygroundState extends _LoadedState<_Playground> {
               controller: prompt,
               minLines: 3,
               maxLines: 10,
-              decoration: const InputDecoration(
-                  labelText: 'Message', border: OutlineInputBorder())),
+              decoration: InputDecoration(
+                  labelText: context.l10n.message2, border: const OutlineInputBorder())),
           const SizedBox(height: 12),
           FilledButton.icon(
               onPressed: running || chat.isEmpty ? null : _run,
@@ -828,9 +828,9 @@ class _PlaygroundState extends _LoadedState<_Playground> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.play_arrow_rounded),
-              label: const Text('Run')),
+              label: Text(context.l10n.run)),
           const SizedBox(height: 6),
-          Text('Charged to this organization like any API call.',
+          Text(context.l10n.chargedToThisOrganizationLikeAny,
               style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -848,7 +848,7 @@ class _PlaygroundState extends _LoadedState<_Playground> {
               SelectableText('${r['text'] ?? ''}'),
             const SizedBox(height: 10),
             Text(
-                '${_count(r['tokensIn'])} in · ${_count(r['tokensOut'])} out · ${_usd(r['cost'])} · ${r['latencyMs']} ms',
+                context.l10n.inOutMs(_count(r['tokensIn']), _count(r['tokensOut']), _usd(r['cost']), "${r['latencyMs']}"),
                 style: TextStyle(
                     fontSize: 12,
                     color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -883,8 +883,8 @@ class _ComputersState extends _LoadedState<_Computers> {
   }
 
   Future<void> _exec(_Json c) async {
-    final command = await _ask(context, 'Run on ${c['name']}', 'Command',
-        hint: 'ls -la /workspace', action: 'Run');
+    final command = await _ask(context, context.l10n.runOn("${c['name']}"), context.l10n.command,
+        hint: context.l10n.lsLaWorkspace, action: context.l10n.run);
     if (command == null || command.trim().isEmpty) return;
     try {
       final r = await call('computer_exec', {'id': c['id'], 'command': command});
@@ -892,7 +892,7 @@ class _ComputersState extends _LoadedState<_Computers> {
       await showAppDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text('Exit ${r['exitCode']} · ${r['ms']} ms'),
+          title: Text(context.l10n.exitMs("${r['exitCode']}", "${r['ms']}")),
           content: SizedBox(
             width: 640,
             child: SingleChildScrollView(
@@ -905,7 +905,7 @@ class _ComputersState extends _LoadedState<_Computers> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Close')),
+                child: Text(context.l10n.close)),
           ],
         ),
       );
@@ -920,19 +920,19 @@ class _ComputersState extends _LoadedState<_Computers> {
     final options = _map(data['options']);
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'Computers',
+        title: context.l10n.computers,
         trailing: FilledButton.icon(
             onPressed: _create,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('New computer')),
+            label: Text(context.l10n.newComputer)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-              'Linux machines your code drives through the API. A running one is billed by the minute and stops after ${options['idleStopMin'] ?? 30} idle minutes.',
+              context.l10n.linuxMachinesYourCodeDrivesThrough("${options['idleStopMin'] ?? 30}"),
               style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 8),
-          if (list.isEmpty) _empty(context, 'No computers yet.'),
+          if (list.isEmpty) _empty(context, context.l10n.noComputersYet),
           for (final c in list)
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -941,15 +941,15 @@ class _ComputersState extends _LoadedState<_Computers> {
                   : Icons.desktop_access_disabled_outlined),
               title: Text('${c['name']}'),
               subtitle: Text(
-                  '${c['status']} · ${compactDecimal(_num(_map(c['spec'])['cpu']))} vCPU · ${(_num(_map(c['spec'])['memoryMb']) / 1024).toStringAsFixed(1)} GB · ${c['image']} · ${compactDecimal(_num(c['minutes']), decimals: 1)} min'),
+                  context.l10n.vcpuGbMin("${c['status']}", compactDecimal(_num(_map(c['spec'])['cpu'])), (_num(_map(c['spec'])['memoryMb']) / 1024).toStringAsFixed(1), "${c['image']}", compactDecimal(_num(c['minutes']), decimals: 1))),
               trailing: Wrap(children: [
                 if (c['status'] == 'running')
                   IconButton(
-                      tooltip: 'Run a command',
+                      tooltip: context.l10n.runACommand,
                       onPressed: () => _exec(c),
                       icon: const Icon(Icons.terminal_rounded)),
                 IconButton(
-                    tooltip: c['status'] == 'running' ? 'Stop' : 'Start',
+                    tooltip: c['status'] == 'running' ? context.l10n.stop : context.l10n.start,
                     onPressed: () => change(() => call('computer_status', {
                           'id': c['id'],
                           'status':
@@ -959,11 +959,11 @@ class _ComputersState extends _LoadedState<_Computers> {
                         ? Icons.stop_circle_outlined
                         : Icons.play_circle_outline_rounded)),
                 IconButton(
-                    tooltip: 'Delete',
+                    tooltip: context.l10n.delete2,
                     onPressed: () async {
-                      if (await _confirm(context, 'Delete ${c['name']}?',
-                          'The computer and its files are removed.',
-                          action: 'Delete')) {
+                      if (await _confirm(context, context.l10n.delete("${c['name']}"),
+                          context.l10n.theComputerAndItsFilesAre,
+                          action: context.l10n.delete2)) {
                         await change(
                             () => call('computer_delete', {'id': c['id']}));
                       }
@@ -1007,7 +1007,7 @@ class _ComputerDialogState extends State<_ComputerDialog> {
     final maxCpu = _num(cpuRange['max']) < .25 ? .25 : _num(cpuRange['max']);
     final maxMem = _num(memRange['max']) < 512 ? 512.0 : _num(memRange['max']);
     return AlertDialog(
-      title: const Text('New computer'),
+      title: Text(context.l10n.newComputer),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -1017,12 +1017,12 @@ class _ComputerDialogState extends State<_ComputerDialog> {
               children: [
                 TextField(
                     controller: name,
-                    decoration: const InputDecoration(
-                        labelText: 'Name', border: OutlineInputBorder())),
+                    decoration: InputDecoration(
+                        labelText: context.l10n.name, border: const OutlineInputBorder())),
                 if (images.length > 1) ...[
                   const SizedBox(height: 14),
                   AppChoiceField<String>(
-                    label: 'Image',
+                    label: context.l10n.image,
                     value: image,
                     onChanged: (v) => setState(() => image = v),
                     choices: [
@@ -1040,7 +1040,7 @@ class _ComputerDialogState extends State<_ComputerDialog> {
                     max: maxCpu,
                     divisions: ((maxCpu - .25) / .25).round().clamp(1, 256),
                     onChanged: (v) => setState(() => cpu = v)),
-                Text('${(memory / 1024).toStringAsFixed(2)} GB memory'),
+                Text(context.l10n.gbMemory((memory / 1024).toStringAsFixed(2))),
                 Slider(
                     value: memory.clamp(512, maxMem),
                     min: 512,
@@ -1053,14 +1053,14 @@ class _ComputerDialogState extends State<_ComputerDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel')),
+            child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, {
                   'name': name.text.trim(),
                   'image': image,
                   'spec': {'cpu': cpu, 'memoryMb': memory.round()},
                 }),
-            child: const Text('Create and start')),
+            child: Text(context.l10n.createAndStart)),
       ],
     );
   }
@@ -1098,20 +1098,20 @@ class _StorageState extends _LoadedState<_Storage> {
     final files = _maps(data['files']);
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'Storage',
+        title: context.l10n.storage,
         child: Wrap(spacing: 24, runSpacing: 16, children: [
-          _Figure('Stored', bytes(info['usedBytes']),
+          _Figure(context.l10n.stored, bytes(info['usedBytes']),
               hint: '${_count(info['files'])} files'),
-          _Figure('A month', _usd(info['perMonth']),
-              hint: '${_usd(info['priceGbMonth'])} per GB'),
-          _Figure('Largest file', bytes(info['maxFileBytes'])),
+          _Figure(context.l10n.aMonth, _usd(info['perMonth']),
+              hint: context.l10n.perGb(_usd(info['priceGbMonth']))),
+          _Figure(context.l10n.largestFile, bytes(info['maxFileBytes'])),
         ]),
       ),
       _Card(
-        title: 'Files',
+        title: context.l10n.files,
         child: files.isEmpty
             ? _empty(context,
-                'Files your code uploads through the API (/v1/files) show up here.')
+                context.l10n.filesYourCodeUploadsThroughThe)
             : Column(children: [
                 for (final f in files)
                   ListTile(
@@ -1122,11 +1122,11 @@ class _StorageState extends _LoadedState<_Storage> {
                     subtitle: Text(
                         '${bytes(f['size'])} · ${f['mime']} · ${_date(f['createdAt'])}'),
                     trailing: IconButton(
-                        tooltip: 'Delete file',
+                        tooltip: context.l10n.deleteFile,
                         onPressed: () async {
-                          if (await _confirm(context, 'Delete ${f['name']}?',
-                              'The file is removed for good.',
-                              action: 'Delete')) {
+                          if (await _confirm(context, context.l10n.delete("${f['name']}"),
+                              context.l10n.theFileIsRemovedForGood,
+                              action: context.l10n.delete2)) {
                             await change(
                                 () => call('file_delete', {'id': f['id']}));
                           }
@@ -1160,13 +1160,13 @@ class _TeamState extends _LoadedState<_Team> {
       widget.personal ? const {} : await call('members_list');
 
   Future<void> _invite() async {
-    final handle = await _ask(context, 'Invite someone', 'Username',
-        hint: 'ada', action: 'Next');
+    final handle = await _ask(context, context.l10n.inviteSomeone, context.l10n.username,
+        hint: 'ada', action: context.l10n.next);
     if (handle == null || handle.trim().isEmpty || !mounted) return;
     final role = await showAppDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text('@${handle.trim().replaceFirst('@', '')} joins as'),
+        title: Text(context.l10n.joinsAs(handle.trim().replaceFirst('@', ''))),
         children: [
           for (final r in roles)
             SimpleDialogOption(
@@ -1184,9 +1184,9 @@ class _TeamState extends _LoadedState<_Team> {
     if (widget.personal) {
       return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
         _Card(
-          title: 'Your personal organization',
+          title: context.l10n.yourPersonalOrganization,
           child: _empty(context,
-              'It is yours alone and uses your own balance. Create an organization from the menu above to work with others and keep a separate balance.'),
+              context.l10n.itIsYoursAloneAndUses),
         ),
       ]);
     }
@@ -1194,12 +1194,12 @@ class _TeamState extends _LoadedState<_Team> {
     final manage = data['role'] == 'owner' || data['role'] == 'admin';
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'People',
+        title: context.l10n.people,
         trailing: manage
             ? FilledButton.icon(
                 onPressed: _invite,
                 icon: const Icon(Icons.person_add_alt_rounded, size: 18),
-                label: const Text('Invite'))
+                label: Text(context.l10n.invite))
             : null,
         child: Column(children: [
           for (final m in members)
@@ -1210,23 +1210,23 @@ class _TeamState extends _LoadedState<_Team> {
               subtitle: Text('@${m['handle']} · ${m['role']} · ${m['status']}'),
               trailing: manage && m['role'] != 'owner'
                   ? AppPopupMenuButton<String>(
-                      tooltip: 'Member options',
+                      tooltip: context.l10n.memberOptions,
                       onSelected: (v) => change(() => v == 'remove'
                           ? call('member_remove', {'member': m['id']})
                           : call('member_role', {'member': m['id'], 'role': v})),
                       itemBuilder: (_) => [
                         for (final r in roles)
                           if (r != m['role'])
-                            PopupMenuItem(value: r, child: Text('Make $r')),
-                        const PopupMenuItem(
-                            value: 'remove', child: Text('Remove')),
+                            PopupMenuItem(value: r, child: Text(context.l10n.make(r))),
+                        PopupMenuItem(
+                            value: 'remove', child: Text(context.l10n.remove)),
                       ],
                     )
                   : m['you'] == true && m['role'] != 'owner'
                       ? TextButton(
                           onPressed: () => change(
                               () => call('member_remove', {'member': m['id']})),
-                          child: const Text('Leave'))
+                          child: Text(context.l10n.leave))
                       : null,
             ),
         ]),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/features/tools/ui_kit/kit.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/features/tools/ui_kit/kit.dart';
 
 void main() {
   group('formats', () {

@@ -11,7 +11,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
-  aseman_elpian_vm
+  buddy_elpian_vm
   jni
 )
 

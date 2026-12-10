@@ -1,6 +1,6 @@
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/features/bridges/login_flow_sheet.dart';
-import 'package:aseman/src/features/bridges/platform_traits.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/features/bridges/login_flow_sheet.dart';
+import 'package:buddy/src/features/bridges/platform_traits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

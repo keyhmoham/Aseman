@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/formatting/billing_units.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/backend_action_ui.dart';
@@ -99,9 +100,9 @@ class _ProfileFormState extends State<_ProfileForm> {
   @override
   Widget build(BuildContext context) => AppFormFrame(
         icon: Icons.person_outline_rounded,
-        title: 'Edit profile',
-        subtitle: 'How people see you across Aseman.',
-        submit: 'Save profile',
+        title: context.l10n.editProfile,
+        subtitle: context.l10n.howPeopleSeeYouAcrossBuddy,
+        submit: context.l10n.saveProfile,
         onSubmit: submit,
         children: [
           Row(children: [
@@ -109,34 +110,34 @@ class _ProfileFormState extends State<_ProfileForm> {
                 child: TextField(
                     controller: first,
                     decoration:
-                        const InputDecoration(labelText: 'First name'))),
+                        InputDecoration(labelText: context.l10n.firstName))),
             const SizedBox(width: 12),
             Expanded(
                 child: TextField(
                     controller: last,
-                    decoration: const InputDecoration(labelText: 'Last name'))),
+                    decoration: InputDecoration(labelText: context.l10n.lastName))),
           ]),
           TextField(
             controller: bio,
             minLines: 3,
             maxLines: 6,
             maxLength: 280,
-            decoration: const InputDecoration(
-                labelText: 'Bio',
-                hintText: 'What you do and what you are good at',
+            decoration: InputDecoration(
+                labelText: context.l10n.bio,
+                hintText: context.l10n.whatYouDoAndWhatYou,
                 alignLabelWithHint: true),
           ),
           AppSwitchCard(
             icon: Icons.badge_outlined,
-            title: 'Available for hire',
+            title: context.l10n.availableForHire,
             subtitle:
-                'List yourself in the talent directory once an operator approves you.',
+                context.l10n.listYourselfInTheTalentDirectory,
             value: hireable,
             onChanged: (v) => setState(() => hireable = v),
           ),
           if (hireable) ...[
             AppTagsField(
-              label: 'Skills',
+              label: context.l10n.skills,
               values: skills,
               onChanged: (v) => setState(() => skills = v),
               suggestions: const [
@@ -150,19 +151,19 @@ class _ProfileFormState extends State<_ProfileForm> {
               ],
             ),
             AppAmountField(
-              label: 'Hourly rate',
+              label: context.l10n.hourlyRate,
               hint: rate == 0
-                  ? 'Discuss with each client'
-                  : '≈ ${formatLedgerUsd(creditsToLedger(rate))} an hour',
+                  ? context.l10n.discussWithEachClient
+                  : context.l10n.anHour2(formatLedgerUsd(creditsToLedger(rate))),
               value: rate,
               max: 20000,
               step: 100,
               decimals: 0,
               unit: 'credits',
               presets: const [0, 2500, 5000, 10000],
-              presetLabel: (v) => v == 0 ? 'Negotiable' : compactDecimal(v),
+              presetLabel: (v) => v == 0 ? context.l10n.negotiable : compactDecimal(v),
               format: (v) =>
-                  v == 0 ? 'Negotiable' : '${compactDecimal(v)} credits / h',
+                  v == 0 ? context.l10n.negotiable : context.l10n.creditsH(compactDecimal(v)),
               onChanged: (v) => setState(() => rate = v),
             ),
           ],
@@ -195,10 +196,10 @@ class _IdentityFormState extends State<_IdentityForm> {
   Widget build(BuildContext context) => AppFormFrame(
         formKey: formKey,
         icon: Icons.alternate_email_rounded,
-        title: 'Sign-in identity',
+        title: context.l10n.signInIdentity,
         subtitle:
-            'Your username is your public @handle. A new email needs verifying again.',
-        submit: 'Save',
+            context.l10n.yourUsernameIsYourPublicHandle,
+        submit: context.l10n.save,
         onSubmit: () {
           if (!(formKey.currentState?.validate() ?? false)) return;
           final body = <String, dynamic>{};
@@ -211,24 +212,24 @@ class _IdentityFormState extends State<_IdentityForm> {
         children: [
           TextFormField(
             controller: handle,
-            decoration: const InputDecoration(
-                labelText: 'Username',
-                prefixIcon: Icon(Icons.alternate_email_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.username,
+                prefixIcon: const Icon(Icons.alternate_email_rounded)),
             validator: (v) =>
                 RegExp(r'^@?[A-Za-z0-9_.-]{2,}$').hasMatch((v ?? '').trim())
                     ? null
-                    : 'Letters, numbers, dots, dashes and underscores',
+                    : context.l10n.lettersNumbersDotsDashesAndUnderscores,
           ),
           TextFormField(
             controller: email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.mail_outline_rounded)),
+            decoration: InputDecoration(
+                labelText: context.l10n.email,
+                prefixIcon: const Icon(Icons.mail_outline_rounded)),
             validator: (v) {
               final t = (v ?? '').trim();
               return t.isNotEmpty && !RegExp(r'^\S+@\S+\.\S+$').hasMatch(t)
-                  ? 'Enter a valid email address'
+                  ? context.l10n.enterAValidEmailAddress
                   : null;
             },
           ),
@@ -259,9 +260,9 @@ class _PasswordFormState extends State<_PasswordForm> {
   Widget build(BuildContext context) => AppFormFrame(
         formKey: formKey,
         icon: Icons.password_rounded,
-        title: 'Change password',
-        subtitle: 'Other devices stay signed in until their session expires.',
-        submit: 'Change password',
+        title: context.l10n.changePassword,
+        subtitle: context.l10n.otherDevicesStaySignedInUntil,
+        submit: context.l10n.changePassword,
         onSubmit: () {
           if (!(formKey.currentState?.validate() ?? false)) return;
           Navigator.pop(context,
@@ -273,7 +274,7 @@ class _PasswordFormState extends State<_PasswordForm> {
             obscureText: !showCurrent,
             autofillHints: const [AutofillHints.password],
             decoration: InputDecoration(
-              labelText: 'Current password',
+              labelText: context.l10n.currentPassword,
               prefixIcon: const Icon(Icons.lock_open_rounded),
               suffixIcon: IconButton(
                   onPressed: () => setState(() => showCurrent = !showCurrent),
@@ -282,7 +283,7 @@ class _PasswordFormState extends State<_PasswordForm> {
                       : Icons.visibility_outlined)),
             ),
             validator: (v) =>
-                (v ?? '').isEmpty ? 'Enter your current password' : null,
+                (v ?? '').isEmpty ? context.l10n.enterYourCurrentPassword : null,
           ),
           AppPasswordField(controller: next),
         ],
@@ -331,7 +332,7 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
           },
       };
 
-  String? required(String? v) => (v ?? '').trim().isEmpty ? 'Required' : null;
+  String? required(String? v) => (v ?? '').trim().isEmpty ? appL10n.data('Required') : null;
 
   @override
   Widget build(BuildContext context) {
@@ -339,10 +340,10 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
     return AppFormFrame(
       formKey: formKey,
       icon: Icons.north_east_rounded,
-      title: 'Request a payout',
+      title: context.l10n.requestAPayout,
       subtitle:
-          'The amount is reserved until an operator pays it or returns it to your wallet.',
-      submit: 'Request ${compactDecimal(credits)} credits',
+          context.l10n.theAmountIsReservedUntilAn,
+      submit: context.l10n.requestCredits(compactDecimal(credits)),
       onSubmit: credits <= 0
           ? null
           : () {
@@ -356,9 +357,9 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
             },
       children: [
         AppAmountField(
-          label: 'Amount',
+          label: context.l10n.amount,
           hint: available > 0
-              ? '${compactDecimal(available)} credits available · ≈ ${formatLedgerUsd(creditsToLedger(credits))}'
+              ? context.l10n.creditsAvailable2(compactDecimal(available), formatLedgerUsd(creditsToLedger(credits)))
               : '≈ ${formatLedgerUsd(creditsToLedger(credits))}',
           value: credits.clamp(0, max).toDouble(),
           max: max,
@@ -373,18 +374,18 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
                 ]
               : const [],
           presetLabel: (v) =>
-              v == available.floorToDouble() ? 'All' : compactDecimal(v),
-          format: (v) => '${compactDecimal(v)} credits',
+              v == available.floorToDouble() ? context.l10n.all : compactDecimal(v),
+          format: (v) => '${compactDecimal(v)} ${appL10n.data('credits')}',
           onChanged: (v) => setState(() => credits = v),
         ),
         AppSegmentedField<String>(
-          label: 'Pay me by',
+          label: context.l10n.payMeBy,
           value: method,
           onChanged: (v) => setState(() => method = v),
-          choices: const [
-            AppChoice('bank', 'Bank', icon: Icons.account_balance_outlined),
-            AppChoice('paypal', 'PayPal', icon: Icons.alternate_email_rounded),
-            AppChoice('crypto', 'Crypto', icon: Icons.currency_bitcoin_rounded),
+          choices: [
+            AppChoice('bank', context.l10n.bank, icon: Icons.account_balance_outlined),
+            const AppChoice('paypal', 'PayPal', icon: Icons.alternate_email_rounded),
+            AppChoice('crypto', context.l10n.crypto, icon: Icons.currency_bitcoin_rounded),
           ],
         ),
         if (method == 'bank')
@@ -392,9 +393,9 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
             TextFormField(
                 controller: holder,
                 validator: required,
-                decoration: const InputDecoration(
-                    labelText: 'Account holder',
-                    prefixIcon: Icon(Icons.person_outline_rounded))),
+                decoration: InputDecoration(
+                    labelText: context.l10n.accountHolder,
+                    prefixIcon: const Icon(Icons.person_outline_rounded))),
             const SizedBox(height: 12),
             TextFormField(
                 controller: iban,
@@ -402,17 +403,17 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
                     RegExp(r'^[A-Za-z]{2}[0-9]{2}[A-Za-z0-9 ]{10,}$')
                             .hasMatch((v ?? '').trim())
                         ? null
-                        : 'Enter a valid IBAN',
-                decoration: const InputDecoration(
+                        : context.l10n.enterAValidIban,
+                decoration: InputDecoration(
                     labelText: 'IBAN',
-                    hintText: 'DE89 3704 0044 0532 0130 00',
-                    prefixIcon: Icon(Icons.numbers_rounded))),
+                    hintText: context.l10n.de89370400440532013000,
+                    prefixIcon: const Icon(Icons.numbers_rounded))),
             const SizedBox(height: 12),
             TextFormField(
                 controller: swift,
-                decoration: const InputDecoration(
-                    labelText: 'SWIFT / BIC (optional)',
-                    prefixIcon: Icon(Icons.public_rounded))),
+                decoration: InputDecoration(
+                    labelText: context.l10n.swiftBicOptional,
+                    prefixIcon: const Icon(Icons.public_rounded))),
           ])
         else if (method == 'paypal')
           TextFormField(
@@ -421,30 +422,30 @@ class _PayoutRequestFormState extends State<_PayoutRequestForm> {
               validator: (v) =>
                   RegExp(r'^\S+@\S+\.\S+$').hasMatch((v ?? '').trim())
                       ? null
-                      : 'Enter your PayPal email',
-              decoration: const InputDecoration(
-                  labelText: 'PayPal email',
-                  prefixIcon: Icon(Icons.mail_outline_rounded)))
+                      : context.l10n.enterYourPaypalEmail,
+              decoration: InputDecoration(
+                  labelText: context.l10n.paypalEmail,
+                  prefixIcon: const Icon(Icons.mail_outline_rounded)))
         else
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppChoiceField<String>(
-              label: 'Network',
+              label: context.l10n.network,
               value: network,
               onChanged: (v) => setState(() => network = v),
-              choices: const [
-                AppChoice('Ethereum', 'Ethereum'),
-                AppChoice('Base', 'Base'),
-                AppChoice('Solana', 'Solana'),
-                AppChoice('Bitcoin', 'Bitcoin'),
+              choices: [
+                const AppChoice('Ethereum', 'Ethereum'),
+                AppChoice('Base', context.l10n.base),
+                AppChoice('Solana', context.l10n.solana),
+                AppChoice('Bitcoin', context.l10n.bitcoin),
               ],
             ),
             const SizedBox(height: 14),
             TextFormField(
                 controller: wallet,
                 validator: required,
-                decoration: const InputDecoration(
-                    labelText: 'Wallet address',
-                    prefixIcon: Icon(Icons.account_balance_wallet_outlined))),
+                decoration: InputDecoration(
+                    labelText: context.l10n.walletAddress,
+                    prefixIcon: const Icon(Icons.account_balance_wallet_outlined))),
           ]),
       ],
     );

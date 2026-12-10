@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../shared/widgets/glass_surface.dart';
@@ -146,7 +147,7 @@ class _CardWindowState extends State<CardWindow>
           // The title bar: drag by the label; chrome buttons stay tappable.
           Container(
             height: 56,
-            padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 6, 8),
             color: (widget.front
                     ? scheme.surfaceContainer
                     : scheme.surfaceContainerLow)
@@ -211,7 +212,7 @@ class _CardWindowState extends State<CardWindow>
               if (widget.showPin)
                 WindowChromeButton(
                   overlayTooltip: widget.chromeOverlayTooltip,
-                  tooltip: widget.pinned ? 'Unpin' : 'Pin to the pinned desk',
+                  tooltip: widget.pinned ? context.l10n.unpin : context.l10n.pinToThePinnedDesk,
                   icon:
                       widget.pinned ? Icons.push_pin : Icons.push_pin_outlined,
                   selected: widget.pinned,
@@ -220,20 +221,20 @@ class _CardWindowState extends State<CardWindow>
               if (widget.onSwapCompact != null)
                 WindowChromeButton(
                   overlayTooltip: widget.chromeOverlayTooltip,
-                  tooltip: 'Compact widget',
+                  tooltip: context.l10n.compactWidget,
                   icon: Icons.widgets_outlined,
                   onPressed: widget.onSwapCompact,
                 ),
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: 'Minimize',
+                tooltip: context.l10n.minimize,
                 icon: Icons.minimize_rounded,
                 onPressed: widget.onMinimize,
               ),
               if (widget.showMaximize)
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: widget.maximized ? 'Restore' : 'Maximize',
+                tooltip: widget.maximized ? context.l10n.restore : context.l10n.maximize,
                 icon: widget.maximized
                     ? Icons.close_fullscreen_rounded
                     : Icons.open_in_full_rounded,
@@ -241,7 +242,7 @@ class _CardWindowState extends State<CardWindow>
               ),
               WindowChromeButton(
                 overlayTooltip: widget.chromeOverlayTooltip,
-                tooltip: widget.closeTooltip,
+                tooltip: context.l10n.data(widget.closeTooltip),
                 icon: Icons.close_rounded,
                 danger: true,
                 onPressed: widget.onClose == null ? null : _close,

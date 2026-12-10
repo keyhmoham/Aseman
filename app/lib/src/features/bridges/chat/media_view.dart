@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/messenger.dart';
@@ -86,7 +87,7 @@ class _MessageMediaViewState extends State<MessageMediaView> {
       builder: (context, snap) {
         Widget child;
         if (snap.hasError) {
-          child = _placeholder(scheme, Icons.broken_image_outlined, 'Could not load');
+          child = _placeholder(scheme, Icons.broken_image_outlined, context.l10n.couldNotLoad);
         } else if (!snap.hasData) {
           child = _placeholder(scheme, null, '');
         } else {
@@ -98,7 +99,7 @@ class _MessageMediaViewState extends State<MessageMediaView> {
             fit: sticker ? BoxFit.contain : BoxFit.cover,
             gaplessPlayback: true,
             loadingBuilder: (c, w, p) => p == null ? w : _placeholder(scheme, null, ''),
-            errorBuilder: (c, e, s) => _placeholder(scheme, Icons.broken_image_outlined, 'Could not load'),
+            errorBuilder: (c, e, s) => _placeholder(scheme, Icons.broken_image_outlined, context.l10n.couldNotLoad),
           );
           if (spoiler) img = ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22), child: img);
           child = GestureDetector(
@@ -106,7 +107,7 @@ class _MessageMediaViewState extends State<MessageMediaView> {
             onTap: spoiler ? () => setState(() => _revealed = true) : () => _open(context, url, m),
             child: Stack(alignment: Alignment.center, children: [
               img,
-              if (spoiler) const _Pill(icon: Icons.visibility_off_rounded, label: 'Spoiler · tap to show'),
+              if (spoiler) _Pill(icon: Icons.visibility_off_rounded, label: context.l10n.spoilerTapToShow),
             ]),
           );
         }
@@ -161,7 +162,7 @@ class _MessageMediaViewState extends State<MessageMediaView> {
 
   Widget _file(BuildContext context, BridgedMedia m, ColorScheme scheme) {
     final fg = widget.foreground;
-    final name = m.name.isEmpty ? 'File' : m.name;
+    final name = m.name.isEmpty ? context.l10n.file : m.name;
     final ext = name.contains('.') ? name.split('.').last.toUpperCase() : '';
     return InkWell(
       key: ValueKey('file-${widget.message.id}'),
@@ -231,7 +232,7 @@ class ImageViewer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(backgroundColor: Colors.transparent, foregroundColor: Colors.white, elevation: 0, title: Text(title, style: const TextStyle(fontSize: 14)), leading: IconButton(tooltip: 'Close', icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.of(context).pop())),
+        appBar: AppBar(backgroundColor: Colors.transparent, foregroundColor: Colors.white, elevation: 0, title: Text(title, style: const TextStyle(fontSize: 14)), leading: IconButton(tooltip: context.l10n.close, icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.of(context).pop())),
         body: Dismissible(
           key: const ValueKey('viewer'),
           direction: DismissDirection.vertical,

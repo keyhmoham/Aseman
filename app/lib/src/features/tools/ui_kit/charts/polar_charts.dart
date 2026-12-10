@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../elpian/core/lenient.dart';
 import '../palette.dart';
 import '../values.dart';
@@ -63,7 +64,7 @@ class _PieChartState extends State<PieChart> {
         other += v;
       }
     }
-    if (other > 0) slices.add(_Slice('Other', other, p.other, -1));
+    if (other > 0) slices.add(_Slice(context.l10n.other, other, p.other, -1));
     final total = slices.fold<double>(0, (s, x) => s + x.value);
     if (slices.isEmpty || total <= 0) {
       return ChartFrame(
@@ -276,7 +277,7 @@ class _RadarChartState extends State<RadarChart> {
       return ChartFrame(
           title: looseStr(props['title']),
           child:
-              NoData(height: height, text: 'A radar needs three or more axes'));
+              NoData(height: height, text: context.l10n.aRadarNeedsThreeOrMore));
     }
     var max = asNum(props['max'])?.toDouble() ?? 0;
     if (props['max'] == null) {

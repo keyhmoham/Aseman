@@ -1,6 +1,6 @@
 # Groups in the messengers
 
-Aseman makes and manages groups only where the network's own bridge does. It does not fake a
+Buddy makes and manages groups only where the network's own bridge does. It does not fake a
 feature a bridge lacks: a button that the bridge would ignore is not shown.
 
 ## What each network takes

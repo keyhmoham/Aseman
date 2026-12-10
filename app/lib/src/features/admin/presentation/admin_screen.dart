@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
@@ -12,6 +13,7 @@ import 'admin_ai_email_pages.dart';
 import 'admin_forms.dart';
 import 'admin_page_content.dart';
 import 'admin_trust_pages.dart';
+import 'admin_widgets.dart';
 import 'llm_providers_tab.dart';
 
 typedef JsonMap = Map<String, dynamic>;
@@ -628,7 +630,7 @@ class _AppScreenState extends State<AdminScreen> {
                 size: 20,
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text(message)),
+              Expanded(child: AdminText(message)),
             ],
           ),
         ),
@@ -636,7 +638,7 @@ class _AppScreenState extends State<AdminScreen> {
   }
 
   static String _errorText(Object error) => '$error'.replaceFirst(
-    RegExp(r'^(Exception|AsemanException|ApiException):\s*'),
+    RegExp(r'^(Exception|BuddyException|ApiException):\s*'),
     '',
   );
 
@@ -760,12 +762,12 @@ class _AppScreenState extends State<AdminScreen> {
       final compact = width < Breakpoints.expanded;
       final actions = [
         IconButton(
-          tooltip: 'Search',
+          tooltip: context.l10n.search2,
           onPressed: openSearch,
           icon: const Icon(Icons.search_rounded),
         ),
         IconButton(
-          tooltip: 'Refresh',
+          tooltip: context.l10n.refresh,
           onPressed: current.standalone ? null : refresh,
           icon: const Icon(Icons.refresh_rounded),
         ),
@@ -775,7 +777,7 @@ class _AppScreenState extends State<AdminScreen> {
           // On compact screens the app bar carries the title and actions.
           if (!compact)
             Padding(
-              padding: const EdgeInsets.fromLTRB(28, 22, 20, 14),
+              padding: const EdgeInsetsDirectional.fromSTEB(28, 22, 20, 14),
               child: Row(
                 children: [
                   Container(
@@ -798,8 +800,8 @@ class _AppScreenState extends State<AdminScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          sections[section].label.toUpperCase(),
+                        AdminText(
+                          context.l10n.data(sections[section].label).toUpperCase(),
                           style: TextStyle(
                             fontSize: 11,
                             letterSpacing: 1.2,
@@ -807,8 +809,8 @@ class _AppScreenState extends State<AdminScreen> {
                             color: scheme.primary,
                           ),
                         ),
-                        Text(
-                          current.label,
+                        AdminText(
+                          context.l10n.data(current.label),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -818,8 +820,8 @@ class _AppScreenState extends State<AdminScreen> {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        Text(
-                          current.hint,
+                        AdminText(
+                          context.l10n.data(current.hint),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -833,7 +835,7 @@ class _AppScreenState extends State<AdminScreen> {
                   ...actions,
                   const SizedBox(width: 4),
                   IconButton.filledTonal(
-                    tooltip: 'Close admin console',
+                    tooltip: context.l10n.closeAdminConsole,
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close_rounded),
                   ),
@@ -909,8 +911,8 @@ class _AppScreenState extends State<AdminScreen> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  current.label,
+                AdminText(
+                  context.l10n.data(current.label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -919,8 +921,8 @@ class _AppScreenState extends State<AdminScreen> {
                     letterSpacing: -.3,
                   ),
                 ),
-                Text(
-                  current.hint,
+                AdminText(
+                  context.l10n.data(current.hint),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -933,7 +935,7 @@ class _AppScreenState extends State<AdminScreen> {
             actions: [
               ...actions,
               IconButton(
-                tooltip: 'Close admin console',
+                tooltip: context.l10n.closeAdminConsole,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -958,7 +960,7 @@ class _AppScreenState extends State<AdminScreen> {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 10, 10, 10),
+                  padding: const EdgeInsetsDirectional.fromSTEB(0, 10, 10, 10),
                   child: Material(
                     color: scheme.surface,
                     clipBehavior: Clip.antiAlias,
@@ -1000,19 +1002,19 @@ class _Navigation extends StatelessWidget {
     final list = ListView(
       padding: const EdgeInsets.fromLTRB(12, 18, 12, 24),
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
           child: SkySectionHeader(
             icon: Icons.admin_panel_settings_rounded,
-            title: 'Aseman',
-            subtitle: 'Admin console',
+            title: 'Buddy',
+            subtitle: context.l10n.adminConsole,
             dense: true,
           ),
         ),
         for (var s = 0; s < sections.length; s++) ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-            child: EyebrowLabel(sections[s].label, color: scheme.primary),
+            child: EyebrowLabel(context.l10n.data(sections[s].label), color: scheme.primary),
           ),
           for (var p = 0; p < sections[s].pages.length; p++)
             _NavTile(
@@ -1081,8 +1083,8 @@ class _NavTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      page.label,
+                    child: AdminText(
+                      context.l10n.data(page.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1127,15 +1129,15 @@ class _AdminSearch extends SearchDelegate<(int, int)?> {
     final q = query.toLowerCase().trim();
     final shown = entries.where(
       (e) =>
-          q.isEmpty || '${e.$3.label} ${e.$3.hint}'.toLowerCase().contains(q),
+          q.isEmpty || '${context.l10n.data(e.$3.label)} ${context.l10n.data(e.$3.hint)} ${e.$3.label}'.toLowerCase().contains(q),
     );
     return ListView(
       children: [
         for (final e in shown)
           ListTile(
             leading: Icon(e.$3.icon),
-            title: Text(e.$3.label),
-            subtitle: Text(e.$3.hint),
+            title: AdminText(context.l10n.data(e.$3.label)),
+            subtitle: AdminText(context.l10n.data(e.$3.hint)),
             onTap: () => close(context, (e.$1, e.$2)),
           ),
       ],

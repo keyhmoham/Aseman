@@ -4,13 +4,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/split_pane.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/halo_ring_cache.dart';
 import '../../../core/theme/shell_layout.dart';
 import '../../../core/theme/shell_layout_builder.dart';
@@ -37,7 +38,7 @@ import 'feed_post_card.dart';
 import 'post_editor.dart';
 import 'search_feed_view_model.dart';
 
-/// Landing page. On a wide screen the feed sits to the left of Aseman
+/// Landing page. On a wide screen the feed sits to the left of Buddy
 /// (chat + desk), which fills the right side. On a phone a floating pill
 /// switches Assistant, Chats, Explore and You. Assistant (the Decillion
 /// assistant's chat / desk page) is the first tab and the one the app opens
@@ -106,9 +107,9 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   /// the assistant's header pops it up. Whether it is up now.
   bool _assistantNavOpen = false;
 
-  ChatSummary? _asemanChat;
-  Object? _asemanError;
-  bool _asemanLoading = true;
+  ChatSummary? _buddyChat;
+  Object? _buddyError;
+  bool _buddyLoading = true;
 
   @override
   void initState() {
@@ -130,24 +131,24 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
       _loadUnread();
     });
     _loadUnread();
-    unawaited(_loadAseman());
+    unawaited(_loadBuddy());
     motion.forward();
   }
 
-  Future<void> _loadAseman() async {
+  Future<void> _loadBuddy() async {
     try {
       final chat = await widget.dependencies.service.openSaved();
       if (!mounted) return;
       setState(() {
-        _asemanChat = chat;
-        _asemanLoading = false;
-        _asemanError = null;
+        _buddyChat = chat;
+        _buddyLoading = false;
+        _buddyError = null;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _asemanError = e;
-        _asemanLoading = false;
+        _buddyError = e;
+        _buddyLoading = false;
       });
     }
   }
@@ -246,8 +247,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   /// loads or failed, the pill stays, so the person can always leave).
   bool get _assistantNavCollapsible =>
       _assistantTab &&
-      !_asemanLoading &&
-      (_asemanChat?.direct ?? false) &&
+      !_buddyLoading &&
+      (_buddyChat?.direct ?? false) &&
       !themeSlotDisabled(context, ThemeChromeSlots.homeTabBar);
 
   void _toggleAssistantNav() =>
@@ -263,13 +264,13 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   );
 
   Future<void> _openComposer() async {
-    final body = await showPostEditor(context, hint: 'Share your analysis…');
+    final body = await showPostEditor(context, hint: context.l10n.shareYourAnalysis);
     if (body == null || body.trim().isEmpty) return;
     final id = await model.publish(body.trim());
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(id != null ? 'Post published' : 'Failed to publish'),
+        content: Text(id != null ? context.l10n.postPublished : context.l10n.failedToPublish),
       ),
     );
   }
@@ -308,8 +309,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
         heroTag: 'feed-composer',
         onPressed: _openComposer,
         icon: Icons.edit_rounded,
-        label: 'Post',
-        tooltip: 'New post',
+        label: context.l10n.post,
+        tooltip: context.l10n.newPost,
       ),
     ),
   );
@@ -346,16 +347,16 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   ///
   /// [topInset] clears the floating app bar on a phone, where the assistant
   /// is a tab under it; the wide layouts draw their bar in the page column.
-  Widget _asemanPane({
+  Widget _buddyPane({
     required double bottomInset,
     double topInset = 0,
     VoidCallback? onHomeNav,
     bool homeNavOpen = false,
   }) {
-    if (_asemanLoading) {
+    if (_buddyLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (_asemanChat == null) {
+    if (_buddyChat == null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -363,21 +364,21 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _asemanError == null
-                    ? 'Could not open Decillion assistant'
-                    : 'Could not open Decillion assistant: $_asemanError',
+                _buddyError == null
+                    ? context.l10n.couldNotOpenDecillionAssistant2
+                    : context.l10n.couldNotOpenDecillionAssistant3('$_buddyError'),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: () {
                   setState(() {
-                    _asemanLoading = true;
-                    _asemanError = null;
+                    _buddyLoading = true;
+                    _buddyError = null;
                   });
-                  unawaited(_loadAseman());
+                  unawaited(_loadBuddy());
                 },
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -386,7 +387,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
     }
     return ChatPage(
       dependencies: widget.dependencies,
-      chat: _asemanChat!,
+      chat: _buddyChat!,
       embedded: true,
       bottomInset: bottomInset,
       topInset: topInset,
@@ -446,7 +447,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                         // (clear of the home indicator).
                         final collapsible = _assistantNavCollapsible;
                         return glassTab(
-                          _asemanPane(
+                          _buddyPane(
                             topInset: 0,
                             bottomInset: collapsible
                                 ? MediaQuery.viewPaddingOf(context).bottom
@@ -506,10 +507,10 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       ],
                     );
                   }
-                  // The bar sits only over the feed pane; Aseman (chat + desk)
+                  // The bar sits only over the feed pane; Buddy (chat + desk)
                   // runs the full height beside it. When the feed pane is
                   // hidden (too narrow a window, or put away with its
-                  // handle), the bar moves over Aseman so it is never lost.
+                  // handle), the bar moves over Buddy so it is never lost.
                   final bar = _workspaceBar(context, false, anchored: true);
                   final room = AppWindowScope.supportingPane(context);
                   if (!room) {
@@ -520,7 +521,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                         child: Column(
                           children: [
                             bar,
-                            Expanded(child: _asemanPane(bottomInset: 0)),
+                            Expanded(child: _buddyPane(bottomInset: 0)),
                           ],
                         ),
                       ),
@@ -534,7 +535,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       );
                       return SplitPane(
                         storageKey: _feedPaneKey,
-                        sideLabel: 'feed',
+                        sideLabel: context.l10n.homeFeed,
                         sideLeading: true,
                         collapsible: true,
                         minSideWidth: 240,
@@ -568,7 +569,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                                 if (feedHidden) bar,
                                 Expanded(
                                   key: const ValueKey('home-assistant-pane'),
-                                  child: _asemanPane(bottomInset: 0),
+                                  child: _buddyPane(bottomInset: 0),
                                 ),
                               ],
                             ),
@@ -795,7 +796,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       child: FilledButton.icon(
                         onPressed: _openComposer,
                         icon: const Icon(Icons.edit_rounded, size: 18),
-                        label: const Text('Post'),
+                        label: Text(context.l10n.post),
                         style: FilledButton.styleFrom(
                           backgroundColor:
                               Theme.of(context).colorScheme.onSurface,
@@ -812,11 +813,11 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
         ),
       ),
       if (posts.isEmpty)
-        const SliverFillRemaining(
+        SliverFillRemaining(
           hasScrollBody: false,
           child: _EmptyFeed(
             message:
-                'Nothing here yet — follow people or join spaces to fill your feed.',
+                context.l10n.nothingHereYetFollowPeopleOr,
           ),
         )
       else
@@ -942,7 +943,7 @@ class HomeTabBar extends StatelessWidget {
     this.avatar,
   });
 
-  /// Fallback height when the pack does not set [AsemanTokens.navHeight].
+  /// Fallback height when the pack does not set [BuddyTokens.navHeight].
   static const height = 64.0;
 
   /// Width of one tab. The capsule hugs these instead of spanning the screen.
@@ -952,7 +953,7 @@ class HomeTabBar extends StatelessWidget {
   static const floatGap = 10.0;
 
   static double _barHeight(BuildContext context) {
-    final h = AsemanTokens.maybeOf(context)?.navHeight;
+    final h = BuddyTokens.maybeOf(context)?.navHeight;
     return (h == null || h <= 0) ? height : h;
   }
 
@@ -974,18 +975,18 @@ class HomeTabBar extends StatelessWidget {
     if (meta.slot == FeatureSlots.homeAssistant) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.auto_awesome_outlined,
         selectedIcon: Icons.auto_awesome_rounded,
       );
     }
     if (meta.slot == FeatureSlots.homeYou) {
-      return _HomeTabSpec(meta.slot, meta.label, avatar: true);
+      return _HomeTabSpec(meta.slot, appL10n.data(meta.label), avatar: true);
     }
     if (meta.slot == FeatureSlots.homeChats) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.forum_outlined,
         selectedIcon: Icons.forum_rounded,
       );
@@ -993,18 +994,18 @@ class HomeTabBar extends StatelessWidget {
     if (meta.slot == FeatureSlots.homeExplore) {
       return _HomeTabSpec(
         meta.slot,
-        meta.label,
+        appL10n.data(meta.label),
         icon: Icons.explore_outlined,
         selectedIcon: Icons.explore_rounded,
       );
     }
-    return _HomeTabSpec(meta.slot, meta.label, icon: meta.icon);
+    return _HomeTabSpec(meta.slot, appL10n.data(meta.label), icon: meta.icon);
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final nav = tokens?.control('nav_pill');
     final capsuleRadius = nav?.borderRadius ?? BorderRadius.circular(999);
     final barH = _barHeight(context);
@@ -1013,19 +1014,19 @@ class HomeTabBar extends StatelessWidget {
     final tabs = [for (final meta in metas) _specFor(meta)];
     if (tabs.isEmpty) {
       tabs.addAll([
-        const _HomeTabSpec(
+        _HomeTabSpec(
           FeatureSlots.homeChats,
-          'Chats',
+          context.l10n.chats,
           icon: Icons.forum_outlined,
           selectedIcon: Icons.forum_rounded,
         ),
-        const _HomeTabSpec(
+        _HomeTabSpec(
           FeatureSlots.homeExplore,
-          'Explore',
+          context.l10n.explore,
           icon: Icons.explore_outlined,
           selectedIcon: Icons.explore_rounded,
         ),
-        const _HomeTabSpec(FeatureSlots.homeYou, 'You', avatar: true),
+        _HomeTabSpec(FeatureSlots.homeYou, context.l10n.you, avatar: true),
       ]);
     }
     final selectedIndex = tabs
@@ -1251,7 +1252,7 @@ class _SearchBar extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Search people, agents, posts…',
+                        context.l10n.searchPeopleAgentsPosts,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1283,17 +1284,17 @@ class _FeedHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    const title = 'Following';
-    const subtitle = 'People, agents & your spaces';
+    final title = appL10n.data('Following');
+    final subtitle = appL10n.data('People, agents & your spaces');
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 title,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 22,
                   letterSpacing: -.3,
                   fontWeight: FontWeight.w800,
@@ -1318,7 +1319,7 @@ class _FeedHeader extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
           ),
           child: Text(
-            '$count ${count == 1 ? 'post' : 'posts'}',
+            context.l10n.postsCountLabel(count),
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -1358,13 +1359,13 @@ class _EmptyFeed extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            message ?? 'No matching results',
+            message ?? context.l10n.noMatchingResults,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
           Text(
-            'Try a different search or tab',
+            context.l10n.tryADifferentSearchOrTab,
             style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
           ),
         ],

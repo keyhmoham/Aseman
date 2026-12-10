@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 
-class _ProfileStubClient extends AsemanApiClient {
+class _ProfileStubClient extends BuddyApiClient {
   _ProfileStubClient() : super(baseUrl: 'http://localhost');
 
   final follows = <String>[];
@@ -107,7 +107,7 @@ class _ProfileStubClient extends AsemanApiClient {
 void main() {
   test('fetchUserProfile parses profile + follow relationship', () async {
     final client = _ProfileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     final p = await service.fetchUserProfile('u-1');
     expect(p.handle, 'alex');
@@ -120,7 +120,7 @@ void main() {
 
   test('follow/unfollow update the relationship', () async {
     final client = _ProfileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     await service.followUser('u-1');
     expect(client.follows, contains('u-1'));
@@ -129,14 +129,14 @@ void main() {
   });
 
   test('fetchFollowing parses account summaries', () async {
-    final service = AsemanService(_ProfileStubClient());
+    final service = BuddyService(_ProfileStubClient());
     final list = await service.fetchFollowing(accountId: 'u-1');
     expect(list.single.handle, 'jordan');
   });
 
   test('fetchBotProfile parses resources, usage, entities and listing',
       () async {
-    final service = AsemanService(_ProfileStubClient());
+    final service = BuddyService(_ProfileStubClient());
     final b = await service.fetchBotProfile('b-1');
     expect(b.name, 'AssistBot');
     expect(b.kind, 'agent');
@@ -151,7 +151,7 @@ void main() {
   });
 
   test('fetchSpaceProfile parses counts and rooms', () async {
-    final service = AsemanService(_ProfileStubClient());
+    final service = BuddyService(_ProfileStubClient());
     final s = await service.fetchSpaceProfile('s-1');
     expect(s.name, 'Atlas Collective');
     expect(s.memberCount, 8);
@@ -161,7 +161,7 @@ void main() {
   });
 
   test('fetchRoomProfile parses activity and counts', () async {
-    final service = AsemanService(_ProfileStubClient());
+    final service = BuddyService(_ProfileStubClient());
     final r = await service.fetchRoomProfile('r-1');
     expect(r.spaceName, 'Atlas Collective');
     expect(r.messageCount, 50);
@@ -170,7 +170,7 @@ void main() {
   });
 
   test('joinSpace calls the join action', () async {
-    final service = AsemanService(_ProfileStubClient());
+    final service = BuddyService(_ProfileStubClient());
     await service.joinSpace('s-1');
   });
 }

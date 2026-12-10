@@ -4,9 +4,10 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import 'charts/cartesian_chart.dart' show ChartSelect;
 import 'charts/polar_charts.dart';
 import 'data_widgets.dart';
@@ -85,10 +86,10 @@ class GridColumn {
       };
 
   TextAlign get textAlign => switch (align) {
-        'end' || 'right' => TextAlign.right,
+        'end' || 'right' => TextAlign.end,
         'center' => TextAlign.center,
-        'start' || 'left' => TextAlign.left,
-        _ => numeric ? TextAlign.right : TextAlign.left,
+        'start' || 'left' => TextAlign.start,
+        _ => numeric ? TextAlign.end : TextAlign.start,
       };
 }
 
@@ -222,9 +223,9 @@ class _DataGridState extends State<DataGrid> {
             padding: EdgeInsets.symmetric(horizontal: dense ? 8 : 12),
             child: Align(
               alignment: switch (c.textAlign) {
-                TextAlign.right => Alignment.centerRight,
+                TextAlign.end => AlignmentDirectional.centerEnd,
                 TextAlign.center => Alignment.center,
-                _ => Alignment.centerLeft,
+                _ => AlignmentDirectional.centerStart,
               },
               child: child,
             ),
@@ -378,11 +379,11 @@ class _DataGridState extends State<DataGrid> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                      '${page * pageSize + 1}–${math.min(total, (page + 1) * pageSize)} of $total',
+                      context.l10n.ofLabel2(page * pageSize + 1, math.min(total, (page + 1) * pageSize), total),
                       style: VizText.label(p).copyWith(fontSize: 12)),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: 'Previous',
+                    tooltip: context.l10n.previous,
                     icon: const Icon(Icons.chevron_left),
                     onPressed: page > 0
                         ? () => setState(() => _page = page - 1)
@@ -390,7 +391,7 @@ class _DataGridState extends State<DataGrid> {
                   ),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: 'Next',
+                    tooltip: context.l10n.next,
                     icon: const Icon(Icons.chevron_right),
                     onPressed: page < pages - 1
                         ? () => setState(() => _page = page + 1)

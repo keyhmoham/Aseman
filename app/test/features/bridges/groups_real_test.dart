@@ -4,26 +4,26 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Group changes through a REAL bridge (mautrix-irc) and a real IRC server (Ergo): the gateway's
 /// Matrix writes, the bridge's own answer (the message-send-status event) and the network's effect.
 /// Needs the stack and an IRC server on 127.0.0.1:6667 with a "local" network in the bridge:
 ///
-///   ASEMAN_REAL_NODE=http://127.0.0.1:8080 ASEMAN_REAL_GATEWAY=http://127.0.0.1:10000
+///   BUDDY_REAL_NODE=http://127.0.0.1:8080 BUDDY_REAL_GATEWAY=http://127.0.0.1:10000
 void main() {
-  final node = Platform.environment['ASEMAN_REAL_NODE'] ?? '';
-  final gateway = Platform.environment['ASEMAN_REAL_GATEWAY'] ?? '';
+  final node = Platform.environment['BUDDY_REAL_NODE'] ?? '';
+  final gateway = Platform.environment['BUDDY_REAL_GATEWAY'] ?? '';
   final skip = node.isEmpty || gateway.isEmpty;
 
   test('topic, members and leaving a real IRC channel', skip: skip, timeout: const Timeout(Duration(minutes: 5)), () async {
-    final client = AsemanApiClient(baseUrl: node);
+    final client = BuddyApiClient(baseUrl: node);
     final handle = 'grp${DateTime.now().millisecondsSinceEpoch % 100000000}';
-    await AsemanService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
+    await BuddyService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     final gw = MessengerGateway(baseUrl: gateway, session: () => client.session);
     final stamp = DateTime.now().millisecondsSinceEpoch % 1000000;
     final nick = 'as$stamp';
@@ -59,9 +59,9 @@ void main() {
 
     // Joining a channel is a bridge command (the app has no screen for it): said to the bridge's bot in a
     // room of its own, as a person's Matrix client would.
-    final mx = _Matrix(Platform.environment['ASEMAN_REAL_SYNAPSE'] ?? 'http://127.0.0.1:8008', Platform.environment['ASEMAN_REAL_AS_TOKEN'] ?? '',
-        '@aseman_${client.session!.accountId}:${Platform.environment['ASEMAN_REAL_SERVER'] ?? 'aseman.local'}');
-    final mgmt = ((await mx.call('POST', '/_matrix/client/v3/createRoom', {'invite': [Platform.environment['ASEMAN_REAL_IRC_BOT']], 'is_direct': true, 'preset': 'trusted_private_chat'})) as Map)['room_id'];
+    final mx = _Matrix(Platform.environment['BUDDY_REAL_SYNAPSE'] ?? 'http://127.0.0.1:8008', Platform.environment['BUDDY_REAL_AS_TOKEN'] ?? '',
+        '@buddy_${client.session!.accountId}:${Platform.environment['BUDDY_REAL_SERVER'] ?? 'buddy.local'}');
+    final mgmt = ((await mx.call('POST', '/_matrix/client/v3/createRoom', {'invite': [Platform.environment['BUDDY_REAL_IRC_BOT']], 'is_direct': true, 'preset': 'trusted_private_chat'})) as Map)['room_id'];
     await Future<void>.delayed(const Duration(seconds: 3));
     Future<BridgedChat> join(String channel) async {
       await mx.call('PUT', '/_matrix/client/v3/rooms/$mgmt/send/m.room.message/${DateTime.now().microsecondsSinceEpoch}', {'msgtype': 'm.text', 'body': 'join local $channel'});

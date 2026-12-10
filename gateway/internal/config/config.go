@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/balepay"
+	"github.com/keyhmoham/buddy/gateway/internal/balepay"
 )
 
 // Config is everything the gateway needs to run.
@@ -45,7 +45,7 @@ type Config struct {
 	// AllowedAccounts, when set, restricts the gateway to those Decillion
 	// accounts (comma-separated ids). Empty: every person the node signs in.
 	AllowedAccounts map[string]bool
-	// BalePay is the Bale bot payment service's settings; nil when no ASEMAN_BALE_*
+	// BalePay is the Bale bot payment service's settings; nil when no BUDDY_BALE_*
 	// secret is set (credits cannot be bought through Bale).
 	BalePay *balepay.Config
 }
@@ -65,24 +65,24 @@ func Load(get Getenv) (*Config, error) {
 		return fallback
 	}
 	c := &Config{
-		Addr:         def("ASEMAN_GATEWAY_ADDR", "127.0.0.1:8480"),
-		MatrixURL:    strings.TrimRight(def("ASEMAN_MATRIX_URL", "http://127.0.0.1:8008"), "/"),
-		ServerName:   def("ASEMAN_SERVER_NAME", ""),
-		ASToken:      def("ASEMAN_AS_TOKEN", ""),
+		Addr:         def("BUDDY_GATEWAY_ADDR", "127.0.0.1:8480"),
+		MatrixURL:    strings.TrimRight(def("BUDDY_MATRIX_URL", "http://127.0.0.1:8008"), "/"),
+		ServerName:   def("BUDDY_SERVER_NAME", ""),
+		ASToken:      def("BUDDY_AS_TOKEN", ""),
 		DecillionURL: strings.TrimRight(def("DECILLION_API_URL", "https://preview.decillionai.com"), "/"),
-		DatabaseURL:  def("ASEMAN_GATEWAY_DATABASE_URL", ""),
-		DataDir:      def("ASEMAN_DATA_DIR", "/data/gateway"),
+		DatabaseURL:  def("BUDDY_GATEWAY_DATABASE_URL", ""),
+		DataDir:      def("BUDDY_DATA_DIR", "/data/gateway"),
 		SessionTTL:   30 * time.Minute,
 	}
-	c.BridgesFile = def("ASEMAN_BRIDGES_FILE", filepath.Join(filepath.Dir(c.DataDir), "bridges", "bridges.json"))
-	if v := get("ASEMAN_SESSION_TTL"); strings.TrimSpace(v) != "" {
+	c.BridgesFile = def("BUDDY_BRIDGES_FILE", filepath.Join(filepath.Dir(c.DataDir), "bridges", "bridges.json"))
+	if v := get("BUDDY_SESSION_TTL"); strings.TrimSpace(v) != "" {
 		d, err := time.ParseDuration(strings.TrimSpace(v))
 		if err != nil || d < time.Minute {
-			return nil, fmt.Errorf("ASEMAN_SESSION_TTL must be a duration of at least 1m, got %q", v)
+			return nil, fmt.Errorf("BUDDY_SESSION_TTL must be a duration of at least 1m, got %q", v)
 		}
 		c.SessionTTL = d
 	}
-	if raw := strings.TrimSpace(get("ASEMAN_ALLOWED_ACCOUNTS")); raw != "" {
+	if raw := strings.TrimSpace(get("BUDDY_ALLOWED_ACCOUNTS")); raw != "" {
 		c.AllowedAccounts = map[string]bool{}
 		for _, id := range strings.Split(raw, ",") {
 			if id = strings.ToLower(strings.TrimSpace(id)); id != "" {
@@ -93,20 +93,20 @@ func Load(get Getenv) (*Config, error) {
 
 	var problems []error
 	if c.ServerName == "" {
-		problems = append(problems, errors.New("ASEMAN_SERVER_NAME is required"))
+		problems = append(problems, errors.New("BUDDY_SERVER_NAME is required"))
 	}
 	if c.DatabaseURL == "" {
-		problems = append(problems, errors.New("ASEMAN_GATEWAY_DATABASE_URL is required (the container's entrypoint makes it)"))
+		problems = append(problems, errors.New("BUDDY_GATEWAY_DATABASE_URL is required (the container's entrypoint makes it)"))
 	}
 	if len(c.ASToken) < 32 {
-		problems = append(problems, errors.New("ASEMAN_AS_TOKEN is required and must be at least 32 characters"))
+		problems = append(problems, errors.New("BUDDY_AS_TOKEN is required and must be at least 32 characters"))
 	}
 	if !strings.HasPrefix(c.DecillionURL, "http://") && !strings.HasPrefix(c.DecillionURL, "https://") {
 		problems = append(problems, fmt.Errorf("DECILLION_API_URL must be an http(s) URL, got %q", c.DecillionURL))
 	}
-	if s := strings.TrimSpace(get("ASEMAN_SESSION_SECRET")); s != "" {
+	if s := strings.TrimSpace(get("BUDDY_SESSION_SECRET")); s != "" {
 		if len(s) < 32 {
-			problems = append(problems, errors.New("ASEMAN_SESSION_SECRET must be at least 32 characters"))
+			problems = append(problems, errors.New("BUDDY_SESSION_SECRET must be at least 32 characters"))
 		}
 		c.SessionSecret = []byte(s)
 	}

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_roles.dart';
@@ -106,7 +107,7 @@ class AppChoiceField<T> extends StatelessWidget {
                         ? scheme.onSecondaryContainer
                         : scheme.onSurfaceVariant),
             showCheckmark: choice.icon == null,
-            label: Text(choice.label),
+            label: Text(context.l10n.dataLoose(choice.label)),
             onSelected: (_) => onChanged(choice.value),
           ),
       ]),
@@ -149,7 +150,7 @@ class AppSegmentedField<T> extends StatelessWidget {
             for (final c in choices)
               ButtonSegment(
                   value: c.value,
-                  label: Text(c.label,
+                  label: Text(context.l10n.dataLoose(c.label),
                       maxLines: 1, overflow: TextOverflow.ellipsis),
                   icon: c.icon == null ? null : Icon(c.icon, size: 18)),
           ],
@@ -191,7 +192,7 @@ class AppSwitchCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
       onTap: onChanged == null ? null : () => onChanged!(!value),
       child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
           child: Row(children: [
             if (icon != null) ...[
               Icon(icon,
@@ -303,13 +304,13 @@ class AppAmountField extends StatelessWidget {
             ],
             onSubmitted: (_) => submit(),
             decoration:
-                InputDecoration(labelText: 'Exact value', suffixText: unit),
+                InputDecoration(labelText: context.l10n.exactValue, suffixText: unit == null ? null : context.l10n.data(unit!)),
           ),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel')),
-            FilledButton(onPressed: submit, child: const Text('Set')),
+                child: Text(context.l10n.cancel)),
+            FilledButton(onPressed: submit, child: Text(context.l10n.setLabel)),
           ],
         );
       },
@@ -334,7 +335,7 @@ class AppAmountField extends StatelessWidget {
             customBorder: const StadiumBorder(),
             onTap: () => _exact(context),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 10, 8),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Flexible(
                   child: Text(format(value),
@@ -355,7 +356,7 @@ class AppAmountField extends StatelessWidget {
       ),
       Row(children: [
         IconButton.filledTonal(
-          tooltip: 'Less',
+          tooltip: context.l10n.less,
           onPressed: value <= min ? null : () => onChanged(_snap(value - step)),
           icon: const Icon(Icons.remove_rounded),
         ),
@@ -368,7 +369,7 @@ class AppAmountField extends StatelessWidget {
           ),
         ),
         IconButton.filledTonal(
-          tooltip: 'More',
+          tooltip: context.l10n.more,
           onPressed: () => onChanged(_snap(value + step)),
           icon: const Icon(Icons.add_rounded),
         ),
@@ -467,7 +468,7 @@ class _AppPairsEditorState extends State<AppPairsEditor> {
               ),
             ),
             IconButton(
-              tooltip: 'Remove',
+              tooltip: context.l10n.remove,
               onPressed: () {
                 final (k, v) = rows.removeAt(i);
                 k.dispose();
@@ -483,7 +484,7 @@ class _AppPairsEditorState extends State<AppPairsEditor> {
         onPressed: () => setState(
             () => rows.add((TextEditingController(), TextEditingController()))),
         icon: const Icon(Icons.add_rounded, size: 18),
-        label: Text('Add ${widget.keyHint.toLowerCase()}'),
+        label: Text(context.l10n.add(widget.keyHint.toLowerCase())),
       ),
     ]);
   }
@@ -537,31 +538,31 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     if (RegExp(r'[0-9]').hasMatch(value)) score++;
     if (RegExp(r'[^A-Za-z0-9]').hasMatch(value)) score++;
     if (value.isEmpty)
-      return (0, 'Enter or generate a password', AppColors.muted);
+      return (0, appL10n.data('Enter or generate a password'), AppColors.muted);
     if (value.length < 8) {
       return (
         .15,
-        'Too short',
+        appL10n.data('Too short'),
         context != null ? AppColors.dangerOf(context) : AppColors.danger,
       );
     }
     if (score <= 3) {
       return (
         .45,
-        'Fair',
+        appL10n.data('Fair'),
         context != null ? AppColors.warningOf(context) : AppColors.warning,
       );
     }
     if (score <= 4) {
       return (
         .7,
-        'Good',
+        appL10n.data('Good'),
         context != null ? AppColors.cyanOf(context) : AppColors.cyan,
       );
     }
     return (
       1,
-      'Strong',
+      appL10n.data('Strong'),
       context != null ? AppColors.successOf(context) : AppColors.success,
     );
   }
@@ -575,19 +576,19 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
         obscureText: obscure,
         autofillHints: const [AutofillHints.newPassword],
         validator: (v) =>
-            (v ?? '').length < 8 ? 'Use at least 8 characters' : null,
+            (v ?? '').length < 8 ? context.l10n.useAtLeast8Characters : null,
         decoration: InputDecoration(
           labelText: widget.label,
           prefixIcon: const Icon(Icons.lock_outline_rounded),
           suffixIcon: Row(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
-                tooltip: obscure ? 'Show' : 'Hide',
+                tooltip: obscure ? context.l10n.showLabel : context.l10n.hideLabel,
                 onPressed: () => setState(() => obscure = !obscure),
                 icon: Icon(obscure
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined)),
             IconButton(
-                tooltip: 'Copy',
+                tooltip: context.l10n.copy,
                 onPressed: widget.controller.text.isEmpty
                     ? null
                     : () => Clipboard.setData(
@@ -607,7 +608,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
         TextButton.icon(
             onPressed: _generate,
             icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-            label: const Text('Generate strong password')),
+            label: Text(context.l10n.generateStrongPassword)),
       ]),
     ]);
   }
@@ -646,7 +647,7 @@ class AppExpiryField extends StatelessWidget {
           selected: value == null,
           avatar: const Icon(Icons.all_inclusive_rounded, size: 18),
           showCheckmark: false,
-          label: const Text('Never'),
+          label: Text(context.l10n.never),
           onSelected: (_) => onChanged(null),
         ),
         for (final p in presets.entries)
@@ -662,7 +663,7 @@ class AppExpiryField extends StatelessWidget {
           showCheckmark: false,
           label: Text(value != null && !isPreset
               ? MaterialLocalizations.of(context).formatMediumDate(value!)
-              : 'Pick a date'),
+              : context.l10n.pickADate),
           onSelected: (_) async {
             final picked = await showDatePicker(
               context: context,
@@ -677,7 +678,7 @@ class AppExpiryField extends StatelessWidget {
       if (value != null) ...[
         const SizedBox(height: 8),
         Text(
-            'Lapses on ${MaterialLocalizations.of(context).formatFullDate(value!)}',
+            context.l10n.lapsesOn(MaterialLocalizations.of(context).formatFullDate(value!)),
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
       ],
     ]);
@@ -739,7 +740,7 @@ class AppMeter extends StatelessWidget {
             color: scheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(height),
           ),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Container(
             width: constraints.maxWidth * v,
             decoration: BoxDecoration(
@@ -817,9 +818,9 @@ class _AppTagsFieldState extends State<AppTagsField> {
         textInputAction: TextInputAction.done,
         decoration: InputDecoration(
           isDense: true,
-          hintText: 'Type and press Enter',
+          hintText: context.l10n.typeAndPressEnter,
           suffixIcon: IconButton(
-              tooltip: 'Add',
+              tooltip: context.l10n.add2,
               onPressed: () => _add(input.text),
               icon: const Icon(Icons.add_rounded)),
         ),

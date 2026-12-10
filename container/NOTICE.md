@@ -14,16 +14,16 @@ each project's repository; some carry additional exceptions (see
 
 They are shipped **unmodified**, built from the exact versions below, with the
 upstream Go build (libolm via cgo; Signal also builds libsignal from Rust, as
-upstream's own Dockerfile does). The Aseman gateway talks to them only through
+upstream's own Dockerfile does). The Buddy gateway talks to them only through
 their documented provisioning API and the Matrix protocol, as a separate
 program.
 
 The AGPL gives everyone who can use a bridge over a network the right to its
 source. The source of each bridge as built here is the tagged release of its
 repository on GitHub (https://github.com/mautrix/<name>) named by
-`aseman-gateway platforms`, run inside this image:
+`buddy-gateway platforms`, run inside this image:
 
-    docker run --rm --entrypoint aseman-gateway <image> platforms
+    docker run --rm --entrypoint buddy-gateway <image> platforms
 
 The table lists each bridge's repository and the tag, or commit, it was built
 from. If you change a bridge, the licence requires you to offer its changed
@@ -40,6 +40,6 @@ https://github.com/element-hq/synapse. It is not modified.
 Alpine Linux and its packages (nginx, PostgreSQL, supervisor, ffmpeg, libolm,
 jq, yq, curl) carry their own licences, shipped with their packages under
 `/usr/share/licenses` and `/usr/share/doc`. The Flutter framework is BSD-3.
-The Aseman gateway and client are those of this repository.
+The Buddy gateway and client are those of this repository.
 
 This notice is an engineering aid, not legal advice.

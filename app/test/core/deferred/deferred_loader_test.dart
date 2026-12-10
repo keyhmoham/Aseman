@@ -1,4 +1,4 @@
-import 'package:aseman/src/core/deferred/deferred_loader.dart';
+import 'package:buddy/src/core/deferred/deferred_loader.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

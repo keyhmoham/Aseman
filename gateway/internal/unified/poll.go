@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"sort"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
 )
 
 // Poll events as bridges send them (MSC3381). mautrix uses the unstable names;

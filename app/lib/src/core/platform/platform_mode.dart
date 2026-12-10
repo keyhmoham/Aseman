@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Which product environment this client is for.
 ///
-/// Empty is main Aseman. A platform's own client is built with
+/// Empty is main Buddy. A platform's own client is built with
 /// `--dart-define=DECILLION_PLATFORM=<slug>`; a web build can also be opened as
 /// one with `?platform=<slug>`. In a platform's client people sign in to (and
 /// up on) that platform's own accounts, and home is the frontend the
@@ -14,7 +14,7 @@ abstract final class PlatformMode {
 
   static String? _override;
 
-  /// The platform's slug, or '' for main Aseman.
+  /// The platform's slug, or '' for main Buddy.
   static String get slug {
     final candidates = [
       _override,
@@ -31,7 +31,7 @@ abstract final class PlatformMode {
   /// Whether this client is a platform's.
   static bool get active => slug.isNotEmpty;
 
-  /// The `platform` field auth actions take ({} on main Aseman).
+  /// The `platform` field auth actions take ({} on main Buddy).
   static Map<String, String> get authField =>
       active ? {'platform': slug} : const {};
 

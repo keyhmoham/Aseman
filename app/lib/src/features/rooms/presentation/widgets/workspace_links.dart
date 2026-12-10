@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../data/services/aseman_service.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../data/services/buddy_service.dart';
+import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../desk/presentation/desk_controller.dart';
 import '../../../desk/presentation/web/web_page_frame.dart';
 import 'attachment_bubble.dart';
 import 'proxy_webview.dart';
-import '../../../../shared/widgets/overlay_panels.dart';
 
 /// Resolve server report links through the current signed-in workspace client.
 /// Never attach credentials to an arbitrary external URL from model output.
 Future<void> openWorkspaceLink(
-    BuildContext context, AsemanService service, String link) async {
+    BuildContext context, BuddyService service, String link) async {
   try {
     final uri = Uri.tryParse(link);
-    if (uri == null) throw const FormatException('Invalid link');
+    if (uri == null) throw FormatException(context.l10n.invalidLink);
     if (uri.scheme == 'attachment' &&
         RegExp(r'^[0-9a-fA-F]{32}$').hasMatch(uri.host) &&
         uri.path.isEmpty &&
@@ -25,7 +26,7 @@ Future<void> openWorkspaceLink(
       await showAppDialog<void>(
           context: context,
           builder: (_) => AlertDialog(
-                title: const Text('Delivered file'),
+                title: Text(context.l10n.deliveredFile),
                 content: AttachmentBubble(
                     file: file,
                     headers: service.authHeaders(),
@@ -34,7 +35,7 @@ Future<void> openWorkspaceLink(
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Close'))
+                      child: Text(context.l10n.close))
                 ],
               ));
       return;
@@ -42,20 +43,20 @@ Future<void> openWorkspaceLink(
     if (!uri.hasScheme &&
         !uri.hasAuthority &&
         RegExp(r'^/v1/proxy/[0-9a-fA-F]{32}/').hasMatch(uri.path)) {
-      await openWorkspacePage(context, service, link, title: 'Website preview');
+      await openWorkspacePage(context, service, link, title: context.l10n.websitePreview);
       return;
     }
     if (!['http', 'https', 'mailto'].contains(uri.scheme)) {
-      throw const FormatException('Unsupported link');
+      throw FormatException(context.l10n.unsupportedLink);
     }
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      throw StateError('Could not open link');
+      throw StateError(context.l10n.couldNotOpenLink);
     }
   } catch (_) {
     if (context.mounted)
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
-              'Could not open this link. The file or preview may no longer be available.')));
+              context.l10n.couldNotOpenThisLinkThe)));
   }
 }
 
@@ -73,7 +74,7 @@ WorkspacePageTarget workspacePageTarget(BuildContext context) =>
 
 /// Opens [page] (a preview gateway path, /v1/proxy/<id>/…) in the app.
 Future<void> openWorkspacePage(
-    BuildContext context, AsemanService service, String page,
+    BuildContext context, BuddyService service, String page,
     {required String title}) async {
   switch (workspacePageTarget(context)) {
     case WorkspacePageTarget.desk:
@@ -85,7 +86,7 @@ Future<void> openWorkspacePage(
     case WorkspacePageTarget.browser:
       if (!await launchUrl(Uri.parse(service.proxyUrl(page)),
           mode: LaunchMode.externalApplication)) {
-        throw StateError('Could not open preview');
+        throw StateError(context.l10n.couldNotOpenPreview);
       }
   }
 }

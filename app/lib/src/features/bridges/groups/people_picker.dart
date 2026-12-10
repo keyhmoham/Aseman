@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/messenger_gateway.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/messenger.dart';
@@ -105,13 +106,13 @@ class _PeoplePickerState extends State<PeoplePicker> {
       try {
         out = [await widget.api.resolvePerson(widget.platform.id, widget.login, q)];
       } on GatewayException catch (e) {
-        _error = e.code == 'M_NOT_FOUND' || e.status == 404 ? 'No one on ${widget.platform.name} is called that.' : e.message;
+        _error = e.code == 'M_NOT_FOUND' || e.status == 404 ? context.l10n.noOneOnIsCalledThat(widget.platform.name) : e.message;
       }
     }
     if (!mounted) return;
     setState(() {
       _found = out.where(_offered).toList();
-      if (out.isNotEmpty && _found.isEmpty) _error = 'They are already in, or cannot be added from here.';
+      if (out.isNotEmpty && _found.isEmpty) _error = context.l10n.theyAreAlreadyInOrCannot;
       _finding = false;
     });
   }
@@ -126,9 +127,9 @@ class _PeoplePickerState extends State<PeoplePicker> {
     final hint = widget.platform.startChat.hint;
     return AppFormFrame(
       icon: Icons.group_add_rounded,
-      title: widget.title,
-      subtitle: 'People on ${widget.platform.name}.',
-      submit: _picked.isEmpty ? widget.action : '${widget.action} ${_picked.length}',
+      title: context.l10n.data(widget.title),
+      subtitle: context.l10n.peopleOn(widget.platform.name),
+      submit: _picked.isEmpty ? context.l10n.data(widget.action) : '${context.l10n.data(widget.action)} ${_picked.length}',
       onSubmit: _picked.isEmpty ? null : () => Navigator.pop(context, _picked.values.toList()),
       children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -140,11 +141,11 @@ class _PeoplePickerState extends State<PeoplePicker> {
                 autofocus: true,
                 textInputAction: TextInputAction.search,
                 onSubmitted: (_) => _find(),
-                decoration: InputDecoration(hintText: hint.isEmpty ? 'Name, phone number or username' : hint, prefixIcon: const Icon(Icons.search_rounded)),
+                decoration: InputDecoration(hintText: hint.isEmpty ? context.l10n.namePhoneNumberOrUsername : hint, prefixIcon: const Icon(Icons.search_rounded)),
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
-            FilledButton.tonal(key: const ValueKey('people-find'), onPressed: q.isEmpty || _finding ? null : _find, child: _finding ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Find')),
+            FilledButton.tonal(key: const ValueKey('people-find'), onPressed: q.isEmpty || _finding ? null : _find, child: _finding ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : Text(context.l10n.find)),
           ]),
           if (_error.isNotEmpty) Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text(_error, key: const ValueKey('people-error'), style: TextStyle(color: scheme.error, fontSize: 13))),
         ]),
@@ -152,11 +153,11 @@ class _PeoplePickerState extends State<PeoplePicker> {
           Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
             for (final p in _picked.values) InputChip(key: ValueKey('picked-${p.id}'), label: Text(p.label), onDeleted: () => _toggle(p)),
           ]),
-        if (_found.isNotEmpty) _section(context, 'Found', _found),
+        if (_found.isNotEmpty) _section(context, context.l10n.found, _found),
         if (_loading) const Center(child: Padding(padding: EdgeInsets.all(AppSpacing.sm), child: CircularProgressIndicator(strokeWidth: 2))),
-        if (shownContacts.isNotEmpty) _section(context, 'Contacts', shownContacts.take(60).toList()),
+        if (shownContacts.isNotEmpty) _section(context, context.l10n.contacts, shownContacts.take(60).toList()),
         if (!_loading && _contacts.isEmpty && _found.isEmpty && _error.isEmpty)
-          Text('Type who to add and press Find.', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
+          Text(context.l10n.typeWhoToAddAndPress, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
       ],
     );
   }

@@ -1,17 +1,17 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_controller.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/core/theme/theme_pack.dart';
-import 'package:aseman/src/core/theme/theme_pack_controller.dart';
-import 'package:aseman/src/data/repositories/market_repository.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
-import 'package:aseman/src/data/repositories/room_repository.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_controller.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/theme_pack.dart';
+import 'package:buddy/src/core/theme/theme_pack_controller.dart';
+import 'package:buddy/src/data/repositories/market_repository.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/data/repositories/room_repository.dart';
 import 'package:flutter/material.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import 'fakes.dart';
 
 /// The app's real theme around [child], as `theme_matrix_audit_test` builds it:
@@ -40,7 +40,7 @@ List<ThemePack> get themePacks => DefaultThemePacks.all;
 
 /// The app's dependencies with a fake Decillion service and a fake messenger gateway.
 AppDependencies fakeDeps({FakeMessengerApi? messenger, FakeAgentApi? agents}) {
-  final service = FakeAsemanService();
+  final service = FakeBuddyService();
   final api = messenger ?? FakeMessengerApi();
   final d = AppDependencies(
     sessionController: SessionController(service),
@@ -57,7 +57,7 @@ AppDependencies fakeDeps({FakeMessengerApi? messenger, FakeAgentApi? agents}) {
     token: 'x',
     privateKey: '',
     publicKey: '',
-    homeSpaceId: FakeAsemanService.homeId,
+    homeSpaceId: FakeBuddyService.homeId,
   ));
   return d;
 }

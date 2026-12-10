@@ -29,7 +29,7 @@ bool get mcpAppFrameSupported =>
 /// parent.
 const _shim = '''
 <script>(function(){
-  var parent = { postMessage: function(m){ AsemanMcpHost.postMessage(JSON.stringify(m)); } };
+  var parent = { postMessage: function(m){ BuddyMcpHost.postMessage(JSON.stringify(m)); } };
   try { window.parent = parent; } catch (e) {}
   if (window.parent !== parent) {
     try { Object.defineProperty(window, 'parent', { get: function(){ return parent; } }); } catch (e) {}
@@ -79,7 +79,7 @@ class _McpAppWebViewState extends State<_McpAppWebView> {
     final controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
-      ..addJavaScriptChannel('AsemanMcpHost', onMessageReceived: (m) {
+      ..addJavaScriptChannel('BuddyMcpHost', onMessageReceived: (m) {
         try {
           widget.onMessage(jsonDecode(m.message));
         } catch (_) {}
@@ -108,7 +108,7 @@ class _McpAppWebViewState extends State<_McpAppWebView> {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-              'This app shows its results in its own screen, which runs in the web, Android, iOS and macOS versions of Aseman.',
+              'This app shows its results in its own screen, which runs in the web, Android, iOS and macOS versions of Buddy.',
               textAlign: TextAlign.center),
         ),
       );

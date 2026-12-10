@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Aseman web app (Flutter web build) served by nginx. nginx also proxies the
+# Buddy web app (Flutter web build) served by nginx. nginx also proxies the
 # node's API on the same origin, so the app is built with
 # API_BASE_URL=same-origin.
 #
@@ -28,7 +28,7 @@ COPY . .
 # (e.g. https://api.example.com/v1). Empty: the node has no developer host.
 ARG DEVELOPER_API_BASE=""
 # A platform's own client: its slug. People sign in to that platform's
-# accounts and open its published frontend. Empty: main Aseman.
+# accounts and open its published frontend. Empty: main Buddy.
 ARG DECILLION_PLATFORM=""
 # Release web: tree-shake unused icons, self-host CanvasKit (paired with
 # long-cache nginx rules), and keep dart-defines for same-origin API.
@@ -56,10 +56,10 @@ ENV PORT=80
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 # API proxy: the Decillion node (render-api-conf.sh, run by the entrypoint
 # below). Default https://preview.decillionai.com, or DECILLION_API_URL.
-COPY deploy/api.local.conf /etc/nginx/aseman-api.local.conf
-COPY deploy/api.decillion.conf.template /etc/nginx/aseman-api.decillion.template
-COPY deploy/render-api-conf.sh /usr/local/bin/aseman-render-api-conf
-COPY deploy/docker-entrypoint.d/15-aseman-web.sh /docker-entrypoint.d/15-aseman-web.sh
-RUN chmod 755 /usr/local/bin/aseman-render-api-conf /docker-entrypoint.d/15-aseman-web.sh
+COPY deploy/api.local.conf /etc/nginx/buddy-api.local.conf
+COPY deploy/api.decillion.conf.template /etc/nginx/buddy-api.decillion.template
+COPY deploy/render-api-conf.sh /usr/local/bin/buddy-render-api-conf
+COPY deploy/docker-entrypoint.d/15-buddy-web.sh /docker-entrypoint.d/15-buddy-web.sh
+RUN chmod 755 /usr/local/bin/buddy-render-api-conf /docker-entrypoint.d/15-buddy-web.sh
 COPY --from=build /src/build/web /usr/share/nginx/html
 EXPOSE 80

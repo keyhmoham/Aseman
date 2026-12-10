@@ -5,7 +5,7 @@ set -eu
 
 cd /src
 mkdir -p /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi
-/usr/local/bin/aseman-render-api-conf
+/usr/local/bin/buddy-render-api-conf
 
 # The SDK image runs git against the mounted tree, which is owned by the host user.
 git config --global --replace-all safe.directory /src
@@ -13,8 +13,8 @@ flutter config --no-analytics >/dev/null
 
 # Generated plugin files land on the bind mount. Hand them back to the host user.
 own_generated() {
-  uid=${ASEMAN_UID:-}
-  gid=${ASEMAN_GID:-$uid}
+  uid=${BUDDY_UID:-}
+  gid=${BUDDY_GID:-$uid}
   [ -n "$uid" ] && [ "$uid" != 0 ] || return 0
   for f in .flutter-plugins .flutter-plugins-dependencies pubspec.lock; do
     if [ -e "$f" ]; then
@@ -25,7 +25,7 @@ own_generated() {
 
 : > /tmp/nginx-error.log
 tail -n 0 -F /tmp/nginx-error.log >&2 &
-nginx -c /etc/nginx/aseman-debug.conf &
+nginx -c /etc/nginx/buddy-debug.conf &
 nginx_pid=$!
 sleep 0.3
 if ! kill -0 "$nginx_pid" 2>/dev/null; then

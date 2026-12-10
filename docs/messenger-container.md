@@ -1,14 +1,14 @@
-# The Aseman container
+# The Buddy container
 
 One container serves the Flutter client **and** hosts the messenger stack behind
-it. People never talk to Matrix: they talk to Aseman's own unified API.
+it. People never talk to Matrix: they talk to Buddy's own unified API.
 
 ```
               ┌──────────────────────── one container ───────────────────────┐
  browser ───▶ │ nginx :80                                                     │
               │   /            Flutter web client                             │
               │   /v1 /fed     ─────────────▶ Decillion node (DECILLION_API_URL)
-              │   /_aseman/v1  ─▶ gateway :8480 (loopback)                    │
+              │   /_buddy/v1  ─▶ gateway :8480 (loopback)                    │
               │                    │  Matrix client API as an appservice      │
               │                    ▼                                          │
               │               Synapse :8008 (loopback, no federation)         │
@@ -29,28 +29,28 @@ published port is nginx's. `/_matrix` and `/_synapse` return 404 there.
 ## Run it
 
 ```bash
-docker build -t aseman .                      # context: the repository root
-docker run -d --name aseman -p 3000:80 -v aseman-data:/data \
-  -e ASEMAN_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
-  -e ASEMAN_SERVER_NAME=chat.example.com \
-  -e ASEMAN_BRIDGES=telegram,whatsapp \
-  -e ASEMAN_TELEGRAM_API_ID=… -e ASEMAN_TELEGRAM_API_HASH=… \
-  aseman
+docker build -t buddy .                      # context: the repository root
+docker run -d --name buddy -p 3000:80 -v buddy-data:/data \
+  -e BUDDY_DATABASE_URL='postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres' \
+  -e BUDDY_SERVER_NAME=chat.example.com \
+  -e BUDDY_BRIDGES=telegram,whatsapp \
+  -e BUDDY_TELEGRAM_API_ID=… -e BUDDY_TELEGRAM_API_HASH=… \
+  buddy
 ```
 
 or `docker compose up -d --build` (same variables, see `docker-compose.yml`; without
-`ASEMAN_DATABASE_URL` it starts a local PostgreSQL beside the container).
+`BUDDY_DATABASE_URL` it starts a local PostgreSQL beside the container).
 
 | variable | meaning |
 |---|---|
-| `ASEMAN_DATABASE_URL` | **Required.** The PostgreSQL connection string, `postgresql://user:password@host:port/database`; `DATABASE_URL` is read too. Supabase: the **Session pooler** string. A password with special characters must be percent-encoded. There is no default: without it the container stops at start and says so |
-| `ASEMAN_SERVER_NAME` | The homeserver's name, part of every Matrix id it makes. **Choose once**: a volume refuses to start under another name. Default `aseman.local` |
-| `ASEMAN_BRIDGES` | Which bridges run: names separated by commas or spaces (`telegram,whatsapp`), or `all`. **Default: none.** Each is a process (tens of MB) with a database |
-| `ASEMAN_SYNC_CHATS` | How many chats a bridge that takes only a count (Google Messages, Discord) makes rooms for after a login. Default 5000, i.e. all. Every other bridge is set to "no limit" in its own terms; see `sync_whole_chat_list` in `container/lib/bridges.sh` |
-| `ASEMAN_TELEGRAM_API_ID`, `ASEMAN_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
+| `BUDDY_DATABASE_URL` | **Required.** The PostgreSQL connection string, `postgresql://user:password@host:port/database`; `DATABASE_URL` is read too. Supabase: the **Session pooler** string. A password with special characters must be percent-encoded. There is no default: without it the container stops at start and says so |
+| `BUDDY_SERVER_NAME` | The homeserver's name, part of every Matrix id it makes. **Choose once**: a volume refuses to start under another name. Default `buddy.local` |
+| `BUDDY_BRIDGES` | Which bridges run: names separated by commas or spaces (`telegram,whatsapp`), or `all`. **Default: none.** Each is a process (tens of MB) with a database |
+| `BUDDY_SYNC_CHATS` | How many chats a bridge that takes only a count (Google Messages, Discord) makes rooms for after a login. Default 5000, i.e. all. Every other bridge is set to "no limit" in its own terms; see `sync_whole_chat_list` in `container/lib/bridges.sh` |
+| `BUDDY_TELEGRAM_API_ID`, `BUDDY_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
 | `DECILLION_API_URL` | The Decillion node people sign in to. Default `https://preview.decillionai.com` |
-| `ASEMAN_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |
-| `ASEMAN_BALE_*` | Optional: sell credits through a Bale bot's payment service (پرداخت بازو). Unset: off. See [bale-payments.md](bale-payments.md) |
+| `BUDDY_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |
+| `BUDDY_BALE_*` | Optional: sell credits through a Bale bot's payment service (پرداخت بازو). Unset: off. See [bale-payments.md](bale-payments.md) |
 | `PORT` | nginx's port (Render sets it). Default 80 |
 
 **Everything that matters is in the database**: Synapse's data and signing key, every
@@ -63,14 +63,14 @@ attachments, not accounts.
 
 ## The database
 
-One PostgreSQL 14+ database, reached by `ASEMAN_DATABASE_URL`. Supabase's rules shape it:
+One PostgreSQL 14+ database, reached by `BUDDY_DATABASE_URL`. Supabase's rules shape it:
 
 * **Use the Session pooler string** (Connect → Session pooler: host
   `aws-…pooler.supabase.com`, port **5432**, user `postgres.<project ref>`). The
   *Direct connection* is IPv6 only, and Render has no outbound IPv6. The
   *Transaction pooler* (port 6543) keeps no session state and is refused at start.
 * **One database, no superuser**, so nothing can `CREATE DATABASE`. At each start
-  `aseman-gateway dbsetup` makes (or updates) one **role and one schema** per service,
+  `buddy-gateway dbsetup` makes (or updates) one **role and one schema** per service,
   `synapse`, `gateway` and `mautrix_<bridge>` (only bridges that will run), each role
   with a generated password and its `search_path` set on the role. A service can see
   nothing but its own schema: that is not only tidiness, mautrix looks for its
@@ -82,7 +82,7 @@ One PostgreSQL 14+ database, reached by `ASEMAN_DATABASE_URL`. Supabase's rules 
   Synapse's documentation warns that this *may* corrupt indexes if the database's
   collation library changes under it; you cannot recreate a Supabase database with
   `C`. A local compose database is created `C` and does not need it.
-* **Secrets** (tokens, the signing key, the server name) are kept in the `aseman`
+* **Secrets** (tokens, the signing key, the server name) are kept in the `buddy`
   schema, which no service can read; only the entrypoint, with the administrator
   login, does. That login is dropped from the environment before any service starts.
 * **Connections.** A shared database allows few: Synapse holds at most 6, the gateway
@@ -99,11 +99,11 @@ dumped from the old Postgres and restored into the schemas above, or accounts st
 
 ## Which bridges are in the image
 
-`--build-arg BRIDGES="…"` chooses what is compiled in; `ASEMAN_BRIDGES` chooses
+`--build-arg BRIDGES="…"` chooses what is compiled in; `BUDDY_BRIDGES` chooses
 what runs. The default build has WhatsApp, Telegram, Signal, Messenger,
 Instagram, Google Messages, Discord, Slack, X and LinkedIn. The experimental
 ones (Google Voice, Bluesky, Zulip, IRC) are left out unless named. The versions
-come from one table, `aseman-gateway platforms`, which the image build and the
+come from one table, `buddy-gateway platforms`, which the image build and the
 entrypoint both read, so there is nowhere else to update.
 
 Two upstream bridges cannot run here and are listed as such by the app, with the
@@ -138,7 +138,7 @@ rooms; the sync-response cache is off.
 ## Licences
 
 The bridges and Synapse are AGPL-3.0, shipped unmodified. See
-`container/NOTICE.md` (it is in the image at `/usr/share/doc/aseman/NOTICE.md`).
+`container/NOTICE.md` (it is in the image at `/usr/share/doc/buddy/NOTICE.md`).
 
 ## What was and was not validated
 
@@ -167,7 +167,7 @@ libolm) running together on it, each in its own schema (177 and 26 tables, none 
 container giving the same signing key and secrets; a changed server name refused; a role
 unable to read another's schema or the secrets; a wrong password and a missing URL
 giving a clear error; no service inheriting the administrator login. The Go tests
-for it (`ASEMAN_TEST_ADMIN_DATABASE_URL`, `ASEMAN_TEST_DATABASE_URL`) skip without a database.
+for it (`BUDDY_TEST_ADMIN_DATABASE_URL`, `BUDDY_TEST_DATABASE_URL`) skip without a database.
 
 **Not validated against the real thing: a Supabase project.** Its shared pooler (the
 `<role>.<project ref>` login, TLS, whether a role's `search_path` is applied through
@@ -191,18 +191,18 @@ app alone behind a plain nginx: no gateway, Synapse or bridges).
 | Root Directory | empty |
 | Dockerfile Path | `./Dockerfile` |
 | Docker Build Context Directory | `.` |
-| Health Check Path | `/_aseman/v1/health` |
+| Health Check Path | `/_buddy/v1/health` |
 | Plan | Standard (2 GB) or larger: Synapse and each bridge are separate processes |
 | Disk | mounted at `/data` (uploaded media only). Keep it: it also makes deploys one at a time, and two Synapses must never share a database |
-| Environment | `ASEMAN_DATABASE_URL` (secret: the Supabase **Session pooler** string), `DECILLION_API_URL`, `ASEMAN_SERVER_NAME` (choose once), `ASEMAN_BRIDGES` (e.g. `whatsapp,gmessages`) |
+| Environment | `BUDDY_DATABASE_URL` (secret: the Supabase **Session pooler** string), `DECILLION_API_URL`, `BUDDY_SERVER_NAME` (choose once), `BUDDY_BRIDGES` (e.g. `whatsapp,gmessages`) |
 
 A service made in the dashboard does not read `render.yaml`; edit its settings
 (Settings → Build & Deploy). A disk turns off zero-downtime deploys.
 
-**Check it:** `curl https://<host>/_aseman/v1/health` must answer
+**Check it:** `curl https://<host>/_buddy/v1/health` must answer
 `{"bridges":[…],"status":"ok"}`. An HTML page means the app-only image is running.
-The first start log line, `[aseman] server name: …; bridges: …`, shows what was read from
-`ASEMAN_BRIDGES`. A name that is not built into the image is logged and skipped.
+The first start log line, `[buddy] server name: …; bridges: …`, shows what was read from
+`BUDDY_BRIDGES`. A name that is not built into the image is logged and skipped.
 
 ## Signing in to each network
 

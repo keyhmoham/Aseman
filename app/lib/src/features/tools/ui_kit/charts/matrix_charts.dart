@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../elpian/core/lenient.dart';
 import '../palette.dart';
 import '../values.dart';
@@ -171,7 +172,7 @@ class _HeatmapState extends State<Heatmap> {
                                 '${rowLabels[hover.$1]} · ${colLabels[hover.$2]}',
                             items: [
                               LegendItem(
-                                  looseStr(props['valueLabel']) ?? 'Value',
+                                  looseStr(props['valueLabel']) ?? context.l10n.value,
                                   colorOf(cells[hover]!),
                                   value: formatValue(cells[hover], format)),
                             ],
@@ -425,7 +426,7 @@ class _TreemapState extends State<Treemap> {
                     child: CustomSingleChildLayout(
                       delegate: TooltipLayout(_pointer!),
                       child: ChartTooltip(header: tiles[hover].label, items: [
-                        LegendItem(looseStr(props['valueLabel']) ?? 'Value',
+                        LegendItem(looseStr(props['valueLabel']) ?? context.l10n.value,
                             tiles[hover].color,
                             value: formatValue(tiles[hover].value, format)),
                         if (cf != null)

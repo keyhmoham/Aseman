@@ -49,7 +49,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
   }
 
   Future<void> _rename(_Json platform) async {
-    final name = await _ask(context, 'Rename platform', 'Name',
+    final name = await _ask(context, context.l10n.renamePlatform, context.l10n.name,
         initial: '${platform['name']}');
     if (name == null || name.trim().isEmpty) return;
     await change(() => call('platform_rename',
@@ -59,10 +59,9 @@ class _PlatformsState extends _LoadedState<_Platforms> {
   Future<void> _delete(_Json platform) async {
     final ok = await _confirm(
         context,
-        'Delete ${platform['name']}?',
-        'New sign-ups to @${platform['slug']} stop and its frontend goes '
-            'away. Accounts, spaces and agents already on it stay.',
-        action: 'Delete');
+        context.l10n.delete("${platform['name']}"),
+        context.l10n.newSignUpsToStopAnd("${platform['slug']}"),
+        action: context.l10n.delete2);
     if (!ok) return;
     selected = null;
     await change(
@@ -83,14 +82,12 @@ class _PlatformsState extends _LoadedState<_Platforms> {
     final picked = await showAppDialog<_Json>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Publish a frontend'),
+        title: Text(context.l10n.publishAFrontend),
         content: SizedBox(
           width: 460,
           child: apps.isEmpty
-              ? const Text(
-                  'No apps to publish yet. In a space you belong to, ask its agents '
-                  'to build your platform\'s frontend (an app for the platform\'s '
-                  'people, wired to the space\'s agents and apps), then come back.')
+              ? Text(
+                  context.l10n.noAppsToPublishYetIn)
               : ListView(shrinkWrap: true, children: [
                   for (final a in apps)
                     QuietTile(
@@ -100,7 +97,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
                       label: '${a['title']}',
                       subtitle: _frontendSubtitle(a),
                       trailing: a['audience'] == 'platform'
-                          ? const Chip(label: Text('Built for platforms'))
+                          ? Chip(label: Text(context.l10n.builtForPlatforms))
                           : null,
                       onTap: () => Navigator.pop(context, a),
                     ),
@@ -109,18 +106,16 @@ class _PlatformsState extends _LoadedState<_Platforms> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
         ],
       ),
     );
     if (picked == null || !mounted) return;
     final ok = await _confirm(
         context,
-        'Publish “${picked['title']}”?',
-        'The platform\'s people will open it as the platform\'s frontend. '
-            'Its use of the space\'s agents and apps runs as you and is billed '
-            'to you, and reaches only what the app is wired to.',
-        action: 'Publish');
+        context.l10n.publish2("${picked['title']}"),
+        context.l10n.thePlatformSPeopleWillOpen,
+        action: context.l10n.publish);
     if (!ok) return;
     await change(() => call('platform_frontend_publish',
         {'platform': selected, 'proxy': '${picked['proxy_id']}'}));
@@ -135,7 +130,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
       final base = widget.service.client.baseUrl.replaceFirst(RegExp(r'/+$'), '');
       final ok = await launchUrl(Uri.parse('$base$url'),
           mode: LaunchMode.externalApplication);
-      if (!ok && mounted) _snack(context, 'Could not open $base$url');
+      if (!ok && mounted) _snack(context, context.l10n.couldNotOpen2(base, url));
       return;
     }
     final title = '${frontend['title']}';
@@ -155,9 +150,9 @@ class _PlatformsState extends _LoadedState<_Platforms> {
   }
 
   Future<void> _unpublishFrontend() async {
-    final ok = await _confirm(context, 'Take the frontend down?',
-        'The platform\'s people will no longer be able to open it.',
-        action: 'Take down');
+    final ok = await _confirm(context, context.l10n.takeTheFrontendDown,
+        context.l10n.thePlatformSPeopleWillNo,
+        action: context.l10n.takeDown);
     if (!ok) return;
     await change(
         () => call('platform_frontend_unpublish', {'platform': selected}));
@@ -168,16 +163,14 @@ class _PlatformsState extends _LoadedState<_Platforms> {
     final frontend = _map(platform['frontend']);
     if (frontend.isEmpty) {
       return _Card(
-        title: 'Frontend',
+        title: context.l10n.frontend,
         icon: Icons.web_asset_rounded,
         trailing: FilledButton.icon(
             onPressed: _publishFrontend,
             icon: const Icon(Icons.publish_rounded, size: 18),
-            label: const Text('Publish')),
+            label: Text(context.l10n.publish)),
         child: Text(
-            'Publish an app the agents of one of your spaces built — Elpian or '
-            'web, with its own backend — as what this platform\'s people open. '
-            'Its server and page keep using that space\'s agents and apps.',
+            context.l10n.publishAnAppTheAgentsOf,
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
       );
     }
@@ -185,19 +178,19 @@ class _PlatformsState extends _LoadedState<_Platforms> {
     final agents = _maps(wiring['agents']);
     final tools = _maps(wiring['apps']);
     return _Card(
-      title: 'Frontend',
+      title: context.l10n.frontend,
       icon: Icons.web_asset_rounded,
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         IconButton(
-            tooltip: 'Open',
+            tooltip: context.l10n.open,
             onPressed: () => _openFrontend(frontend),
             icon: const Icon(Icons.open_in_new_rounded)),
         IconButton(
-            tooltip: 'Publish another app',
+            tooltip: context.l10n.publishAnotherApp,
             onPressed: _publishFrontend,
             icon: const Icon(Icons.swap_horiz_rounded)),
         IconButton(
-            tooltip: 'Take down',
+            tooltip: context.l10n.takeDown,
             onPressed: _unpublishFrontend,
             icon: const Icon(Icons.unpublished_outlined)),
       ]),
@@ -208,10 +201,10 @@ class _PlatformsState extends _LoadedState<_Platforms> {
               : Icons.widgets_rounded,
           label: '${frontend['title']}',
           subtitle: frontend['ui'] == 'web'
-              ? 'Web app'
-              : 'Elpian app · runs natively in Aseman clients',
+              ? context.l10n.webApp
+              : context.l10n.elpianAppRunsNativelyInBuddy,
           trailing: IconButton(
-            tooltip: 'Copy address',
+            tooltip: context.l10n.copyAddress,
             onPressed: () =>
                 Clipboard.setData(ClipboardData(text: '${frontend['url']}')),
             icon: const Icon(Icons.copy_rounded, size: 18),
@@ -224,10 +217,10 @@ class _PlatformsState extends _LoadedState<_Platforms> {
                 fontSize: 12.5,
                 color: scheme.onSurface)),
         const SizedBox(height: AppSpacing.sm),
-        Text('In the loop', style: Theme.of(context).textTheme.titleSmall),
+        Text(context.l10n.inTheLoop, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         if (agents.isEmpty && tools.isEmpty)
-          Text('This app uses no agents or apps of its space.',
+          Text(context.l10n.thisAppUsesNoAgentsOr,
               style: TextStyle(color: scheme.onSurfaceVariant))
         else
           Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
@@ -242,8 +235,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
           ]),
         const SizedBox(height: AppSpacing.sm),
         Text(
-            'People of this platform reach only these. Their use runs as the '
-            'person who published the frontend and is billed to them.',
+            context.l10n.peopleOfThisPlatformReachOnly,
             style: TextStyle(
                 fontSize: 12.5, color: scheme.onSurfaceVariant, height: 1.35)),
       ]),
@@ -275,56 +267,52 @@ class _PlatformsState extends _LoadedState<_Platforms> {
     final building = state == 'building';
     final godot = _godot ?? client['godot'] == true;
     return _Card(
-      title: 'Android app',
+      title: context.l10n.androidApp,
       icon: Icons.android_rounded,
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         if (building)
           IconButton(
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
               onPressed: reload,
               icon: const Icon(Icons.refresh_rounded)),
         FilledButton.icon(
             onPressed: building ? null : () => _buildClient(godot),
             icon: const Icon(Icons.build_rounded, size: 18),
-            label: Text(client.isEmpty ? 'Build' : 'Build again')),
+            label: Text(client.isEmpty ? context.l10n.build : context.l10n.buildAgain)),
       ]),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
-            'A lightweight app of this platform: the Elpian engine and its '
-            'frontend, nothing else of Aseman. People sign in with their '
-            'platform accounts, and opening it wakes the platform\'s computer '
-            'wherever they are.',
+            context.l10n.aLightweightAppOfThisPlatform,
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
         SwitchListTile(
           key: const ValueKey('client-godot'),
           contentPadding: EdgeInsets.zero,
           value: godot,
           onChanged: building ? null : (v) => setState(() => _godot = v),
-          title: const Text('3D scenes (Godot engine)'),
+          title: Text(context.l10n.n3dScenesGodotEngine),
           subtitle: Text(
               godot
-                  ? 'The next build carries the Godot engine: Scene3D runs '
-                      'live. The app is much larger (arm64 only).'
-                  : 'Off: a Scene3D shows its placeholder and the app stays '
-                      'small.',
+                  ? context.l10n.theNextBuildCarriesTheGodot
+                  : context.l10n.offAScene3dShowsItsPlaceholder,
               style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
         ),
         const SizedBox(height: AppSpacing.xs),
         if (client.isNotEmpty) ...[
           QuietTile(
             icon: Icons.download_rounded,
-            label: 'Version ${client['version']}'
-                '${client['godot'] == true ? ' · with Godot' : ''}',
+            label: client['godot'] == true
+                ? context.l10n.versionNumberWithGodot('${client['version']}')
+                : context.l10n.versionNumber('${client['version']}'),
             subtitle:
-                '${((client['size'] as num? ?? 0) / (1 << 20)).toStringAsFixed(1)} MB · ${client['appId']}',
+                context.l10n.mb(((client['size'] as num? ?? 0) / (1 << 20)).toStringAsFixed(1), "${client['appId']}"),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               IconButton(
-                tooltip: 'Copy download address',
+                tooltip: context.l10n.copyDownloadAddress,
                 onPressed: () => Clipboard.setData(ClipboardData(text: link)),
                 icon: const Icon(Icons.copy_rounded, size: 18),
               ),
               IconButton(
-                tooltip: 'Download',
+                tooltip: context.l10n.download,
                 onPressed: () => launchUrl(Uri.parse(link),
                     mode: LaunchMode.externalApplication),
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
@@ -345,11 +333,10 @@ class _PlatformsState extends _LoadedState<_Platforms> {
                 child: CircularProgressIndicator(strokeWidth: 2)),
             const SizedBox(width: AppSpacing.xs),
             Expanded(
-                child: Text('Building ${build['version'] ?? ''}: '
-                    '${build['step'] ?? 'starting'}…')),
+                child: Text(context.l10n.building("${build['version'] ?? ''}", "${build['step'] ?? 'starting'}"))),
           ])
         else if (state == 'failed') ...[
-          Text('The last build failed: ${build['error'] ?? ''}',
+          Text(context.l10n.theLastBuildFailed("${build['error'] ?? ''}"),
               style: TextStyle(color: scheme.error)),
           if ('${build['log'] ?? ''}'.isNotEmpty)
             SelectableText('${build['log']}',
@@ -359,18 +346,18 @@ class _PlatformsState extends _LoadedState<_Platforms> {
                     fontSize: 11.5,
                     color: scheme.onSurfaceVariant)),
         ] else if (client.isEmpty)
-          Text('Not built yet.',
+          Text(context.l10n.notBuiltYet,
               style: TextStyle(color: scheme.onSurfaceVariant)),
       ]),
     );
   }
 
   Future<void> _create() async {
-    final name = await _ask(context, 'New platform', 'Name',
-        hint: 'Acme', action: 'Next');
+    final name = await _ask(context, context.l10n.newPlatform, context.l10n.name,
+        hint: context.l10n.acme, action: context.l10n.next);
     if (name == null || name.trim().isEmpty || !mounted) return;
-    final slug = await _ask(context, 'Slug', 'URL slug',
-        hint: 'acme', action: 'Create');
+    final slug = await _ask(context, context.l10n.slug, context.l10n.urlSlug,
+        hint: 'acme', action: context.l10n.create);
     if (slug == null || slug.trim().isEmpty) return;
     await change(() async {
       final made = await call(
@@ -384,16 +371,15 @@ class _PlatformsState extends _LoadedState<_Platforms> {
   Widget _picker(BuildContext context, List<_Json> platforms) {
     final scheme = Theme.of(context).colorScheme;
     return _Card(
-      title: 'Platforms',
+      title: context.l10n.platforms,
       icon: Icons.layers_outlined,
       trailing: FilledButton.icon(
           onPressed: _create,
           icon: const Icon(Icons.add_rounded, size: 18),
-          label: const Text('New platform')),
+          label: Text(context.l10n.newPlatform)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
-            'Each platform is an isolated product of this organization, with '
-            'its own accounts, spaces, agents and frontend.',
+            context.l10n.eachPlatformIsAnIsolatedProduct,
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
         const SizedBox(height: AppSpacing.sm),
         Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
@@ -415,18 +401,14 @@ class _PlatformsState extends _LoadedState<_Platforms> {
     if (platform.isEmpty) {
       return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
         _Card(
-          title: 'No platform yet',
+          title: context.l10n.noPlatformYet,
           icon: Icons.layers_outlined,
           trailing: FilledButton.icon(
               onPressed: _create,
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Create')),
+              label: Text(context.l10n.create)),
           child: Text(
-              'Create an isolated product environment for this organization '
-              '(it can have several). Its users, spaces and agents stay private '
-              'unless the node admin bridges it to main Aseman. Auth (password, '
-              'Google, Apple) is the same system — pass the platform slug when '
-              'signing people up.',
+              context.l10n.createAnIsolatedProductEnvironmentFor,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
         ),
       ]);
@@ -444,29 +426,29 @@ class _PlatformsState extends _LoadedState<_Platforms> {
                   color: scheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600)),
           IconButton(
-              tooltip: 'Rename',
+              tooltip: context.l10n.rename,
               onPressed: () => _rename(platform),
               icon: const Icon(Icons.edit_outlined, size: 18)),
           IconButton(
-              tooltip: 'Delete',
+              tooltip: context.l10n.delete2,
               onPressed: () => _delete(platform),
               icon: const Icon(Icons.delete_outline_rounded, size: 18)),
         ]),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 24, runSpacing: 16, children: [
-            _Figure('Users', _count(data['users'] is num ? data['users'] : users.length)),
-            _Figure('Spaces', _count(data['spaces'])),
-            _Figure('Agents & apps', _count(data['bots'])),
+            _Figure(context.l10n.users, _count(data['users'] is num ? data['users'] : users.length)),
+            _Figure(context.l10n.spaces, _count(data['spaces'])),
+            _Figure(context.l10n.agentsApps, _count(data['bots'])),
           ]),
           const SizedBox(height: AppSpacing.sm),
           Text(
               platform['mainAccess'] == true
-                  ? 'Bridged to main Aseman: your users and Aseman users can see each other.'
-                  : 'Isolated: only this platform’s accounts see its spaces and agents.',
+                  ? context.l10n.bridgedToMainBuddyYourUsers
+                  : context.l10n.isolatedOnlyThisPlatformSAccounts,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
           const SizedBox(height: AppSpacing.xs),
           SelectableText(
-              'Auth: register / login / oauth_* with { "platform": "${platform['slug']}" }',
+              context.l10n.authRegisterLoginOauthWithPlatform("${platform['slug']}"),
               style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 12.5,
@@ -476,11 +458,11 @@ class _PlatformsState extends _LoadedState<_Platforms> {
       _frontendCard(context, platform),
       ?_clientCard(context, platform),
       _Card(
-        title: 'Local users',
+        title: context.l10n.localUsers,
         icon: Icons.people_outline_rounded,
         child: users.isEmpty
             ? _empty(context,
-                'No platform-local accounts yet. They appear when people sign up with this platform slug.')
+                context.l10n.noPlatformLocalAccountsYetThey)
             : Column(children: [
                 for (final u in users)
                   QuietTile(
@@ -502,7 +484,7 @@ String _frontendSubtitle(_Json a) {
   ];
   return [
     if ('${a['space_name'] ?? ''}'.isNotEmpty) '${a['space_name']}',
-    a['ui'] == 'web' ? 'Web' : 'Elpian',
+    a['ui'] == 'web' ? appL10n.web : 'Elpian',
     if (names.isNotEmpty) 'uses ${names.join(', ')}',
   ].join(' · ');
 }
@@ -567,11 +549,11 @@ class _PlatformState extends _LoadedState<_Platform> {
     final scheme = Theme.of(context).colorScheme;
     return ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
       _Card(
-        title: 'Platform collection',
+        title: context.l10n.platformCollection,
         icon: Icons.hub_rounded,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-              'Every non-admin product action on this node — the same surface the Aseman client uses — callable with a developer key that has Platform access.',
+              context.l10n.everyNonAdminProductActionOn,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
           const SizedBox(height: AppSpacing.sm),
           SelectableText(
@@ -585,7 +567,7 @@ class _PlatformState extends _LoadedState<_Platform> {
                   height: 1.45)),
           const SizedBox(height: AppSpacing.sm),
           Text(
-              '${_count(total)} actions across ${namespaces.length} namespaces. Node administration (admin.*, admin_*, and the developer console namespace) stays off this door.',
+              context.l10n.actionsAcrossNamespacesNodeAdministrationAdm(_count(total), namespaces.length),
               style: TextStyle(
                   fontSize: 12.5, color: scheme.onSurfaceVariant)),
         ]),
@@ -593,9 +575,9 @@ class _PlatformState extends _LoadedState<_Platform> {
       TextField(
           controller: search,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search_rounded),
-              hintText: 'Search namespace or action')),
+          decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search_rounded),
+              hintText: context.l10n.searchNamespaceOrAction)),
       const SizedBox(height: AppSpacing.sm),
       Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
         for (final t in ['all', ...names])
@@ -605,7 +587,7 @@ class _PlatformState extends _LoadedState<_Platform> {
               onSelected: (_) => setState(() => ns = t)),
       ]),
       const SizedBox(height: AppSpacing.md),
-      if (shown.isEmpty) _empty(context, 'No actions match.'),
+      if (shown.isEmpty) _empty(context, context.l10n.noActionsMatch),
       for (final n in shown)
         _Card(
           title: '${n['name']}',
@@ -629,7 +611,7 @@ class _PlatformState extends _LoadedState<_Platform> {
                       '${a['path']}',
                     ].join(' · '),
                     trailing: IconButton(
-                      tooltip: 'Copy path',
+                      tooltip: context.l10n.copyPath,
                       onPressed: () => Clipboard.setData(
                           ClipboardData(text: '${a['path']}')),
                       icon: const Icon(Icons.copy_rounded, size: 18),

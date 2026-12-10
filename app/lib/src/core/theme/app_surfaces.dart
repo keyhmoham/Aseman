@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_shape.dart';
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'design_language.dart';
 import 'theme_chrome.dart';
 
@@ -14,7 +14,7 @@ import 'theme_chrome.dart';
 /// so the frost is not painted over an opaque fill.
 ///
 /// Prefer the `*Of(context)` helpers so installed theme packs can override
-/// alphas, blur and radii via [AsemanTokens].
+/// alphas, blur and radii via [BuddyTokens].
 abstract final class AppSurfaces {
   /// Opacity of in-page cards and panels over the page.
   /// High by default so content cards read as quiet surfaces, not tinted glass.
@@ -32,31 +32,31 @@ abstract final class AppSurfaces {
   /// Scrim behind every modal surface.
   static const barrier = Colors.black54;
 
-  static AsemanTokens? _tok(AsemanTokens? tokens) => tokens;
+  static BuddyTokens? _tok(BuddyTokens? tokens) => tokens;
 
-  static double cardAlphaResolved([AsemanTokens? tokens]) =>
+  static double cardAlphaResolved([BuddyTokens? tokens]) =>
       _tok(tokens)?.cardAlpha ?? cardAlpha;
 
-  static double overlayAlphaResolved([AsemanTokens? tokens]) =>
+  static double overlayAlphaResolved([BuddyTokens? tokens]) =>
       _tok(tokens)?.overlayAlpha ?? overlayAlpha;
 
-  static double blurSigmaResolved([AsemanTokens? tokens]) =>
+  static double blurSigmaResolved([BuddyTokens? tokens]) =>
       _tok(tokens)?.blurSigma ?? blurSigma;
 
-  static Color barrierResolved([AsemanTokens? tokens]) =>
+  static Color barrierResolved([BuddyTokens? tokens]) =>
       _tok(tokens)?.barrier ?? barrier;
 
   static double cardAlphaOf(BuildContext context) =>
-      cardAlphaResolved(AsemanTokens.maybeOf(context));
+      cardAlphaResolved(BuddyTokens.maybeOf(context));
 
   static double overlayAlphaOf(BuildContext context) =>
-      overlayAlphaResolved(AsemanTokens.maybeOf(context));
+      overlayAlphaResolved(BuddyTokens.maybeOf(context));
 
   static double blurSigmaOf(BuildContext context) =>
-      blurSigmaResolved(AsemanTokens.maybeOf(context));
+      blurSigmaResolved(BuddyTokens.maybeOf(context));
 
   static Color barrierOf(BuildContext context) =>
-      barrierResolved(AsemanTokens.maybeOf(context));
+      barrierResolved(BuddyTokens.maybeOf(context));
 
   /// Color mixed into glass.
   static Color tint(ColorScheme scheme) => scheme.brightness == Brightness.light
@@ -67,14 +67,14 @@ abstract final class AppSurfaces {
   static double tintAlpha(
     ColorScheme scheme, {
     bool overlay = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) =>
       overlay
           ? overlayAlphaResolved(tokens)
           : cardAlphaResolved(tokens);
 
   /// True when [alpha] is one of the shared glass opacities (or unset).
-  static bool standardAlpha(double? alpha, [AsemanTokens? tokens]) {
+  static bool standardAlpha(double? alpha, [BuddyTokens? tokens]) {
     if (alpha == null) return true;
     final card = cardAlphaResolved(tokens);
     final overlay = overlayAlphaResolved(tokens);
@@ -85,12 +85,12 @@ abstract final class AppSurfaces {
   }
 
   /// Background of every modal surface.
-  static Color overlay(ColorScheme scheme, {AsemanTokens? tokens}) =>
+  static Color overlay(ColorScheme scheme, {BuddyTokens? tokens}) =>
       tint(scheme).withValues(
           alpha: tintAlpha(scheme, overlay: true, tokens: tokens));
 
   /// Background of in-page cards and panels.
-  static Color card(ColorScheme scheme, {AsemanTokens? tokens}) =>
+  static Color card(ColorScheme scheme, {BuddyTokens? tokens}) =>
       tint(scheme)
           .withValues(alpha: tintAlpha(scheme, tokens: tokens));
 
@@ -98,13 +98,13 @@ abstract final class AppSurfaces {
   static Color cardBorder(ColorScheme scheme) =>
       scheme.outlineVariant.withValues(alpha: .4);
 
-  static ShapeBorder overlayShapeOf([AsemanTokens? tokens]) =>
+  static ShapeBorder overlayShapeOf([BuddyTokens? tokens]) =>
       tokens?.overlayShape ??
       const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(AppShape.card)),
       );
 
-  static ShapeBorder sheetShapeOf([AsemanTokens? tokens]) =>
+  static ShapeBorder sheetShapeOf([BuddyTokens? tokens]) =>
       tokens?.sheetShape ??
       const RoundedRectangleBorder(
         borderRadius:
@@ -120,7 +120,7 @@ abstract final class AppSurfaces {
   );
 
   static BorderRadius cardRadius(
-          [double radius = AppShape.inner, AsemanTokens? tokens]) {
+          [double radius = AppShape.inner, BuddyTokens? tokens]) {
     final card = tokens?.control('card');
     if (card != null) {
       if (card.shape == ShapeKind.sharp) return BorderRadius.zero;
@@ -140,7 +140,7 @@ abstract final class AppSurfaces {
     Color? accent,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     return BoxDecoration(
       color: card(scheme, tokens: tokens),
       borderRadius: ThemeChrome.softCardCorners(

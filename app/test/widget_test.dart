@@ -3,18 +3,18 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/core/layout/app_layout.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_screen.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/home/presentation/workspace_screen.dart'
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/core/layout/app_layout.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/home/presentation/workspace_screen.dart'
     show exploreKey;
-import 'package:aseman/src/shared/widgets/glass_surface.dart';
-import 'package:aseman/src/shared/widgets/profile_menu.dart';
-import 'package:aseman/src/shared/widgets/workspace_header.dart';
+import 'package:buddy/src/shared/widgets/glass_surface.dart';
+import 'package:buddy/src/shared/widgets/profile_menu.dart';
+import 'package:buddy/src/shared/widgets/workspace_header.dart';
 
-import 'fake_aseman_service.dart';
+import 'fake_buddy_service.dart';
 import 'home_nav.dart';
 
 void main() {
@@ -59,32 +59,32 @@ void main() {
   /// UI renders real-shaped backend data with no network.
   Future<void> seedSession() async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
     });
   }
 
-  AppDependencies app() => AppDependencies.withService(FakeAsemanService());
+  AppDependencies app() => AppDependencies.withService(FakeBuddyService());
 
   testWidgets('shows the auth screen before login', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     expect(find.text('Log in'), findsWidgets);
     expect(find.text('Create account'), findsOneWidget);
-    expect(find.text('Aseman'), findsOneWidget);
+    expect(find.text('Buddy'), findsOneWidget);
   });
 
   testWidgets('lands on the search feed when a session exists', (tester) async {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     expect(find.text('Global'), findsNothing);
@@ -92,7 +92,7 @@ void main() {
     expect(find.text('Following'), findsOneWidget);
     expect(find.text('Search people, agents, posts…'), findsOneWidget);
 
-    // Large desktop: the feed is the supporting pane, Aseman the flexible
+    // Large desktop: the feed is the supporting pane, Buddy the flexible
     // pane on its right. Chats are a destination, not a third column.
     expect(find.text('Desk'), findsWidgets);
     expect(find.text('Chat'), findsWidgets);
@@ -102,12 +102,12 @@ void main() {
     );
     expect(tester.getSize(feedPane.first).width, greaterThan(280));
     expect(tester.getSize(feedPane.first).width, lessThan(420));
-    final asemanPane = find.ancestor(
+    final buddyPane = find.ancestor(
       of: find.text('Desk'),
       matching: find.byType(AppPane),
     );
     expect(
-      tester.getTopLeft(asemanPane.first).dx,
+      tester.getTopLeft(buddyPane.first).dx,
       greaterThan(tester.getTopLeft(feedPane.first).dx),
     );
     expect(find.text('Maya Chen'), findsNothing);
@@ -133,7 +133,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     Finder navLabel(String label) => find.descendant(
@@ -221,7 +221,7 @@ void main() {
     expect(navLabel('Chats'), findsOneWidget);
     expect(navLabel('Explore'), findsOneWidget);
     expect(navLabel('You'), findsOneWidget);
-    expect(navLabel('Aseman'), findsNothing);
+    expect(navLabel('Buddy'), findsNothing);
     final order = [
       for (final label in ['Assistant', 'Chats', 'Explore', 'You'])
         tester.getCenter(navLabel(label)).dx,
@@ -287,9 +287,9 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
 
@@ -297,7 +297,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Explore'), findsOneWidget);
     // Outside a space there is no space/explore scope to pick.
-    expect(find.text('Explore Aseman'), findsNothing);
+    expect(find.text('Explore Buddy'), findsNothing);
 
     // Explore sits over the feed, whose side panels list the same names.
     Finder inExplore(String text) =>
@@ -335,7 +335,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     // Explore sits over the feed, whose side panels list the same names.
@@ -366,7 +366,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await openAtlas(tester);
@@ -403,7 +403,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await tester.tap(
@@ -437,7 +437,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await tester.tap(
@@ -475,7 +475,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     // Opening Atlas lands on its general room (its desk, then its chat).
@@ -505,7 +505,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await tester.tap(profileAvatar());
@@ -562,7 +562,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     // Mobile: the You tab shows the profile body inline.
@@ -584,7 +584,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await openYouTab(tester);
@@ -618,9 +618,9 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(
-      AsemanApp(
+      BuddyApp(
         dependencies: AppDependencies.withService(
-          FakeAsemanService(admin: false),
+          FakeBuddyService(admin: false),
         ),
       ),
     );
@@ -637,7 +637,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     // The app bar has the profile avatar; tapping opens the popup menu.
@@ -673,7 +673,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await openAtlas(tester);
@@ -697,24 +697,24 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     // Seed a document attachment in the Atlas "general" room (upload + message).
     final doc = await service.uploadFile(
-      FakeAsemanService.atlasId,
+      FakeBuddyService.atlasId,
       roomId: 'a1',
       name: 'quarterly-report.pdf',
       mime: 'application/pdf',
       bytes: Uint8List.fromList(List.generate(900, (i) => i % 256)),
     );
     await service.sendRoomMessage(
-      FakeAsemanService.atlasId,
+      FakeBuddyService.atlasId,
       'a1',
       'See attached',
       attachments: [doc.id],
     );
 
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
 
@@ -738,23 +738,23 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     await service.uploadFile(
-      FakeAsemanService.atlasId,
+      FakeBuddyService.atlasId,
       roomId: 'a1',
       name: 'chart.png',
       mime: 'image/png',
       bytes: Uint8List.fromList(List.generate(400, (i) => i % 256)),
     );
     await service.uploadFile(
-      FakeAsemanService.atlasId,
+      FakeBuddyService.atlasId,
       roomId: 'a1',
       name: 'voice-note.mp3',
       mime: 'audio/mpeg',
       bytes: Uint8List.fromList(List.generate(300, (i) => i % 256)),
     );
     await service.uploadFile(
-      FakeAsemanService.atlasId,
+      FakeBuddyService.atlasId,
       roomId: 'a1',
       name: 'notes.txt',
       mime: 'text/plain',
@@ -762,7 +762,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
 
@@ -790,7 +790,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await openAtlas(tester);
@@ -818,7 +818,7 @@ void main() {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
-    await tester.pumpWidget(AsemanApp(dependencies: app()));
+    await tester.pumpWidget(BuddyApp(dependencies: app()));
     await tester.pumpAndSettle();
 
     await openAtlas(tester);
@@ -827,7 +827,7 @@ void main() {
     await tester.tap(find.byTooltip('Find rooms'));
     await tester.pumpAndSettle();
     expect(find.text('In Atlas Collective'), findsOneWidget);
-    expect(find.text('Explore Aseman'), findsOneWidget);
+    expect(find.text('Explore Buddy'), findsOneWidget);
 
     // In-workspace Agents section → only the space's agent (AssistBot), not the
     // global AlphaBot.
@@ -838,7 +838,7 @@ void main() {
 
     // Switch to the global Explore tab, Agents section → the platform agent
     // appears.
-    await tester.tap(find.text('Explore Aseman'));
+    await tester.tap(find.text('Explore Buddy'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(Tab, 'Agents'));
     await tester.pumpAndSettle();
@@ -846,19 +846,19 @@ void main() {
     expect(find.text('AlphaBot'), findsWidgets);
   });
 
-  testWidgets('aseman logs render as collapsible sections in the room', (
+  testWidgets('buddy logs render as collapsible sections in the room', (
     tester,
   ) async {
     await seedSession();
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     final now = DateTime.now();
-    service.roomMessages['${FakeAsemanService.atlasId}/a1'] = [
+    service.roomMessages['${FakeBuddyService.atlasId}/a1'] = [
       RoomMessage(
         id: 'm1',
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'a1',
         senderId: '00000000000000015c00dfede113ae2e',
         body: 'Ready.',
@@ -866,7 +866,7 @@ void main() {
       ),
       RoomMessage(
         id: 'm2',
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'a1',
         senderId: '00000000000000015c00dfede113ae2e',
         body: '## Execution Plan\n1. Inspect the workspace',
@@ -876,7 +876,7 @@ void main() {
     ];
 
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
     await openAtlas(tester);
@@ -898,11 +898,11 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
-    service.roomMessages['${FakeAsemanService.atlasId}/a1'] = [
+    final service = FakeBuddyService();
+    service.roomMessages['${FakeBuddyService.atlasId}/a1'] = [
       RoomMessage(
         id: 'm1',
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'a1',
         senderId: '00000000000000010000000000000099',
         body: 'hello',
@@ -916,7 +916,7 @@ void main() {
     // too), so pump fixed durations instead of pumpAndSettle, which never
     // settles while the animation repeats.
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     // Home has no repeating indicator, so the shell can settle before the
     // room (and its working indicator) is opened.
@@ -960,11 +960,11 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
-    service.roomMessages['${FakeAsemanService.atlasId}/a1'] = [
+    final service = FakeBuddyService();
+    service.roomMessages['${FakeBuddyService.atlasId}/a1'] = [
       RoomMessage(
         id: 'm1',
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'a1',
         senderId: '00000000000000015c00dfede113ae2e',
         body:
@@ -974,7 +974,7 @@ void main() {
     ];
 
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
     await openAtlas(tester);
@@ -990,9 +990,9 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
 
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
     await openAtlas(tester);

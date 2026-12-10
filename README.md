@@ -1,12 +1,12 @@
-# Aseman
+# Buddy
 
-The Aseman Flutter client: a federated social workspace app (chat, projects,
+The Buddy Flutter client: a federated social workspace app (chat, projects,
 agents, apps, billing) talking to a **Decillion** node as its API.
 
 ```
-Aseman/
-├── app/        # Aseman Flutter client (web, iOS, Android, desktop) — see app/README.md
-└── workflows/  # Decillion workflow installers; aseman-peyda/ builds the Peyda search platform
+Buddy/
+├── app/        # Buddy Flutter client (web, iOS, Android, desktop) — see app/README.md
+└── workflows/  # Decillion workflow installers; buddy-peyda/ builds the Peyda search platform
 ```
 
 ## Quickstart (Docker)
@@ -16,17 +16,17 @@ Docker with the Compose plugin is the only prerequisite.
 ```bash
 # Build + serve the client. Hot reload is on by default (edits under app/
 # reload the running app). Talks to https://preview.decillionai.com.
-./aseman.sh up
+./buddy.sh up
 
 # Talk to a self-hosted Decillion stack on the host's own localhost:8080 instead.
-./aseman.sh up --local
+./buddy.sh up --local
 
 # Serve the release web build instead of the debug hot-reload server.
-./aseman.sh up --no-hot-reload
+./buddy.sh up --no-hot-reload
 
-./aseman.sh logs   # follow logs
-./aseman.sh ps     # service status
-./aseman.sh down   # stop
+./buddy.sh logs   # follow logs
+./buddy.sh ps     # service status
+./buddy.sh down   # stop
 ```
 
 The client listens on `http://localhost:${WEB_PORT:-3000}`. Override the
@@ -42,7 +42,7 @@ See [`app/README.md`](app/README.md) for running the Flutter app directly
 
 The gateway can sell Decillion credits through a Bale bot's payment service
 (پرداخت بازو) and credit the buyer's wallet from gift cards. It is off until you
-set the `ASEMAN_BALE_*` variables; see [`docs/bale-payments.md`](docs/bale-payments.md).
+set the `BUDDY_BALE_*` variables; see [`docs/bale-payments.md`](docs/bale-payments.md).
 
 ## Deploying
 

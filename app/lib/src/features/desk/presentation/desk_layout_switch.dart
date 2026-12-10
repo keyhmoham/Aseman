@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/split_pane.dart' show PaneLayout;
 import 'compact_desk.dart' show compactDeskWidth;
 
@@ -47,7 +48,7 @@ class DeskLayoutSwitch extends StatelessWidget {
       color: scheme.surfaceContainerHigh,
       shape: CircleBorder(side: BorderSide(color: scheme.outlineVariant)),
       child: IconButton(
-        tooltip: board ? 'Show as widget grid' : 'Show as whiteboard',
+        tooltip: board ? context.l10n.showAsWidgetGrid : context.l10n.showAsWhiteboard,
         onPressed: () => (onChanged ?? DeskBoardMode.set)(!board),
         visualDensity: VisualDensity.compact,
         iconSize: 20,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../elpian/elpian.dart';
 import '../../tools/elpian/host_values.dart';
 import '../data/tools_api.dart';
@@ -81,7 +82,7 @@ class ToolFrontendHost {
       }
     }
     if (name.isEmpty) {
-      return HostValues.error('invalid_argument', 'microtool name required');
+      return HostValues.error('invalid_argument', appL10n.microtoolNameRequired);
     }
     try {
       final value = await api.invoke(botId, name,
@@ -121,7 +122,7 @@ class ToolFrontendHost {
         : null;
     if (summary == null) {
       return HostValues.error(
-          'invalid_argument', 'tool.compact takes a summary object');
+          'invalid_argument', appL10n.toolCompactTakesASummaryObject);
     }
     onCompact?.call(summary);
     return HostValues.reply('bool', true);

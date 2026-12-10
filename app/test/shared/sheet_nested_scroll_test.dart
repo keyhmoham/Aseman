@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/shared/widgets/glass_surface.dart';
-import 'package:aseman/src/shared/widgets/overlay_panels.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/shared/widgets/glass_surface.dart';
+import 'package:buddy/src/shared/widgets/overlay_panels.dart';
 
 void main() {
   testWidgets('a nested vertical scrollbar inside a mobile sheet scrolls', (

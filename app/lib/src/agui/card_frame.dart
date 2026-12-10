@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/l10n/l10n.dart';
 import '../core/theme/app_shape.dart';
 
 /// How a card's state reads: the tone picks the colour of its pill.
@@ -271,7 +272,7 @@ class _AgUiSkeletonState extends State<AgUiSkeleton>
       ),
     );
     return Semantics(
-      label: 'Building a card',
+      label: context.l10n.buildingACard,
       liveRegion: true,
       child: FadeTransition(
         opacity: Tween<double>(begin: .45, end: 1).animate(_pulse),

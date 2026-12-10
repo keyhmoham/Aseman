@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 
 /// Records what the app sends, and answers the way a Decillion node does.
-class _RecordingClient extends AsemanApiClient {
+class _RecordingClient extends BuddyApiClient {
   _RecordingClient() : super(baseUrl: 'http://localhost:8080');
 
   final sent = <String, Map<String, dynamic>>{};
@@ -43,7 +43,7 @@ class _RecordingClient extends AsemanApiClient {
 
 void main() {
   test('reads how the node takes new people', () async {
-    final config = await AsemanService(_RecordingClient()).authConfig();
+    final config = await BuddyService(_RecordingClient()).authConfig();
     expect(config.inviteOnly, isTrue);
     expect(config.signupClosed, isFalse);
     expect(config.emailVerify, isTrue);
@@ -60,7 +60,7 @@ void main() {
     'a sign-up carries its invite code; without one it sends none',
     () async {
       final client = _RecordingClient();
-      final service = AsemanService(client);
+      final service = BuddyService(client);
       await service.register(
         handle: 'ada',
         email: 'a@x.io',
@@ -79,7 +79,7 @@ void main() {
 
   test('a first Google sign-in carries the invite code', () async {
     final client = _RecordingClient();
-    await AsemanService(client).oauth('google', 'tok', inviteCode: 'C0DE');
+    await BuddyService(client).oauth('google', 'tok', inviteCode: 'C0DE');
     expect(
       client.sent['auth.oauth_google'],
       containsPair('invite_code', 'C0DE'),
@@ -89,7 +89,7 @@ void main() {
 
   test('a verification code is sent, and says how it is delivered', () async {
     final client = _RecordingClient();
-    expect(await AsemanService(client).sendVerification('a@x.io'), 'log');
+    expect(await BuddyService(client).sendVerification('a@x.io'), 'log');
     expect(
       client.sent['auth.send_verification'],
       containsPair('email', 'a@x.io'),

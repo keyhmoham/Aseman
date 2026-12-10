@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app_dependencies.dart';
 import '../../../core/deferred/deferred_loader.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/app_layout.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/halo_ring_cache.dart';
@@ -360,24 +361,24 @@ class _DesktopShell extends StatelessWidget {
   final AppDependencies dependencies;
   final Widget body;
 
-  static const _destinations = <AppDestination>[
+  static List<AppDestination> get _destinations => <AppDestination>[
     AppDestination(
-      label: 'Home',
+      label: appL10n.data('Home'),
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
     ),
     AppDestination(
-      label: 'Chats',
+      label: appL10n.data('Chats'),
       icon: Icons.forum_outlined,
       selectedIcon: Icons.forum_rounded,
     ),
     AppDestination(
-      label: 'Store',
+      label: appL10n.data('Store'),
       icon: Icons.storefront_outlined,
       selectedIcon: Icons.storefront_rounded,
     ),
     AppDestination(
-      label: 'Settings',
+      label: appL10n.data('Settings'),
       icon: Icons.settings_outlined,
       selectedIcon: Icons.settings_rounded,
     ),
@@ -471,13 +472,13 @@ class _RailHeader extends StatelessWidget {
       child: Column(
         children: [
           IconButton(
-            tooltip: 'Search',
+            tooltip: context.l10n.search2,
             onPressed: onSearch,
             icon: const Icon(Icons.search_rounded),
           ),
           const SizedBox(height: 8),
           Tooltip(
-            message: 'Aseman',
+            message: 'Buddy',
             child: Container(
               width: 40,
               height: 40,
@@ -531,7 +532,7 @@ class _RailFooter extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 14),
           child: Tooltip(
-            message: handle.isEmpty ? 'Account' : '@$handle',
+            message: handle.isEmpty ? context.l10n.account : '@$handle',
             child: InkWell(
               onTap: () =>
                   showProfileMenu(context, dependencies, anchor: context),

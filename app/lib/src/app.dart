@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_dependencies.dart';
 import 'core/deferred/deferred_loader.dart';
+import 'core/l10n/l10n.dart';
 import 'core/layout/split_pane.dart';
 import 'core/platform/platform_mode.dart';
 import 'core/settings/app_settings.dart';
@@ -24,8 +26,8 @@ final _platformHome = DeferredLoader(() => platform.loadLibrary());
 /// Loads a platform client's home.
 Future<void> loadPlatformHome() async => _platformHome.ensure();
 
-class AsemanApp extends StatefulWidget {
-  const AsemanApp({super.key, required this.dependencies});
+class BuddyApp extends StatefulWidget {
+  const BuddyApp({super.key, required this.dependencies});
 
   final AppDependencies dependencies;
 
@@ -34,10 +36,10 @@ class AsemanApp extends StatefulWidget {
   static final navigatorKey = GlobalKey<NavigatorState>();
 
   @override
-  State<AsemanApp> createState() => _AsemanAppState();
+  State<BuddyApp> createState() => _BuddyAppState();
 }
 
-class _AsemanAppState extends State<AsemanApp> {
+class _BuddyAppState extends State<BuddyApp> {
   final settings = AppSettingsController();
   final themePacks = ThemePackController();
   late final SessionThemeSync _sessionTheme = SessionThemeSync(
@@ -55,6 +57,21 @@ class _AsemanAppState extends State<AsemanApp> {
     themePacks.addListener(_onThemePackChanged);
     settings.addListener(_onAppearanceChanged);
     unawaited(_restoreTheme());
+  }
+
+  Locale? _shownLocale;
+
+  /// Keeps [AppLocales.current] on the language being shown. Widgets read
+  /// their strings through `context.l10n` and rebuild by themselves, but code
+  /// with no BuildContext reads [appL10n] and sits in const or cached
+  /// subtrees, so a change of language rebuilds the whole element tree once.
+  void _syncLocale(Locale locale) {
+    final changed = _shownLocale != null && _shownLocale != locale;
+    _shownLocale = locale;
+    AppLocales.current = locale;
+    if (changed) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => rebuildAllElements());
+    }
   }
 
   void _onThemePackChanged() {
@@ -103,9 +120,9 @@ class _AsemanAppState extends State<AsemanApp> {
       child: ThemePackScope(
         controller: themePacks,
         child: MaterialApp(
-          navigatorKey: AsemanApp.navigatorKey,
+          navigatorKey: BuddyApp.navigatorKey,
           debugShowCheckedModeBanner: false,
-          title: PlatformMode.active ? PlatformMode.slug : 'Aseman',
+          title: PlatformMode.active ? PlatformMode.slug : 'Buddy',
           theme: AppTheme.lightWith(
             settings.accent,
             pack: themePacks.pack,
@@ -117,26 +134,44 @@ class _AsemanAppState extends State<AsemanApp> {
             paletteId: settings.paletteId,
           ),
           themeMode: settings.themeMode,
+          // Language: the person's choice (null follows the device, then
+          // English). Persian is right-to-left, and the framework mirrors
+          // every directional widget for it.
+          locale: settings.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          localeListResolutionCallback: (locales, supported) =>
+              AppLocales.resolve(locales, supported),
           // Overlay above the navigator so the gadgets edge handle and
           // GadgetsScope cover home and every pushed workspace.
-          builder: (context, child) => _DesktopSnackBarWidth(
-            child: ThemeRuntimeScope(
-              dependencies: widget.dependencies,
-              child: AuthGate(
-                dependencies: widget.dependencies,
-                child: CallOverlay(
+          builder: (context, child) {
+            _syncLocale(Localizations.localeOf(context));
+            return _LocaleTypography(
+              child: _DesktopSnackBarWidth(
+                child: ThemeRuntimeScope(
                   dependencies: widget.dependencies,
-                  child: GadgetsOverlay(
+                  child: AuthGate(
                     dependencies: widget.dependencies,
-                    navigatorKey: AsemanApp.navigatorKey,
-                    child: child ?? const SizedBox.shrink(),
+                    child: CallOverlay(
+                      dependencies: widget.dependencies,
+                      child: GadgetsOverlay(
+                        dependencies: widget.dependencies,
+                        navigatorKey: BuddyApp.navigatorKey,
+                        child: child ?? const SizedBox.shrink(),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
           // A platform's client opens on the platform's frontend.
-          // Deferred so main Aseman builds do not ship PlatformHome's
+          // Deferred so main Buddy builds do not ship PlatformHome's
           // Elpian host in the initial JS chunk.
           home: PlatformMode.active
               ? _DeferredPlatformHome(dependencies: widget.dependencies)
@@ -211,6 +246,46 @@ class _DesktopSnackBarWidth extends StatelessWidget {
         ),
       ),
       child: child,
+    );
+  }
+}
+
+/// Marks every mounted element dirty so the next frame rebuilds the whole
+/// tree (a language change reaches const widgets this way).
+void rebuildAllElements() {
+  void visit(Element element) {
+    element.markNeedsBuild();
+    element.visitChildren(visit);
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+}
+
+/// Persian text needs a font with Arabic-script glyphs under every theme
+/// pack. The bundled Vazirmatn backs up whatever family a pack sets, so no
+/// letter ever falls back to a missing glyph box.
+class _LocaleTypography extends StatelessWidget {
+  const _LocaleTypography({required this.child});
+
+  final Widget child;
+
+  static const _fallback = <String>['Vazirmatn'];
+
+  @override
+  Widget build(BuildContext context) {
+    if (Localizations.localeOf(context).languageCode != 'fa') return child;
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        textTheme: theme.textTheme.apply(fontFamilyFallback: _fallback),
+        primaryTextTheme: theme.primaryTextTheme.apply(
+          fontFamilyFallback: _fallback,
+        ),
+      ),
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(fontFamilyFallback: _fallback),
+        child: child,
+      ),
     );
   }
 }

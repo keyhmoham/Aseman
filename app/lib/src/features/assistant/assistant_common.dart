@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../../shared/widgets/settings_kit.dart';
 
@@ -128,7 +129,7 @@ class _LoadedPanelState extends State<LoadedPanel> {
         actions: [
           ...widget.actions,
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: context.l10n.refresh,
             onPressed: reload,
             icon: const Icon(Icons.refresh_rounded),
           ),
@@ -219,7 +220,7 @@ Future<String?> askText(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, controller.text),

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:aseman/src/features/assistant/dictation_button.dart';
+import 'package:buddy/src/features/assistant/dictation_button.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

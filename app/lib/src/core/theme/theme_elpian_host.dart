@@ -3,15 +3,15 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../../elpian/vm/elpian_vm.dart';
 import '../../features/tools/elpian/host_values.dart';
 
 /// Host bridge for theme-declared Elpian programs (UI islands / slot panels).
 ///
-/// Speaks the same `aseman.*` protocol as [ElpianAppHost], but routes
+/// Speaks the same `buddy.*` protocol as [ElpianAppHost], but routes
 /// `target: "core"` (and core-shaped `decillion` calls) through the signed-in
-/// [AsemanService] client — so theme islands can use the full platform API.
+/// [BuddyService] client — so theme islands can use the full platform API.
 class ThemeElpianHost {
   ThemeElpianHost({
     required this.service,
@@ -24,7 +24,7 @@ class ThemeElpianHost {
     http.Client? client,
   }) : _client = client ?? http.Client();
 
-  final AsemanService service;
+  final BuddyService service;
   final Map<String, dynamic> Function() env;
   final Future<void> Function(Map<String, dynamic> result) settle;
   final String slot;
@@ -87,7 +87,7 @@ class ThemeElpianHost {
         case 'decillion':
           // Theme panels have no sandbox preview page; map page ops that are
           // really platform actions onto the core client, else reject.
-          return await _asemanOp(req);
+          return await _buddyOp(req);
         case 'http':
         case 'url':
           return await _httpFetch(req);
@@ -154,7 +154,7 @@ class ThemeElpianHost {
     }
   }
 
-  Future<Map<String, dynamic>> _asemanOp(Map<String, dynamic> req) async {
+  Future<Map<String, dynamic>> _buddyOp(Map<String, dynamic> req) async {
     final op = '${req['op'] ?? ''}'.trim();
     // Convenience aliases used by the stock SDK when a space page is absent.
     switch (op) {

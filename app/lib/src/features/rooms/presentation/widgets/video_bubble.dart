@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../data/models/uploaded_file.dart';
 import '../../../files/presentation/play_badge.dart';
 import 'shared_file_viewer.dart';
@@ -70,7 +71,7 @@ class _VideoBubbleState extends State<VideoBubble> {
       widget.file ??
       UploadedFile(
           id: sharedFileIdOf(widget.url),
-          name: 'Video',
+          name: context.l10n.video,
           mime: 'video/mp4',
           size: 0);
 
@@ -99,7 +100,7 @@ class _VideoBubbleState extends State<VideoBubble> {
     final length = _length;
     return Semantics(
       button: true,
-      label: 'Play video',
+      label: context.l10n.playVideo,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(widget.radius),
         child: SizedBox(
@@ -131,8 +132,8 @@ class _VideoBubbleState extends State<VideoBubble> {
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
+                              begin: AlignmentDirectional.topStart,
+                              end: AlignmentDirectional.bottomEnd,
                               colors: [Color(0xFF2A2340), Color(0xFF0E0C16)],
                             ),
                           ),

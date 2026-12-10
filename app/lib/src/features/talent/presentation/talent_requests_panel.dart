@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/panel_empty.dart';
@@ -18,7 +19,7 @@ Future<void> showTalentRequests(
         BuildContext context, AppDependencies dependencies) =>
     showFloatingPanel(
         context, TalentRequestsPanel(service: dependencies.service),
-        maxWidth: 820, barrierLabel: 'Close talent requests');
+        maxWidth: 820, barrierLabel: context.l10n.closeTalentRequests);
 
 /// What a request can be about, how its budget counts and how long the work
 /// takes, as `talent.request_create` takes them.
@@ -47,7 +48,7 @@ const talentTimelines = [
 /// and get in touch; nothing here moves money.
 class TalentRequestsPanel extends StatefulWidget {
   const TalentRequestsPanel({super.key, required this.service});
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   State<TalentRequestsPanel> createState() => _TalentRequestsPanelState();
@@ -90,7 +91,7 @@ class _TalentRequestsPanelState extends State<TalentRequestsPanel> {
         MaterialPageRoute<bool>(
             builder: (_) => TalentRequestForm(service: widget.service)));
     if (posted == true) {
-      _say('Posted. Hiring partners can now see it.');
+      _say(context.l10n.postedHiringPartnersCanNowSee);
       await _load();
     }
   }
@@ -109,15 +110,15 @@ class _TalentRequestsPanelState extends State<TalentRequestsPanel> {
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: const Text('Delete this request?'),
-        content: Text('“${r['title']}” is removed for good.'),
+        title: Text(context.l10n.deleteThisRequest),
+        content: Text(context.l10n.isRemovedForGood("${r['title']}")),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+              child: Text(context.l10n.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete')),
+              child: Text(context.l10n.delete2)),
         ],
       ),
     );
@@ -139,27 +140,27 @@ class _TalentRequestsPanelState extends State<TalentRequestsPanel> {
         compact: compact,
         header: PanelHeader(
           icon: Icons.work_outline_rounded,
-          title: 'Hire talent',
-          subtitle: 'Post a job; hiring partners read the open ones',
+          title: context.l10n.hireTalent,
+          subtitle: context.l10n.postAJobHiringPartnersRead,
           onClose: () => Navigator.of(context).maybePop(),
           actions: [
             FilledButton.icon(
                 onPressed: _post,
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('New request')),
+                label: Text(context.l10n.newRequest)),
           ],
         ),
         body: _loading
             ? const SkeletonList(
                 item: SkeletonCard(mediaHeight: 0), spacing: 10)
             : _error != null
-                ? Center(child: Text('Could not load requests: $_error'))
+                ? Center(child: Text(context.l10n.couldNotLoadRequests('$_error')))
                 : _requests.isEmpty
-                    ? const PanelEmpty(
+                    ? PanelEmpty(
                         icon: Icons.work_outline_rounded,
-                        title: 'No requests yet',
+                        title: context.l10n.noRequestsYet2,
                         message:
-                            'Describe the work you need: hiring partners see it and contact you.',
+                            context.l10n.describeTheWorkYouNeedHiring,
                       )
                     : RefreshIndicator(
                         onRefresh: _load,
@@ -187,9 +188,9 @@ String talentBudget(Map<String, dynamic> r) {
       ? raw.toStringAsFixed(0)
       : raw.toStringAsFixed(2);
   return switch ('${r['budget_type']}') {
-    'hourly' => '\$$amount / hour',
-    'monthly' => '\$$amount / month',
-    _ => '\$$amount fixed',
+    'hourly' => appL10n.hour(amount),
+    'monthly' => appL10n.month(amount),
+    _ => appL10n.fixed(amount),
   };
 }
 
@@ -205,9 +206,9 @@ class _RequestCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final status = '${request['status']}';
     final (label, color) = switch (status) {
-      'open' => ('Open', scheme.primary),
-      'hidden' => ('Removed by an admin', scheme.error),
-      _ => ('Closed', scheme.onSurfaceVariant),
+      'open' => (appL10n.data('Open'), scheme.primary),
+      'hidden' => (appL10n.data('Removed by an admin'), scheme.error),
+      _ => (appL10n.data('Closed'), scheme.onSurfaceVariant),
     };
     final skills = [for (final s in request['skills'] as List? ?? const []) '$s'];
     return SoftCard(
@@ -223,14 +224,14 @@ class _RequestCard extends StatelessWidget {
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           SoftMetaChip(label: label),
           AppPopupMenuButton<String>(
-            tooltip: 'Request options',
+            tooltip: context.l10n.requestOptions,
             onSelected: (v) => v == 'delete' ? onDelete() : onStatus(v),
             itemBuilder: (_) => [
               if (status == 'open')
-                const PopupMenuItem(value: 'closed', child: Text('Close')),
+                PopupMenuItem(value: 'closed', child: Text(context.l10n.close)),
               if (status == 'closed')
-                const PopupMenuItem(value: 'open', child: Text('Reopen')),
-              const PopupMenuItem(value: 'delete', child: Text('Delete')),
+                PopupMenuItem(value: 'open', child: Text(context.l10n.reopen)),
+              PopupMenuItem(value: 'delete', child: Text(context.l10n.delete2)),
             ],
           ),
         ]),
@@ -247,12 +248,12 @@ class _RequestCard extends StatelessWidget {
           ],
           if (status == 'hidden') ...[
             const SizedBox(height: AppSpacing.sm - 2),
-            const QuietTile(
+            QuietTile(
               icon: Icons.gavel_rounded,
-              label: 'Taken down by admins',
-              subtitle: 'Partners no longer see this request.',
+              label: context.l10n.takenDownByAdmins,
+              subtitle: context.l10n.partnersNoLongerSeeThisRequest,
               danger: true,
-              trailing: SizedBox.shrink(),
+              trailing: const SizedBox.shrink(),
             ),
           ],
         ],
@@ -264,7 +265,7 @@ class _RequestCard extends StatelessWidget {
 /// Posts a request for talent. Pops with true once it is posted.
 class TalentRequestForm extends StatefulWidget {
   const TalentRequestForm({super.key, required this.service});
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   State<TalentRequestForm> createState() => _TalentRequestFormState();
@@ -298,17 +299,17 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
     final description = _description.text.trim().length;
     final company = _company.text.trim().length;
     final budget = double.tryParse(_budget.text.trim().replaceAll(',', ''));
-    if (title < 5 || title > 120) return 'The title needs 5 to 120 characters.';
+    if (title < 5 || title > 120) return context.l10n.theTitleNeeds5To120;
     if (description < 50 || description > 5000) {
-      return 'Describe the work in 50 to 5,000 characters ($description so far).';
+      return context.l10n.describeTheWorkIn50To(description);
     }
     if (budget == null || budget <= 0 || budget > 1000000) {
-      return 'Enter a budget in US dollars, up to \$1,000,000.';
+      return context.l10n.enterABudgetInUsDollars;
     }
     if (company < 2 || company > 80) {
-      return 'Name the company or project (2 to 80 characters).';
+      return context.l10n.nameTheCompanyOrProject2;
     }
-    if (_skillList.length > 10) return 'Add at most 10 skills.';
+    if (_skillList.length > 10) return context.l10n.addAtMost10Skills;
     return null;
   }
 
@@ -362,7 +363,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('New request for talent')),
+      appBar: AppBar(title: Text(context.l10n.newRequestForTalent)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -371,11 +372,11 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
               TextField(
                   controller: _title,
                   maxLength: 120,
-                  decoration: _field('Title',
-                      hint: 'Senior Flutter developer for a social app')),
+                  decoration: _field(context.l10n.title,
+                      hint: context.l10n.seniorFlutterDeveloperForASocial)),
               const SizedBox(height: 8),
               AppChoiceField<String>(
-                label: 'Category',
+                label: context.l10n.category,
                 value: _category,
                 onChanged: (v) => setState(() => _category = v),
                 choices: [
@@ -388,12 +389,12 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
                   minLines: 5,
                   maxLines: 12,
                   maxLength: 5000,
-                  decoration: _field('What you need',
+                  decoration: _field(context.l10n.whatYouNeed,
                       helper:
-                          'The work, the skills it takes and how you will work together (at least 50 characters).')),
+                          context.l10n.theWorkTheSkillsItTakes)),
               const SizedBox(height: 12),
               AppChoiceField<String>(
-                label: 'Budget',
+                label: context.l10n.budget,
                 value: _budgetType,
                 onChanged: (v) => setState(() => _budgetType = v),
                 choices: [
@@ -406,17 +407,17 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
                   controller: _budget,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
-                  decoration: _field('Amount',
+                  decoration: _field(context.l10n.amount,
                       hint: '2500',
-                      helper: 'In US dollars').copyWith(prefixText: '\$ ')),
+                      helper: context.l10n.inUsDollars).copyWith(prefixText: '\$ ')),
               const SizedBox(height: 16),
               TextField(
                   controller: _company,
                   maxLength: 80,
-                  decoration: _field('Company or project', hint: 'Acme Labs')),
+                  decoration: _field(context.l10n.companyOrProject, hint: context.l10n.acmeLabs)),
               const SizedBox(height: 8),
               AppChoiceField<String>(
-                label: 'Timeline (optional)',
+                label: context.l10n.timelineOptional,
                 value: _timeline,
                 onChanged: (v) =>
                     setState(() => _timeline = v == _timeline ? '' : v),
@@ -428,9 +429,9 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
               const SizedBox(height: 18),
               TextField(
                   controller: _skills,
-                  decoration: _field('Skills (optional)',
-                      hint: 'Flutter, Go, Postgres',
-                      helper: 'Separated by commas, up to 10.')),
+                  decoration: _field(context.l10n.skillsOptional,
+                      hint: context.l10n.flutterGoPostgres,
+                      helper: context.l10n.separatedByCommasUpTo10)),
               const SizedBox(height: 18),
               SoftCard(
                 showOrb: false,
@@ -440,7 +441,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
                   const SizedBox(width: AppSpacing.sm - 2),
                   Expanded(
                     child: Text(
-                        'Your name and email are shared with hiring partners so they can contact you. The project you post from is not.',
+                        context.l10n.yourNameAndEmailAreShared,
                         style: TextStyle(color: scheme.onSurface)),
                   ),
                 ]),
@@ -451,7 +452,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
               ],
               const SizedBox(height: AppSpacing.md + 2),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton.icon(
                     onPressed: _busy ? null : _submit,
                     icon: _busy
@@ -460,7 +461,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2))
                         : const Icon(Icons.send_rounded, size: 18),
-                    label: const Text('Post request')),
+                    label: Text(context.l10n.postRequest)),
               ),
             ]),
           ),

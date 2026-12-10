@@ -48,7 +48,7 @@ Widget _buildModelsPage(_AppPageContentState state) {
           minTileWidth: 340,
           children: [
             AdminSectionCard(
-              title: 'Models by purpose',
+              title: state.context.l10n.modelsByPurpose,
               icon: Icons.category_rounded,
               child: AdminDonutPanel(
                 size: 132,
@@ -68,11 +68,11 @@ Widget _buildModelsPage(_AppPageContentState state) {
               ),
             ),
             AdminSectionCard(
-              title: 'Output price per 1M tokens',
+              title: state.context.l10n.outputPricePer1mTokens,
               icon: Icons.bar_chart_rounded,
               child: AdminBarList(
                 maxItems: 5,
-                empty: 'No priced models yet.',
+                empty: state.context.l10n.noPricedModelsYet,
                 items: [
                   for (final m in models)
                     AdminChartSlice(
@@ -90,7 +90,7 @@ Widget _buildModelsPage(_AppPageContentState state) {
         state._toolbar(
           AdminSearchField(
             controller: state.search,
-            hint: 'Search provider or model',
+            hint: state.context.l10n.searchProviderOrModel,
             onChanged: (_) => state.setState(() {}),
           ),
           [
@@ -98,12 +98,12 @@ Widget _buildModelsPage(_AppPageContentState state) {
               OutlinedButton.icon(
                 onPressed: () => state._importVercel(vercel),
                 icon: const Icon(Icons.download_rounded, size: 18),
-                label: const Text('Import from Vercel'),
+                label: AdminText(state.context.l10n.importFromVercel),
               ),
             FilledButton.icon(
               onPressed: providers.isEmpty ? null : () => state._showModel(providers),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add model'),
+              label: AdminText(state.context.l10n.addModel),
             ),
           ],
         ),
@@ -112,7 +112,7 @@ Widget _buildModelsPage(_AppPageContentState state) {
           selected: state.filter,
           onSelected: (v) => state.setState(() => state.filter = v),
           options: [
-            AdminFilterOption('all', 'All', count: models.length),
+            AdminFilterOption('all', state.context.l10n.all, count: models.length),
             for (final purpose in present)
               AdminFilterOption(
                 purpose.toLowerCase(),
@@ -120,9 +120,9 @@ Widget _buildModelsPage(_AppPageContentState state) {
                 count: models.where((m) => _modelPurpose(m) == purpose).length,
               ),
             if (unpriced > 0)
-              AdminFilterOption('unpriced', 'Needs a price', count: unpriced),
+              AdminFilterOption('unpriced', state.context.l10n.needsAPrice, count: unpriced),
             if (disabled > 0)
-              AdminFilterOption('disabled', 'Disabled', count: disabled),
+              AdminFilterOption('disabled', state.context.l10n.disabled, count: disabled),
             for (final p in providers)
               AdminFilterOption(
                 '${p['id']}',
@@ -134,14 +134,14 @@ Widget _buildModelsPage(_AppPageContentState state) {
         const SizedBox(height: 14),
         AdminDataTable(
           empty: providers.isEmpty
-              ? 'Add a provider first, then add its models here.'
-              : 'No models match.',
-          columns: const [
-            AdminTableColumn('Provider', width: 180),
-            AdminTableColumn('Model', width: 260),
-            AdminTableColumn('Purpose', width: 130),
-            AdminTableColumn('Price', width: 260, align: TextAlign.right),
-            AdminTableColumn('Actions', width: 170, align: TextAlign.right),
+              ? state.context.l10n.addAProviderFirstThenAdd
+              : state.context.l10n.noModelsMatch,
+          columns: [
+            AdminTableColumn(state.context.l10n.provider, width: 180),
+            AdminTableColumn(state.context.l10n.model, width: 260),
+            AdminTableColumn(state.context.l10n.purpose, width: 130),
+            AdminTableColumn(state.context.l10n.price, width: 260, align: TextAlign.end),
+            AdminTableColumn(state.context.l10n.actions, width: 170, align: TextAlign.end),
           ],
           rows: [
             for (final m in shown)
@@ -182,9 +182,9 @@ Widget _buildModelsPage(_AppPageContentState state) {
                   ].join(' · '),
                 ),
                 _Tag(_modelPurpose(m), color: purposeColor[_modelPurpose(m)]),
-                Text(
+                AdminText(
                   _modelPriceText(m),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                   style: m['unpriced'] == true
                       ? TextStyle(
                           color: AppColors.warningOf(state.context),
@@ -197,8 +197,8 @@ Widget _buildModelsPage(_AppPageContentState state) {
                   children: [
                     IconButton(
                       tooltip: m['disabled'] == true
-                          ? 'Enable model'
-                          : 'Disable model',
+                          ? state.context.l10n.enableModel
+                          : state.context.l10n.disableModel,
                       onPressed: () =>
                           state._setModelDisabled(m, m['disabled'] != true),
                       icon: Icon(
@@ -209,7 +209,7 @@ Widget _buildModelsPage(_AppPageContentState state) {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Edit model',
+                      tooltip: state.context.l10n.editModel,
                       onPressed: () => state._showModel(
                         providers,
                         provider: _map(m['_provider']),
@@ -218,7 +218,7 @@ Widget _buildModelsPage(_AppPageContentState state) {
                       icon: const Icon(Icons.edit_outlined, size: 18),
                     ),
                     IconButton(
-                      tooltip: 'Remove model',
+                      tooltip: state.context.l10n.removeModel,
                       onPressed: () => state._removeModel(m),
                       icon: const Icon(Icons.delete_outline_rounded, size: 18),
                     ),
@@ -279,33 +279,33 @@ Future<void> _buildImportVercel(_AppPageContentState state, List<Map<String, dyn
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.download_done_rounded),
-        title: const Text('Vercel models imported'),
+        title: AdminText(context.l10n.vercelModelsImported),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '${_integer(r['added'])} added · ${_integer(r['updated'])} updated · ${_integer(r['unchanged'])} unchanged, at Vercel\'s price +${compactDecimal(_number(r['markup']))}%.',
+              AdminText(
+                context.l10n.addedUpdatedUnchangedAtVercelS(_integer(r['added']), _integer(r['updated']), _integer(r['unchanged']), compactDecimal(_number(r['markup']))),
               ),
               if (skipped.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
-                  'Skipped: ${skipped.entries.map((e) => '${e.value} ${e.key}').join(', ')}.',
+                AdminText(
+                  state.context.l10n.skippedList(skipped.entries.map((e) => '${e.value} ${e.key}').join(', ')),
                   style: state._muted(),
                 ),
               ],
               if (needPrice.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
-                  '${needPrice.length} need a price before they are served: ${needPrice.take(8).join(', ')}${needPrice.length > 8 ? '…' : ''}',
+                AdminText(
+                  context.l10n.needAPriceBeforeTheyAre(needPrice.length, needPrice.take(8).join(', '), needPrice.length > 8 ? '…' : ''),
                   style: TextStyle(color: AppColors.warningOf(context)),
                 ),
               ],
               if (gone.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
-                  '${gone.length} imported before are no longer listed by Vercel (kept, remove them if unused): ${gone.take(8).join(', ')}${gone.length > 8 ? '…' : ''}',
+                AdminText(
+                  context.l10n.importedBeforeAreNoLongerListed(gone.length, gone.take(8).join(', '), gone.length > 8 ? '…' : ''),
                   style: state._muted(),
                 ),
               ],
@@ -315,7 +315,7 @@ Future<void> _buildImportVercel(_AppPageContentState state, List<Map<String, dyn
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+            child: AdminText(context.l10n.done),
           ),
         ],
       ),
@@ -352,18 +352,18 @@ Future<void> _buildRemoveModel(_AppPageContentState state, Map<String, dynamic> 
       context: state.context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.delete_outline_rounded),
-        title: Text('Remove ${model['name'] ?? model['id']}?'),
-        content: Text(
-          'Agents using it will fall back to the default model from ${provider['name']}.',
+        title: AdminText(context.l10n.remove2("${model['name'] ?? model['id']}")),
+        content: AdminText(
+          context.l10n.agentsUsingItWillFallBack("${provider['name']}"),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: AdminText(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove'),
+            child: AdminText(context.l10n.remove),
           ),
         ],
       ),
@@ -391,20 +391,20 @@ Widget _buildDecisionPage(_AppPageContentState state) {
           state._settingStatus(setting),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Fast decision model',
+            title: state.context.l10n.fastDecisionModel,
             icon: Icons.bolt_rounded,
-            subtitle: 'App selection, routing, progress and completion checks.',
+            subtitle: state.context.l10n.appSelectionRoutingProgressAndCompletion,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppSwitchCard(
                   icon: Icons.alt_route_rounded,
-                  title: enabled ? 'On' : 'Off',
+                  title: enabled ? state.context.l10n.onLabel : state.context.l10n.off,
                   subtitle: enabled
-                      ? 'Decisions use the fast model below together with each agent’s own model.'
+                      ? state.context.l10n.decisionsUseTheFastModelBelow
                       : modelId.isEmpty
-                      ? 'Pick a provider and model below to turn it on. Until then every agent decides with its own model.'
-                      : 'Every agent decides with its own model.',
+                      ? state.context.l10n.pickAProviderAndModelBelow
+                      : state.context.l10n.everyAgentDecidesWithItsOwn,
                   value: enabled,
                   onChanged: modelId.isEmpty && !enabled
                       ? null
@@ -433,9 +433,9 @@ Widget _buildDecisionPage(_AppPageContentState state) {
           const SizedBox(height: 16),
           AppSwitchCard(
             icon: Icons.verified_user_outlined,
-            title: 'Auto-approve low-risk calls',
+            title: state.context.l10n.autoApproveLowRiskCalls,
             subtitle:
-                'Every other action still waits for a person; approvals are written to the work log.',
+                state.context.l10n.everyOtherActionStillWaitsFor,
             value: setting['auto_approve'] == true,
             onChanged: (value) => state.widget.onDirectAction(
               'llm',
@@ -473,21 +473,21 @@ Widget _buildImageModelPage(_AppPageContentState state) {
           state._settingStatus(setting),
           const SizedBox(height: 16),
           AdminSectionCard(
-            title: 'Image model',
+            title: state.context.l10n.imageModel,
             icon: Icons.image_rounded,
             subtitle:
-                'Agents make images through the platform\'s image function, never with their own chat model, so any agent can make images. Mark a model "Image" on the Models page to offer it here.',
+                state.context.l10n.agentsMakeImagesThroughThePlatform,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppSwitchCard(
                   icon: Icons.image_outlined,
-                  title: enabled ? 'On' : 'Off',
+                  title: enabled ? state.context.l10n.onLabel : state.context.l10n.off,
                   subtitle: enabled
-                      ? 'Images are made with the model below and charged at its prices on the Models page.'
+                      ? state.context.l10n.imagesAreMadeWithTheModel
                       : modelId.isEmpty
-                      ? 'Pick a provider and model below to turn it on. Until then agents cannot make images.'
-                      : 'Agents cannot make images.',
+                      ? state.context.l10n.pickAProviderAndModelBelow2
+                      : state.context.l10n.agentsCannotMakeImages,
                   value: enabled,
                   onChanged: modelId.isEmpty && !enabled
                       ? null
@@ -528,14 +528,14 @@ Widget _buildVoicePage(_AppPageContentState state) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AdminSectionCard(
-            title: 'Live voice',
+            title: state.context.l10n.liveVoice,
             icon: Icons.record_voice_over_rounded,
             subtitle:
-                'Powers Talk on the home Decillion assistant sheet: mic → transcription → Decillion assistant → speech. Run deploy/voice (Parakeet V3 + Kokoro) as an OpenAI-compatible provider, mark its models Speech / Transcription, then enable the roles below.',
-            child: Text(
+                state.context.l10n.powersTalkOnTheHomeDecillion,
+            child: AdminText(
               providers.isEmpty
-                  ? 'No enabled LLM provider with an API key yet. Add one under AI › Providers first.'
-                  : 'Each role needs a model marked for that purpose on AI › Models.',
+                  ? state.context.l10n.noEnabledLlmProviderWithAn
+                  : state.context.l10n.eachRoleNeedsAModelMarked,
               style: Theme.of(state.context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(state.context).colorScheme.onSurfaceVariant,
                   ),
@@ -544,10 +544,10 @@ Widget _buildVoicePage(_AppPageContentState state) {
           const SizedBox(height: 16),
           state._voiceRoleCard(
             role: 'transcription',
-            title: 'Transcription (STT)',
+            title: state.context.l10n.transcriptionStt,
             icon: Icons.mic_none_rounded,
             subtitle:
-                'Turns the person\'s spoken audio into text before the Decillion assistant answers. Mark a model "Transcription" on the Models page (e.g. parakeet-tdt-0.6b-v3).',
+                state.context.l10n.turnsThePersonSSpokenAudio,
             roles: roles,
             providers: providers,
             showVoiceName: false,
@@ -555,10 +555,10 @@ Widget _buildVoicePage(_AppPageContentState state) {
           const SizedBox(height: 16),
           state._voiceRoleCard(
             role: 'speech',
-            title: 'Speech (TTS)',
+            title: state.context.l10n.speechTts,
             icon: Icons.volume_up_outlined,
             subtitle:
-                'Speaks Aseman\'s reply aloud. Mark a model "Speech" on the Models page (e.g. kokoro). Optional voice name is passed to the provider.',
+                state.context.l10n.speaksBuddySReplyAloudMark,
             roles: roles,
             providers: providers,
             showVoiceName: true,
@@ -566,10 +566,10 @@ Widget _buildVoicePage(_AppPageContentState state) {
           const SizedBox(height: 16),
           state._voiceRoleCard(
             role: 'live',
-            title: 'Live (realtime)',
+            title: state.context.l10n.liveRealtime,
             icon: Icons.stream_rounded,
             subtitle:
-                'Optional end-to-end realtime model. Leave off when using separate transcription + speech (recommended for the local sidecar).',
+                state.context.l10n.optionalEndToEndRealtimeModel,
             roles: roles,
             providers: providers,
             showVoiceName: true,
@@ -625,7 +625,7 @@ Widget _buildVoiceRoleCard(_AppPageContentState state, {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (status.isNotEmpty) ...[
-            Text(
+            AdminText(
               status,
               style: Theme.of(state.context).textTheme.bodySmall?.copyWith(
                     color: active
@@ -637,14 +637,14 @@ Widget _buildVoiceRoleCard(_AppPageContentState state, {
           ],
           AppSwitchCard(
             icon: icon,
-            title: enabled ? (active ? 'On' : 'On, but unusable') : 'Off',
+            title: enabled ? (active ? 'On' : 'On, but unusable') : state.context.l10n.off,
             subtitle: enabled
                 ? (active
                     ? 'This role uses the model below.'
                     : 'Enabled, but the model is missing or misconfigured — check Providers and Models.')
                 : modelId.isEmpty
-                    ? 'Pick a provider and model below to turn it on.'
-                    : 'Role is off; Talk will not use it.',
+                    ? state.context.l10n.pickAProviderAndModelBelow3
+                    : state.context.l10n.roleIsOffTalkWillNot,
             value: enabled,
             onChanged: modelId.isEmpty && !enabled
                 ? null
@@ -673,11 +673,11 @@ Widget _buildVoiceRoleCard(_AppPageContentState state, {
               key: ValueKey('voice-name-$role-$voice'),
               initialValue: voice,
               textInputAction: TextInputAction.done,
-              decoration: const InputDecoration(
-                labelText: 'Voice name (optional)',
-                hintText: 'af_heart, alloy, Puck…',
-                border: OutlineInputBorder(),
-                helperText: 'Press Enter to save. Leave blank for the model default.',
+              decoration: InputDecoration(
+                labelText: state.context.l10n.voiceNameOptional,
+                hintText: state.context.l10n.afHeartAlloyPuck,
+                border: const OutlineInputBorder(),
+                helperText: state.context.l10n.pressEnterToSaveLeaveBlank,
               ),
               onFieldSubmitted: (value) => state.widget.onDirectAction(
                 'llm',
@@ -722,7 +722,7 @@ Widget _buildModelPicker(_AppPageContentState state, {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppChoiceField<String>(
-          label: 'Provider',
+          label: state.context.l10n.provider,
           value: shownProvider,
           onChanged: (v) {
             if (v == shownProvider) return;
@@ -736,9 +736,9 @@ Widget _buildModelPicker(_AppPageContentState state, {
           },
           choices: [
             if (allowNone)
-              const AppChoice(
+              AppChoice(
                 '',
-                'None — not used',
+                state.context.l10n.noneNotUsed,
                 icon: Icons.do_not_disturb_on_outlined,
               ),
             ...choices(providers, shownProvider, Icons.hub_outlined),
@@ -747,9 +747,9 @@ Widget _buildModelPicker(_AppPageContentState state, {
         if (shownProvider.isNotEmpty) ...[
           const SizedBox(height: 18),
           AppChoiceField<String>(
-            label: 'Model',
+            label: state.context.l10n.model,
             hint: models.isEmpty
-                ? 'This provider offers no model for this purpose yet. Mark one for it on the Models page.'
+                ? state.context.l10n.thisProviderOffersNoModelFor
                 : null,
             value: shownModel,
             onChanged: (v) {
@@ -775,10 +775,10 @@ Widget _buildMemoryModelsPage(_AppPageContentState state) {
           state._settingStatus(setting),
           const SizedBox(height: 16),
           state._memorySlot(
-            title: 'Memory chat model',
+            title: state.context.l10n.memoryChatModel,
             icon: Icons.edit_note_rounded,
             hint:
-                'Reads each finished conversation and writes down preferences, decisions, people, and ways of working.',
+                state.context.l10n.readsEachFinishedConversationAndWrites,
             providers: providers,
             setting: setting,
             providerKey: 'chat_provider_id',
@@ -788,10 +788,10 @@ Widget _buildMemoryModelsPage(_AppPageContentState state) {
           ),
           const SizedBox(height: 16),
           state._memorySlot(
-            title: 'Embedding model',
+            title: state.context.l10n.embeddingModel,
             icon: Icons.scatter_plot_rounded,
             hint:
-                'Turns memories into vectors so agents find relevant context by meaning. Changing it re-indexes every project.',
+                state.context.l10n.turnsMemoriesIntoVectorsSoAgents,
             providers: providers,
             setting: setting,
             providerKey: 'embedding_provider_id',
@@ -801,8 +801,8 @@ Widget _buildMemoryModelsPage(_AppPageContentState state) {
             confirm: true,
           ),
           const SizedBox(height: 14),
-          Text(
-            'Projects pay for memory token use at the model prices configured on Models, counted against the project budget.',
+          AdminText(
+            state.context.l10n.projectsPayForMemoryTokenUse,
             style: state._muted(),
           ),
         ],
@@ -834,9 +834,9 @@ Widget _buildMemorySlot(_AppPageContentState state, {
     Future<void> save(Map<String, dynamic> body) async {
       if (confirm &&
           !await state._confirm(
-            'Re-index every project?',
-            'Changing the embedding model rebuilds every project’s memory index. Recall is slower until it finishes.',
-            'Change model',
+            state.context.l10n.reIndexEveryProject,
+            state.context.l10n.changingTheEmbeddingModelRebuildsEvery,
+            state.context.l10n.changeModel,
           )) {
         return;
       }
@@ -900,19 +900,19 @@ Widget _buildSettingStatus(_AppPageContentState state, Map<String, dynamic> sett
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                AdminText(
                   active
-                      ? 'In effect'
+                      ? state.context.l10n.inEffect
                       : partly
-                      ? 'Partly in effect'
-                      : 'Not in effect',
+                      ? state.context.l10n.partlyInEffect
+                      : state.context.l10n.notInEffect,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
+                AdminText(
                   '${setting['status'] ?? 'No status from the node.'}',
                   style: state._muted(),
                 ),

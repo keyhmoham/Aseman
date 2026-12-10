@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/platform/platform_mode.dart';
 import '../../shared/widgets/skeleton.dart';
 import '../desk/presentation/web_page_view.dart';
@@ -110,7 +111,7 @@ class _PlatformHomeState extends State<PlatformHome>
       }
       if (DateTime.now().difference(started) > const Duration(minutes: 6)) {
         if (mounted) {
-          setState(() => _wakeError = 'it is taking too long to wake up');
+          setState(() => _wakeError = appL10n.data('it is taking too long to wake up'));
         }
         return false;
       }
@@ -151,7 +152,7 @@ class _PlatformHomeState extends State<PlatformHome>
 
   Widget _menu() => PopupMenuButton<String>(
         key: const ValueKey('platform-menu'),
-        tooltip: 'Menu',
+        tooltip: context.l10n.menu,
         icon: const Icon(Icons.more_vert_rounded),
         onSelected: (choice) {
           switch (choice) {
@@ -163,21 +164,21 @@ class _PlatformHomeState extends State<PlatformHome>
               _signOut();
           }
         },
-        itemBuilder: (_) => const [
+        itemBuilder: (_) => [
           PopupMenuItem(
               value: 'reload',
               child: ListTile(
-                  leading: Icon(Icons.refresh_rounded), title: Text('Reload'))),
+                  leading: const Icon(Icons.refresh_rounded), title: Text(context.l10n.reload))),
           PopupMenuItem(
               value: 'workspace',
               child: ListTile(
-                  leading: Icon(Icons.dashboard_outlined),
-                  title: Text('Workspace'))),
+                  leading: const Icon(Icons.dashboard_outlined),
+                  title: Text(context.l10n.workspace))),
           PopupMenuItem(
               value: 'signout',
               child: ListTile(
-                  leading: Icon(Icons.logout_rounded),
-                  title: Text('Sign out'))),
+                  leading: const Icon(Icons.logout_rounded),
+                  title: Text(context.l10n.signOut))),
         ],
       );
 
@@ -202,8 +203,8 @@ class _PlatformHomeState extends State<PlatformHome>
               const SizedBox(height: 4),
               Text(
                   failed
-                      ? 'Could not wake up: $_wakeError'
-                      : 'Waking up… this takes a moment the first time.',
+                      ? context.l10n.couldNotWakeUp(_wakeError)
+                      : context.l10n.wakingUpThisTakesAMoment,
                   textAlign: TextAlign.center),
               if (failed) ...[
                 const SizedBox(height: 16),
@@ -213,8 +214,8 @@ class _PlatformHomeState extends State<PlatformHome>
                       _ensureAwake(force: true);
                     },
                     icon: const Icon(Icons.refresh_rounded),
-                    label: const Text('Try again')),
-                TextButton(onPressed: _signOut, child: const Text('Sign out')),
+                    label: Text(context.l10n.tryAgain)),
+                TextButton(onPressed: _signOut, child: Text(context.l10n.signOut)),
               ],
             ]),
           ),
@@ -240,7 +241,7 @@ class _PlatformHomeState extends State<PlatformHome>
                     size: 48,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 const SizedBox(height: 12),
-                Text('This platform could not be reached',
+                Text(context.l10n.thisPlatformCouldNotBeReached,
                     style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 4),
                 Text('$_error', textAlign: TextAlign.center),
@@ -248,8 +249,8 @@ class _PlatformHomeState extends State<PlatformHome>
                 FilledButton.icon(
                     onPressed: _load,
                     icon: const Icon(Icons.refresh_rounded),
-                    label: const Text('Try again')),
-                TextButton(onPressed: _signOut, child: const Text('Sign out')),
+                    label: Text(context.l10n.tryAgain)),
+                TextButton(onPressed: _signOut, child: Text(context.l10n.signOut)),
               ]),
             ),
           ),
@@ -284,7 +285,7 @@ class _PlatformHomeState extends State<PlatformHome>
                     onAsleep: () => _ensureAwake(force: true),
                   ),
           ),
-          Positioned(top: 4, right: 4, child: _menu()),
+          PositionedDirectional(top: 4, end: 4, child: _menu()),
         ]),
       ),
     );

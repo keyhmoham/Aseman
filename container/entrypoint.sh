@@ -20,7 +20,12 @@ db_require
 
 # The homeserver's name is part of every Matrix id it makes: it can never change.
 # The database remembers it, so a different name is refused even on a new disk.
-SERVER_NAME="${BUDDY_SERVER_NAME:-buddy.local}"
+# Not set: keep the name this database already has (before the rename the default was aseman.local).
+if [ -z "${BUDDY_SERVER_NAME:-}" ] && SERVER_NAME="$(kv_get server_name 2>/dev/null)" && [ -n "$SERVER_NAME" ]; then
+  log "BUDDY_SERVER_NAME is not set: keeping this database's server name '$SERVER_NAME'"
+else
+  SERVER_NAME="${BUDDY_SERVER_NAME:-buddy.local}"
+fi
 printf '%s' "$SERVER_NAME" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' || die "BUDDY_SERVER_NAME must be a lowercase host name (letters, digits, dots, dashes): got '$SERVER_NAME'"
 if [ -s "$DATA/server_name" ]; then   # from before the database moved
   OLD_NAME="$(kv_set server_name < "$DATA/server_name")" || die "could not reach the database (the reason is above)"

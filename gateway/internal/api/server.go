@@ -57,8 +57,12 @@ type Server struct {
 	// again, so no single request has to outlive a proxy or a backgrounded browser tab.
 	StepWait time.Duration
 
-	limiter *limiter
-	procs   *procs
+	// BalePay sells credits through a Bale bot (nil: not set up on this server).
+	BalePay BalePayments
+
+	limiter    *limiter
+	payLimiter *limiter
+	procs      *procs
 }
 
 // New wires a server.
@@ -73,6 +77,7 @@ func New(s *Server) *Server {
 		s.StepWait = 25 * time.Second
 	}
 	s.limiter = newLimiter(30, time.Minute)
+	s.payLimiter = newLimiter(10, time.Minute)
 	s.procs = &procs{m: map[string]*procEntry{}}
 	return s
 }
@@ -149,6 +154,10 @@ func (s *Server) routes() []routeDef {
 		// also accepts the session in the query.
 		{"GET /media/{token}", s.auth(s.media, true)},
 		{"GET /events", authed(s.events)},
+
+		{"GET /payments/bale", authed(s.balePayInfo)},
+		{"POST /payments/bale/checkout", authed(s.balePayCheckout)},
+		{"GET /payments/bale/{id}", authed(s.balePayStatus)},
 	}
 }
 

@@ -56,6 +56,17 @@ services:
       #   sync: false
       # - key: ASEMAN_TELEGRAM_API_HASH
       #   sync: false
+      # Selling credits through a Bale bot (docs/bale-payments.md). Set all of the first five, or none.
+      # - key: ASEMAN_BALE_BOT_TOKEN        # the bot's API token from @botfather
+      #   sync: false
+      # - key: ASEMAN_BALE_PAY_TOKEN        # the bot's payment token (توکن پرداخت بازو)
+      #   sync: false
+      # - key: ASEMAN_BALE_DECILLION_API_KEY  # a key (Platform: Write) of the account that owns the gift cards
+      #   sync: false
+      # - key: ASEMAN_BALE_GIFT_CARD_CODES  # GC-… codes issued to that account, comma-separated
+      #   sync: false
+      # - key: ASEMAN_BALE_TOMAN_PER_CREDIT # what one credit costs, in Toman
+      #   value: "1000"
       # Build-time only (Docker build args of ./Dockerfile). Empty means the
       # full Aseman client, not one platform's published frontend.
       # Set these in the dashboard under Docker Build Args if you need them:

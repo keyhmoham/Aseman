@@ -38,6 +38,12 @@ derivable from the URL, `DECILLION_API_HOST`).
 See [`app/README.md`](app/README.md) for running the Flutter app directly
 (`flutter run`), its OAuth/sign-in flow, and the Elpian frontend engine.
 
+## Buying credits with Bale
+
+The gateway can sell Decillion credits through a Bale bot's payment service
+(پرداخت بازو) and credit the buyer's wallet from gift cards. It is off until you
+set the `ASEMAN_BALE_*` variables; see [`docs/bale-payments.md`](docs/bale-payments.md).
+
 ## Deploying
 
 [`render.yaml`](render.yaml) is a Render Blueprint that builds `app/` and

@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/keyhmoham/aseman/gateway/internal/api"
+	"github.com/keyhmoham/aseman/gateway/internal/balepay"
 	"github.com/keyhmoham/aseman/gateway/internal/config"
 	"github.com/keyhmoham/aseman/gateway/internal/dbsetup"
 	"github.com/keyhmoham/aseman/gateway/internal/hub"
@@ -155,6 +156,17 @@ func run(log *slog.Logger) error {
 		Hub:      h, Live: live, Log: log, Allowed: cfg.AllowedAccounts,
 	})
 
+	// Selling credits through a Bale bot is off unless the operator set its secrets.
+	// (Assign only a real service: a nil *Service in the interface would read as "on".)
+	payDone := make(chan struct{})
+	if cfg.BalePay != nil {
+		pay := balepay.New(cfg.BalePay, balepay.Deps{Store: st, DecillionURL: cfg.DecillionURL, Log: log})
+		srv.BalePay = pay
+		go func() { defer close(payDone); pay.Run(ctx) }()
+	} else {
+		close(payDone)
+	}
+
 	httpSrv := &http.Server{
 		Addr: cfg.Addr, Handler: srv.Handler(),
 		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,
@@ -162,7 +174,7 @@ func run(log *slog.Logger) error {
 	}
 	errc := make(chan error, 1)
 	go func() { errc <- httpSrv.ListenAndServe() }()
-	log.Info("the gateway is up", "addr", cfg.Addr, "bridges", live.Enabled(), "node", cfg.DecillionURL)
+	log.Info("the gateway is up", "addr", cfg.Addr, "bridges", live.Enabled(), "node", cfg.DecillionURL, "bale_payments", cfg.BalePay != nil)
 
 	select {
 	case err := <-errc:
@@ -174,6 +186,7 @@ func run(log *slog.Logger) error {
 		defer cancel()
 		err := httpSrv.Shutdown(shutdown)
 		h.Wait() // the sync loops stop with ctx; let any state write finish
+		<-payDone
 		return err
 	}
 	return nil

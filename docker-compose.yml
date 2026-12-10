@@ -66,6 +66,14 @@ services:
       ASEMAN_TELEGRAM_API_HASH: ${ASEMAN_TELEGRAM_API_HASH:-}
       # Comma-separated Decillion account ids allowed to use the messengers; empty: everyone the node signs in.
       ASEMAN_ALLOWED_ACCOUNTS: ${ASEMAN_ALLOWED_ACCOUNTS:-}
+      # Selling credits through a Bale bot (docs/bale-payments.md). Leave all empty to keep it off; set one and
+      # the gateway refuses to start until the rest it needs are set too.
+      ASEMAN_BALE_BOT_TOKEN: ${ASEMAN_BALE_BOT_TOKEN:-}
+      ASEMAN_BALE_PAY_TOKEN: ${ASEMAN_BALE_PAY_TOKEN:-}
+      ASEMAN_BALE_DECILLION_API_KEY: ${ASEMAN_BALE_DECILLION_API_KEY:-}
+      ASEMAN_BALE_GIFT_CARD_CODES: ${ASEMAN_BALE_GIFT_CARD_CODES:-}
+      ASEMAN_BALE_TOMAN_PER_CREDIT: ${ASEMAN_BALE_TOMAN_PER_CREDIT:-}
+      ASEMAN_BALE_PACK_CREDITS: ${ASEMAN_BALE_PACK_CREDITS:-}
     volumes:
       - aseman-data:/data
     # So a literal "localhost" API (`./aseman.sh up --local`) can still be

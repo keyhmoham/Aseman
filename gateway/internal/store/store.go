@@ -59,6 +59,11 @@ type Store struct {
 	mu    sync.Mutex
 	pool  *pgxpool.Pool // nil: in memory only (tests)
 	users map[string]*User
+
+	// payments is the in-memory copy used when there is no database (tests). With a
+	// database, payments are always read from it: money records are never cached.
+	pmu      sync.Mutex
+	payments map[string]Payment
 }
 
 // NewMemory is a store that keeps nothing across restarts, for tests.
@@ -121,7 +126,7 @@ func (s *Store) Close() {
 }
 
 func (s *Store) init(ctx context.Context) error {
-	for _, m := range migrations {
+	for _, m := range append(append([]string(nil), migrations...), paymentMigrations...) {
 		if _, err := s.pool.Exec(ctx, m); err != nil {
 			return fmt.Errorf("making the gateway's tables: %w", err)
 		}

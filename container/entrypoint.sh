@@ -80,11 +80,20 @@ ASEMAN_BRIDGES_FILE=$RUN/bridges.json
 DECILLION_API_URL=$DECILLION_API_URL
 ASEMAN_ALLOWED_ACCOUNTS=${ASEMAN_ALLOWED_ACCOUNTS:-}
 ENV
+# Selling credits through a Bale bot (docs/bale-payments.md). Optional: with none of these set the gateway
+# does not offer it. %q quotes each value, because run.sh sources this file and a token may hold characters
+# the shell would read.
+for v in ASEMAN_BALE_BOT_TOKEN ASEMAN_BALE_PAY_TOKEN ASEMAN_BALE_API_URL ASEMAN_BALE_DECILLION_API_KEY \
+         ASEMAN_BALE_GIFT_CARD_CODES ASEMAN_BALE_TOMAN_PER_CREDIT ASEMAN_BALE_PACK_CREDITS; do
+  printf '%s=%q\n' "$v" "${!v:-}" >> "$RUN/gateway.env"
+done
 chown aseman:aseman "$RUN/gateway.env" "$DATA/gateway"
 umask 022
 # From here the administrator's login is not needed, and supervisord's children inherit
 # this shell's environment: none of them may hold it. Each has its own role, in its own file or config.
 unset ASEMAN_DATABASE_URL DATABASE_URL DB_JSON
+# Likewise the payment secrets: they are the gateway's alone (it reads them from gateway.env).
+unset ASEMAN_BALE_BOT_TOKEN ASEMAN_BALE_PAY_TOKEN ASEMAN_BALE_DECILLION_API_KEY ASEMAN_BALE_GIFT_CARD_CODES
 
 # ── the web server ───────────────────────────────────────────────────────────
 sed -i -E "s/^([[:space:]]*)listen [0-9]+;/\1listen ${PORT};/" /etc/nginx/http.d/default.conf   # whatever port it had

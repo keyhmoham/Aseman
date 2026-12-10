@@ -76,3 +76,37 @@ func TestEnsureSessionSecretPersistsAcrossRestarts(t *testing.T) {
 		t.Fatalf("secret file must be 0600: %v %v", fi, err)
 	}
 }
+
+func TestBalePaymentsAreOffUnlessConfigured(t *testing.T) {
+	c, err := Load(env(good()))
+	if err != nil || c.BalePay != nil {
+		t.Fatalf("%+v %v", c, err)
+	}
+}
+
+func TestBalePaymentsAreReadFromTheEnvironment(t *testing.T) {
+	m := good()
+	m["ASEMAN_BALE_PAY_TOKEN"] = "WALLET-x"
+	m["ASEMAN_BALE_BOT_TOKEN"] = "111:bot"
+	m["ASEMAN_BALE_DECILLION_API_KEY"] = "dk_live_x"
+	m["ASEMAN_BALE_GIFT_CARD_CODES"] = "GC-AAA"
+	m["ASEMAN_BALE_TOMAN_PER_CREDIT"] = "1500"
+	c, err := Load(env(m))
+	if err != nil || c.BalePay == nil || c.BalePay.TomanPerCredit != 1500 || c.BalePay.PayToken != "WALLET-x" {
+		t.Fatalf("%+v %v", c, err)
+	}
+}
+
+func TestAHalfConfiguredBalePaymentStopsTheGatewayAtStart(t *testing.T) {
+	m := good()
+	m["ASEMAN_BALE_PAY_TOKEN"] = "WALLET-x" // the payment token alone cannot call Bale
+	_, err := Load(env(m))
+	if err == nil {
+		t.Fatal("a partial payment setup must not start silently")
+	}
+	for _, want := range []string{"ASEMAN_BALE_BOT_TOKEN", "ASEMAN_BALE_GIFT_CARD_CODES", "ASEMAN_BALE_TOMAN_PER_CREDIT"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("missing %s in %v", want, err)
+		}
+	}
+}

@@ -544,7 +544,7 @@ Future<void> _buildMcpClient(_AppPageContentState state, Map<String, dynamic> se
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'For a provider that will not register Aseman by itself: create an OAuth client there, then save it here. People sign in with it; its secret stays on the node.',
+                  'For a provider that will not register Buddy by itself: create an OAuth client there, then save it here. People sign in with it; its secret stays on the node.',
                 ),
                 if (state.widget.oauthRedirectUri.isNotEmpty) ...[
                   const SizedBox(height: 12),

@@ -301,7 +301,7 @@ class _AppPageContentState extends State<AdminPageContent> {
       _buildAppSection(this, title, rows, listings, isServer);
 
   /// The OAuth client people sign in to an MCP server with, for providers
-  /// that will not register Aseman by themselves. Its secret is never shown;
+  /// that will not register Buddy by themselves. Its secret is never shown;
   /// leaving it empty keeps the saved one.
   Future<void> _mcpClient(Map<String, dynamic> server, String name) async => _buildMcpClient(this, server, name);
 
@@ -321,7 +321,7 @@ class _AppPageContentState extends State<AdminPageContent> {
   /// in the last days, and the latest requests (read-only).
   Widget _developer() => _buildDeveloperPage(this);
 
-  /// Platforms and the boolean bridge onto main Aseman.
+  /// Platforms and the boolean bridge onto main Buddy.
   Widget _developerPlatforms() => _buildDeveloperPlatformsPage(this);
 
   Widget _developerLogs(
@@ -372,7 +372,7 @@ class _AppPageContentState extends State<AdminPageContent> {
   Widget _imageModel() => _buildImageModelPage(this);
 
   /// Live voice chat models (Admin → AI → Voice): transcription hears the
-  /// person, speech speaks Aseman's reply. Mark models Speech / Transcription
+  /// person, speech speaks Buddy's reply. Mark models Speech / Transcription
   /// (or Live) on the Models page so they appear here.
   Widget _voice() => _buildVoicePage(this);
 

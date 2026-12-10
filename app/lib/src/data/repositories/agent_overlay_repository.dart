@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../models/messenger.dart';
-import '../services/aseman_service.dart';
+import '../services/buddy_service.dart';
 
 /// Asking the person's agents about a messenger chat.
 ///
@@ -102,7 +102,7 @@ abstract class AgentApi {
 /// The Decillion node's side, through the signed `spaces.service_*` actions.
 class DecillionAgentApi implements AgentApi {
   DecillionAgentApi(this.service);
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   Future<List<AgentChoice>> agents() async {

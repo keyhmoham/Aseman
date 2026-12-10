@@ -1,26 +1,26 @@
 {
  "$schema": "../workflow.schema.json",
  "decillion_workflow": "1",
- "name": "aseman-peyda",
+ "name": "buddy-peyda",
  "version": "1.0.0",
- "description": "Brings up Aseman Peyda on Decillion: the aseman-peyda organization with its team, platform and operations key; a project with the Peyda Analyst and Peyda Builder agents; Peyda itself (GLiNER2 query extraction, the iran-mcp gateway, the agentic loop and its Elpian frontend) installed, tested and published as the platform's frontend. Every entity is an upsert: run it again and it creates what is missing, updates what changed and leaves the rest.",
+ "description": "Brings up Buddy Peyda on Decillion: the buddy-peyda organization with its team, platform and operations key; a project with the Peyda Analyst and Peyda Builder agents; Peyda itself (GLiNER2 query extraction, the iran-mcp gateway, the agentic loop and its Elpian frontend) installed, tested and published as the platform's frontend. Every entity is an upsert: run it again and it creates what is missing, updates what changed and leaves the rest.",
  "inputs": {
   "org": {
    "type": "string",
-   "default": "aseman-peyda",
+   "default": "buddy-peyda",
    "min": 3,
    "max": 40,
    "description": "The developer organization (team) that owns the platform"
   },
   "platform_name": {
    "type": "string",
-   "default": "aseman-peyda",
+   "default": "buddy-peyda",
    "min": 2,
    "max": 60
   },
   "platform_slug": {
    "type": "string",
-   "default": "aseman-peyda",
+   "default": "buddy-peyda",
    "pattern": "^[a-z][a-z0-9-]{1,47}$",
    "description": "The platform's address: /v1/platforms/<slug>/app/"
   },

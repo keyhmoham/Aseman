@@ -20,7 +20,7 @@ import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/models/space.dart';
 import '../../../data/models/uploaded_file.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../elpian/core/media.dart' show ElpianMediaScope;
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/bot_avatar.dart';

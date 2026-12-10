@@ -1,6 +1,6 @@
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
-import 'package:aseman/src/features/bridges/connected_messengers_page.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/features/bridges/connected_messengers_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: MessengersPanel(repo: repo, api: api)))));
     await tester.pumpAndSettle();
     expect(find.text('The messenger gateway did not answer'), findsOneWidget);
-    expect(find.textContaining('ASEMAN_BRIDGES'), findsOneWidget);
+    expect(find.textContaining('BUDDY_BRIDGES'), findsOneWidget);
 
     api.isAvailable = true;
     api.platformList = const [MessengerPlatform(id: 'whatsapp', name: 'WhatsApp', state: 'up', support: 'supported', flows: [LoginFlow(id: 'qr', name: 'QR')])];

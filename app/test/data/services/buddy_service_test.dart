@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 
 /// A client that returns canned responses, shaped exactly like the real
 /// gateway (posts carry `liked_by` as a JSON-encoded string).
-class _StubClient extends AsemanApiClient {
+class _StubClient extends BuddyApiClient {
   _StubClient() : super(baseUrl: 'http://localhost:8080');
 
   int calls = 0;
@@ -66,7 +66,7 @@ void main() {
   test('login and register make the new session the client identity', () async {
     for (final register in [false, true]) {
       final client = _AuthStubClient();
-      final service = AsemanService(client);
+      final service = BuddyService(client);
       final s = register
           ? await service.register(
               handle: 'alice', email: 'a@x.com', password: 'pw')
@@ -83,7 +83,7 @@ void main() {
   test('provider sign-in sends the SDK identity token in the backend contract',
       () async {
     final client = _AuthStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     await service.oauth('google', 'google-id-token');
     await service.oauth('apple', 'apple-identity-token');
@@ -96,7 +96,7 @@ void main() {
 
   test('fetchFeed parses posts when liked_by is a JSON string', () async {
     final client = _StubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     final posts = await service.fetchFeed(following: false, limit: 20);
 
@@ -117,7 +117,7 @@ void main() {
       privateKey: '',
       publicKey: '',
     );
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     final posts = await service.fetchFeed(following: false, limit: 20);
 
@@ -128,7 +128,7 @@ void main() {
 
 /// Answers auth calls like the gateway and records the session each call was
 /// made with.
-class _AuthStubClient extends AsemanApiClient {
+class _AuthStubClient extends BuddyApiClient {
   _AuthStubClient() : super(baseUrl: 'http://localhost:8080');
 
   final sessions = <String, Session?>{};

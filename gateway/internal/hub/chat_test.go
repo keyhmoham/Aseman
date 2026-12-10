@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 func capsWithFeatures(t *testing.T, features string) unified.Caps {

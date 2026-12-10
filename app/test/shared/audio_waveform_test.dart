@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/shared/widgets/audio_waveform.dart';
+import 'package:buddy/src/shared/widgets/audio_waveform.dart';
 
 void main() {
   test('a clip always draws the same bars, all within range', () {

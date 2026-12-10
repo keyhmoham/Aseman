@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // GroupWriters are the group routes. Like ChatWriters they reach a remote network (a name, a
@@ -263,7 +263,7 @@ func (s *Server) require(w http.ResponseWriter, ok func(platform.GroupSupport) b
 		if found {
 			name = a.Spec().Name
 		}
-		failCode(w, http.StatusUnprocessableEntity, "not_supported_here", name+" does not let Aseman do that to a group")
+		failCode(w, http.StatusUnprocessableEntity, "not_supported_here", name+" does not let Buddy do that to a group")
 		return nil, false
 	}
 	return u, true

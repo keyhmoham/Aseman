@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app_dependencies.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 
-/// Provides [AppDependencies] / [AsemanService] to theme Elpian panels so
+/// Provides [AppDependencies] / [BuddyService] to theme Elpian panels so
 /// pack-declared UI islands can call the signed-in person's core API.
 class ThemeRuntimeScope extends InheritedWidget {
   const ThemeRuntimeScope({
@@ -14,7 +14,7 @@ class ThemeRuntimeScope extends InheritedWidget {
 
   final AppDependencies dependencies;
 
-  AsemanService get service => dependencies.service;
+  BuddyService get service => dependencies.service;
 
   static ThemeRuntimeScope? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ThemeRuntimeScope>();
@@ -25,7 +25,7 @@ class ThemeRuntimeScope extends InheritedWidget {
     return scope!;
   }
 
-  static AsemanService? serviceOf(BuildContext context) =>
+  static BuddyService? serviceOf(BuildContext context) =>
       maybeOf(context)?.service;
 
   static AppDependencies? dependenciesOf(BuildContext context) =>

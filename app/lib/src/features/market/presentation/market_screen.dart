@@ -7,7 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_roles.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
 import '../../../shared/widgets/app_form.dart';
@@ -1227,7 +1227,7 @@ class _PublishDialogState extends State<_PublishDialog> {
                         ? ThemeRoles.selectedFill(context)
                         : AppSurfaces.card(
                             scheme,
-                            tokens: AsemanTokens.maybeOf(context),
+                            tokens: BuddyTokens.maybeOf(context),
                           ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(

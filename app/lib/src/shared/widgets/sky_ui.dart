@@ -7,7 +7,7 @@ import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_surfaces.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/control_look.dart';
 import '../../core/theme/design_language.dart';
 import '../../core/theme/halo_ring_cache.dart';
@@ -16,7 +16,7 @@ import '../../core/theme/theme_pack.dart';
 import '../../core/theme/theme_roles.dart';
 import 'avatar_face.dart';
 
-/// Aseman UI primitives — quiet structure first.
+/// Buddy UI primitives — quiet structure first.
 ///
 /// Everyday pages use flat tinted surfaces, tonal icon wells, and type for
 /// hierarchy. Signature atmospheres (workspace switcher portals, auth glow,
@@ -168,7 +168,7 @@ class SkyIconBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final a = accent ?? scheme.primary;
-    final packIcon = AsemanTokens.maybeOf(context)?.language.iconSize;
+    final packIcon = BuddyTokens.maybeOf(context)?.language.iconSize;
     return Container(
       width: size,
       height: size,
@@ -304,7 +304,7 @@ class HaloRing extends StatelessWidget {
   Widget build(BuildContext context) {
     // Unified packs: one halo accent (alpha variants only). Legacy multi-hue
     // identity rings stay only when the pack opts out of unified colouring.
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     // Paper is flat print: no sweep, and no leftover stroke that still reads
     // as a ring. Cached packs may still say halo_style "ring".
     if (ThemeChrome.isFlat(context)) return child;
@@ -485,7 +485,7 @@ class SoftSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final iconSz =
-        (AsemanTokens.maybeOf(context)?.language.iconSize ?? 22) - (dense ? 2 : 0);
+        (BuddyTokens.maybeOf(context)?.language.iconSize ?? 22) - (dense ? 2 : 0);
     return TextField(
       controller: controller,
       autofocus: autofocus,
@@ -524,7 +524,7 @@ BoxDecoration softSurfaceDecoration(
   bool elevated = false,
   bool shadow = true,
   bool wash = false,
-  AsemanTokens? tokens,
+  BuddyTokens? tokens,
   BorderRadius? borderRadius,
   BuildContext? context,
 }) {
@@ -630,7 +630,7 @@ class SoftCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final accentColor = _resolveAccent(context, accent) ?? scheme.primary;
     final look = context.controlLook(
       'card',
@@ -1158,7 +1158,7 @@ class QuietTile extends StatelessWidget {
               (ThemeChrome.isKashi(context)
                   ? scheme.onSurfaceVariant
                   : scheme.primary));
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final inkKind = tokens?.control('button').ink ??
         tokens?.language.interaction.ink ??
         InkKind.ripple;

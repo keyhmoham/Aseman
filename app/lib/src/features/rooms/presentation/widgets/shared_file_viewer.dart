@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_shape.dart';
 import '../../../../data/models/uploaded_file.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../../shared/widgets/skeleton.dart';
 import '../../../computer/computer_view.dart' show computerSheetBreakpoint;
@@ -307,7 +307,7 @@ class SharedFileWindow extends StatefulWidget {
     required this.service,
     required this.fileId,
   });
-  final AsemanService service;
+  final BuddyService service;
   final String fileId;
 
   @override

@@ -12,7 +12,7 @@ import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/bot_avatar.dart';
 import '../../../shared/widgets/overlay_panels.dart';
@@ -286,7 +286,7 @@ class _ChatListState extends State<_ChatList> {
   /// Spaces whose rooms are spread open inside the list.
   final _openSpaces = <String>{};
 
-  AsemanService get _service => widget.dependencies.service;
+  BuddyService get _service => widget.dependencies.service;
   String get _me =>
       widget.dependencies.sessionController.session?.accountId ?? '';
 
@@ -599,13 +599,13 @@ class _ChatListState extends State<_ChatList> {
   }
 
   /// Expo Home: Personal DMs one row each; Rooms = one row per project
-  /// (from space_list). Saved/Aseman is not in this list.
+  /// (from space_list). Saved/Buddy is not in this list.
   List<_ChatEntry> get _shown {
     final q = _search.text.trim().toLowerCase();
     final directs = <_DirectEntry>[];
     final rooms = <_SpaceEntry>[];
     for (final chat in _chats) {
-      if (chat.isAseman || chat.home) continue;
+      if (chat.isBuddy || chat.home) continue;
       if (!_inFilter(_filter, chat)) continue;
       if (chat.direct) {
         if (_chatMatches(chat, q)) directs.add(_DirectEntry(chat));
@@ -678,7 +678,7 @@ class _ChatListState extends State<_ChatList> {
     final spaces = <String>{};
     var n = 0;
     for (final chat in _chats) {
-      if (chat.isAseman || chat.home) continue;
+      if (chat.isBuddy || chat.home) continue;
       if (!_inFilter(f, chat)) continue;
       if (chat.direct) {
         n++;
@@ -692,7 +692,7 @@ class _ChatListState extends State<_ChatList> {
   /// Agents you talk to directly, with what each is doing right now.
   List<_AgentStatus> get _agentStatuses => [
     for (final chat in _chats)
-      if (chat.direct && !chat.isAseman && (chat.peer?.isAgent ?? false))
+      if (chat.direct && !chat.isBuddy && (chat.peer?.isAgent ?? false))
         _AgentStatus(chat: chat, agent: _agentFor(chat)),
   ]..sort((a, b) => a.rank.compareTo(b.rank));
 
@@ -1344,7 +1344,7 @@ class _ChatTile extends StatelessWidget {
     // Agent humanoid may wear a picture badge at BR; park the working
     // indicator at TR so they do not overlap.
     final agentRow =
-        chat.direct && !chat.isAseman && (chat.peer?.isAgent ?? false);
+        chat.direct && !chat.isBuddy && (chat.peer?.isAgent ?? false);
     // Flat rows (not SoftCards): a light unread wash only.
     return Material(
       color: unread && !grouped
@@ -1429,7 +1429,7 @@ class _ChatTile extends StatelessWidget {
                             ),
                           ],
                           if (chat.direct &&
-                              !chat.isAseman &&
+                              !chat.isBuddy &&
                               (chat.peer?.isAgent ?? false)) ...[
                             const SizedBox(width: 6),
                             ThemeChrome.isKashi(context)
@@ -1544,7 +1544,7 @@ String _chatPreview(ChatSummary chat, String me) {
             : '📎 ${chat.lastAttachments} attachments')
       : '';
   if (text.isEmpty) {
-    if (chat.isAseman) return 'Notes & voice';
+    if (chat.isBuddy) return 'Notes & voice';
     return chat.direct ? 'Say hello' : 'No messages yet';
   }
   if (chat.lastSenderId == me) return 'You: $text';
@@ -1618,7 +1618,7 @@ class _Tag extends StatelessWidget {
 }
 
 /// Chats header composition: editorial title, search + compose command bar,
-/// and the All / Direct / Spaces filter. Personal Aseman is a normal list row.
+/// and the All / Direct / Spaces filter. Personal Buddy is a normal list row.
 class _MessengerChrome extends StatelessWidget {
   const _MessengerChrome({
     required this.title,

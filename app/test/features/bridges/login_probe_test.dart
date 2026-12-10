@@ -3,25 +3,25 @@ library;
 
 import 'dart:io';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Scratch probe: drives one platform's login through the real gateway and prints every step.
 void main() {
-  final node = Platform.environment['ASEMAN_REAL_NODE'] ?? '';
-  final gateway = Platform.environment['ASEMAN_REAL_GATEWAY'] ?? '';
+  final node = Platform.environment['BUDDY_REAL_NODE'] ?? '';
+  final gateway = Platform.environment['BUDDY_REAL_GATEWAY'] ?? '';
   final platform = Platform.environment['PROBE_PLATFORM'] ?? 'whatsapp';
   final flow = Platform.environment['PROBE_FLOW'] ?? 'phone';
   final input = Platform.environment['PROBE_INPUT'] ?? '+15551234567';
   final skip = node.isEmpty || gateway.isEmpty;
 
   test('probe $platform/$flow', skip: skip, timeout: const Timeout(Duration(minutes: 6)), () async {
-    final client = AsemanApiClient(baseUrl: node);
+    final client = BuddyApiClient(baseUrl: node);
     final handle = 'probe${DateTime.now().millisecondsSinceEpoch % 100000000}';
-    await AsemanService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
+    await BuddyService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     final gw = MessengerGateway(baseUrl: gateway, session: () => client.session);
     final ps = await gw.platforms();
     for (final p in ps) {

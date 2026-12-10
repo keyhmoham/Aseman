@@ -36,8 +36,8 @@ Future<void> showBrainSheet(
     openSavedMessages(context, dependencies);
 
 /// Circular glass shortcut used beside [HomeTabBar] / on desktop.
-class AsemanBrainButton extends StatelessWidget {
-  const AsemanBrainButton({
+class BuddyBrainButton extends StatelessWidget {
+  const BuddyBrainButton({
     super.key,
     required this.dependencies,
     this.size = 52,

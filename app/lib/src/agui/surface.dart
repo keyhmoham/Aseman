@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-/// Aseman AG-UI surface for in-chat generative UI (decillion.surface/v1).
+/// Buddy AG-UI surface for in-chat generative UI (decillion.surface/v1).
 class AgUiSurface {
   const AgUiSurface({
     this.surfaceId = '',

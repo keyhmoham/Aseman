@@ -4,18 +4,18 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/home/presentation/workspace_screen.dart';
-import 'package:aseman/src/features/messenger/presentation/chat_page.dart';
-import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_screen.dart';
-import 'package:aseman/src/shared/widgets/profile_menu.dart';
-import 'package:aseman/src/shared/widgets/workspace_header.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/home/presentation/workspace_screen.dart';
+import 'package:buddy/src/features/messenger/presentation/chat_page.dart';
+import 'package:buddy/src/features/messenger/presentation/messenger_panel.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/shared/widgets/profile_menu.dart';
+import 'package:buddy/src/shared/widgets/workspace_header.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import '../../home_nav.dart';
 
 Finder profileAvatar() => find.descendant(
@@ -38,13 +38,13 @@ Future<void> openAtlas(WidgetTester tester) async {
 }
 
 /// Records what the messenger sends, and installs the direct chat's agent.
-class _MessengerService extends FakeAsemanService {
+class _MessengerService extends FakeBuddyService {
   final sent =
       <({String space, String body, List<String> mentions, String replyTo})>[];
 
   @override
   Future<List<Bot>> fetchSpaceBots(String spaceId) async =>
-      spaceId == FakeAsemanService.agentDirectId
+      spaceId == FakeBuddyService.agentDirectId
       ? const <Bot>[
           Bot(
             id: 'bot-alpha',
@@ -99,7 +99,7 @@ void main() {
 
   Future<_MessengerService> openMessenger(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -109,11 +109,11 @@ void main() {
     addTearDown(tester.view.reset);
     final service = _MessengerService();
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
-    final nav = AsemanApp.navigatorKey.currentContext!;
-    final deps = tester.widget<AsemanApp>(find.byType(AsemanApp)).dependencies;
+    final nav = BuddyApp.navigatorKey.currentContext!;
+    final deps = tester.widget<BuddyApp>(find.byType(BuddyApp)).dependencies;
     unawaited(showMessenger(nav, deps));
     await tester.pumpAndSettle();
     return service;
@@ -123,7 +123,7 @@ void main() {
     'the feed profile menu opens store and wallet without invitations',
     (tester) async {
       SharedPreferences.setMockInitialValues({
-        'aseman.session':
+        'buddy.session':
             '{"account_id":"00000000000000010000000000000001","handle":"test",'
             '"token":"x","private_key":"","public_key":"",'
             '"home_space_id":"00000000000000010000000000000002"}',
@@ -132,7 +132,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        AsemanApp(dependencies: AppDependencies.withService(_MessengerService())),
+        BuddyApp(dependencies: AppDependencies.withService(_MessengerService())),
       );
       await tester.pumpAndSettle();
       await tester.tap(profileAvatar());
@@ -224,10 +224,10 @@ void main() {
   Future<void> openHomeChats(
     WidgetTester tester,
     Size size, [
-    FakeAsemanService? service,
+    FakeBuddyService? service,
   ]) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -236,9 +236,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      AsemanApp(
+      BuddyApp(
         dependencies: AppDependencies.withService(
-          service ?? FakeAsemanService(),
+          service ?? FakeBuddyService(),
         ),
       ),
     );
@@ -259,8 +259,8 @@ void main() {
 
   /// Enough direct chats that the list is taller than either the phone tab
   /// or the desktop rail.
-  FakeAsemanService longChatList() {
-    final service = FakeAsemanService();
+  FakeBuddyService longChatList() {
+    final service = FakeBuddyService();
     service.chats = [
       ...service.chats,
       for (var i = 0; i < 24; i++)
@@ -503,16 +503,16 @@ void main() {
     await tester.tap(inChat(find.byTooltip('Send')));
     await tester.pumpAndSettle();
     expect(service.sent, hasLength(1));
-    expect(service.sent.single.space, FakeAsemanService.agentDirectId);
+    expect(service.sent.single.space, FakeBuddyService.agentDirectId);
     // A bare note names nobody: the founding peer of the direct space runs.
     expect(service.sent.single.mentions, isEmpty);
     // The read cursor follows the open chat.
-    expect(service.seen, contains(FakeAsemanService.agentDirectId));
+    expect(service.seen, contains(FakeBuddyService.agentDirectId));
   });
 
   const me = '00000000000000010000000000000001';
   const maya = '00000000000000010000000000000042';
-  const mayaRoom = '${FakeAsemanService.directId}/d1';
+  const mayaRoom = '${FakeBuddyService.directId}/d1';
 
   RoomMessage msg(
     String id,
@@ -523,7 +523,7 @@ void main() {
     DateTime? editedAt,
   }) => RoomMessage(
     id: id,
-    spaceId: FakeAsemanService.directId,
+    spaceId: FakeBuddyService.directId,
     roomId: 'd1',
     senderId: sender,
     body: body,
@@ -552,7 +552,7 @@ void main() {
         editedAt: DateTime(2026, 3, 4, 9, 4),
       ),
     ];
-    service.chatState[FakeAsemanService.directId] = RoomChatPage(
+    service.chatState[FakeBuddyService.directId] = RoomChatPage(
       typing: const ['Maya Chen'],
       peerSeenAt: DateTime(2026, 3, 4, 9, 2),
     );
@@ -674,7 +674,7 @@ void main() {
     service.chats = [
       ...service.chats,
       ChatSummary(
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'a2',
         spaceName: 'Atlas Collective',
         roomName: 'research',
@@ -718,8 +718,8 @@ void main() {
   });
 
   testWidgets('the Decillion assistant opens the chat with oneself', (tester) async {
-    // Personal Aseman is a normal inbox row on the chats rail (not a header
-    // shortcut). The home Aseman tab may already host the same chat.
+    // Personal Buddy is a normal inbox row on the chats rail (not a header
+    // shortcut). The home Buddy tab may already host the same chat.
     await openHomeChats(tester, const Size(1440, 900));
     expect(inMessenger(find.text('Decillion assistant')), findsOneWidget);
     await tester.tap(inMessenger(find.text('Decillion assistant')));

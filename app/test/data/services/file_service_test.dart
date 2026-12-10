@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/data/models/uploaded_file.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/data/models/uploaded_file.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 
-class _FileStubClient extends AsemanApiClient {
+class _FileStubClient extends BuddyApiClient {
   _FileStubClient() : super(baseUrl: 'http://localhost:8080');
 
   final Map<String, dynamic> files = {};
@@ -80,7 +80,7 @@ void main() {
   test('uploadFile stores bytes and returns metadata with content_url',
       () async {
     final client = _FileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
 
     final f = await service.uploadFile(
       'space-1',
@@ -103,7 +103,7 @@ void main() {
 
   test('downloadFile returns decoded payload', () async {
     final client = _FileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
     final f = await service.uploadFile(
       'space-1',
       name: 'notes.txt',
@@ -118,7 +118,7 @@ void main() {
   test('fetchSpaceFiles lists uploaded files and deleteFile removes them',
       () async {
     final client = _FileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
     await service.uploadFile('space-1',
         name: 'a.png', mime: 'image/png', bytes: Uint8List.fromList([1]));
     await service.uploadFile('space-1',
@@ -135,7 +135,7 @@ void main() {
   test('dmFileUpload sends Decillion voice metadata on users.dm_file_upload',
       () async {
     final client = _FileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
     final f = await service.dmFileUpload(
       'peer-1',
       name: 'voice-note.wav',
@@ -158,7 +158,7 @@ void main() {
 
   test('dmFileUpload omits voice fields for plain audio attachments', () async {
     final client = _FileStubClient();
-    final service = AsemanService(client);
+    final service = BuddyService(client);
     await service.dmFileUpload(
       'peer-1',
       name: 'song.mp3',

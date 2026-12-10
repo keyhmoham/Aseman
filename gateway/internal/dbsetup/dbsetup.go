@@ -36,7 +36,7 @@ import (
 
 // AdminSchema holds what only the container's entrypoint may read: the
 // generated secrets and the values that must outlive a redeploy.
-const AdminSchema = "aseman"
+const AdminSchema = "buddy"
 
 // Conn is a parsed connection URL.
 type Conn struct {
@@ -47,7 +47,7 @@ type Conn struct {
 }
 
 // EnvVars are the variables the URL may be in, first one wins.
-var EnvVars = []string{"ASEMAN_DATABASE_URL", "DATABASE_URL"}
+var EnvVars = []string{"BUDDY_DATABASE_URL", "DATABASE_URL"}
 
 // FromEnv reads the connection URL from the environment.
 func FromEnv(get func(string) string) (*Conn, error) {
@@ -302,7 +302,7 @@ type Result struct {
 }
 
 // RoleFor is the PostgreSQL role of a service.
-func RoleFor(name string) string { return "aseman_" + name }
+func RoleFor(name string) string { return "buddy_" + name }
 
 // Setup makes (or updates) a role and a schema for each named service and checks
 // that each can log in the way the services will, and lands in its own schema.

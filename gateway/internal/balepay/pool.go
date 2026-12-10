@@ -127,7 +127,7 @@ func (p *pool) charge(ctx context.Context, id, user string, amount int64, ref st
 		return insufficient, nil
 	case isUnusable(err):
 		c.disabled = true
-		p.log.Error("a gift card cannot be spent by this key: check ASEMAN_BALE_GIFT_CARD_CODES", "card", c.id, "error", err)
+		p.log.Error("a gift card cannot be spent by this key: check BUDDY_BALE_GIFT_CARD_CODES", "card", c.id, "error", err)
 		return unusable, nil
 	}
 	return 0, err

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/elpian/scope/scope_patch.dart';
+import 'package:buddy/src/elpian/scope/scope_patch.dart';
 
 void main() {
   group('ScopePatch.normalizeKey', () {

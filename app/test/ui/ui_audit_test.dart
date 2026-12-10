@@ -5,26 +5,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/account/presentation/account_panel.dart';
-import 'package:aseman/src/features/agents/presentation/agents_screen.dart';
-import 'package:aseman/src/features/home/presentation/space_settings_panel.dart';
-import 'package:aseman/src/features/home/presentation/widgets/routines_panel.dart';
-import 'package:aseman/src/features/home/presentation/widgets/space_facility_tabs.dart';
-import 'package:aseman/src/features/market/presentation/bots_store_screen.dart';
-import 'package:aseman/src/features/market/presentation/market_screen.dart';
-import 'package:aseman/src/features/messenger/presentation/chat_page.dart';
-import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_screen.dart';
-import 'package:aseman/src/features/settings/presentation/settings_screen.dart';
-import 'package:aseman/src/shared/widgets/workspace_header.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/account/presentation/account_panel.dart';
+import 'package:buddy/src/features/agents/presentation/agents_screen.dart';
+import 'package:buddy/src/features/home/presentation/space_settings_panel.dart';
+import 'package:buddy/src/features/home/presentation/widgets/routines_panel.dart';
+import 'package:buddy/src/features/home/presentation/widgets/space_facility_tabs.dart';
+import 'package:buddy/src/features/market/presentation/bots_store_screen.dart';
+import 'package:buddy/src/features/market/presentation/market_screen.dart';
+import 'package:buddy/src/features/messenger/presentation/chat_page.dart';
+import 'package:buddy/src/features/messenger/presentation/messenger_panel.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/features/settings/presentation/settings_screen.dart';
+import 'package:buddy/src/shared/widgets/workspace_header.dart';
 
-import '../fake_aseman_service.dart';
+import '../fake_buddy_service.dart';
 import '../features/admin/admin_fixtures.dart' show loadFonts;
 import '../home_nav.dart';
 
@@ -67,7 +67,7 @@ void main() {
   });
 
   AppDependencies deps() {
-    final d = AppDependencies.withService(FakeAsemanService());
+    final d = AppDependencies.withService(FakeBuddyService());
     d.sessionController.setSession(
       const Session(
         accountId: 'me',
@@ -75,7 +75,7 @@ void main() {
         token: 'x',
         privateKey: '',
         publicKey: '',
-        homeSpaceId: FakeAsemanService.homeId,
+        homeSpaceId: FakeBuddyService.homeId,
       ),
     );
     return d;
@@ -83,7 +83,7 @@ void main() {
 
   Future<void> seedSession() async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -143,13 +143,13 @@ void main() {
     'messenger': (d) => MessengerPanel(dependencies: d),
     'chat_direct': (d) => ChatPage(
           dependencies: d,
-          chat: FakeAsemanService()
+          chat: FakeBuddyService()
               .chats
               .firstWhere((c) => c.direct && !c.saved && !(c.peer?.isAgent ?? false)),
         ),
     'chat_agent': (d) => ChatPage(
           dependencies: d,
-          chat: FakeAsemanService()
+          chat: FakeBuddyService()
               .chats
               .firstWhere((c) => c.peer?.isAgent ?? false),
         ),
@@ -168,15 +168,15 @@ void main() {
             child: switch (tab) {
               'computer' => SpaceComputerTab(
                 dependencies: d,
-                spaceId: FakeAsemanService.atlasId,
+                spaceId: FakeBuddyService.atlasId,
               ),
               'memory' => SpaceMemoryTab(
                 dependencies: d,
-                spaceId: FakeAsemanService.atlasId,
+                spaceId: FakeBuddyService.atlasId,
               ),
               _ => SpacePreviewsTab(
                 dependencies: d,
-                spaceId: FakeAsemanService.atlasId,
+                spaceId: FakeBuddyService.atlasId,
               ),
             },
           ),
@@ -186,7 +186,7 @@ void main() {
       body: SpaceSettingsPanel(
         dependencies: d,
         space: const Workspace(
-          id: FakeAsemanService.atlasId,
+          id: FakeBuddyService.atlasId,
           ownerId: 'me',
           name: 'Atlas Collective',
         ),
@@ -195,7 +195,7 @@ void main() {
     'routines': (d) => Scaffold(
       body: RoutinesPanel(
         dependencies: d,
-        spaceId: FakeAsemanService.atlasId,
+        spaceId: FakeBuddyService.atlasId,
         roomId: 'room-1',
         roomName: 'General',
       ),
@@ -203,8 +203,8 @@ void main() {
   };
 
   // A fake service whose Atlas "general" room already holds a conversation.
-  FakeAsemanService roomService() {
-    final service = FakeAsemanService();
+  FakeBuddyService roomService() {
+    final service = FakeBuddyService();
     final t = DateTime(2026, 3, 4, 9, 30);
     RoomMessage msg(
       String id,
@@ -214,14 +214,14 @@ void main() {
       String kind = 'message',
     }) => RoomMessage(
       id: id,
-      spaceId: FakeAsemanService.atlasId,
+      spaceId: FakeBuddyService.atlasId,
       roomId: 'a1',
       senderId: sender,
       body: body,
       kind: kind,
       createdAt: t.add(Duration(minutes: minute)),
     );
-    service.roomMessages['${FakeAsemanService.atlasId}/a1'] = [
+    service.roomMessages['${FakeBuddyService.atlasId}/a1'] = [
       msg(
         'm1',
         '00000000000000010000000000000042',
@@ -271,7 +271,7 @@ void main() {
       Future<void> app(
         String name, [
         Future<void> Function()? interact,
-        FakeAsemanService? service,
+        FakeBuddyService? service,
       ]) async {
         await seedSession();
         final errors = await capture(
@@ -280,9 +280,9 @@ void main() {
           '${size.key}_$name',
           () async {
             await tester.pumpWidget(
-              AsemanApp(
+              BuddyApp(
                 dependencies: AppDependencies.withService(
-                  service ?? FakeAsemanService(),
+                  service ?? FakeBuddyService(),
                 ),
               ),
             );
@@ -303,9 +303,9 @@ void main() {
       }
 
       Future<void> openMessages() async {
-        final nav = AsemanApp.navigatorKey.currentContext!;
+        final nav = BuddyApp.navigatorKey.currentContext!;
         final deps = tester
-            .widget<AsemanApp>(find.byType(AsemanApp))
+            .widget<BuddyApp>(find.byType(BuddyApp))
             .dependencies;
         unawaited(showMessenger(nav, deps));
         await tester.pumpAndSettle();
@@ -444,8 +444,8 @@ void main() {
         '${size.key}_auth',
         () async {
           await tester.pumpWidget(
-            AsemanApp(
-              dependencies: AppDependencies.withService(FakeAsemanService()),
+            BuddyApp(
+              dependencies: AppDependencies.withService(FakeBuddyService()),
             ),
           );
           await tester.pumpAndSettle();

@@ -1,14 +1,14 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/data/models/uploaded_file.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/forward_message_sheet.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/room_chat.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/data/models/uploaded_file.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/forward_message_sheet.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/room_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
-class _Service extends FakeAsemanService {
+class _Service extends FakeBuddyService {
   final sent = <({String space, String room, String body, List<String> files})>[];
 
   @override
@@ -29,7 +29,7 @@ RoomMessage _msg({
 }) =>
     RoomMessage(
       id: 'm1',
-      spaceId: FakeAsemanService.atlasId,
+      spaceId: FakeBuddyService.atlasId,
       roomId: 'a1',
       senderId: '00000000000000010000000000000042',
       senderName: 'Maya Chen',
@@ -66,7 +66,7 @@ void main() {
           messages: [message],
           me: '00000000000000010000000000000001',
           dependencies: AppDependencies.withService(service),
-          spaceId: FakeAsemanService.atlasId,
+          spaceId: FakeBuddyService.atlasId,
           roomId: 'a1',
           bare: true,
         ),
@@ -91,7 +91,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(service.sent, hasLength(1));
-    expect(service.sent.single.space, FakeAsemanService.directId);
+    expect(service.sent.single.space, FakeBuddyService.directId);
     expect(service.sent.single.files, ['f1']);
     expect(service.sent.single.body, contains('Look'));
     expect(service.sent.single.body, contains('Forwarded from'));
@@ -109,7 +109,7 @@ void main() {
                 dependencies: AppDependencies.withService(service),
                 message: _msg(),
                 fromName: 'Sam',
-                excludeSpaceId: FakeAsemanService.directId,
+                excludeSpaceId: FakeBuddyService.directId,
                 excludeRoomId: 'd1'),
             child: const Text('Open'),
           ),
@@ -126,7 +126,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Forward'));
     await tester.pumpAndSettle();
 
-    expect(service.sent.single.space, FakeAsemanService.atlasId);
+    expect(service.sent.single.space, FakeBuddyService.atlasId);
     expect(service.sent.single.room, 'a1');
     expect(service.sent.single.body, contains('Forwarded from **Sam**'));
   });

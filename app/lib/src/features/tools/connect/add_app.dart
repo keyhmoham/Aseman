@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/bot_avatar.dart';
 import '../../../shared/widgets/skeleton.dart';
@@ -17,7 +17,7 @@ import 'mcp_sign_in.dart';
 /// account asks them to sign in right after it is added. Returns whether
 /// something was added. Opens as a dialog on wide screens and a bottom sheet
 /// on phones, like the app's other forms.
-Future<bool> showAddApp(BuildContext context, AsemanService service,
+Future<bool> showAddApp(BuildContext context, BuddyService service,
         {required String spaceId}) async =>
     await showAppForm<bool>(
         context, AddAppDialog(service: service, spaceId: spaceId)) ==
@@ -51,7 +51,7 @@ String mcpAddFailure(Object error) {
 
 class AddAppDialog extends StatefulWidget {
   const AddAppDialog({super.key, required this.service, required this.spaceId});
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   @override

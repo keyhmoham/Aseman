@@ -13,7 +13,7 @@ import '../../shared/widgets/avatar.dart';
 import '../../shared/widgets/avatar_face.dart';
 import '../../shared/widgets/overlay_panels.dart';
 
-/// Persisted look of an AI agent avatar (Aseman or any other agent DM).
+/// Persisted look of an AI agent avatar (Buddy or any other agent DM).
 ///
 /// Platform default comes from the agent's profile ([platform]). A person's
 /// customization is stored on this device under their account id and is shown
@@ -27,9 +27,9 @@ class BrainAvatarPrefs {
     this.userId = '',
   });
 
-  static const skinKey = 'aseman.brain.avatar.skin';
-  static const hairKey = 'aseman.brain.avatar.hair';
-  static const accentKey = 'aseman.brain.avatar.accent';
+  static const skinKey = 'buddy.brain.avatar.skin';
+  static const hairKey = 'buddy.brain.avatar.hair';
+  static const accentKey = 'buddy.brain.avatar.accent';
 
   /// Bumped on every [save] so every mounted [AgentHumanoidAvatar] reloads.
   static final ValueNotifier<int> revision = ValueNotifier(0);
@@ -51,7 +51,7 @@ class BrainAvatarPrefs {
   /// Optional override; null means use the app accent.
   final int? accentArgb;
 
-  /// Empty for personal Aseman; otherwise the agent account/bot id.
+  /// Empty for personal Buddy; otherwise the agent account/bot id.
   final String agentId;
 
   /// The person this personalization belongs to (empty = legacy device key).
@@ -79,33 +79,33 @@ class BrainAvatarPrefs {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? skinKey
-          : 'aseman.brain.by.$userId.avatar.skin';
+          : 'buddy.brain.by.$userId.avatar.skin';
     }
     return userId.isEmpty
-        ? 'aseman.agent.$agentId.avatar.skin'
-        : 'aseman.agent.$agentId.by.$userId.avatar.skin';
+        ? 'buddy.agent.$agentId.avatar.skin'
+        : 'buddy.agent.$agentId.by.$userId.avatar.skin';
   }
 
   static String _hairKeyFor(String agentId, String userId) {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? hairKey
-          : 'aseman.brain.by.$userId.avatar.hair';
+          : 'buddy.brain.by.$userId.avatar.hair';
     }
     return userId.isEmpty
-        ? 'aseman.agent.$agentId.avatar.hair'
-        : 'aseman.agent.$agentId.by.$userId.avatar.hair';
+        ? 'buddy.agent.$agentId.avatar.hair'
+        : 'buddy.agent.$agentId.by.$userId.avatar.hair';
   }
 
   static String _accentKeyFor(String agentId, String userId) {
     if (agentId.isEmpty) {
       return userId.isEmpty
           ? accentKey
-          : 'aseman.brain.by.$userId.avatar.accent';
+          : 'buddy.brain.by.$userId.avatar.accent';
     }
     return userId.isEmpty
-        ? 'aseman.agent.$agentId.avatar.accent'
-        : 'aseman.agent.$agentId.by.$userId.avatar.accent';
+        ? 'buddy.agent.$agentId.avatar.accent'
+        : 'buddy.agent.$agentId.by.$userId.avatar.accent';
   }
 
   static const skinTones = <Color>[
@@ -271,7 +271,7 @@ class _HairStyle {
   final Color color;
 }
 
-/// Soft 3D companion avatar (Grok/Dots-like clay volume) for Aseman and agents.
+/// Soft 3D companion avatar (Grok/Dots-like clay volume) for Buddy and agents.
 class BrainAvatar extends StatefulWidget {
   const BrainAvatar({
     super.key,

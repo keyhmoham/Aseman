@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import 'live_speaker.dart';
 import 'live_voice_model.dart';
 
@@ -39,15 +39,15 @@ abstract class LiveVoiceBackend {
   Future<void> confirm(String proposalId, {required bool approve});
 }
 
-/// The live voice backend of one direct chat (your own Aseman, or an agent),
+/// The live voice backend of one direct chat (your own Buddy, or an agent),
 /// over the node's `users` actions.
 class ServiceLiveVoiceBackend implements LiveVoiceBackend {
   ServiceLiveVoiceBackend(this.service, {required this.peer});
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The chat's peer id, as the messenger addresses it (your own id for your
-  /// personal Aseman).
+  /// personal Buddy).
   final String peer;
 
   String get _me => service.session?.accountId ?? '';

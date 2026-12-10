@@ -1,4 +1,4 @@
-package com.aseman.app
+package com.buddy.app
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -13,12 +13,12 @@ import io.flutter.plugin.common.MethodChannel
 // A FragmentActivity: the embedded Godot engine behind Scene3D
 // (packages/elpian_godot_native) runs in a fragment.
 //
-// Push: MethodChannel "aseman/push_notifications". Adding
+// Push: MethodChannel "buddy/push_notifications". Adding
 // android/app/google-services.json (and applying the Google Services Gradle
 // plugin) initializes Firebase so FCM tokens become available; without it
 // requestToken / currentToken return null gracefully.
 class MainActivity : FlutterFragmentActivity() {
-    private val pushChannel = "aseman/push_notifications"
+    private val pushChannel = "buddy/push_notifications"
     private var pendingTokenResult: MethodChannel.Result? = null
     private var cachedToken: String? = null
 

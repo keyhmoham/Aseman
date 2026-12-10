@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/keyhmoham/aseman/gateway/internal/balepay"
+	"github.com/keyhmoham/buddy/gateway/internal/balepay"
 )
 
 // BalePayments is the Bale payment service as the API uses it.

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/space.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 
 /// Opens the room's conversation threads and returns the one picked (the
@@ -13,7 +13,7 @@ import '../../../../shared/widgets/overlay_panels.dart';
 /// agents; the room's desk, files and members are shared by all of them.
 Future<RoomThread?> showRoomThreads(
   BuildContext context, {
-  required AsemanService service,
+  required BuddyService service,
   required String spaceId,
   required String roomId,
   required String currentId,
@@ -39,7 +39,7 @@ class RoomThreadsPanel extends StatefulWidget {
     required this.currentId,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   /// The room (its main thread's id).

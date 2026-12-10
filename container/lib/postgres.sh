@@ -2,23 +2,23 @@
 # everything Synapse, the gateway and every bridge store. There is no database
 # server in this container.
 #
-#   ASEMAN_DATABASE_URL (or DATABASE_URL)  postgresql://user:password@host:5432/postgres
+#   BUDDY_DATABASE_URL (or DATABASE_URL)  postgresql://user:password@host:5432/postgres
 #
 # Supabase: Connect → "Session pooler" (port 5432). Not "Direct connection"
 # (IPv6 only: Render and most hosts cannot reach it) and not "Transaction pooler"
 # (port 6543: no session state). The password must be percent-encoded.
 #
 # Supabase gives one database and no superuser, so each service gets its own
-# role and schema in it (aseman-gateway dbsetup does that, see
+# role and schema in it (buddy-gateway dbsetup does that, see
 # gateway/internal/dbsetup): synapse, gateway, mautrix_<bridge>. A service can
 # only see its own schema.
 
-GWBIN="${ASEMAN_GATEWAY_BIN:-/usr/local/bin/aseman-gateway}"
+GWBIN="${BUDDY_GATEWAY_BIN:-/usr/local/bin/buddy-gateway}"
 
 # db_require stops with a plain message when there is no database to use.
 db_require() {
-  [ -n "${ASEMAN_DATABASE_URL:-}${DATABASE_URL:-}" ] && return 0
-  die "no database. Set ASEMAN_DATABASE_URL to the PostgreSQL connection string. Supabase: project → Connect → Session pooler (host aws-…pooler.supabase.com, port 5432, user postgres.<project ref>). In Render: the service's Environment tab."
+  [ -n "${BUDDY_DATABASE_URL:-}${DATABASE_URL:-}" ] && return 0
+  die "no database. Set BUDDY_DATABASE_URL to the PostgreSQL connection string. Supabase: project → Connect → Session pooler (host aws-…pooler.supabase.com, port 5432, user postgres.<project ref>). In Render: the service's Environment tab."
 }
 
 # db_setup NAME... makes a role and a schema for each service (safe to repeat)

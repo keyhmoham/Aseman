@@ -1,6 +1,6 @@
-# Aseman Peyda
+# Buddy Peyda
 
-One workflow installer that brings up the **aseman-peyda** organization and platform on Decillion, with **Peyda** as its product: a search engine for the Iranian web.
+One workflow installer that brings up the **buddy-peyda** organization and platform on Decillion, with **Peyda** as its product: a search engine for the Iranian web.
 
 - **GLiNER2** ([fastino-ai/GLiNER2](https://github.com/fastino-ai/GLiNER2)) reads a query and turns it into a structured *frame*: domains, intent, and slots (product, brand, city, origin, destination, date, price range…).
 - **iran-mcp** ([sepehr071/iran-mcp](https://github.com/sepehr071/iran-mcp)) is the search backend: the frame is turned into tool calls on 61 Iranian sites (Digikala, Torob, Divar, Snapp, MrBilit, Paziresh24, Kilid, TGJU, news, Wikipedia…), asked in parallel.
@@ -10,7 +10,7 @@ One workflow installer that brings up the **aseman-peyda** organization and plat
 
 ```
                          ┌──────────────────────── Decillion node ────────────────────────┐
- person ──► Peyda        │ platform "aseman-peyda"  /v1/platforms/aseman-peyda/app/       │
+ person ──► Peyda        │ platform "buddy-peyda"  /v1/platforms/buddy-peyda/app/       │
  (Elpian)   frontend ────┼─► project "Peyda" (one computer)                               │
                          │     Peyda server (FastAPI)                                      │
    plain search ─────────┼──►   GLiNER2 ─► frame ─► iran-mcp gateway ─► 61 stdio servers ─► sites
@@ -30,17 +30,17 @@ The installer creates an organization, invites people, makes keys and publishes 
 cd DecillionAIOS/services                         # the Decillion CLI lives in the DecillionAIOS repo
 go run ./cmd/decillion login                      # once
 
-W=../../Aseman/workflows/aseman-peyda             # this folder, from DecillionAIOS/services
+W=../../Buddy/workflows/buddy-peyda             # this folder, from DecillionAIOS/services
 A="--assets $W/app=app/ --assets $W/agents=agents/ --assets $W/brief=brief/"
 
-go run ./cmd/decillion workflow validate $W/aseman-peyda.json $A
-go run ./cmd/decillion workflow plan     $W/aseman-peyda.json $A team='["sara"]'
+go run ./cmd/decillion workflow validate $W/buddy-peyda.json $A
+go run ./cmd/decillion workflow plan     $W/buddy-peyda.json $A team='["sara"]'
 
 IRAN_PROXY_URL=http://user:pass@iran-proxy:3128 \
-go run ./cmd/decillion workflow run      $W/aseman-peyda.json $A team='["sara"]'
+go run ./cmd/decillion workflow run      $W/buddy-peyda.json $A team='["sara"]'
 ```
 
-Or in the console: **Developer API → Build → Workflows**. Open `aseman-peyda.json`, add the three folders as assets, give the inputs and secrets, Validate, Plan, Run.
+Or in the console: **Developer API → Build → Workflows**. Open `buddy-peyda.json`, add the three folders as assets, give the inputs and secrets, Validate, Plan, Run.
 
 The first run takes a while, often 15 to 30 minutes, and the workflow waits for it (CPU PyTorch, GLiNER2 and its ~600 MB checkpoint, 61 pinned iran-mcp packages, the test suite, a smoke test with the real model). Reruns are quick.
 
@@ -48,7 +48,7 @@ The first run takes a while, often 15 to 30 minutes, and the workflow waits for 
 
 | Input | Default | |
 | --- | --- | --- |
-| `org`, `platform_name`, `platform_slug` | `aseman-peyda` | the organization and its platform (`/v1/platforms/<slug>/app/`) |
+| `org`, `platform_name`, `platform_slug` | `buddy-peyda` | the organization and its platform (`/v1/platforms/<slug>/app/`) |
 | `product` | `Peyda` | the product, and the title of its app |
 | `team` | `[]` | handles invited as developers |
 | `agent_model` | empty | the agents' model, exactly as your node's LLM provider lists it. **Set it** if the run stops with `model gpt-4o-mini is not offered by <provider>`: the node's fallback model is not offered by every provider. Pass it as `agent_model=<id>` |
@@ -70,10 +70,10 @@ Every entity is an **upsert**: found by name, created when missing, updated when
 
 | Step | Resource | Rerun |
 | --- | --- | --- |
-| `org` | organization `aseman-peyda` | unchanged |
+| `org` | organization `buddy-peyda` | unchanged |
 | `team` | members, by handle | role updated if it differs |
 | `platform` | platform, by slug | renamed if the name differs |
-| `ops_key` | API key `aseman-peyda-ops`, bound to the platform | permissions and limits updated; the secret is shown only when created |
+| `ops_key` | API key `buddy-peyda-ops`, bound to the platform | permissions and limits updated; the secret is shown only when created |
 | `space`, `rooms` | project *Peyda*, rooms *Build* and *Operations* | updated if they differ |
 | `agents` | **Peyda Analyst** and **Peyda Builder**, each installed in the project | instructions and model updated in place |
 | `egress_now`, `egress_need`, `egress` | the project's network policy (with `google_maps`: also `codeload.github.com`, `storage.googleapis.com`, `google.com`, `*.google.com`, `*.gstatic.com`, `*.googleusercontent.com`, `*.ggpht.com`) | read; extended only when a needed host is missing (adds to the allowlist, keeps what is there, leaves `allow_all` alone); a rerun finds nothing to add |
@@ -135,7 +135,7 @@ Two engine limits shaped it. Elpian has no scroll-to-end, so a chat keeps the tw
 
 ```bash
 # Python server: the real MCP protocol against a fake iran-mcp server, the loop against a scripted agent
-cd workflows/aseman-peyda/app && python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt \
+cd workflows/buddy-peyda/app && python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt \
   && .venv/bin/pip install pytest pytest-asyncio httpx && .venv/bin/python -m pytest -q      # 105 tests
 
 # The installer: check it against a node with `decillion workflow validate` / `plan` (see "Run it")

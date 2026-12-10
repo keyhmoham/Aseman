@@ -1,15 +1,15 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/message_edit_history.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/room_chat.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/message_edit_history.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/room_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 RoomMessage _msg(String id, String body, {DateTime? editedAt}) => RoomMessage(
       id: id,
-      spaceId: FakeAsemanService.atlasId,
+      spaceId: FakeBuddyService.atlasId,
       roomId: 'a1',
       senderId: '00000000000000010000000000000001',
       body: body,
@@ -20,8 +20,8 @@ RoomMessage _msg(String id, String body, {DateTime? editedAt}) => RoomMessage(
 void main() {
   testWidgets('edited label opens the history of earlier wording',
       (tester) async {
-    final service = FakeAsemanService();
-    final key = '${FakeAsemanService.atlasId}/a1';
+    final service = FakeBuddyService();
+    final key = '${FakeBuddyService.atlasId}/a1';
     service.roomMessages[key] = [
       _msg('m1', 'Final text', editedAt: DateTime.utc(2026, 3, 4, 9, 5)),
     ];
@@ -39,7 +39,7 @@ void main() {
           messages: service.roomMessages[key]!,
           me: '00000000000000010000000000000001',
           dependencies: AppDependencies.withService(service),
-          spaceId: FakeAsemanService.atlasId,
+          spaceId: FakeBuddyService.atlasId,
           roomId: 'a1',
           bare: true,
         ),
@@ -61,10 +61,10 @@ void main() {
 
   testWidgets('showMessageEditHistory loads versions from the service',
       (tester) async {
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     final message =
         _msg('m2', 'Now', editedAt: DateTime.utc(2026, 3, 4, 10));
-    service.roomMessages['${FakeAsemanService.atlasId}/a1'] = [message];
+    service.roomMessages['${FakeBuddyService.atlasId}/a1'] = [message];
     service.messageEdits['m2'] = [
       MessageEditVersion(body: 'Before', at: DateTime.utc(2026, 3, 4, 9)),
     ];

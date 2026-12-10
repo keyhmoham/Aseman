@@ -1,16 +1,16 @@
 import 'dart:typed_data';
 
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/uploaded_file.dart';
-import 'package:aseman/src/features/assistant/home_assistant.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/attachment_bubble.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/uploaded_file.dart';
+import 'package:buddy/src/features/assistant/home_assistant.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/attachment_bubble.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 /// A node with one approval waiting and one task that needs the person.
-class _Node extends FakeAsemanService {
+class _Node extends FakeBuddyService {
   final calls = <String>[];
   bool answered = false;
 

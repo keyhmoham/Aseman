@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // Errors a send can fail with. The API shows their text to the person.

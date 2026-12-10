@@ -1,9 +1,9 @@
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
-import 'package:aseman/src/features/bridges/network_mark.dart';
-import 'package:aseman/src/features/messenger/presentation/chats_page.dart';
-import 'package:aseman/src/features/messenger/presentation/messenger_panel.dart';
-import 'package:aseman/src/shared/widgets/floating_chat_header.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/features/bridges/bridged_chat_page.dart';
+import 'package:buddy/src/features/bridges/network_mark.dart';
+import 'package:buddy/src/features/messenger/presentation/chats_page.dart';
+import 'package:buddy/src/features/messenger/presentation/messenger_panel.dart';
+import 'package:buddy/src/shared/widgets/floating_chat_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -26,20 +26,20 @@ const String kWorkflowStarter = '''{
 ''';
 
 /// The Decillion node only accepts its own names. A document opened from
-/// Aseman is rewritten in place: the format key and the toolchain names.
+/// Buddy is rewritten in place: the format key and the toolchain names.
 String decillionWorkflowDocument(String text) {
   return text
       .replaceAll(
-        'https://raw.githubusercontent.com/keyhmoham/Aseman/main/docs/workflows/workflow.schema.json',
+        'https://raw.githubusercontent.com/keyhmoham/Buddy/main/docs/workflows/workflow.schema.json',
         'https://raw.githubusercontent.com/keyhmoham/Decillion/main/docs/workflows/workflow.schema.json',
       )
-      .replaceAll('aseman_workflow', 'decillion_workflow')
-      .replaceAll('ASEMAN_DEVELOPER_API_URL', 'DECILLION_DEVELOPER_API_URL')
-      .replaceAll('ASEMAN_DEVELOPER_KEY', 'DECILLION_DEVELOPER_KEY')
-      .replaceAll('ASEMAN_APPUI_ROOT', 'DECILLION_APPUI_ROOT')
-      .replaceAll('/opt/aseman-appui', '/opt/decillion-appui')
-      .replaceAll('aseman-elpian', 'decillion-elpian')
-      .replaceAll('aseman-appui', 'decillion-appui');
+      .replaceAll('buddy_workflow', 'decillion_workflow')
+      .replaceAll('BUDDY_DEVELOPER_API_URL', 'DECILLION_DEVELOPER_API_URL')
+      .replaceAll('BUDDY_DEVELOPER_KEY', 'DECILLION_DEVELOPER_KEY')
+      .replaceAll('BUDDY_APPUI_ROOT', 'DECILLION_APPUI_ROOT')
+      .replaceAll('/opt/buddy-appui', '/opt/decillion-appui')
+      .replaceAll('buddy-elpian', 'decillion-elpian')
+      .replaceAll('buddy-appui', 'decillion-appui');
 }
 
 String? _jsonProblem(String text, {bool object = true}) {
@@ -519,7 +519,7 @@ class _RunDialog extends StatefulWidget {
     required this.run,
     required this.onResume,
   });
-  final AsemanService service;
+  final BuddyService service;
   final String org;
   final _Json run;
   final void Function(String id) onResume;

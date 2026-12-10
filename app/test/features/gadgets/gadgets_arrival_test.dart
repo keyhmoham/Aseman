@@ -1,10 +1,10 @@
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/features/gadgets/data/gadgets_api.dart';
-import 'package:aseman/src/features/gadgets/presentation/gadgets_controller.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/features/gadgets/data/gadgets_api.dart';
+import 'package:buddy/src/features/gadgets/presentation/gadgets_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 /// A node whose gadget list the test edits between refreshes.
 class _Node {
@@ -46,7 +46,7 @@ void main() {
 
   setUp(() {
     node = _Node();
-    deps = AppDependencies.withService(FakeAsemanService());
+    deps = AppDependencies.withService(FakeBuddyService());
     deps.sessionController.setSession(
       const Session(
         accountId: 'me',

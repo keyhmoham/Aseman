@@ -15,7 +15,7 @@ import (
 
 const (
 	secret = "provisioning_secret_0123456789"
-	alice  = "@aseman_0000000000000001abcdefabcdefabcd:s.test"
+	alice  = "@buddy_0000000000000001abcdefabcdefabcd:s.test"
 )
 
 // fakeBridge is a megabridge: it checks the secret and user_id on every call
@@ -233,11 +233,11 @@ func TestReady(t *testing.T) {
 }
 
 // Against a real mautrix bridge started by hand (see docs): set
-// ASEMAN_TEST_BRIDGE_URL, ASEMAN_TEST_BRIDGE_SECRET and ASEMAN_TEST_BRIDGE_USER.
+// BUDDY_TEST_BRIDGE_URL, BUDDY_TEST_BRIDGE_SECRET and BUDDY_TEST_BRIDGE_USER.
 func TestRealBridge(t *testing.T) {
-	url, sec, user := os.Getenv("ASEMAN_TEST_BRIDGE_URL"), os.Getenv("ASEMAN_TEST_BRIDGE_SECRET"), os.Getenv("ASEMAN_TEST_BRIDGE_USER")
+	url, sec, user := os.Getenv("BUDDY_TEST_BRIDGE_URL"), os.Getenv("BUDDY_TEST_BRIDGE_SECRET"), os.Getenv("BUDDY_TEST_BRIDGE_USER")
 	if url == "" || sec == "" || user == "" {
-		t.Skip("set ASEMAN_TEST_BRIDGE_URL, _SECRET and _USER to run against a real bridge")
+		t.Skip("set BUDDY_TEST_BRIDGE_URL, _SECRET and _USER to run against a real bridge")
 	}
 	m := NewMega(Entry{URL: url, Secret: sec})
 	ctx := context.Background()

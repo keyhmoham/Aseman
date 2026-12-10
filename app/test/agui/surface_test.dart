@@ -1,5 +1,5 @@
-import 'package:aseman/src/agui/agui.dart';
-import 'package:aseman/src/features/tools/ui_kit/data_grid.dart';
+import 'package:buddy/src/agui/agui.dart';
+import 'package:buddy/src/features/tools/ui_kit/data_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -13,8 +13,8 @@ import 'theme_ui_spec.dart';
 /// Shared chrome (glass, sky, overlays) reads this extension instead of
 /// hard-coded constants so installed theme packs can restyle the whole app.
 @immutable
-class AsemanTokens extends ThemeExtension<AsemanTokens> {
-  const AsemanTokens({
+class BuddyTokens extends ThemeExtension<BuddyTokens> {
+  const BuddyTokens({
     required this.packId,
     required this.cardAlpha,
     required this.overlayAlpha,
@@ -188,16 +188,16 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
         _ => radiusInner,
       };
 
-  static AsemanTokens? maybeOf(BuildContext context) =>
-      Theme.of(context).extension<AsemanTokens>();
+  static BuddyTokens? maybeOf(BuildContext context) =>
+      Theme.of(context).extension<BuddyTokens>();
 
-  static AsemanTokens of(BuildContext context) =>
+  static BuddyTokens of(BuildContext context) =>
       maybeOf(context) ?? defaults(Theme.of(context).brightness);
 
-  static AsemanTokens defaults(Brightness brightness) =>
+  static BuddyTokens defaults(Brightness brightness) =>
       fromPack(DefaultThemePacks.kashi, brightness);
 
-  static AsemanTokens fromPack(ThemePack pack, Brightness brightness) {
+  static BuddyTokens fromPack(ThemePack pack, Brightness brightness) {
     final tokens = pack.tokens.forBrightness(brightness);
     final accent = tokens.accent ?? AppColors.primary;
     return fromTokens(
@@ -214,7 +214,7 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
     );
   }
 
-  static AsemanTokens fromTokens({
+  static BuddyTokens fromTokens({
     required String packId,
     required ThemeTokens tokens,
     required ThemeGraphics graphics,
@@ -228,7 +228,7 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
   }) {
     final brand = accent ?? tokens.accent ?? AppColors.primary;
     final unified = parts.unified || parts.overrides.isEmpty;
-    return AsemanTokens(
+    return BuddyTokens(
       packId: packId,
       cardAlpha: tokens.cardAlpha,
       overlayAlpha: tokens.overlayAlpha,
@@ -288,7 +288,7 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
   }
 
   @override
-  AsemanTokens copyWith({
+  BuddyTokens copyWith({
     String? packId,
     double? cardAlpha,
     double? overlayAlpha,
@@ -321,7 +321,7 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
     ThemePartColors? parts,
     ThemeUiSpec? ui,
   }) =>
-      AsemanTokens(
+      BuddyTokens(
         packId: packId ?? this.packId,
         cardAlpha: cardAlpha ?? this.cardAlpha,
         overlayAlpha: overlayAlpha ?? this.overlayAlpha,
@@ -356,8 +356,8 @@ class AsemanTokens extends ThemeExtension<AsemanTokens> {
       );
 
   @override
-  AsemanTokens lerp(ThemeExtension<AsemanTokens>? other, double t) {
-    if (other is! AsemanTokens) return this;
+  BuddyTokens lerp(ThemeExtension<BuddyTokens>? other, double t) {
+    if (other is! BuddyTokens) return this;
     if (t < 0.5) return this;
     return other;
   }

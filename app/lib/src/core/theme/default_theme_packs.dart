@@ -23,8 +23,8 @@ abstract final class DefaultThemePacks {
         meta: const ThemePackMeta(
           id: skyId,
           name: 'Sky',
-          description: 'Default Aseman glass and Material 3 Expressive look.',
-          author: 'Aseman',
+          description: 'Default Buddy glass and Material 3 Expressive look.',
+          author: 'Buddy',
           previewColors: [
             AppColors.primary,
             AppColors.cyan,
@@ -98,7 +98,7 @@ abstract final class DefaultThemePacks {
           id: contrastId,
           name: 'High contrast',
           description: 'Stronger borders, denser ink, reduced glass blur.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFF000000),
             Color(0xFFFFFFFF),
@@ -198,7 +198,7 @@ abstract final class DefaultThemePacks {
           id: compactId,
           name: 'Compact',
           description: 'Tighter spacing, smaller radii, phone tabs reordered.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFF5C6BC0),
             Color(0xFF26A69A),
@@ -300,7 +300,7 @@ abstract final class DefaultThemePacks {
           id: fluentId,
           name: 'Fluent',
           description: 'Sharp-ish corners, compact controls, highlight ink.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFF0078D4),
             Color(0xFF106EBE),
@@ -386,7 +386,7 @@ abstract final class DefaultThemePacks {
           id: neoBrutalId,
           name: 'Neo-brutal',
           description: 'Hard edges, thick borders, offset shadows.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFFFFE66D),
             Color(0xFF1A1A1A),
@@ -479,7 +479,7 @@ abstract final class DefaultThemePacks {
           id: cupertinoId,
           name: 'Cupertino',
           description: 'iOS-like continuous corners and highlight presses.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFF007AFF),
             Color(0xFF34C759),
@@ -636,7 +636,7 @@ abstract final class DefaultThemePacks {
           name: 'Paper',
           description:
               'Flat Material 3 Expressive. Warm paper, grey accent, hairline surfaces.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFFF6F1E8),
             Color(0xFF5E5E5E),
@@ -940,7 +940,7 @@ abstract final class DefaultThemePacks {
           description:
               'Isfahan tilework colours: lapis, firoozeh, saffron and anar on '
               'limestone paper, with a night-blue dark mode.',
-          author: 'Aseman',
+          author: 'Buddy',
           previewColors: [
             Color(0xFFF4F1EA),
             Color(0xFF23409A),

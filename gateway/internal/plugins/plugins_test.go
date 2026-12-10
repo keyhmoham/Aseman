@@ -8,10 +8,10 @@ import (
 	"testing"
 	"testing/fstest"
 
-	gatewayplugins "github.com/keyhmoham/aseman/gateway/plugins"
+	gatewayplugins "github.com/keyhmoham/buddy/gateway/plugins"
 
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/plugins"
 )
 
 func TestTheFirstPartyPluginsLoadAndAreValid(t *testing.T) {

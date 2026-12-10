@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the mautrix bridges named on the command line, at the version pinned in
-# the gateway's platform table (aseman-gateway platforms), into /out/bin.
+# the gateway's platform table (buddy-gateway platforms), into /out/bin.
 #
 # It builds each exactly as upstream's own Dockerfile does (Go, cgo against
 # libolm), without modifying the source: the bridges are AGPL-3.0 and are

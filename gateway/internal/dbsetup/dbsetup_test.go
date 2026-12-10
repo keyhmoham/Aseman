@@ -17,11 +17,11 @@ func TestParseDecodesAndDefaults(t *testing.T) {
 	if c.User != "postgres.abcd" || c.Password != "p@ss:w/rd%" || c.Host != "aws-0-eu-central-1.pooler.supabase.com" || c.Port != "5432" || c.Database != "postgres" {
 		t.Fatalf("%+v", c)
 	}
-	if c.Tenant() != "abcd" || c.LoginFor("aseman_synapse") != "aseman_synapse.abcd" || c.SSLMode() != "require" {
-		t.Fatalf("pooler: tenant=%q login=%q ssl=%q", c.Tenant(), c.LoginFor("aseman_synapse"), c.SSLMode())
+	if c.Tenant() != "abcd" || c.LoginFor("buddy_synapse") != "buddy_synapse.abcd" || c.SSLMode() != "require" {
+		t.Fatalf("pooler: tenant=%q login=%q ssl=%q", c.Tenant(), c.LoginFor("buddy_synapse"), c.SSLMode())
 	}
 	d, err := Parse("postgres://u:p@db:5432")
-	if err != nil || d.Database != "postgres" || d.Tenant() != "" || d.LoginFor("aseman_x") != "aseman_x" || d.SSLMode() != "prefer" {
+	if err != nil || d.Database != "postgres" || d.Tenant() != "" || d.LoginFor("buddy_x") != "buddy_x" || d.SSLMode() != "prefer" {
 		t.Fatalf("plain server: %+v %v", d, err)
 	}
 	// A dot in a plain server's user is not a Supabase tenant.
@@ -56,8 +56,8 @@ func TestTransactionPoolerIsRefused(t *testing.T) {
 
 func TestURIEscapesAndKeepsTLSSettings(t *testing.T) {
 	c, _ := Parse("postgres://postgres.abcd:p@h.pooler.supabase.com:5432/postgres?sslmode=verify-full&sslrootcert=/ca.crt&application_name=x")
-	u := c.URI("aseman_synapse.abcd", "a b/c")
-	for _, want := range []string{"aseman_synapse.abcd:a%20b%2Fc@", "sslmode=verify-full", "sslrootcert=%2Fca.crt"} {
+	u := c.URI("buddy_synapse.abcd", "a b/c")
+	for _, want := range []string{"buddy_synapse.abcd:a%20b%2Fc@", "sslmode=verify-full", "sslrootcert=%2Fca.crt"} {
 		if !strings.Contains(u, want) {
 			t.Errorf("%s lacks %q", u, want)
 		}
@@ -79,9 +79,9 @@ func TestADirectSupabaseHostGetsTheIPv6Hint(t *testing.T) {
 
 func adminConn(t *testing.T) *Conn {
 	t.Helper()
-	raw := os.Getenv("ASEMAN_TEST_ADMIN_DATABASE_URL")
+	raw := os.Getenv("BUDDY_TEST_ADMIN_DATABASE_URL")
 	if raw == "" {
-		t.Skip("needs ASEMAN_TEST_ADMIN_DATABASE_URL, an administrator of a throwaway PostgreSQL (CREATEROLE is enough; superuser is not needed)")
+		t.Skip("needs BUDDY_TEST_ADMIN_DATABASE_URL, an administrator of a throwaway PostgreSQL (CREATEROLE is enough; superuser is not needed)")
 	}
 	c, err := Parse(raw)
 	if err != nil {

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../app_dependencies.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/space.dart';
@@ -578,7 +578,7 @@ class _QuickAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+      color: AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppShape.controlOf(context)),
         side: BorderSide(color: AppSurfaces.cardBorder(scheme)),

@@ -1,6 +1,6 @@
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/features/rooms/presentation/room_chat_scroll.dart';
-import 'package:aseman/src/features/rooms/presentation/widgets/room_chat.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/features/rooms/presentation/room_chat_scroll.dart';
+import 'package:buddy/src/features/rooms/presentation/widgets/room_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

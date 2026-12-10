@@ -1094,7 +1094,7 @@ class _DirectoryAdminState extends _FormState<_DirectoryAdmin> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _field(trustDomain, 'Trust domain', help: 'e.g. aseman.internal'),
+              _field(trustDomain, 'Trust domain', help: 'e.g. buddy.internal'),
               _field(
                 bundleUrl,
                 'JWKS bundle URL',

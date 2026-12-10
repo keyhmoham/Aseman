@@ -10,7 +10,7 @@ import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/session_theme_sync.dart';
 import '../../../core/theme/theme_pack_controller.dart';
-import '../../../data/services/aseman_service.dart' show AuthConfig;
+import '../../../data/services/buddy_service.dart' show AuthConfig;
 import '../../../shared/widgets/app_brand.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/segmented_tab_bar.dart';
@@ -120,7 +120,7 @@ class _AuthGateState extends State<AuthGate> {
   }
 }
 
-/// Login / register screen against the Aseman auth namespace.
+/// Login / register screen against the Buddy auth namespace.
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key, required this.dependencies});
 
@@ -157,7 +157,7 @@ class _AuthScreenState extends State<AuthScreen>
   StreamSubscription<String>? _googleTokens;
   StreamSubscription<Object>? _googleErrors;
 
-  /// The platform this client signs people in to (null: main Aseman, or
+  /// The platform this client signs people in to (null: main Buddy, or
   /// not loaded yet).
   PlatformInfo? _platform;
 
@@ -187,7 +187,7 @@ class _AuthScreenState extends State<AuthScreen>
   }
 
   Future<void> _loadSso() async {
-    // Enterprise single sign-on is main Aseman's; a platform has its own
+    // Enterprise single sign-on is main Buddy's; a platform has its own
     // accounts.
     if (PlatformMode.active) return;
     if (returnedFromSso) {
@@ -487,7 +487,7 @@ class _AuthScreenState extends State<AuthScreen>
                             ? (_platform?.name.isNotEmpty == true
                                   ? _platform!.name
                                   : PlatformMode.slug)
-                            : 'Aseman',
+                            : 'Buddy',
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
                               fontWeight: FontWeight.w900,

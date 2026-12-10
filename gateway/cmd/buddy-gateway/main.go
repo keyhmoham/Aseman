@@ -1,10 +1,10 @@
-// Command aseman-gateway is the unified messenger API of an Aseman container.
+// Command buddy-gateway is the unified messenger API of a Buddy container.
 //
-//	aseman-gateway              run the gateway
-//	aseman-gateway healthcheck  exit 0 when a running gateway answers
-//	aseman-gateway platforms    print the bridges the container can run, as JSON
-//	aseman-gateway dbsetup NAME…   make a role and a schema in the database for each service; print how to connect, as JSON
-//	aseman-gateway kv get|set|random NAME   a secret kept in the database (set reads the value from stdin)
+//	buddy-gateway              run the gateway
+//	buddy-gateway healthcheck  exit 0 when a running gateway answers
+//	buddy-gateway platforms    print the bridges the container can run, as JSON
+//	buddy-gateway dbsetup NAME…   make a role and a schema in the database for each service; print how to connect, as JSON
+//	buddy-gateway kv get|set|random NAME   a secret kept in the database (set reads the value from stdin)
 //
 // It is configured only through the environment (see internal/config).
 package main
@@ -25,17 +25,17 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/api"
-	"github.com/keyhmoham/aseman/gateway/internal/balepay"
-	"github.com/keyhmoham/aseman/gateway/internal/config"
-	"github.com/keyhmoham/aseman/gateway/internal/dbsetup"
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/plugins"
-	"github.com/keyhmoham/aseman/gateway/internal/store"
-	gatewayplugins "github.com/keyhmoham/aseman/gateway/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/api"
+	"github.com/keyhmoham/buddy/gateway/internal/balepay"
+	"github.com/keyhmoham/buddy/gateway/internal/config"
+	"github.com/keyhmoham/buddy/gateway/internal/dbsetup"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
+	gatewayplugins "github.com/keyhmoham/buddy/gateway/plugins"
 )
 
 func main() {
@@ -101,7 +101,7 @@ func printPlatforms(w io.Writer) error {
 }
 
 func healthcheck() int {
-	addr := os.Getenv("ASEMAN_GATEWAY_ADDR")
+	addr := os.Getenv("BUDDY_GATEWAY_ADDR")
 	if addr == "" {
 		addr = "127.0.0.1:8480"
 	}
@@ -197,13 +197,13 @@ func run(log *slog.Logger) error {
 func dbSetupCmd(names []string) int {
 	c, err := dbsetup.FromEnv(os.Getenv)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 		return 1
 	}
-	logf := func(f string, a ...any) { fmt.Fprintf(os.Stderr, "[aseman] "+f+"\n", a...) }
+	logf := func(f string, a ...any) { fmt.Fprintf(os.Stderr, "[buddy] "+f+"\n", a...) }
 	res, err := dbsetup.Setup(context.Background(), c, names, logf)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 		return 1
 	}
 	enc := json.NewEncoder(os.Stdout)
@@ -219,18 +219,18 @@ func dbSetupCmd(names []string) int {
 // "get" found nothing.
 func kvCmd(args []string) int {
 	if len(args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: aseman-gateway kv get|set|random NAME")
+		fmt.Fprintln(os.Stderr, "usage: buddy-gateway kv get|set|random NAME")
 		return 2
 	}
 	c, err := dbsetup.FromEnv(os.Getenv)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 		return 1
 	}
 	ctx := context.Background()
 	db, err := c.Dial(ctx)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+		fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 		return 1
 	}
 	defer db.Close(ctx)
@@ -240,7 +240,7 @@ func kvCmd(args []string) int {
 	case "get":
 		v, ok, err := dbsetup.KVGet(ctx, db, name)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 			return 1
 		}
 		if !ok {
@@ -254,16 +254,16 @@ func kvCmd(args []string) int {
 			return 1
 		}
 		if out, err = dbsetup.KVSet(ctx, db, name, strings.TrimRight(string(in), "\n")); err != nil {
-			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 			return 1
 		}
 	case "random":
 		if out, err = dbsetup.KVRandom(ctx, db, name); err != nil {
-			fmt.Fprintln(os.Stderr, "[aseman] ERROR:", err)
+			fmt.Fprintln(os.Stderr, "[buddy] ERROR:", err)
 			return 1
 		}
 	default:
-		fmt.Fprintln(os.Stderr, "usage: aseman-gateway kv get|set|random NAME")
+		fmt.Fprintln(os.Stderr, "usage: buddy-gateway kv get|set|random NAME")
 		return 2
 	}
 	fmt.Println(out)

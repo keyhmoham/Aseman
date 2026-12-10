@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_connect_dialog.dart';
 import 'mcp_sign_in.dart';
@@ -61,7 +61,7 @@ class McpDirectoryView extends StatefulWidget {
     this.sign,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   /// Keys of the directory servers this space already has.

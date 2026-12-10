@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@zulipbot:aseman.local",
+ "bridge_bot": "@zulipbot:buddy.local",
  "command_prefix": "!zulip",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Login with your Zulip email and API token.",

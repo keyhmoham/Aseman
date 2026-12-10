@@ -24,8 +24,8 @@ final _platformHome = DeferredLoader(() => platform.loadLibrary());
 /// Loads a platform client's home.
 Future<void> loadPlatformHome() async => _platformHome.ensure();
 
-class AsemanApp extends StatefulWidget {
-  const AsemanApp({super.key, required this.dependencies});
+class BuddyApp extends StatefulWidget {
+  const BuddyApp({super.key, required this.dependencies});
 
   final AppDependencies dependencies;
 
@@ -34,10 +34,10 @@ class AsemanApp extends StatefulWidget {
   static final navigatorKey = GlobalKey<NavigatorState>();
 
   @override
-  State<AsemanApp> createState() => _AsemanAppState();
+  State<BuddyApp> createState() => _BuddyAppState();
 }
 
-class _AsemanAppState extends State<AsemanApp> {
+class _BuddyAppState extends State<BuddyApp> {
   final settings = AppSettingsController();
   final themePacks = ThemePackController();
   late final SessionThemeSync _sessionTheme = SessionThemeSync(
@@ -103,9 +103,9 @@ class _AsemanAppState extends State<AsemanApp> {
       child: ThemePackScope(
         controller: themePacks,
         child: MaterialApp(
-          navigatorKey: AsemanApp.navigatorKey,
+          navigatorKey: BuddyApp.navigatorKey,
           debugShowCheckedModeBanner: false,
-          title: PlatformMode.active ? PlatformMode.slug : 'Aseman',
+          title: PlatformMode.active ? PlatformMode.slug : 'Buddy',
           theme: AppTheme.lightWith(
             settings.accent,
             pack: themePacks.pack,
@@ -128,7 +128,7 @@ class _AsemanAppState extends State<AsemanApp> {
                   dependencies: widget.dependencies,
                   child: GadgetsOverlay(
                     dependencies: widget.dependencies,
-                    navigatorKey: AsemanApp.navigatorKey,
+                    navigatorKey: BuddyApp.navigatorKey,
                     child: child ?? const SizedBox.shrink(),
                   ),
                 ),
@@ -136,7 +136,7 @@ class _AsemanAppState extends State<AsemanApp> {
             ),
           ),
           // A platform's client opens on the platform's frontend.
-          // Deferred so main Aseman builds do not ship PlatformHome's
+          // Deferred so main Buddy builds do not ship PlatformHome's
           // Elpian host in the initial JS chunk.
           home: PlatformMode.active
               ? _DeferredPlatformHome(dependencies: widget.dependencies)

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_surfaces.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/design_language.dart';
 import '../../core/theme/theme_chrome.dart';
 
@@ -52,7 +52,7 @@ class GlassSurface extends StatelessWidget {
 
   OutlinedBorder _shape(BuildContext context, BorderRadius? radius) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     // [BorderRadius.zero] asks for a square, edge-to-edge surface (a whole
     // page or tab), not a card: the pack's card corners must not round it.
@@ -114,7 +114,7 @@ class GlassSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     final ink = card?.ink ??
         tokens?.language.interaction.ink ??
@@ -261,7 +261,7 @@ class GlassDrawerSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final corners = ThemeChrome.softCardCorners(context, AppShape.card);
     final r = corners.topLeft;
     final side = Directionality.of(context) == TextDirection.rtl

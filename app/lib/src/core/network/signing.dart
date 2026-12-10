@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:cryptography/cryptography.dart' as crypto;
 
-/// Client-side implementation of the Aseman request signing protocol.
+/// Client-side implementation of the Buddy request signing protocol.
 ///
 /// Every authenticated request is signed with the account's Ed25519 private
 /// key over the canonical payload:

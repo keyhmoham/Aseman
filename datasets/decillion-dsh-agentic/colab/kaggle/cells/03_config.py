@@ -2,7 +2,7 @@
 import json, os, glob
 
 MODEL_ID = 'Qwen/Qwen3.5-4B'
-REPO = 'https://github.com/keyhmoham/Aseman.git'
+REPO = 'https://github.com/keyhmoham/Buddy.git'
 BRANCH = 'main'                      # the branch that holds datasets/decillion-dsh-agentic
 
 WORK = '/kaggle/working'             # saved with the notebook output (20 GB): results only
@@ -10,7 +10,7 @@ TMP = '/tmp/decillion'               # not saved: repository, dataset, vLLM, sec
 OUT_DIR = f'{WORK}/decillion-qwen35-4b'
 CONFIG = f'{WORK}/run_config.json'
 SCRIPTS = f'{WORK}/scripts'
-REPO_DIR = f'{TMP}/Aseman'
+REPO_DIR = f'{TMP}/Buddy'
 DATA_DIR = f'{REPO_DIR}/datasets/decillion-dsh-agentic'
 DIST_DIR = f'{TMP}/dist'
 PREPARED_DIR = f'{TMP}/prepared'

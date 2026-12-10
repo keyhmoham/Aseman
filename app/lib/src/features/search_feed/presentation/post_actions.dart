@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../domain/feed_post.dart';
 import 'rich_post_parser.dart';
@@ -128,7 +128,7 @@ class _ReportPostDialogState extends State<_ReportPostDialog> {
                   child: Material(
                     color: _reason == key
                         ? scheme.errorContainer.withValues(alpha: .55)
-                        : AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+                        : AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                       side: BorderSide(
@@ -237,7 +237,7 @@ String postShareText(FeedPost post) {
     if (handle.isNotEmpty && handle != who) '($handle)',
   ].join(' ');
   final text = markupPlainText(post.body);
-  return '$byline on Aseman:\n\n$text';
+  return '$byline on Buddy:\n\n$text';
 }
 
 /// Opens the platform's share sheet (the share intent on Android, the
@@ -256,7 +256,7 @@ Future<void> sharePostExternally(BuildContext context, FeedPost post) async {
     await SharePlus.instance.share(
       ShareParams(
         text: text,
-        subject: 'A post on Aseman',
+        subject: 'A post on Buddy',
         sharePositionOrigin: origin,
       ),
     );

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // A network's chat list does not arrive at once: after a login its bridge makes one room per chat,

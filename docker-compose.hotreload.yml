@@ -1,4 +1,4 @@
-# Debug overlay for the Flutter client. `./aseman.sh up` adds this file so the
+# Debug overlay for the Flutter client. `./buddy.sh up` adds this file so the
 # app is served by `flutter run` (debug mode) and hot-reloads when source
 # changes, instead of building the release web image.
 #
@@ -10,19 +10,19 @@ services:
     build: !override
       context: ./app
       dockerfile: Dockerfile.debug
-    image: aseman/flutter-web:debug
+    image: buddy/flutter-web:debug
     init: true
     environment:
       DEVELOPER_API_BASE: ${DEVELOPER_API_BASE:-${DEVELOPER_DOMAIN:+https://${DEVELOPER_DOMAIN}/v1}}
       DECILLION_API_URL: ${DECILLION_API_URL:-https://preview.decillionai.com}
       DECILLION_API_HOST: ${DECILLION_API_HOST:-}
       DECILLION_API_RESOLVER: ${DECILLION_API_RESOLVER:-1.1.1.1 8.8.8.8}
-      ASEMAN_UID: ${ASEMAN_UID:-0}
-      ASEMAN_GID: ${ASEMAN_GID:-0}
+      BUDDY_UID: ${BUDDY_UID:-0}
+      BUDDY_GID: ${BUDDY_GID:-0}
     volumes: !override
       - ./app:/src
-      - ./app/deploy/nginx.debug.conf:/etc/nginx/aseman-debug.conf:ro
-      - ./app/tool/debug_server.sh:/usr/local/bin/aseman-debug-server:ro
+      - ./app/deploy/nginx.debug.conf:/etc/nginx/buddy-debug.conf:ro
+      - ./app/tool/debug_server.sh:/usr/local/bin/buddy-debug-server:ro
       - flutter-pub-cache:/root/.pub-cache
       - flutter-web-debug-dart-tool:/src/.dart_tool
     ports: !override

@@ -28,7 +28,7 @@ class Session {
   final String homeSpaceId;
   final String email;
 
-  /// The platform the account belongs to ('' for main Aseman).
+  /// The platform the account belongs to ('' for main Buddy).
   final String platformId;
 
   bool get isLoggedIn => token.isNotEmpty && accountId.isNotEmpty;
@@ -167,7 +167,7 @@ class DeviceSession {
 
 /// Persists the session across app launches.
 class SessionStore {
-  static const _key = 'aseman.session';
+  static const _key = 'buddy.session';
 
   static Future<Session?> load() async {
     final prefs = await SharedPreferences.getInstance();

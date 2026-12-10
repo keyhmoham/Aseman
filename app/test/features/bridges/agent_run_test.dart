@@ -1,13 +1,13 @@
 import 'dart:typed_data';
 
-import 'package:aseman/src/agui/agui.dart';
-import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
-import 'package:aseman/src/features/bridges/agent_reply.dart';
-import 'package:aseman/src/features/bridges/agent_widgets.dart';
+import 'package:buddy/src/agui/agui.dart';
+import 'package:buddy/src/data/repositories/agent_overlay_repository.dart';
+import 'package:buddy/src/features/bridges/agent_reply.dart';
+import 'package:buddy/src/features/bridges/agent_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 import 'fakes.dart';
 import 'themed.dart';
 
@@ -114,7 +114,7 @@ void main() {
     });
 
     testWidgets('an approval card or Elpian program in a reply acts on that thread', (tester) async {
-      final service = FakeAsemanService();
+      final service = FakeBuddyService();
       final e = AgentExchange(runId: 'r', instruction: 'x', startedAt: DateTime.now(), status: 'done', reply: 'Hello');
       await tester.pumpWidget(themedHost(
         themePacks.first,
@@ -133,8 +133,8 @@ void main() {
       tester.view.physicalSize = const Size(420, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final service = FakeAsemanService();
-      final file = await service.uploadFile(FakeAsemanService.homeId, name: 'report.pdf', mime: 'application/pdf', bytes: Uint8List.fromList([1, 2, 3]));
+      final service = FakeBuddyService();
+      final file = await service.uploadFile(FakeBuddyService.homeId, name: 'report.pdf', mime: 'application/pdf', bytes: Uint8List.fromList([1, 2, 3]));
       final e = AgentExchange(runId: 'r', instruction: 'x', startedAt: DateTime.now(), status: 'done', reply: 'Here', files: [file.id]);
       Widget card(AgentRichHost host) => themedHost(
             themePacks.first,

@@ -8,7 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_surfaces.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/design_language.dart';
 import '../../core/theme/halo_ring_cache.dart';
 import '../../core/theme/shell_layout.dart';
@@ -60,7 +60,7 @@ abstract final class FloatingAppBarLayout {
   /// Like [contentInset], but collapses when the active theme disables the
   /// floating workspace header / app bar slot.
   static double contentInsetOf(BuildContext context, bool compact) {
-    final ui = AsemanTokens.maybeOf(context)?.ui;
+    final ui = BuddyTokens.maybeOf(context)?.ui;
     if (ui != null &&
         (ui.isDisabled(FeatureSlots.workspaceHeader) ||
             ui.isDisabled(ThemeChromeSlots.workspaceHeader) ||
@@ -81,11 +81,11 @@ abstract final class FloatingAppBarLayout {
 /// Icon buttons inside the short pill: the theme's 48px target would force
 /// the bar taller than the avatar. Shape / ink follow the active pack.
 ButtonStyle _barIconStyle(BuildContext context) => context.barIconButtonStyle(
-  iconSize: (AsemanTokens.maybeOf(context)?.language.iconSize ?? 22) - 4,
+  iconSize: (BuddyTokens.maybeOf(context)?.language.iconSize ?? 22) - 4,
 );
 
 /// Shared floating top app bar of the workspace and the feed: a long glass
-/// pill over the page. ASEMAN sits in the middle. On the right: the widgets /
+/// pill over the page. BUDDY sits in the middle. On the right: the widgets /
 /// windows library, and on wide screens the account avatar beside it. Phones
 /// hide the avatar (profile lives in Home's You tab). On the workspace the
 /// left edge is a Home pill that returns to the chats list. On the feed the
@@ -262,7 +262,7 @@ class WorkspaceHeader extends StatelessWidget {
                   _KashiWordmark(persian: !(compact && room != null))
                 else
                   Text(
-                    'ASEMAN',
+                    'BUDDY',
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: compact ? 13.5 : 14.5,
@@ -584,7 +584,7 @@ class _HomePill extends StatelessWidget {
 
 /// A bell-shaped bump growing out of the right edge, tapering to nothing at
 /// its top and bottom. Used by the gadgets handle.
-/// Kashi top-bar wordmark: "aseman" with its Persian name, آسمان.
+/// Kashi top-bar wordmark: "buddy" with its Persian name, بادی.
 class _KashiWordmark extends StatelessWidget {
   const _KashiWordmark({this.persian = true});
 
@@ -595,14 +595,14 @@ class _KashiWordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
-      label: 'Aseman',
+      label: 'Buddy',
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            'aseman',
+            'buddy',
             maxLines: 1,
             style: TextStyle(
               fontSize: 18,
@@ -615,7 +615,7 @@ class _KashiWordmark extends StatelessWidget {
           if (persian) ...[
           const SizedBox(width: 6),
           Text(
-            'آسمان',
+            'بادی',
             maxLines: 1,
             textDirection: TextDirection.rtl,
             style: TextStyle(

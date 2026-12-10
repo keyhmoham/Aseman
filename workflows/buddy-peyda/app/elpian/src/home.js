@@ -42,7 +42,7 @@ function homeView(s, app) {
   var compact = isCompact();
   var ready = info.extractor && info.extractor.ready;
   var top = { type: "Row", props: { style: { padding: "8 12 0 12", gap: "4", alignItems: "center" } }, children: [
-    { type: "Expanded", children: [compact ? { type: "SizedBox" } : T("Aseman Peyda", "titleSmall", { color: "muted" })] },
+    { type: "Expanded", children: [compact ? { type: "SizedBox" } : T("Buddy Peyda", "titleSmall", { color: "muted" })] },
     signedIn() ? { type: "IconButton", key: "history", props: { icon: "history", tooltip: "Chat history", variant: "standard" },
       events: { tap: app.handler("open_history", function () { loadChats(); app.set({ mode: "history" }); }) } } : null,
   ].filter(Boolean) };
@@ -74,7 +74,7 @@ function homeView(s, app) {
       top,
       { type: "Expanded", children: [{ type: "ListView", children: [
         pageColumn([hero, searchField(s, app), modeCard(s, app), actions, examples, browse, foot,
-          T("Aseman Peyda · searches Digikala, Divar, Snapp, MrBilit, Paziresh24, Google Maps and more", "labelSmall", { color: "muted", textAlign: "center" })],
+          T("Buddy Peyda · searches Digikala, Divar, Snapp, MrBilit, Paziresh24, Google Maps and more", "labelSmall", { color: "muted", textAlign: "center" })],
           { maxWidth: 760, gap: compact ? "20" : "24" }),
       ] }] },
     ] },

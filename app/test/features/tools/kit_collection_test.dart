@@ -1,9 +1,9 @@
 // The UI kit's wider collection: every chart, table and app widget renders
 // with realistic data (light and dark, phone and desk widths) and sends its
 // events.
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/elpian/elpian.dart';
-import 'package:aseman/src/features/tools/ui_kit/kit.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/elpian/elpian.dart';
+import 'package:buddy/src/features/tools/ui_kit/kit.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,7 +101,7 @@ final Map<String, Map<String, dynamic>> samples = {
   },
   'WordCloud': {
     'data': [
-      for (final (i, w) in ['flutter', 'elpian', 'aseman', 'charts', 'material', 'expressive', 'agents', 'widgets'].indexed) {'text': w, 'value': 10 - i},
+      for (final (i, w) in ['flutter', 'elpian', 'buddy', 'charts', 'material', 'expressive', 'agents', 'widgets'].indexed) {'text': w, 'value': 10 - i},
     ],
   },
   'PivotTable': {
@@ -191,11 +191,11 @@ final Map<String, Map<String, dynamic>> samples = {
     'items': [
       {'label': 'Home', 'icon': 'home'},
       'Projects',
-      'Aseman',
+      'Buddy',
     ]
   },
   'Markdown': {
-    'text': '# Release notes\n\nThis is **bold**, *italic*, `code` and a [link](https://aseman.app).\n\n'
+    'text': '# Release notes\n\nThis is **bold**, *italic*, `code` and a [link](https://buddy.app).\n\n'
         '- one\n  - nested\n- [x] done task\n1. first\n\n> A quote\n\n```dart\nvoid main() {}\n```\n\n| Name | Value |\n|---|---|\n| a | 1 |\n\n---\n',
   },
   'LogView': {
@@ -203,7 +203,7 @@ final Map<String, Map<String, dynamic>> samples = {
     'lines': ['10:01:02 INFO starting build', '10:01:05 WARN slow step', {'time': '10:01:09', 'level': 'error', 'message': 'failed', 'source': 'cc'}],
   },
   'DiffView': {'title': 'main.dart', 'before': 'a\nb\nc\nd\ne\nf\ng\nh\ni\nj', 'after': 'a\nB\nc\nd\ne\nf\ng\nh\ni\nj\nk'},
-  'QRCode': {'data': 'https://aseman.app', 'label': 'Scan to open'},
+  'QRCode': {'data': 'https://buddy.app', 'label': 'Scan to open'},
 };
 
 Future<void> pump(WidgetTester tester, Map<String, dynamic> tree, {ThemeData? theme, double width = 420}) async {
@@ -324,7 +324,7 @@ void main() {
       return link == null;
     });
     link!.onTap!();
-    expect(got['link']?.last['href'], 'https://aseman.app');
+    expect(got['link']?.last['href'], 'https://buddy.app');
     expect(tester.takeException(), isNull);
   });
 

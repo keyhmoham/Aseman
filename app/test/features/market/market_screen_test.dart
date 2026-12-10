@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/features/market/presentation/bots_store_screen.dart';
-import 'package:aseman/src/features/market/presentation/market_screen.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/features/market/presentation/bots_store_screen.dart';
+import 'package:buddy/src/features/market/presentation/market_screen.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 void main() {
   testWidgets('agents and apps both offer add to', (tester) async {
@@ -13,7 +13,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: MarketScreen(
-            dependencies: AppDependencies.withService(FakeAsemanService()),
+            dependencies: AppDependencies.withService(FakeBuddyService()),
           ),
         ),
       ),
@@ -121,7 +121,7 @@ void main() {
     await tester.tap(find.text('Atlas Collective'));
     await tester.pumpAndSettle();
 
-    expect(service.installs, [('agent-0', FakeAsemanService.atlasId)]);
+    expect(service.installs, [('agent-0', FakeBuddyService.atlasId)]);
     expect(
       find.text('Field Agent 0 added to Atlas Collective'),
       findsOneWidget,
@@ -129,7 +129,7 @@ void main() {
   });
 }
 
-class _CatalogService extends FakeAsemanService {
+class _CatalogService extends FakeBuddyService {
   @override
   Future<List<MarketListing>> fetchMarket({
     String? type,

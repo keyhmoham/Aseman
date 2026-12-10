@@ -175,7 +175,7 @@ class FeedCanvasController extends ChangeNotifier {
 
   String get _prefsKey {
     final id = dependencies.sessionController.session?.accountId ?? '';
-    return 'aseman.feed.canvas.$id';
+    return 'buddy.feed.canvas.$id';
   }
 
   int get _topZ => placements.fold(0, (top, p) => math.max(top, p.z));

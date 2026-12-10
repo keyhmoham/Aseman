@@ -11,7 +11,7 @@ import '../../../core/formatting/billing_units.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/theme_roles.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/glass_surface.dart';
 import '../../../shared/widgets/overlay_panels.dart';
@@ -58,7 +58,7 @@ String _date(dynamic v) {
 /// as the person; the API itself is called with the keys made here.
 class DeveloperConsole extends StatefulWidget {
   const DeveloperConsole({super.key, required this.service});
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   State<DeveloperConsole> createState() => _DeveloperConsoleState();
@@ -114,7 +114,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
           Icons.layers_rounded),
       _DevPage(
           'Platform API',
-          'Every non-admin action for a full Aseman client',
+          'Every non-admin action for a full Buddy client',
           Icons.hub_outlined,
           Icons.hub_rounded),
       _DevPage(
@@ -591,7 +591,7 @@ Future<bool> _confirm(BuildContext context, String title, String body,
 /// Loads one view of the console and shows it once it is there.
 abstract class _Loaded extends StatefulWidget {
   const _Loaded({super.key, required this.service, this.org = 'personal'});
-  final AsemanService service;
+  final BuddyService service;
   final String org;
 }
 

@@ -3,22 +3,22 @@
 <plist version="1.0">
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Aseman uses the microphone for voice messages, dictation, and calls.</string>
+	<string>Buddy uses the microphone for voice messages, dictation, and calls.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Aseman uses the camera for video calls.</string>
+	<string>Buddy uses the camera for video calls.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Aseman</string>
+	<string>Buddy</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Aseman connects to your federated Aseman node on the local network.</string>
+	<string>Buddy connects to your federated Buddy node on the local network.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -37,7 +37,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>aseman</string>
+	<string>buddy</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../desk/presentation/desk_controller.dart';
 import '../../../desk/presentation/web/web_page_frame.dart';
 import 'attachment_bubble.dart';
@@ -11,7 +11,7 @@ import '../../../../shared/widgets/overlay_panels.dart';
 /// Resolve server report links through the current signed-in workspace client.
 /// Never attach credentials to an arbitrary external URL from model output.
 Future<void> openWorkspaceLink(
-    BuildContext context, AsemanService service, String link) async {
+    BuildContext context, BuddyService service, String link) async {
   try {
     final uri = Uri.tryParse(link);
     if (uri == null) throw const FormatException('Invalid link');
@@ -73,7 +73,7 @@ WorkspacePageTarget workspacePageTarget(BuildContext context) =>
 
 /// Opens [page] (a preview gateway path, /v1/proxy/<id>/…) in the app.
 Future<void> openWorkspacePage(
-    BuildContext context, AsemanService service, String page,
+    BuildContext context, BuddyService service, String page,
     {required String title}) async {
   switch (workspacePageTarget(context)) {
     case WorkspacePageTarget.desk:

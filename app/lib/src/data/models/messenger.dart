@@ -1,4 +1,4 @@
-/// The unified shapes the messenger gateway (`/_aseman/v1`) speaks, for every
+/// The unified shapes the messenger gateway (`/_buddy/v1`) speaks, for every
 /// network alike. What differs between networks is data in these (a chat's
 /// [BridgedCaps], a platform's flows), never a different type.
 library;

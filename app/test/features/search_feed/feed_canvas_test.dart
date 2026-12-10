@@ -3,20 +3,20 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/features/desk/domain/desk_models.dart';
-import 'package:aseman/src/features/desk/presentation/card_window.dart';
-import 'package:aseman/src/features/search_feed/presentation/feed_canvas.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/features/desk/domain/desk_models.dart';
+import 'package:buddy/src/features/desk/presentation/card_window.dart';
+import 'package:buddy/src/features/search_feed/presentation/feed_canvas.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 Finder windowChrome(String tooltip) => find.byWidgetPredicate(
   (widget) => widget is WindowChromeButton && widget.tooltip == tooltip,
 );
 
 FeedPinSource heatmap() => const FeedPinSource(
-  spaceId: FakeAsemanService.atlasId,
+  spaceId: FakeBuddyService.atlasId,
   spaceName: 'Atlas Collective',
   roomId: 'a1',
   roomName: 'general',
@@ -40,7 +40,7 @@ Future<FeedCanvasController> pumpDesk(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final controller = FeedCanvasController(
-    dependencies: AppDependencies.withService(FakeAsemanService()),
+    dependencies: AppDependencies.withService(FakeBuddyService()),
   );
   addTearDown(controller.dispose);
   controller.place(heatmap(), canvas: const Size(800, 600), asWidget: mobile);
@@ -72,7 +72,7 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     final first = FeedCanvasController(
       dependencies: AppDependencies.withService(service),
     );
@@ -104,7 +104,7 @@ void main() {
   ) async {
     final local = FeedPlacement(
       id: 'local-1',
-      spaceId: FakeAsemanService.atlasId,
+      spaceId: FakeBuddyService.atlasId,
       spaceName: 'Atlas Collective',
       roomId: 'a1',
       roomName: 'general',
@@ -113,11 +113,11 @@ void main() {
       widgetMode: true,
     );
     SharedPreferences.setMockInitialValues({
-      'aseman.feed.canvas.': jsonEncode({
+      'buddy.feed.canvas.': jsonEncode({
         'placements': [local.toJson()],
       }),
     });
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     final controller = FeedCanvasController(
       dependencies: AppDependencies.withService(service),
     );
@@ -241,7 +241,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final controller = FeedCanvasController(
-      dependencies: AppDependencies.withService(FakeAsemanService()),
+      dependencies: AppDependencies.withService(FakeBuddyService()),
     );
     addTearDown(controller.dispose);
     await tester.pumpWidget(

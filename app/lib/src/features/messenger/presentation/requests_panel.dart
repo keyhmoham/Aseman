@@ -5,7 +5,7 @@ import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/space.dart';
 import '../../../shared/widgets/app_form.dart';
@@ -166,7 +166,7 @@ class _PacketCard extends StatelessWidget {
     return Material(
       color: needsAnswer
           ? ThemeRoles.selectedFill(context)
-          : AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+          : AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
         side: BorderSide(

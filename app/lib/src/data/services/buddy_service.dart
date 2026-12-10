@@ -44,13 +44,13 @@ abstract final class BotEntityKeys {
   static const assetsPrefix = 'assets/';
 }
 
-/// The real, server-backed implementation of [AsemanService]. All calls go
-/// through the signed Aseman gateway, so every action runs with the signed
+/// The real, server-backed implementation of [BuddyService]. All calls go
+/// through the signed Buddy gateway, so every action runs with the signed
 /// in user's identity — including app backend asks.
-class AsemanService implements BackendService {
-  AsemanService(this.client);
+class BuddyService implements BackendService {
+  BuddyService(this.client);
 
-  final AsemanApiClient client;
+  final BuddyApiClient client;
 
   Session? get session => client.session;
 
@@ -66,7 +66,7 @@ class AsemanService implements BackendService {
   }) async {
     if (!BackendCapabilities.contains(namespace, action)) {
       throw ArgumentError.value('$namespace.$action', 'action',
-          'Action is not part of the Aseman client contract');
+          'Action is not part of the Buddy client contract');
     }
     final response = await client.call(
       namespace,
@@ -495,7 +495,7 @@ class AsemanService implements BackendService {
   // ── messenger (Decillion Expo: users.dm_*) ────────────────────────────────
 
   /// Personal DMs (`users.dm_threads`). Expo Home Personal drops `saved`
-  /// (Decillion / self notes) — those live on the Aseman tab. [kind] of
+  /// (Decillion / self notes) — those live on the Buddy tab. [kind] of
   /// `"room"` is empty here; use [fetchProjectChats] for Rooms.
   Future<List<ChatSummary>> fetchChats(
       {String kind = '', String query = '', bool includeSaved = false}) async {
@@ -507,7 +507,7 @@ class AsemanService implements BackendService {
     for (final row in list.whereType<Map>()) {
       try {
         final chat = ChatSummary.fromJson(row.cast<String, dynamic>());
-        if (includeSaved || !chat.isAseman) chats.add(chat);
+        if (includeSaved || !chat.isBuddy) chats.add(chat);
       } catch (_) {
         // Skip a bad thread — one corrupt last-message must not blank Chats.
       }
@@ -673,7 +673,7 @@ class AsemanService implements BackendService {
         : opened;
   }
 
-  /// Opens the caller's personal notes chat (Saved Messages / Aseman).
+  /// Opens the caller's personal notes chat (Saved Messages / Buddy).
   Future<ChatSummary> openSaved() async {
     final me = session?.accountId ?? '';
     final chat = await openDirect(me);
@@ -2910,7 +2910,7 @@ class AsemanService implements BackendService {
       actionMap('users', 'call_signal',
           body: {'id': id, 'kind': kind, 'payload': payload});
 
-  // ── brain (personal Aseman chat) ─────────────────────────────────────
+  // ── brain (personal Buddy chat) ─────────────────────────────────────
 
   Future<Map<String, dynamic>> brainConfirm(String message,
           {required bool approve}) =>

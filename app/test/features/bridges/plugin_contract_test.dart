@@ -1,4 +1,4 @@
-import 'package:aseman/src/features/bridges/plugins/plugin_contract.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_contract.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

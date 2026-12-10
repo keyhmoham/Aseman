@@ -15,7 +15,7 @@ Future<void> showMarketingPage(
       PanelScaffold(
         header: PanelHeader(
           title: title,
-          subtitle: 'About Aseman',
+          subtitle: 'About Buddy',
           icon: Icons.info_outline_rounded,
         ),
         body: ListView(
@@ -29,7 +29,7 @@ Future<void> showMarketingPage(
     );
 
 const pricingBlurb =
-    'Aseman is free to start. Buy credits for agent work, models and compute. '
+    'Buddy is free to start. Buy credits for agent work, models and compute. '
     'Granted and purchased credits appear in your wallet; projects spend from '
     'the balance of whoever pays for the work.';
 

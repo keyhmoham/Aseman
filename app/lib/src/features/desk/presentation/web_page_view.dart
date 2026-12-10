@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/settings/app_settings.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import 'web/web_page_frame.dart';
 import '../../../shared/widgets/glass_surface.dart';
 
@@ -62,7 +62,7 @@ Map<String, dynamic> webPageTheme(
 /// The address of [page] (a preview gateway path) as the frame loads it:
 /// signed in, with the app's theme for the kit to start in.
 String webPageUrl(
-  AsemanService service,
+  BuddyService service,
   String page,
   Map<String, dynamic> theme,
 ) {
@@ -98,7 +98,7 @@ class WebPageView extends StatefulWidget {
     this.claimGestures = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The gateway path: /v1/proxy/<id>/….
   final String page;

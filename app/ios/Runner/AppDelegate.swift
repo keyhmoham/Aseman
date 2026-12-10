@@ -5,7 +5,7 @@ import UserNotifications
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var pendingPushTokenResult: FlutterResult?
-  private let pushTokenKey = "aseman.apns.token"
+  private let pushTokenKey = "buddy.apns.token"
 
   override func application(
     _ application: UIApplication,
@@ -17,10 +17,10 @@ import UserNotifications
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     let registrar = engineBridge.pluginRegistry.registrar(
-      forPlugin: "AsemanPushNotifications"
+      forPlugin: "BuddyPushNotifications"
     )
     let channel = FlutterMethodChannel(
-      name: "aseman/push_notifications",
+      name: "buddy/push_notifications",
       binaryMessenger: registrar.messenger()
     )
     channel.setMethodCallHandler { [weak self] call, result in

@@ -10,9 +10,9 @@ import 'theme_pack.dart';
 
 /// Active installable theme pack (device cache + optional account sync).
 class ThemePackController extends ChangeNotifier {
-  static const storageKey = 'aseman.theme_pack';
-  static const idKey = 'aseman.theme_pack_id';
-  static const listingKey = 'aseman.theme_listing_id';
+  static const storageKey = 'buddy.theme_pack';
+  static const idKey = 'buddy.theme_pack_id';
+  static const listingKey = 'buddy.theme_listing_id';
 
   ThemePack pack = DefaultThemePacks.kashi;
   String? listingId;
@@ -30,7 +30,7 @@ class ThemePackController extends ChangeNotifier {
       final id = prefs.getString(idKey);
       final raw = prefs.getString(storageKey);
       listingId = prefs.getString(listingKey);
-      themeBotId = prefs.getString('aseman.theme_bot_id');
+      themeBotId = prefs.getString('buddy.theme_bot_id');
       ThemePack? next;
       if (raw != null && raw.isNotEmpty) {
         next = ThemePack.tryDecode(raw);
@@ -122,9 +122,9 @@ class ThemePackController extends ChangeNotifier {
             await prefs.setString(listingKey, listing);
           }
           if (bot == null || bot.isEmpty) {
-            await prefs.remove('aseman.theme_bot_id');
+            await prefs.remove('buddy.theme_bot_id');
           } else {
-            await prefs.setString('aseman.theme_bot_id', bot);
+            await prefs.setString('buddy.theme_bot_id', bot);
           }
         } catch (_) {
           return;

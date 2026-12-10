@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:aseman/src/features/voice/live/live_speaker.dart';
+import 'package:buddy/src/features/voice/live/live_speaker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Player implements ClipPlayer {

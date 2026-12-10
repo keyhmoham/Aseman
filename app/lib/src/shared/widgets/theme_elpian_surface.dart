@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/theme_elpian_host.dart';
 import '../../core/theme/theme_elpian_sdk.dart';
 import '../../core/theme/theme_pack.dart';
 import '../../core/theme/theme_runtime_scope.dart';
 import '../../core/theme/theme_ui_spec.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../../elpian/elpian.dart';
 import '../../features/desk/presentation/frontend_presentation.dart';
 import '../../features/tools/presentation/app_frontend_theme.dart';
@@ -137,7 +137,7 @@ class _ThemeElpianSurfaceState extends State<ThemeElpianSurface> {
       final svc = service;
       if (svc == null) {
         throw StateError(
-          'ThemeRuntimeScope / AsemanService required for live theme panels',
+          'ThemeRuntimeScope / BuddyService required for live theme panels',
         );
       }
       _host = ThemeElpianHost(
@@ -158,7 +158,7 @@ class _ThemeElpianSurfaceState extends State<ThemeElpianSurface> {
     }
   }
 
-  Future<String> _fetchProgram(String path, AsemanService? service) async {
+  Future<String> _fetchProgram(String path, BuddyService? service) async {
     if (path.startsWith('http://') || path.startsWith('https://')) {
       final headers = service?.authHeaders() ?? const <String, String>{};
       final res = await http.get(Uri.parse(path), headers: headers);
@@ -206,7 +206,7 @@ class _ThemeElpianSurfaceState extends State<ThemeElpianSurface> {
   Map<String, dynamic> _environment(BuildContext context) {
     final theme = Theme.of(context);
     final s = theme.colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     String hex(Color c) =>
         '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
     final session = ThemeRuntimeScope.serviceOf(context)?.session;

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/api_client.dart';
 
 void main() {
   test('empty body is sent as {} so Decode and signatures match the node',
@@ -18,7 +18,7 @@ void main() {
       done.complete(body);
     });
     final client =
-        AsemanApiClient(baseUrl: 'http://127.0.0.1:${server.port}');
+        BuddyApiClient(baseUrl: 'http://127.0.0.1:${server.port}');
     try {
       await client.call('auth', 'config');
       expect(await done.future, '{}');
@@ -39,7 +39,7 @@ void main() {
       requests.add(request);
       if (requests.length == 2) arrived.complete();
     });
-    final client = AsemanApiClient(
+    final client = BuddyApiClient(
         baseUrl: 'http://127.0.0.1:${server.port}',
         timeout: const Duration(milliseconds: 100));
     try {

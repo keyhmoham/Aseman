@@ -1,6 +1,6 @@
-import 'package:aseman/src/core/settings/app_settings.dart';
-import 'package:aseman/src/core/theme/default_theme_packs.dart';
-import 'package:aseman/src/core/theme/theme_pack.dart';
+import 'package:buddy/src/core/settings/app_settings.dart';
+import 'package:buddy/src/core/theme/default_theme_packs.dart';
+import 'package:buddy/src/core/theme/theme_pack.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

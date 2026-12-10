@@ -139,7 +139,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
       title: 'Platforms',
       icon: Icons.layers_rounded,
       subtitle:
-          'Isolated by default. Bridging lets that platform and main Aseman see each other; platforms never see each other.',
+          'Isolated by default. Bridging lets that platform and main Buddy see each other; platforms never see each other.',
       child: platforms.isEmpty
           ? const Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
@@ -150,7 +150,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
               columns: const [
                 AdminTableColumn('Platform', width: 220),
                 AdminTableColumn('Slug', width: 140),
-                AdminTableColumn('Main Aseman', width: 160),
+                AdminTableColumn('Main Buddy', width: 160),
                 AdminTableColumn('', width: 140, align: TextAlign.right),
               ],
               rows: [
@@ -174,7 +174,7 @@ Widget _buildDeveloperPlatformsPage(_AppPageContentState state) {
                       },
                       child: Text(p['mainAccess'] == true
                           ? 'Isolate'
-                          : 'Bridge to Aseman'),
+                          : 'Bridge to Buddy'),
                     ),
                   ],
               ],

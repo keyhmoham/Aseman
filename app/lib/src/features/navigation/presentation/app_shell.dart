@@ -477,7 +477,7 @@ class _RailHeader extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Tooltip(
-            message: 'Aseman',
+            message: 'Buddy',
             child: Container(
               width: 40,
               height: 40,

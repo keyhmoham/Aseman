@@ -16,7 +16,7 @@ import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/agent_humanoid.dart';
 import '../../../../data/models/bot.dart';
 import '../../../../data/models/space.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/avatar.dart';
 import '../../../../shared/widgets/bot_avatar.dart';
 import '../../../../shared/widgets/mini_tag.dart';
@@ -204,7 +204,7 @@ class RoomChat extends StatefulWidget {
   /// Direct (person-to-person) chat.
   final bool direct;
 
-  /// Personal Aseman chat (self-chat).
+  /// Personal Buddy chat (self-chat).
   final bool saved;
 
   /// When the list header is hidden, the host reads these to keep Work and
@@ -2510,7 +2510,7 @@ class _RoomChatState extends State<RoomChat> {
     if (m.kind == 'tool') {
       return const SizedBox.shrink();
     }
-    // Agentic-flow content (aseman's plans, dispatches, tool/sandbox outputs)
+    // Agentic-flow content (buddy's plans, dispatches, tool/sandbox outputs)
     // renders as a collapsible log section rather than a chat bubble.
     if (m.kind == 'log') {
       return _LogSection(
@@ -2970,7 +2970,7 @@ class _ProxyOpenButton extends StatelessWidget {
   });
 
   final String title;
-  final AsemanService service;
+  final BuddyService service;
   final String page;
 
   Future<void> _open(BuildContext context) async {

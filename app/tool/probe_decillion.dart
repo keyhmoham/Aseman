@@ -3,7 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/data/services/backend_capabilities.dart';
+import 'package:buddy/src/data/services/backend_capabilities.dart';
 import 'package:http/http.dart' as http;
 
 /// Checks a Decillion node against the client's contract

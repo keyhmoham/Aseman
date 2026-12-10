@@ -4,10 +4,10 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Aseman — a digital social environment for people and agents">
+  <meta name="description" content="Buddy — a digital social environment for people and agents">
   <meta name="theme-color" content="#07111f">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aseman</title>
+  <title>Buddy</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
   <!-- Kick off Flutter bootstrap as early as possible (critical path only).
@@ -24,7 +24,7 @@
       font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     /* Plain HTML splash: paints before Flutter/CanvasKit finish downloading. */
-    #aseman-boot {
+    #buddy-boot {
       position: fixed;
       inset: 0;
       display: flex;
@@ -37,30 +37,30 @@
       transition: opacity 180ms ease-out;
       pointer-events: none;
     }
-    #aseman-boot.aseman-boot-hide {
+    #buddy-boot.buddy-boot-hide {
       opacity: 0;
     }
-    #aseman-boot .mark {
+    #buddy-boot .mark {
       font-size: 28px;
       font-weight: 600;
       letter-spacing: 0.04em;
     }
-    #aseman-boot .ring {
+    #buddy-boot .ring {
       width: 28px;
       height: 28px;
       border: 2px solid rgba(54, 167, 255, 0.25);
       border-top-color: #36a7ff;
       border-radius: 50%;
-      animation: aseman-spin 0.75s linear infinite;
+      animation: buddy-spin 0.75s linear infinite;
     }
-    @keyframes aseman-spin {
+    @keyframes buddy-spin {
       to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
-  <div id="aseman-boot" aria-busy="true" aria-live="polite">
-    <div class="mark">Aseman</div>
+  <div id="buddy-boot" aria-busy="true" aria-live="polite">
+    <div class="mark">Buddy</div>
     <div class="ring" role="progressbar" aria-label="Loading"></div>
   </div>
 
@@ -73,9 +73,9 @@
 
     // Drop the HTML splash once Flutter paints its first frame.
     window.addEventListener('flutter-first-frame', function () {
-      var boot = document.getElementById('aseman-boot');
+      var boot = document.getElementById('buddy-boot');
       if (!boot) return;
-      boot.classList.add('aseman-boot-hide');
+      boot.classList.add('buddy-boot-hide');
       setTimeout(function () { boot.remove(); }, 220);
     });
   </script>

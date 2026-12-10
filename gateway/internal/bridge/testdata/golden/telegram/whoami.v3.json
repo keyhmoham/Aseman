@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@telegrambot:aseman.local",
+ "bridge_bot": "@telegrambot:buddy.local",
  "command_prefix": "!tg",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Login using your Telegram phone number",

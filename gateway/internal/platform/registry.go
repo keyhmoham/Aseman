@@ -8,7 +8,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
 )
 
 var (

@@ -10,7 +10,7 @@ import '../../../core/layout/split_pane.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_surfaces.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/halo_ring_cache.dart';
 import '../../../core/theme/shell_layout.dart';
 import '../../../core/theme/shell_layout_builder.dart';
@@ -37,7 +37,7 @@ import 'feed_post_card.dart';
 import 'post_editor.dart';
 import 'search_feed_view_model.dart';
 
-/// Landing page. On a wide screen the feed sits to the left of Aseman
+/// Landing page. On a wide screen the feed sits to the left of Buddy
 /// (chat + desk), which fills the right side. On a phone a floating pill
 /// switches Assistant, Chats, Explore and You. Assistant (the Decillion
 /// assistant's chat / desk page) is the first tab and the one the app opens
@@ -106,9 +106,9 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   /// the assistant's header pops it up. Whether it is up now.
   bool _assistantNavOpen = false;
 
-  ChatSummary? _asemanChat;
-  Object? _asemanError;
-  bool _asemanLoading = true;
+  ChatSummary? _buddyChat;
+  Object? _buddyError;
+  bool _buddyLoading = true;
 
   @override
   void initState() {
@@ -130,24 +130,24 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
       _loadUnread();
     });
     _loadUnread();
-    unawaited(_loadAseman());
+    unawaited(_loadBuddy());
     motion.forward();
   }
 
-  Future<void> _loadAseman() async {
+  Future<void> _loadBuddy() async {
     try {
       final chat = await widget.dependencies.service.openSaved();
       if (!mounted) return;
       setState(() {
-        _asemanChat = chat;
-        _asemanLoading = false;
-        _asemanError = null;
+        _buddyChat = chat;
+        _buddyLoading = false;
+        _buddyError = null;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _asemanError = e;
-        _asemanLoading = false;
+        _buddyError = e;
+        _buddyLoading = false;
       });
     }
   }
@@ -246,8 +246,8 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   /// loads or failed, the pill stays, so the person can always leave).
   bool get _assistantNavCollapsible =>
       _assistantTab &&
-      !_asemanLoading &&
-      (_asemanChat?.direct ?? false) &&
+      !_buddyLoading &&
+      (_buddyChat?.direct ?? false) &&
       !themeSlotDisabled(context, ThemeChromeSlots.homeTabBar);
 
   void _toggleAssistantNav() =>
@@ -346,16 +346,16 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
   ///
   /// [topInset] clears the floating app bar on a phone, where the assistant
   /// is a tab under it; the wide layouts draw their bar in the page column.
-  Widget _asemanPane({
+  Widget _buddyPane({
     required double bottomInset,
     double topInset = 0,
     VoidCallback? onHomeNav,
     bool homeNavOpen = false,
   }) {
-    if (_asemanLoading) {
+    if (_buddyLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (_asemanChat == null) {
+    if (_buddyChat == null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -363,19 +363,19 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _asemanError == null
+                _buddyError == null
                     ? 'Could not open Decillion assistant'
-                    : 'Could not open Decillion assistant: $_asemanError',
+                    : 'Could not open Decillion assistant: $_buddyError',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: () {
                   setState(() {
-                    _asemanLoading = true;
-                    _asemanError = null;
+                    _buddyLoading = true;
+                    _buddyError = null;
                   });
-                  unawaited(_loadAseman());
+                  unawaited(_loadBuddy());
                 },
                 child: const Text('Retry'),
               ),
@@ -386,7 +386,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
     }
     return ChatPage(
       dependencies: widget.dependencies,
-      chat: _asemanChat!,
+      chat: _buddyChat!,
       embedded: true,
       bottomInset: bottomInset,
       topInset: topInset,
@@ -446,7 +446,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                         // (clear of the home indicator).
                         final collapsible = _assistantNavCollapsible;
                         return glassTab(
-                          _asemanPane(
+                          _buddyPane(
                             topInset: 0,
                             bottomInset: collapsible
                                 ? MediaQuery.viewPaddingOf(context).bottom
@@ -506,10 +506,10 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                       ],
                     );
                   }
-                  // The bar sits only over the feed pane; Aseman (chat + desk)
+                  // The bar sits only over the feed pane; Buddy (chat + desk)
                   // runs the full height beside it. When the feed pane is
                   // hidden (too narrow a window, or put away with its
-                  // handle), the bar moves over Aseman so it is never lost.
+                  // handle), the bar moves over Buddy so it is never lost.
                   final bar = _workspaceBar(context, false, anchored: true);
                   final room = AppWindowScope.supportingPane(context);
                   if (!room) {
@@ -520,7 +520,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                         child: Column(
                           children: [
                             bar,
-                            Expanded(child: _asemanPane(bottomInset: 0)),
+                            Expanded(child: _buddyPane(bottomInset: 0)),
                           ],
                         ),
                       ),
@@ -568,7 +568,7 @@ class _SearchFeedScreenState extends State<SearchFeedScreen>
                                 if (feedHidden) bar,
                                 Expanded(
                                   key: const ValueKey('home-assistant-pane'),
-                                  child: _asemanPane(bottomInset: 0),
+                                  child: _buddyPane(bottomInset: 0),
                                 ),
                               ],
                             ),
@@ -942,7 +942,7 @@ class HomeTabBar extends StatelessWidget {
     this.avatar,
   });
 
-  /// Fallback height when the pack does not set [AsemanTokens.navHeight].
+  /// Fallback height when the pack does not set [BuddyTokens.navHeight].
   static const height = 64.0;
 
   /// Width of one tab. The capsule hugs these instead of spanning the screen.
@@ -952,7 +952,7 @@ class HomeTabBar extends StatelessWidget {
   static const floatGap = 10.0;
 
   static double _barHeight(BuildContext context) {
-    final h = AsemanTokens.maybeOf(context)?.navHeight;
+    final h = BuddyTokens.maybeOf(context)?.navHeight;
     return (h == null || h <= 0) ? height : h;
   }
 
@@ -1004,7 +1004,7 @@ class HomeTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final nav = tokens?.control('nav_pill');
     final capsuleRadius = nav?.borderRadius ?? BorderRadius.circular(999);
     final barH = _barHeight(context);

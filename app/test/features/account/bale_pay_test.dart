@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/core/network/session_store.dart';
-import 'package:aseman/src/data/models/bale_pay.dart';
-import 'package:aseman/src/data/models/messenger.dart' show GatewayException;
-import 'package:aseman/src/features/account/presentation/account_hub_content.dart';
-import 'package:aseman/src/features/account/presentation/account_panel.dart';
-import 'package:aseman/src/features/account/presentation/bale_pay_panel.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/core/network/session_store.dart';
+import 'package:buddy/src/data/models/bale_pay.dart';
+import 'package:buddy/src/data/models/messenger.dart' show GatewayException;
+import 'package:buddy/src/features/account/presentation/account_hub_content.dart';
+import 'package:buddy/src/features/account/presentation/account_panel.dart';
+import 'package:buddy/src/features/account/presentation/bale_pay_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -21,7 +21,7 @@ const packs = [
   BalePack(id: 'p500', credits: 500, priceToman: 50000),
   BalePack(id: 'p1000', credits: 1000, priceToman: 95000),
 ];
-const onSale = BalePayInfo(enabled: true, bot: 'asemanbot', packs: packs);
+const onSale = BalePayInfo(enabled: true, bot: 'buddybot', packs: packs);
 
 MessengerGateway gateway(Future<http.Response> Function(http.Request) handler) {
   final session = Session(accountId: '0000000000000001abcdefabcdefabcd', handle: 'ada', token: 'bearer', privateKey: '00' * 64, publicKey: '00' * 32);
@@ -42,11 +42,11 @@ void main() {
     test('reads what the server sells', () async {
       final gw = await _signedIn((req) async {
         expect(req.method, 'GET');
-        expect(req.url.path, '/_aseman/v1/payments/bale');
+        expect(req.url.path, '/_buddy/v1/payments/bale');
         return json(200, {
           'enabled': true,
           'currency': 'IRT',
-          'bot': 'asemanbot',
+          'bot': 'buddybot',
           'packs': [
             {'id': 'p500', 'credits': 500, 'price_toman': 50000},
           ],
@@ -54,7 +54,7 @@ void main() {
       });
       final info = await gw.balePayInfo();
       expect(info.canBuy, isTrue);
-      expect(info.bot, 'asemanbot');
+      expect(info.bot, 'buddybot');
       expect(info.packs.single.priceToman, 50000);
     });
 
@@ -73,14 +73,14 @@ void main() {
       late Map<String, dynamic> body;
       final gw = await _signedIn((req) async {
         expect(req.method, 'POST');
-        expect(req.url.path, '/_aseman/v1/payments/bale/checkout');
+        expect(req.url.path, '/_buddy/v1/payments/bale/checkout');
         body = (jsonDecode(req.body) as Map).cast();
         return json(201, {
           'payment': {'id': 'pay1', 'status': 'pending', 'credits': 500, 'price_toman': 50000, 'expires_at': '2030-01-01T00:00:00Z'},
           'code': 'ABCD-2345',
-          'bot': 'asemanbot',
-          'bot_url': 'https://ble.ir/asemanbot',
-          'start_url': 'https://ble.ir/asemanbot?start=ABCD2345',
+          'bot': 'buddybot',
+          'bot_url': 'https://ble.ir/buddybot',
+          'start_url': 'https://ble.ir/buddybot?start=ABCD2345',
         });
       });
       final c = await gw.balePayCheckout('p500');
@@ -92,7 +92,7 @@ void main() {
 
     test('status reads the payment and treats a word it does not know as still in progress', () async {
       final gw = await _signedIn((req) async {
-        expect(req.url.path, '/_aseman/v1/payments/bale/pay%201');
+        expect(req.url.path, '/_buddy/v1/payments/bale/pay%201');
         return json(200, {'id': 'pay 1', 'status': 'something_new', 'credits': 500, 'price_toman': 50000});
       });
       final p = await gw.balePayStatus('pay 1');
@@ -152,7 +152,7 @@ void main() {
       await t.pump();
       await t.pump();
       expect(api.baleCheckouts, ['p500']);
-      expect(opened.single.toString(), 'https://ble.ir/asemanbot?start=ABCD2345');
+      expect(opened.single.toString(), 'https://ble.ir/buddybot?start=ABCD2345');
       expect(find.byKey(const Key('bale-code')), findsOneWidget);
       expect(find.text('ABCD-2345'), findsOneWidget);
       expect(find.text('Open the bot in Bale'), findsOneWidget);

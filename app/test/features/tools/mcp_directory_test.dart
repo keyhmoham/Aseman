@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/agui/governance_cards.dart';
-import 'package:aseman/src/agui/surface.dart';
-import 'package:aseman/src/agui/surface_view.dart';
-import 'package:aseman/src/features/tools/connect/mcp_directory_view.dart';
-import 'package:aseman/src/features/tools/connect/mcp_login_card.dart';
-import 'package:aseman/src/features/tools/connect/mcp_sign_in.dart';
-import 'package:aseman/src/features/tools/domain/mcp_directory.dart';
+import 'package:buddy/src/agui/governance_cards.dart';
+import 'package:buddy/src/agui/surface.dart';
+import 'package:buddy/src/agui/surface_view.dart';
+import 'package:buddy/src/features/tools/connect/mcp_directory_view.dart';
+import 'package:buddy/src/features/tools/connect/mcp_login_card.dart';
+import 'package:buddy/src/features/tools/connect/mcp_sign_in.dart';
+import 'package:buddy/src/features/tools/domain/mcp_directory.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 Map<String, dynamic> _conn(String key,
         {String auth = 'oauth2', int tools = 3, Map<String, dynamic>? extra}) =>
@@ -282,7 +282,7 @@ void main() {
 }
 
 /// A node with a directory of two servers (one promoted, one already added).
-class _Directory extends FakeAsemanService {
+class _Directory extends FakeBuddyService {
   bool enabled = true;
   bool signedIn = false;
   String installError = '';

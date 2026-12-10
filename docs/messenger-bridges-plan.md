@@ -1,4 +1,4 @@
-# Aseman messenger bridges + Decillion agent service — plan
+# Buddy messenger bridges + Decillion agent service — plan
 
 Status: implemented through phase 5; see **§9 Status and what is validated** at the end.
 Every external fact below was read from a primary source (mautrix docs/source, Synapse
@@ -7,14 +7,14 @@ docs, the two repos) and is cited; nothing is from memory.
 ## 1. What we are building
 
 ```
- Flutter client (Aseman)                        Decillion node (DecillionAIOS)
+ Flutter client (Buddy)                        Decillion node (DecillionAIOS)
    │  per-platform presenters (hardcoded)         ▲  signed actions + Developer API
    │  chosen at runtime from /platforms           │  agent service: runs on the person's
    ▼                                              │  personal computer / brain, no spaces
- ┌───────────────── ONE Aseman container ─────────┼───────────────────────────┐
+ ┌───────────────── ONE Buddy container ─────────┼───────────────────────────┐
  │ nginx :80 ─┬─ /            Flutter web build    │                           │
  │            ├─ /v1 /fed     → Decillion node ────┘                           │
- │            └─ /_aseman/v1  → gateway (Go)  ← unified API, per-platform adapters
+ │            └─ /_buddy/v1  → gateway (Go)  ← unified API, per-platform adapters
  │                                │ Matrix CS API as appservice (masquerades users)
  │   Synapse (127.0.0.1 only, federation off) ◄─► mautrix bridges (one process each)
  │   Postgres (external: Supabase)                 each exposes /_matrix/provision
@@ -62,7 +62,7 @@ docs, the two repos) and is cited; nothing is from memory.
    runtime) and is included but off by default.
 2. **One container ≠ cheap container.** Synapse + Postgres + up to 15 bridges + nginx is
    hundreds of MB resident, and Render's *starter* plan will not hold it. Bridges are
-   therefore **opt-in by env** (`ASEMAN_BRIDGES=whatsapp,telegram,…`, default none) and the
+   therefore **opt-in by env** (`BUDDY_BRIDGES=whatsapp,telegram,…`, default none) and the
    supervisor only starts what is enabled. A persistent volume is mandatory.
 3. **AGPL-3.0.** The repo is public, so shipping unmodified upstream binaries built from
    pinned tags plus a `NOTICE`/source-offer is manageable; any patch to a bridge triggers
@@ -81,7 +81,7 @@ docs, the two repos) and is cited; nothing is from memory.
    stay unencrypted inside the container (bridge `encryption.allow=false`). Remote
    end-to-end encryption (WhatsApp/Signal) terminates at the bridge as designed upstream.
 
-## 4. Unified gateway API (`/_aseman/v1`, Decillion-authenticated)
+## 4. Unified gateway API (`/_buddy/v1`, Decillion-authenticated)
 
 * `POST /session` `{proof}` → `{token, expires_at}`. `proof` is a client-signed
   `POST /v1/auth/whoami {}` header set; the gateway replays it once to the Decillion node
@@ -98,7 +98,7 @@ docs, the two repos) and is cited; nothing is from memory.
   chat_update, read, typing, login_state, bridge_state), built from per-user `/sync`.
 * Agent access: `PUT /chats/{id}/agent_access` (consent flag only; no agent code in the gateway).
 
-Matrix identity: `@aseman_<decillion account id>:server`, owned by an exclusive gateway
+Matrix identity: `@buddy_<decillion account id>:server`, owned by an exclusive gateway
 appservice that masquerades (`?user_id=`) — no passwords, no token minting. To be proven
 against a real Synapse in the first spike (including `/sync` under masquerade) before more is built.
 
@@ -130,7 +130,7 @@ against a real Synapse in the first spike (including `/sync` under masquerade) b
   Selecting messages → "Ask agent about these", quick actions (summarise, draft reply, extract
   tasks, run in my computer). Drafts show **Send as me** which is an explicit, confirmed send.
 * First use per chat shows a one-time consent sheet for agent access; revocable per chat.
-* Degrades cleanly: gateway absent (e.g. plain Aseman against a remote node) → feature hidden.
+* Degrades cleanly: gateway absent (e.g. plain Buddy against a remote node) → feature hidden.
 
 ## 7. Phases and how each is validated
 
@@ -148,7 +148,7 @@ need real accounts, iOS/Android runs) is reported as **not validated**, never as
 
 ## 8. Defaults I am choosing (change if wrong)
 
-Alpine base · external Postgres (`ASEMAN_DATABASE_URL`, Supabase), `/data` for media only · Synapse
+Alpine base · external Postgres (`BUDDY_DATABASE_URL`, Supabase), `/data` for media only · Synapse
 federation disabled, loopback only · bridges unmodified, pinned, opt-in · agent access off by
 default per chat · gateway in Go (matches Decillion, static binary, testable here).
 

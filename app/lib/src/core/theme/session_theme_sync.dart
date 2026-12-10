@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../network/device_meta.dart';
 import '../settings/app_settings.dart';
 import 'theme_pack.dart';
@@ -27,7 +27,7 @@ class SessionThemeSync {
     required this.packs,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final AppSettingsController settings;
   final ThemePackController packs;
 

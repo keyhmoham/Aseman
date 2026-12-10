@@ -1,15 +1,15 @@
 #!/bin/sh
-# Writes /etc/nginx/aseman-api.conf: proxies /v1, /fed and /healthz to the
+# Writes /etc/nginx/buddy-api.conf: proxies /v1, /fed and /healthz to the
 # app's Decillion node, on the app's own origin.
 #
 # Default: https://preview.decillionai.com, or DECILLION_API_URL.
-# `./aseman.sh up --local` sets DECILLION_API_URL=http://localhost:8080 (a
+# `./buddy.sh up --local` sets DECILLION_API_URL=http://localhost:8080 (a
 # self-hosted Decillion stack on the host), which this renders as the static
-# aseman-api.local.conf instead of the template below: nginx's own `resolver`
+# buddy-api.local.conf instead of the template below: nginx's own `resolver`
 # only speaks real DNS and cannot resolve "localhost".
 #
 # Run before nginx starts: the release entrypoint
-# (docker-entrypoint.d/15-aseman-web.sh) and the debug server
+# (docker-entrypoint.d/15-buddy-web.sh) and the debug server
 # (tool/debug_server.sh) both call this.
 set -eu
 
@@ -31,7 +31,7 @@ fi
 
 case "$DECILLION_API_HOST" in
   localhost|127.0.0.1)
-    cp /etc/nginx/aseman-api.local.conf /etc/nginx/aseman-api.conf
+    cp /etc/nginx/buddy-api.local.conf /etc/nginx/buddy-api.conf
     ;;
   *)
     # Public resolvers: Render has no Docker DNS at 127.0.0.11. Override with
@@ -39,7 +39,7 @@ case "$DECILLION_API_HOST" in
     DECILLION_API_RESOLVER="${DECILLION_API_RESOLVER:-1.1.1.1 8.8.8.8}"
     export DECILLION_API_URL DECILLION_API_HOST DECILLION_API_RESOLVER
     envsubst '${DECILLION_API_URL} ${DECILLION_API_HOST} ${DECILLION_API_RESOLVER}' \
-      < /etc/nginx/aseman-api.decillion.template \
-      > /etc/nginx/aseman-api.conf
+      < /etc/nginx/buddy-api.decillion.template \
+      > /etc/nginx/buddy-api.conf
     ;;
 esac

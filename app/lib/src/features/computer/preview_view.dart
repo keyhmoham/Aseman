@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/theme_roles.dart';
 import '../../core/utils/context_extensions.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../../shared/widgets/overlay_panels.dart';
 import '../desk/presentation/desk_controller.dart';
 import '../desk/presentation/web/web_page_frame.dart';
@@ -67,7 +67,7 @@ class PublishedPreview {
 /// preview's app when needed, then shows it.
 Future<void> openPreview(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String spaceId,
   required String page,
   required String title,
@@ -147,7 +147,7 @@ class LivePreview extends StatefulWidget {
     this.frameless = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The gateway path: /v1/proxy/<id>/….
   final String page;
@@ -594,7 +594,7 @@ class PreviewThumbnail extends StatelessWidget {
     required this.state,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final PublishedPreview preview;
   final ComputerState state;
 
@@ -724,7 +724,7 @@ class _DarkPage extends StatelessWidget {
 /// Copies a preview's address (without the sign-in it is opened with).
 Future<void> copyPreviewLink(
   BuildContext context,
-  AsemanService service,
+  BuddyService service,
   String page,
 ) async {
   final url = Uri.parse(service.proxyUrl(page));

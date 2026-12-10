@@ -1,4 +1,4 @@
-module github.com/keyhmoham/aseman/gateway
+module github.com/keyhmoham/buddy/gateway
 
 go 1.26.0
 

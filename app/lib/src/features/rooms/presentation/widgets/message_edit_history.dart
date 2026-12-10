@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_shape.dart';
 import '../../../../core/theme/theme_roles.dart';
 import '../../../../data/models/space.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../search_feed/presentation/rich_post_content.dart';
 
 /// Opens a sheet of the current body and every earlier wording of [message].
 Future<void> showMessageEditHistory(
   BuildContext context, {
-  required AsemanService service,
+  required BuddyService service,
   required RoomMessage message,
 }) =>
     showAdaptivePanel<void>(
@@ -31,7 +31,7 @@ class _MessageEditHistorySheet extends StatefulWidget {
     required this.message,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final RoomMessage message;
 
   @override

@@ -7,7 +7,7 @@ import '../../../shared/widgets/overlay_panels.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../core/utils/context_extensions.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../data/workspace_files.dart';
 import '../domain/file_types.dart';
@@ -30,7 +30,7 @@ class WorkspaceFileTree extends StatefulWidget {
     this.selected = '',
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
   final ValueChanged<WorkspaceEntry> onOpen;
 

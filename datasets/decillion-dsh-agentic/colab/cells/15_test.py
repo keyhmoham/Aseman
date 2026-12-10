@@ -5,7 +5,7 @@ from jsonschema import validate
 from openai import OpenAI
 
 OUT_DIR = globals().get('OUT_DIR', '/content/drive/MyDrive/decillion-qwen35-4b')
-DATA_DIR = globals().get('DATA_DIR', '/content/Aseman/datasets/decillion-dsh-agentic')
+DATA_DIR = globals().get('DATA_DIR', '/content/Buddy/datasets/decillion-dsh-agentic')
 SERVE = json.load(open(f'{OUT_DIR}/serve.json'))
 assert 'base_url_public' in SERVE, 'run cell 14 first: the public URL is missing from serve.json'
 BASE, KEY, MODEL = SERVE['base_url_public'].rstrip('/'), SERVE['api_key'], SERVE['model']

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/data/services/backend_capabilities.dart';
-import 'package:aseman/src/features/voice/live/live_voice_backend.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/data/services/backend_capabilities.dart';
+import 'package:buddy/src/features/voice/live/live_voice_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Call {
@@ -16,7 +16,7 @@ class _Call {
 }
 
 /// A node that answers the voice actions as Decillion's `users` plugin does.
-class _Node extends AsemanApiClient {
+class _Node extends BuddyApiClient {
   _Node() : super(baseUrl: 'http://localhost:8080');
 
   final calls = <_Call>[];
@@ -51,7 +51,7 @@ void main() {
 
   setUp(() {
     node = _Node();
-    backend = ServiceLiveVoiceBackend(AsemanService(node), peer: 'peer');
+    backend = ServiceLiveVoiceBackend(BuddyService(node), peer: 'peer');
   });
 
   test('every voice action the live chat calls is in the client contract', () {
@@ -100,7 +100,7 @@ void main() {
   });
 
   test('a typed message does not claim to be spoken', () async {
-    await AsemanService(node).sendDirectMessage('peer', 'typed');
+    await BuddyService(node).sendDirectMessage('peer', 'typed');
     expect(node.calls.single.body.containsKey('voice'), isFalse);
   });
 

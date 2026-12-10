@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
-import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
-import 'package:aseman/src/features/bridges/chat/attachments.dart';
-import 'package:aseman/src/features/bridges/groups/group_info_page.dart';
-import 'package:aseman/src/features/bridges/groups/new_group_page.dart';
-import 'package:aseman/src/features/bridges/groups/people_picker.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/features/bridges/bridged_chat_page.dart';
+import 'package:buddy/src/features/bridges/chat/attachments.dart';
+import 'package:buddy/src/features/bridges/groups/group_info_page.dart';
+import 'package:buddy/src/features/bridges/groups/new_group_page.dart';
+import 'package:buddy/src/features/bridges/groups/people_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -6,9 +6,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/elpian/core/elpian_engine.dart' show NodeErrorBox;
-import 'package:aseman/src/features/tools/ui_kit/kit.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/elpian/core/elpian_engine.dart' show NodeErrorBox;
+import 'package:buddy/src/features/tools/ui_kit/kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -148,7 +148,7 @@ const Map<String, Map<String, dynamic>> _sample = {
   'Markdown': {'text': '# Hi\n\n- a\n\n| a | b |\n|---|---|\n| 1 | 2 |'},
   'LogView': {'lines': ['INFO ok', 'ERROR bad']},
   'DiffView': {'before': 'a\nb', 'after': 'a\nc'},
-  'QRCode': {'data': 'https://aseman.app'},
+  'QRCode': {'data': 'https://buddy.app'},
 };
 
 // Not measurable here: platform views, drag-and-drop and route transitions

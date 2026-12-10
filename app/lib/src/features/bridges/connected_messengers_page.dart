@@ -93,9 +93,9 @@ class _MessengersPanelState extends State<MessengersPanel> {
     if (repo.available == false) {
       return SettingsCard(
         caption: 'Messengers',
-        footer: 'Open /_aseman/v1/health on this address: it should answer {"status":"ok"}. If it shows the app\'s own page, this was deployed from app/Dockerfile (the app alone): build the Dockerfile in the repository root. Which networks are on is set with ASEMAN_BRIDGES.',
+        footer: 'Open /_buddy/v1/health on this address: it should answer {"status":"ok"}. If it shows the app\'s own page, this was deployed from app/Dockerfile (the app alone): build the Dockerfile in the repository root. Which networks are on is set with BUDDY_BRIDGES.',
         child: Column(children: [
-          const SettingsEmpty(icon: Icons.cloud_off_rounded, title: 'The messenger gateway did not answer', message: 'Messengers need the Aseman container with its /_aseman/ route.'),
+          const SettingsEmpty(icon: Icons.cloud_off_rounded, title: 'The messenger gateway did not answer', message: 'Messengers need the Buddy container with its /_buddy/ route.'),
           FilledButton.tonal(key: const ValueKey('retry-gateway'), onPressed: _load, child: const Text('Try again')),
         ]),
       );

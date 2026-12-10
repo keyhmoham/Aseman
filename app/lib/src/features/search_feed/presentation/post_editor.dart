@@ -1518,7 +1518,7 @@ class _MediaEditor extends StatelessWidget {
           RichPostContent(block.toMarkup())
         else
           Text(
-            'Paste a web address. On publish it is saved on Aseman and '
+            'Paste a web address. On publish it is saved on Buddy and '
             'readers load it from here, not the original link.',
             style: TextStyle(
               fontSize: 12,

@@ -12,15 +12,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/store"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // A real Synapse is needed (see the matrix package's integration test), and
 // the bridge's own appservice token: a bridge owns its ghosts' namespace
 // exclusively, so acting as one of its ghosts with that token is exactly what
-// a bridge does. ASEMAN_TEST_BRIDGE_AS_TOKEN / _GHOST_PREFIX / _BOT name it.
+// a bridge does. BUDDY_TEST_BRIDGE_AS_TOKEN / _GHOST_PREFIX / _BOT name it.
 type env struct {
 	gw, bridge *matrix.Client
 	server     string
@@ -30,8 +30,8 @@ type env struct {
 
 func realEnv(t *testing.T) *env {
 	t.Helper()
-	base, tok, server := os.Getenv("ASEMAN_TEST_SYNAPSE"), os.Getenv("ASEMAN_TEST_AS_TOKEN"), os.Getenv("ASEMAN_TEST_SERVER_NAME")
-	btok, prefix, bot := os.Getenv("ASEMAN_TEST_BRIDGE_AS_TOKEN"), os.Getenv("ASEMAN_TEST_GHOST_PREFIX"), os.Getenv("ASEMAN_TEST_BRIDGE_BOT")
+	base, tok, server := os.Getenv("BUDDY_TEST_SYNAPSE"), os.Getenv("BUDDY_TEST_AS_TOKEN"), os.Getenv("BUDDY_TEST_SERVER_NAME")
+	btok, prefix, bot := os.Getenv("BUDDY_TEST_BRIDGE_AS_TOKEN"), os.Getenv("BUDDY_TEST_GHOST_PREFIX"), os.Getenv("BUDDY_TEST_BRIDGE_BOT")
 	if base == "" || tok == "" || server == "" || btok == "" || prefix == "" || bot == "" {
 		t.Skip("needs a real Synapse with the gateway and a bridge appservice registered (see docs/messenger-bridges-plan.md)")
 	}

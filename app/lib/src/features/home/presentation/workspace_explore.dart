@@ -4,7 +4,7 @@ part of 'workspace_screen.dart';
 /// tests and anything that needs to tell it from the page under it).
 const exploreKey = ValueKey('explore');
 
-/// Opens Explore from the feed: a search across Aseman with no space scope,
+/// Opens Explore from the feed: a search across Buddy with no space scope,
 /// so it has no "in this space" tab. [onOpenSpace] opens a space the user is
 /// a member of by name.
 Future<void> showExplore(
@@ -148,7 +148,7 @@ class _SearchPanelState extends State<_SearchPanel>
               prefixIcon: const Icon(Icons.search),
               hintText: _local
                   ? 'Search ${widget.workspace}…'
-                  : 'Search all of Aseman…',
+                  : 'Search all of Buddy…',
             ),
           ),
           const SizedBox(height: 9),
@@ -185,7 +185,7 @@ class _SearchPanelState extends State<_SearchPanel>
             SegmentedTabBar(
               controller: tabs,
               compact: compact,
-              labels: ['In ${widget.workspace}', 'Explore Aseman'],
+              labels: ['In ${widget.workspace}', 'Explore Buddy'],
               icons: const [Icons.hub_outlined, Icons.travel_explore_rounded],
             ),
           ],
@@ -540,7 +540,7 @@ class _SearchResultsState extends State<_SearchResults> {
     return null;
   }
 
-  /// One page of results inside a space or across Aseman.
+  /// One page of results inside a space or across Buddy.
   Future<List<_SearchHit>> _fetchTitles(
     AppDependencies deps,
     int offset,
@@ -905,7 +905,7 @@ class _SearchPostCardState extends State<_SearchPostCard> {
 class _SearchMediaCard extends StatelessWidget {
   const _SearchMediaCard({required this.file, required this.service});
   final UploadedFile file;
-  final AsemanService service;
+  final BuddyService service;
 
   @override
   Widget build(BuildContext context) {
@@ -1113,7 +1113,7 @@ class _SearchResultCard extends StatelessWidget {
   }
 
   String _description() => switch (section) {
-    'Users' => 'Person on Aseman',
+    'Users' => 'Person on Buddy',
     'Agents' => 'Agent',
     'Apps' => 'App',
     'Rooms' => 'Room',

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/data/models/llm_provider.dart';
-import 'package:aseman/src/features/agents/presentation/agents_screen.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/data/models/llm_provider.dart';
+import 'package:buddy/src/features/agents/presentation/agents_screen.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 const _provider = LlmProvider(
   id: 'p-openai',
@@ -20,7 +20,7 @@ const _provider = LlmProvider(
 
 /// One agent of the signed-in person, configured as bots.bot_detail reports
 /// it; records what bots.bot_edit is asked to change.
-class _Owner extends FakeAsemanService {
+class _Owner extends FakeBuddyService {
   final edits = <Map<String, Object?>>[];
 
   @override

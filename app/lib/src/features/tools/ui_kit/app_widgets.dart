@@ -8,7 +8,7 @@ import 'dart:math' as math;
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/theme_roles.dart';
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 
 import 'charts/viz_canvas.dart';

@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
 )
 
 // Member is a person (or a bridge ghost) in a room.
@@ -322,7 +322,7 @@ func (r *RoomInfo) PeerAvatar(me string) string {
 	}
 	sort.Strings(ids)
 	for _, id := range ids {
-		if id != me && id != r.BridgeBot && r.Members[id].Avatar != "" && !strings.HasPrefix(id, "@aseman_") {
+		if id != me && id != r.BridgeBot && r.Members[id].Avatar != "" && !strings.HasPrefix(id, "@buddy_") {
 			return r.Members[id].Avatar
 		}
 	}

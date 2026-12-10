@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@blueskybot:aseman.local",
+ "bridge_bot": "@blueskybot:buddy.local",
  "command_prefix": "!bsky",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Log in by entering your Bluesky username and password",

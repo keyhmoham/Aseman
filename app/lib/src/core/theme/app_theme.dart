@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../layout/app_layout.dart';
 import 'app_shape.dart';
 import 'app_surfaces.dart';
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'default_theme_packs.dart';
 import 'design_language.dart';
 import 'theme_chrome.dart';
@@ -109,7 +109,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// Builds Material [ThemeData] + [AsemanTokens] from an installable pack.
+  /// Builds Material [ThemeData] + [BuddyTokens] from an installable pack.
   ///
   /// Color accents come from the pack's [ThemePaletteOption] list (settings
   /// swatches). A matching [paletteId] wins; otherwise [accent] is matched or
@@ -263,7 +263,7 @@ abstract final class AppTheme {
       final aaa = pack.id == DefaultThemePacks.contrastId;
       scheme = ensureReadable(raw, aaa ? 7.0 : 4.5, accentMin: aaa ? 7.0 : 3.0);
     }
-    var extension = AsemanTokens.fromTokens(
+    var extension = BuddyTokens.fromTokens(
       packId: pack.id,
       tokens: tokens,
       language: pack.language,
@@ -473,7 +473,7 @@ ThemePaletteOption _resolvePalette(
 /// Applies the pack's [DesignLanguage] control recipes across Material chrome
 /// so installed themes can reshape buttons/chips/inputs/dialogs like Material,
 /// Fluent, Cupertino, neo-brutal, glass, or a fully custom language.
-ThemeData _expressive(ThemeData base, {required AsemanTokens tokens}) {
+ThemeData _expressive(ThemeData base, {required BuddyTokens tokens}) {
   final scheme = base.colorScheme;
   final label = base.textTheme.labelLarge ?? const TextStyle();
   final lang = tokens.language;
@@ -858,7 +858,7 @@ abstract final class AppFab {
   static Color containerOf(
     ColorScheme scheme, {
     bool danger = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     if (danger) return scheme.errorContainer;
     // Kashi: solid ink action buttons (black on paper, pale on night blue).
@@ -876,7 +876,7 @@ abstract final class AppFab {
   static Color inkOf(
     ColorScheme scheme, {
     bool danger = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     if (danger) return scheme.onErrorContainer;
     if (tokens?.packId == DefaultThemePacks.kashiId) return scheme.surface;
@@ -891,14 +891,14 @@ abstract final class AppFab {
   static Color mistOf(
     ColorScheme scheme, {
     bool danger = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) => containerOf(scheme, danger: danger, tokens: tokens);
 
   /// Hairline only when the pack recipe asks for a border (e.g. neo-brutal).
   static Color? rimOf(
     ColorScheme scheme, {
     bool danger = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     final fab = tokens?.control('fab');
     if (fab == null || fab.borderWidth <= 0) return null;
@@ -910,7 +910,7 @@ abstract final class AppFab {
     ColorScheme scheme, {
     double? radius,
     bool danger = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     final fab = tokens?.control('fab');
     final rim = rimOf(scheme, danger: danger, tokens: tokens);
@@ -943,7 +943,7 @@ abstract final class AppFab {
     double? radius,
     bool danger = false,
     bool glow = false,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     final fill = containerOf(scheme, danger: danger, tokens: tokens);
     final fab = tokens?.control('fab');
@@ -975,7 +975,7 @@ abstract final class AppFab {
   static BoxDecoration tabIndicatorOf(
     ColorScheme scheme, {
     double? radius,
-    AsemanTokens? tokens,
+    BuddyTokens? tokens,
   }) {
     final nav = tokens?.control('nav_pill');
     final r = radius ?? nav?.radius ?? 22;
@@ -994,14 +994,14 @@ abstract final class AppFab {
       containerOf(
         Theme.of(context).colorScheme,
         danger: danger,
-        tokens: AsemanTokens.maybeOf(context),
+        tokens: BuddyTokens.maybeOf(context),
       );
 
   static Color foregroundOf(BuildContext context, {bool danger = false}) =>
       inkOf(
         Theme.of(context).colorScheme,
         danger: danger,
-        tokens: AsemanTokens.maybeOf(context),
+        tokens: BuddyTokens.maybeOf(context),
       );
 }
 
@@ -1034,7 +1034,7 @@ class SkyFab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final fab = tokens?.control('fab');
     final radius = mini
         ? (tokens?.radiusFabSmall ?? AppShape.fabSmall)

@@ -1,7 +1,7 @@
-// Package balepay sells Aseman credits through a Bale bot's payment service
+// Package balepay sells Buddy credits through a Bale bot's payment service
 // (پرداخت بازو), and credits the buyer's Decillion wallet from gift cards.
 //
-//	Aseman app ──POST /payments/bale/checkout──▶ gateway   a payment + a one-time code
+//	Buddy app ──POST /payments/bale/checkout──▶ gateway   a payment + a one-time code
 //	app opens the bot (…?start=CODE) ───────────▶ Bale ───▶ gateway (getUpdates)
 //	gateway ──sendInvoice──▶ the buyer's Bale chat, who pays with the Bale wallet
 //	Bale ──pre_checkout_query / successful_payment──▶ gateway (getUpdates)
@@ -58,13 +58,13 @@ type Getenv func(string) string
 
 // Environment variable names.
 const (
-	EnvBotToken     = "ASEMAN_BALE_BOT_TOKEN"
-	EnvPayToken     = "ASEMAN_BALE_PAY_TOKEN"
-	EnvAPIURL       = "ASEMAN_BALE_API_URL"
-	EnvDecillionKey = "ASEMAN_BALE_DECILLION_API_KEY"
-	EnvGiftCards    = "ASEMAN_BALE_GIFT_CARD_CODES"
-	EnvTomanPerCr   = "ASEMAN_BALE_TOMAN_PER_CREDIT"
-	EnvPackCredits  = "ASEMAN_BALE_PACK_CREDITS"
+	EnvBotToken     = "BUDDY_BALE_BOT_TOKEN"
+	EnvPayToken     = "BUDDY_BALE_PAY_TOKEN"
+	EnvAPIURL       = "BUDDY_BALE_API_URL"
+	EnvDecillionKey = "BUDDY_BALE_DECILLION_API_KEY"
+	EnvGiftCards    = "BUDDY_BALE_GIFT_CARD_CODES"
+	EnvTomanPerCr   = "BUDDY_BALE_TOMAN_PER_CREDIT"
+	EnvPackCredits  = "BUDDY_BALE_PACK_CREDITS"
 )
 
 const (
@@ -78,7 +78,7 @@ const (
 )
 
 // LoadConfig reads the payment settings. It returns nil when none of the
-// ASEMAN_BALE_* secrets is set (payments are off). When any is set, all that are
+// BUDDY_BALE_* secrets is set (payments are off). When any is set, all that are
 // needed must be valid, and every problem is reported at once.
 func LoadConfig(get Getenv) (*Config, []error) {
 	val := func(k string) string { return strings.TrimSpace(get(k)) }

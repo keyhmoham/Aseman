@@ -8,7 +8,7 @@ import 'package:flutter/rendering.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_surfaces.dart';
-import '../../core/theme/aseman_tokens.dart';
+import '../../core/theme/buddy_tokens.dart';
 import '../../core/theme/theme_chrome.dart';
 import 'glass_surface.dart';
 
@@ -115,7 +115,7 @@ Widget _frostDialog(BuildContext context, Widget child) {
         dialogTheme: Theme.of(context).dialogTheme.copyWith(
           backgroundColor: AppSurfaces.overlay(
             Theme.of(context).colorScheme,
-            tokens: AsemanTokens.maybeOf(context),
+            tokens: BuddyTokens.maybeOf(context),
           ),
         ),
       ),

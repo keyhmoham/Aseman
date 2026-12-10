@@ -53,7 +53,7 @@ class _DictationButtonState extends State<DictationButton> {
       if (!await _recorder.hasPermission()) {
         messenger?.showSnackBar(
           const SnackBar(
-            content: Text('Allow the microphone for Aseman to dictate.'),
+            content: Text('Allow the microphone for Buddy to dictate.'),
           ),
         );
         return;

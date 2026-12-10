@@ -8,6 +8,6 @@ docs
 app/ios/Pods
 app/android/.gradle
 app/.flutter-plugins*
-gateway/aseman-gateway
+gateway/buddy-gateway
 *.md
 !container/NOTICE.md

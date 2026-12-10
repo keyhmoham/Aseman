@@ -136,7 +136,7 @@ type claims struct {
 
 func (s *Sessions) mac(payload string) []byte {
 	m := hmac.New(sha256.New, s.Secret)
-	m.Write([]byte("aseman-session-v1."))
+	m.Write([]byte("buddy-session-v1."))
 	m.Write([]byte(payload))
 	return m.Sum(nil)
 }
@@ -181,15 +181,15 @@ func (s *Sessions) Check(token string) (string, error) {
 }
 
 // MXID is the Matrix user id of an account on server.
-func MXID(account, server string) string { return "@aseman_" + account + ":" + server }
+func MXID(account, server string) string { return "@buddy_" + account + ":" + server }
 
 // AccountOf reads the account out of an MXID this gateway made, and says
 // whether it is one.
 func AccountOf(mxid, server string) (string, bool) {
 	suffix := ":" + server
-	if !strings.HasPrefix(mxid, "@aseman_") || !strings.HasSuffix(mxid, suffix) {
+	if !strings.HasPrefix(mxid, "@buddy_") || !strings.HasSuffix(mxid, suffix) {
 		return "", false
 	}
-	id := strings.TrimSuffix(strings.TrimPrefix(mxid, "@aseman_"), suffix)
+	id := strings.TrimSuffix(strings.TrimPrefix(mxid, "@buddy_"), suffix)
 	return id, ValidAccountID(id)
 }

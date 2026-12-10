@@ -7,7 +7,7 @@
 # links it, `Scene3D` renders its placeholder. See README.md.
 #
 Pod::Spec.new do |s|
-  s.name             = 'aseman_elpian_godot'
+  s.name             = 'buddy_elpian_godot'
   s.version          = '0.1.0'
   s.summary          = 'Embedded Godot 4 engine for Elpian Scene3D.'
   s.description      = <<-DESC
@@ -15,7 +15,7 @@ The iOS platform view and op transport behind Elpian's Scene3D widget.
                        DESC
   s.homepage         = 'https://github.com/cosmopole-org/elpian'
   s.license          = { :type => 'BSD-3-Clause' }
-  s.author           = { 'Aseman' => 'dev@aseman' }
+  s.author           = { 'Buddy' => 'dev@buddy' }
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'

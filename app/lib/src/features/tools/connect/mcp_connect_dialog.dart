@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_shape.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_sign_in.dart';
@@ -14,7 +14,7 @@ import 'mcp_sign_in.dart';
 /// whether it is connected.
 Future<bool> connectMcpTool(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String botId,
   required String spaceId,
   required String name,
@@ -58,7 +58,7 @@ bool personalApp(String auth) => auth == 'user' || auth == 'account';
 /// Returns whether it is connected.
 Future<bool> connectAppAccount(
   BuildContext context,
-  AsemanService service,
+  BuddyService service,
   Map<String, dynamic> connect, {
   required String name,
 }) async {
@@ -116,7 +116,7 @@ Future<bool> connectAppAccount(
 /// everyone shares).
 Future<bool> connectMcpToolIfNeeded(
   BuildContext context,
-  AsemanService service, {
+  BuddyService service, {
   required String botId,
   required String spaceId,
   required String name,

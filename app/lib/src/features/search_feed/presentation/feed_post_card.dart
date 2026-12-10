@@ -6,7 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_surfaces.dart';
-import '../../../core/theme/aseman_tokens.dart';
+import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../shared/widgets/avatar.dart';
@@ -420,7 +420,7 @@ class _PostAction extends StatelessWidget {
       child: Material(
         color: active
             ? color.withValues(alpha: .14)
-            : AppSurfaces.card(scheme, tokens: AsemanTokens.maybeOf(context)),
+            : AppSurfaces.card(scheme, tokens: BuddyTokens.maybeOf(context)),
         shape: StadiumBorder(
           side: BorderSide(
             color: active

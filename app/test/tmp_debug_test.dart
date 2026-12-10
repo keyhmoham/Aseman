@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/features/search_feed/presentation/search_feed_screen.dart';
-import 'package:aseman/src/features/home/presentation/workspace_screen.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/features/home/presentation/workspace_screen.dart';
 
-import 'fake_aseman_service.dart';
+import 'fake_buddy_service.dart';
 
 void main() {
   testWidgets('debug working agent', (tester) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
               '"token":"x","private_key":"","public_key":"",'
               '"home_space_id":"00000000000000010000000000000002"}',
     });
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     service.workingAgent = 'dev';
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Atlas Collective').first);

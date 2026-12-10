@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
 )
 
 // The content below is what the real converters send: WhatsApp's from

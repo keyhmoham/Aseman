@@ -3,26 +3,26 @@ library;
 
 import 'dart:io';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Every login flow of every bridge that runs in the stack, started through the app's own client,
 /// the gateway, nginx and the real bridge. It only starts logins (no account, no phone number is
 /// used) and cancels each one. Skipped unless a stack is running:
 ///
-///   ASEMAN_REAL_NODE=http://127.0.0.1:8080 ASEMAN_REAL_GATEWAY=http://127.0.0.1:10000
+///   BUDDY_REAL_NODE=http://127.0.0.1:8080 BUDDY_REAL_GATEWAY=http://127.0.0.1:10000
 void main() {
-  final node = Platform.environment['ASEMAN_REAL_NODE'] ?? '';
-  final gateway = Platform.environment['ASEMAN_REAL_GATEWAY'] ?? '';
+  final node = Platform.environment['BUDDY_REAL_NODE'] ?? '';
+  final gateway = Platform.environment['BUDDY_REAL_GATEWAY'] ?? '';
   final skip = node.isEmpty || gateway.isEmpty;
 
   test('every flow of every running bridge starts, and its first step is one the app can draw', skip: skip, timeout: const Timeout(Duration(minutes: 10)), () async {
-    final client = AsemanApiClient(baseUrl: node);
+    final client = BuddyApiClient(baseUrl: node);
     final handle = 'matrix${DateTime.now().millisecondsSinceEpoch % 100000000}';
-    await AsemanService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
+    await BuddyService(client).register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     final gw = MessengerGateway(baseUrl: gateway, session: () => client.session);
 
     final platforms = await gw.platforms();

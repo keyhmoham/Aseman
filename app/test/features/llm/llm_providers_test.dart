@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/data/models/llm_provider.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/features/admin/presentation/admin_widgets.dart';
-import 'package:aseman/src/features/admin/presentation/llm_providers_tab.dart';
-import 'package:aseman/src/features/agents/presentation/agent_create_form.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/data/models/llm_provider.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/features/admin/presentation/admin_widgets.dart';
+import 'package:buddy/src/features/admin/presentation/llm_providers_tab.dart';
+import 'package:buddy/src/features/agents/presentation/agent_create_form.dart';
 
 const _openai = LlmProvider(
   id: 'p-openai',
@@ -33,8 +33,8 @@ const _anthropic = LlmProvider(
 );
 
 /// Records the admin LLM calls instead of reaching a server.
-class _FakeLlmService extends AsemanService {
-  _FakeLlmService() : super(AsemanApiClient(baseUrl: 'http://localhost'));
+class _FakeLlmService extends BuddyService {
+  _FakeLlmService() : super(BuddyApiClient(baseUrl: 'http://localhost'));
 
   final saved = <Map<String, dynamic>>[];
   List<LlmProvider> providers = [_openai];

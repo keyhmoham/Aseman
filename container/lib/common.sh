@@ -1,10 +1,10 @@
 # Shared helpers for the container's entrypoint. Sourced, never run.
 
-DATA="${ASEMAN_DATA:-/data}"
+DATA="${BUDDY_DATA:-/data}"
 RUN="$DATA/runtime"
-OPT=/opt/aseman
+OPT=/opt/buddy
 
-log() { printf '[aseman] %s\n' "$*" >&2; }
+log() { printf '[buddy] %s\n' "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
 # secret NAME prints a secret that is made once and then kept in the database
@@ -12,7 +12,7 @@ die() { log "ERROR: $*"; exit 1; }
 # registrations name them. A copy is kept for this run only, outside the
 # persistent volume. A volume from before the database moved is read once, so
 # that a person's sessions stay valid.
-SECRETS="${ASEMAN_SECRETS_DIR:-/run/aseman/secrets}"
+SECRETS="${BUDDY_SECRETS_DIR:-/run/buddy/secrets}"
 secret() {
   local f="$SECRETS/$1" v
   if [ ! -s "$f" ]; then
@@ -50,9 +50,9 @@ platforms() { cat "$OPT/platforms.json"; }
 platform_field() { platforms | jq -r --arg id "$1" '.[] | select(.id==$id) | .'"$2"; }
 
 # is_enabled ID says whether the person running the container asked for it.
-# ASEMAN_BRIDGES is a comma or space separated list, or "all"; empty means none.
+# BUDDY_BRIDGES is a comma or space separated list, or "all"; empty means none.
 is_enabled() {
-  local want="${ASEMAN_BRIDGES:-}" id
+  local want="${BUDDY_BRIDGES:-}" id
   want="${want//,/ }"
   for id in $want; do
     [ "$id" = all ] && return 0

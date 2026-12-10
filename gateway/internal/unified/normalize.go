@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
 )
 
 // maxKept bounds how many messages an Aggregator remembers per room.

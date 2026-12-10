@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/halo_ring_cache.dart';
 import '../../core/theme/theme_chrome.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import 'avatar_face.dart';
 import 'overlay_panels.dart';
 import 'sky_ui.dart';
@@ -48,7 +48,7 @@ class AvatarEditor extends StatefulWidget {
     this.agent = false,
   });
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// The current avatar: a stored picture's id, "" when there is none.
   final String avatar;

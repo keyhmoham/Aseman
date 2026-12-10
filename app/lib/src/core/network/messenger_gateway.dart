@@ -102,7 +102,7 @@ abstract class MessengerApi {
 }
 
 /// The messenger gateway of the server this app is served from
-/// (`/_aseman/v1`). A person proves their Decillion identity once with a
+/// (`/_buddy/v1`). A person proves their Decillion identity once with a
 /// signed `whoami` (see the gateway's identity package) and gets a short-lived
 /// gateway session; nothing about the homeserver or the bridges reaches the app.
 class MessengerGateway implements MessengerApi {
@@ -110,7 +110,7 @@ class MessengerGateway implements MessengerApi {
       : _session = session,
         _http = client ?? http.Client();
 
-  static const prefix = '/_aseman/v1';
+  static const prefix = '/_buddy/v1';
 
   final String baseUrl;
   final Session? Function() _session;

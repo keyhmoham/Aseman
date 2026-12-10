@@ -183,7 +183,7 @@ class _NotifyPrefsPanelState extends State<NotifyPrefsPanel> {
     return PanelScaffold(
       header: const PanelHeader(
         title: 'Notifications',
-        subtitle: 'What Aseman may alert you about',
+        subtitle: 'What Buddy may alert you about',
         icon: Icons.notifications_none_rounded,
       ),
       body: _loading

@@ -3,7 +3,7 @@
 # in frames, desktop and dev-server websockets.
 # Rendered at start by deploy/render-api-conf.sh (default
 # https://preview.decillionai.com, or DECILLION_API_URL) on Render, `docker
-# run`, or `./aseman.sh up`.
+# run`, or `./buddy.sh up`.
 # Placeholders: DECILLION_API_URL, DECILLION_API_HOST, DECILLION_API_RESOLVER.
 location ~ ^/(v1|fed|healthz) {
     # Resolved when a request arrives, so a node behind a CDN is followed and

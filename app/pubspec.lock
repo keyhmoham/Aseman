@@ -17,14 +17,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.7.0"
-  aseman_elpian_godot:
+  buddy_elpian_godot:
     dependency: "direct main"
     description:
       path: "packages/elpian_godot_native"
       relative: true
     source: path
     version: "0.1.0"
-  aseman_elpian_vm:
+  buddy_elpian_vm:
     dependency: "direct main"
     description:
       path: "packages/elpian_vm_native"

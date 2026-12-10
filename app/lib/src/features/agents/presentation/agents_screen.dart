@@ -8,7 +8,7 @@ import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../data/models/bot.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/avatar_editor.dart';
 import '../../../shared/widgets/bot_avatar.dart';
@@ -440,7 +440,7 @@ class _AgentsTab extends StatelessWidget {
     required this.onToggle,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(Bot bot, String fileId) onAvatar;
   final List<Bot> agents;
   final ValueChanged<Bot> onChat;
@@ -521,7 +521,7 @@ class _ToolsTab extends StatelessWidget {
       required this.onOpen,
       required this.onEdit});
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(Bot bot, String fileId) onAvatar;
   final List<Bot> tools;
   final ValueChanged<Bot> onOpen;
@@ -614,7 +614,7 @@ class _AgentCard extends StatelessWidget {
     required this.onToggle,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(String fileId) onAvatar;
   final Bot bot;
   final VoidCallback onChat;
@@ -722,7 +722,7 @@ class _ToolCard extends StatelessWidget {
       required this.onOpen,
       required this.onEdit});
 
-  final AsemanService service;
+  final BuddyService service;
   final Future<void> Function(String fileId) onAvatar;
   final Bot bot;
   final VoidCallback onOpen;

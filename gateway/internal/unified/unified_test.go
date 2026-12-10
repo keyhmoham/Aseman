@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
 )
 
 const (
-	me    = "@aseman_0000000000000001abcdefabcdefabcd:s.test"
+	me    = "@buddy_0000000000000001abcdefabcdefabcd:s.test"
 	ghost = "@telegram_42:s.test"
 	room  = "!room:s.test"
 )

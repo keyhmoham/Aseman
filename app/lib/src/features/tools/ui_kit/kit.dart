@@ -1,4 +1,4 @@
-/// Aseman's UI kit for tool frontends: charts, graphs, tables and data
+/// Buddy's UI kit for tool frontends: charts, graphs, tables and data
 /// views, and the layout pieces the Flutter widget set lacks as single
 /// nodes. Each is an Elpian node type, so
 ///

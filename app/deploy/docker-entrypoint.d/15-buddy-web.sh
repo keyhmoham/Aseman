@@ -13,4 +13,4 @@ case "$port" in
 esac
 sed -i "s/listen 80;/listen ${port};/" /etc/nginx/conf.d/default.conf
 
-/usr/local/bin/aseman-render-api-conf
+/usr/local/bin/buddy-render-api-conf

@@ -1,13 +1,13 @@
 import 'dart:convert';
 
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
-import 'package:aseman/src/features/bridges/agent_widgets.dart';
-import 'package:aseman/src/features/bridges/bridged_chat_page.dart';
-import 'package:aseman/src/features/bridges/chat/attachments.dart';
-import 'package:aseman/src/features/bridges/plugins/plugin_host.dart';
-import 'package:aseman/src/features/bridges/plugins/plugin_runtime.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/repositories/agent_overlay_repository.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/features/bridges/agent_widgets.dart';
+import 'package:buddy/src/features/bridges/bridged_chat_page.dart';
+import 'package:buddy/src/features/bridges/chat/attachments.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_host.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_runtime.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

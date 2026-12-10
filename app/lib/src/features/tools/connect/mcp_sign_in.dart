@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import 'oauth_window.dart';
 
 /// Overrides where providers send people back after signing in
@@ -9,7 +9,7 @@ import 'oauth_window.dart';
 const String kOAuthRedirectUri = String.fromEnvironment('OAUTH_REDIRECT_URI');
 
 /// The provider wants an OAuth client someone creates (it will not register
-/// Aseman by itself): the person supplies its id.
+/// Buddy by itself): the person supplies its id.
 class McpNeedsClient implements Exception {
   McpNeedsClient(this.message, this.redirectUri);
   final String message;
@@ -49,7 +49,7 @@ class McpConnectOutcome {
 /// ever reaches it. One sign-in serves every space the server is added to.
 class McpSignIn {
   McpSignIn(this.service);
-  final AsemanService service;
+  final BuddyService service;
 
   String get redirectUri => kOAuthRedirectUri.isNotEmpty
       ? kOAuthRedirectUri

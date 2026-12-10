@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/layout/breakpoints.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 
 /// Why something is reported (`spaces.message_report` / `users.dm_report`).
@@ -17,7 +17,7 @@ const reportReasons = <(String, String)>[
 /// Asks why a message (or a whole chat, when [messageId] is empty) is being
 /// reported and sends the report to the node's admins. Returns whether a
 /// report was sent. Direct chats use [peer] → `users.dm_report`.
-Future<bool> reportToAdmins(BuildContext context, AsemanService service,
+Future<bool> reportToAdmins(BuildContext context, BuddyService service,
     {String spaceId = '',
     String roomId = '',
     String peer = '',

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'app_shape.dart';
 import 'app_surfaces.dart';
-import 'aseman_tokens.dart';
+import 'buddy_tokens.dart';
 import 'control_look.dart';
 import 'default_theme_packs.dart';
 import 'design_language.dart';
@@ -13,12 +13,12 @@ import 'design_language.dart';
 ///
 /// Prefer this over raw [AppShape] / [AppSurfaces] constants in widgets so
 /// installed languages reshape every surface without per-call omissions.
-extension AsemanThemeX on BuildContext {
-  AsemanTokens get asemanTokens => AsemanTokens.of(this);
+extension BuddyThemeX on BuildContext {
+  BuddyTokens get buddyTokens => BuddyTokens.of(this);
 
-  AsemanTokens? get maybeAsemanTokens => AsemanTokens.maybeOf(this);
+  BuddyTokens? get maybeBuddyTokens => BuddyTokens.maybeOf(this);
 
-  ControlRecipe control(String slot) => asemanTokens.control(slot);
+  ControlRecipe control(String slot) => buddyTokens.control(slot);
 
   ControlRecipe get buttonRecipe => control('button');
   ControlRecipe get chipRecipe => control('chip');
@@ -27,36 +27,36 @@ extension AsemanThemeX on BuildContext {
   ControlRecipe get fabRecipe => control('fab');
 
   double get radiusCard =>
-      maybeAsemanTokens?.control('card').radius ??
-      maybeAsemanTokens?.radiusCard ??
+      maybeBuddyTokens?.control('card').radius ??
+      maybeBuddyTokens?.radiusCard ??
       AppShape.card;
 
   double get radiusInner =>
-      maybeAsemanTokens?.control('panel_header').radius ??
-      maybeAsemanTokens?.radiusInner ??
+      maybeBuddyTokens?.control('panel_header').radius ??
+      maybeBuddyTokens?.radiusInner ??
       AppShape.inner;
 
   double get radiusControl =>
-      maybeAsemanTokens?.control('input').radius ??
-      maybeAsemanTokens?.radiusControl ??
+      maybeBuddyTokens?.control('input').radius ??
+      maybeBuddyTokens?.radiusControl ??
       AppShape.control;
 
   double get radiusFab =>
-      maybeAsemanTokens?.control('fab').radius ??
-      maybeAsemanTokens?.radiusFab ??
+      maybeBuddyTokens?.control('fab').radius ??
+      maybeBuddyTokens?.radiusFab ??
       AppShape.fab;
 
   double get navHeight =>
-      maybeAsemanTokens?.navHeight ?? 64;
+      maybeBuddyTokens?.navHeight ?? 64;
 
   BorderRadius get cardBorderRadius =>
-      maybeAsemanTokens?.control('card').borderRadius ??
+      maybeBuddyTokens?.control('card').borderRadius ??
       BorderRadius.circular(radiusCard);
 
   BorderRadius get navPillBorderRadius => navPillRecipe.borderRadius;
 
   BorderRadius get sheetBorderRadius {
-    final sheet = maybeAsemanTokens?.control('sheet');
+    final sheet = maybeBuddyTokens?.control('sheet');
     if (sheet != null) {
       return BorderRadius.vertical(top: Radius.circular(sheet.radius));
     }
@@ -64,16 +64,16 @@ extension AsemanThemeX on BuildContext {
   }
 
   Color get themeCyan =>
-      maybeAsemanTokens?.cyan ?? const Color(0xFF58D7FF);
+      maybeBuddyTokens?.cyan ?? const Color(0xFF58D7FF);
 
   Color get themeSuccess =>
-      maybeAsemanTokens?.success ?? const Color(0xFF43D39E);
+      maybeBuddyTokens?.success ?? const Color(0xFF43D39E);
 
   Color get themeWarning =>
-      maybeAsemanTokens?.warning ?? const Color(0xFFFFB648);
+      maybeBuddyTokens?.warning ?? const Color(0xFFFFB648);
 
   Color get themeDanger =>
-      maybeAsemanTokens?.danger ?? const Color(0xFFFF6B79);
+      maybeBuddyTokens?.danger ?? const Color(0xFFFF6B79);
 
   Color get themePrimary => Theme.of(this).colorScheme.primary;
 
@@ -82,11 +82,11 @@ extension AsemanThemeX on BuildContext {
   /// Prefers the language `avatar` recipe, then pack `radiusControl` / chip
   /// shape, so Theme Studio radius edits reshape the face — not only the ring.
   BorderRadius avatarBorderRadius(double size) {
-    final tokens = maybeAsemanTokens;
+    final tokens = maybeBuddyTokens;
     final half = size / 2;
     if (half <= 0) return BorderRadius.zero;
     // Kashi: people and agents are always round.
-    if (maybeAsemanTokens?.packId == DefaultThemePacks.kashiId) {
+    if (maybeBuddyTokens?.packId == DefaultThemePacks.kashiId) {
       return BorderRadius.circular(half);
     }
 
@@ -141,7 +141,7 @@ extension AsemanThemeX on BuildContext {
   List<BoxShadow> themeShadow({Color? accent}) {
     final scheme = Theme.of(this).colorScheme;
     final ink = accent ?? scheme.primary;
-    return maybeAsemanTokens?.language.shadow
+    return maybeBuddyTokens?.language.shadow
             .resolve(scheme, accent: ink) ??
         [
           BoxShadow(
@@ -176,7 +176,7 @@ extension AsemanThemeX on BuildContext {
       iconSize: iconSize,
       shape: shape,
       highlightColor: scheme.primary.withValues(
-          alpha: maybeAsemanTokens?.language.interaction.hoverAlpha ?? .08),
+          alpha: maybeBuddyTokens?.language.interaction.hoverAlpha ?? .08),
     );
   }
 
@@ -187,7 +187,7 @@ extension AsemanThemeX on BuildContext {
   }) {
     final scheme = Theme.of(this).colorScheme;
     final a = accent ?? scheme.primary;
-    if (maybeAsemanTokens?.packId == DefaultThemePacks.kashiId) {
+    if (maybeBuddyTokens?.packId == DefaultThemePacks.kashiId) {
       // Kashi: a borderless tinted tile, ~30% corner.
       return BoxDecoration(
         color: Color.alphaBlend(a.withValues(alpha: .12), scheme.surface),
@@ -224,7 +224,7 @@ extension AsemanThemeX on BuildContext {
     final scheme = Theme.of(this).colorScheme;
     final color = accent ?? scheme.onSurfaceVariant;
     final chip = chipRecipe;
-    if (maybeAsemanTokens?.packId == DefaultThemePacks.kashiId) {
+    if (maybeBuddyTokens?.packId == DefaultThemePacks.kashiId) {
       // Kashi: paper fill with a hairline, the label carries the colour.
       return ShapeDecoration(
         color: scheme.surfaceContainer,
@@ -281,9 +281,9 @@ abstract final class ThemeChrome {
     TextStyle? baseText,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     var recipe = tokens?.control(slot) ??
-        AsemanTokens.maybeOf(context)?.language.recipeFor(slot) ??
+        BuddyTokens.maybeOf(context)?.language.recipeFor(slot) ??
         const ControlRecipe();
     final interaction = tokens?.language.interaction;
     // Inherit global interaction defaults when the slot left motion identity.
@@ -375,7 +375,7 @@ abstract final class ThemeChrome {
     Color? fallback,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     return switch (role) {
       AccentRole.primary => scheme.primary,
       AccentRole.secondary => tokens?.cyan ?? scheme.secondary,
@@ -416,7 +416,7 @@ abstract final class ThemeChrome {
     String slot = '',
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     if (selected) {
       return Color.alphaBlend(
         accent.withValues(alpha: .10),
@@ -492,7 +492,7 @@ abstract final class ThemeChrome {
     Color? sideColor,
     double? borderWidth,
   }) {
-    final recipe = AsemanTokens.maybeOf(context)?.control(slot) ??
+    final recipe = BuddyTokens.maybeOf(context)?.control(slot) ??
         const ControlRecipe();
     return outlinedBorder(
       recipe,
@@ -506,7 +506,7 @@ abstract final class ThemeChrome {
     InkKind? ink,
   }) {
     final kind = ink ??
-        AsemanTokens.maybeOf(context)?.language.interaction.ink ??
+        BuddyTokens.maybeOf(context)?.language.interaction.ink ??
         InkKind.ripple;
     return switch (kind) {
       InkKind.ripple => null,
@@ -519,7 +519,7 @@ abstract final class ThemeChrome {
     Color? accent,
     InkKind? ink,
   }) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final kind = ink ?? tokens?.language.interaction.ink ?? InkKind.ripple;
     if (kind == InkKind.none) return Colors.transparent;
     final color = accent ?? Theme.of(context).colorScheme.primary;
@@ -535,7 +535,7 @@ abstract final class ThemeChrome {
     InkKind? ink,
   }) {
     final kind = ink ??
-        AsemanTokens.maybeOf(context)?.language.interaction.ink ??
+        BuddyTokens.maybeOf(context)?.language.interaction.ink ??
         InkKind.ripple;
     if (kind != InkKind.ripple) return Colors.transparent;
     final color = accent ?? Theme.of(context).colorScheme.primary;
@@ -546,22 +546,22 @@ abstract final class ThemeChrome {
   ///
   /// Missing tokens keep the Sky default so unthemed previews do not go blank.
   static bool paintsAtmosphere(BuildContext context) {
-    final atmosphere = AsemanTokens.maybeOf(context)?.atmosphere ?? 'sky';
+    final atmosphere = BuddyTokens.maybeOf(context)?.atmosphere ?? 'sky';
     return atmosphere == 'sky' || atmosphere == 'mist';
   }
 
   /// The built-in Paper pack: print-like Material 3, no sky glow.
   static bool isPaper(BuildContext context) =>
-      AsemanTokens.maybeOf(context)?.packId == DefaultThemePacks.paperId;
+      BuddyTokens.maybeOf(context)?.packId == DefaultThemePacks.paperId;
 
   /// Any flat built-in pack (Paper or Kashi): solid hairline surfaces, no
   /// halos, glass or glow.
   static bool isFlat(BuildContext context) =>
-      DefaultThemePacks.isFlat(AsemanTokens.maybeOf(context)?.packId);
+      DefaultThemePacks.isFlat(BuddyTokens.maybeOf(context)?.packId);
 
   /// The built-in Kashi pack (the default).
   static bool isKashi(BuildContext context) =>
-      AsemanTokens.maybeOf(context)?.packId == DefaultThemePacks.kashiId;
+      BuddyTokens.maybeOf(context)?.packId == DefaultThemePacks.kashiId;
 
   /// Font for numbers, times, keys and dates: IBM Plex Mono under Kashi,
   /// the pack's own family elsewhere (null).
@@ -584,7 +584,7 @@ abstract final class ThemeChrome {
 
   /// Whether frost/blur should run for card-like surfaces under this pack.
   static bool wantsGlassBlur(BuildContext context, {String slot = 'card'}) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     if (tokens == null) return true;
     if (tokens.blurSigma <= 0) return false;
     final fill = tokens.control(slot).fill;
@@ -604,12 +604,12 @@ abstract final class ThemeChrome {
       context?.radiusControl ?? fallback;
 
   static Color card(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     return AppSurfaces.card(Theme.of(context).colorScheme, tokens: tokens);
   }
 
   static Color overlay(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     return AppSurfaces.overlay(Theme.of(context).colorScheme, tokens: tokens);
   }
 
@@ -621,7 +621,7 @@ abstract final class ThemeChrome {
   /// secondary-container).
   static ButtonStyle buttonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
     Color? sideColor,
     bool forceOutline = false,
   }) {
@@ -656,14 +656,14 @@ abstract final class ThemeChrome {
   /// can still resolve to secondary-container / on-secondary-container.
   static ButtonStyle filledButtonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) =>
       buttonStyle(base, tokens: tokens);
 
   /// M3 Expressive tonal: secondary-container / on-secondary-container.
   static ButtonStyle tonalButtonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final scheme = base.colorScheme;
     return buttonStyle(base, tokens: tokens).copyWith(
@@ -687,7 +687,7 @@ abstract final class ThemeChrome {
   /// M3 Expressive elevated: surface-container-low / primary.
   static ButtonStyle elevatedButtonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final scheme = base.colorScheme;
     final button = tokens.control('button');
@@ -703,7 +703,7 @@ abstract final class ThemeChrome {
   /// M3 Expressive outlined: outline / on-surface-variant.
   static ButtonStyle outlinedButtonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final scheme = base.colorScheme;
     final button = tokens.control('button');
@@ -724,7 +724,7 @@ abstract final class ThemeChrome {
 
   static ButtonStyle iconButtonStyle(
     ThemeData base, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final scheme = base.colorScheme;
     final button = tokens.control('button');
@@ -762,7 +762,7 @@ abstract final class ThemeChrome {
     BuildContext context, [
     double requested = AppShape.inner,
   ]) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     if (card == null) {
       return BorderRadius.circular(AppShape.resolve(context, requested));
@@ -778,7 +778,7 @@ abstract final class ThemeChrome {
     bool wash = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     final accentColor = accent ?? scheme.primary;
     final cardFill = AppSurfaces.card(scheme, tokens: tokens);
@@ -821,7 +821,7 @@ abstract final class ThemeChrome {
     bool selected = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card') ?? const ControlRecipe();
     final accentColor = accent ?? scheme.primary;
     final borderW = selected
@@ -851,7 +851,7 @@ abstract final class ThemeChrome {
     BorderRadius? borderRadius,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     final accentColor = accent ?? scheme.primary;
     final fill = cardFillColor(
@@ -902,7 +902,7 @@ abstract final class ThemeChrome {
     bool dense = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final input = tokens?.control('input');
     final corners = input?.borderRadius ?? BorderRadius.circular(
       input?.shape == ShapeKind.stadium ? 999 : (tokens?.radiusControl ?? 16),
@@ -974,7 +974,7 @@ abstract final class ThemeChrome {
     bool elevated = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final input = tokens?.control('input');
     final card = tokens?.control('card');
     final color = switch (input?.fill) {
@@ -1007,7 +1007,7 @@ abstract final class ThemeChrome {
     bool agent = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final bubble = tokens?.control('chat_bubble');
     final BorderRadius corners;
     if (bubble == null) {
@@ -1070,7 +1070,7 @@ abstract final class ThemeChrome {
   }
 
   static EdgeInsets chatBubblePadding(BuildContext context) {
-    final bubble = AsemanTokens.maybeOf(context)?.control('chat_bubble');
+    final bubble = BuddyTokens.maybeOf(context)?.control('chat_bubble');
     return EdgeInsets.fromLTRB(
       bubble?.paddingH ?? 14,
       bubble?.paddingV ?? 10,
@@ -1081,7 +1081,7 @@ abstract final class ThemeChrome {
 
   static SwitchThemeData switchTheme(
     ColorScheme scheme, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final toggle = tokens.control('toggle');
     final ink = toggle.ink != InkKind.ripple
@@ -1140,7 +1140,7 @@ abstract final class ThemeChrome {
 
   static CheckboxThemeData checkboxTheme(
     ColorScheme scheme, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final toggle = tokens.control('checkbox');
     final ink = toggle.ink != InkKind.ripple
@@ -1185,7 +1185,7 @@ abstract final class ThemeChrome {
 
   static RadioThemeData radioTheme(
     ColorScheme scheme, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final toggle = tokens.control('radio');
     final ink = toggle.ink != InkKind.ripple
@@ -1212,7 +1212,7 @@ abstract final class ThemeChrome {
 
   static SliderThemeData sliderTheme(
     ColorScheme scheme, {
-    required AsemanTokens tokens,
+    required BuddyTokens tokens,
   }) {
     final slider = tokens.control('slider');
     final trackH = (slider.minHeight ?? 4).clamp(2, 16).toDouble();
@@ -1259,7 +1259,7 @@ abstract final class ThemeChrome {
     double? radius,
     bool front = false,
   }) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final card = tokens?.control('card');
     final corners = radius != null
         ? BorderRadius.circular(radius)
@@ -1313,7 +1313,7 @@ class PackSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final toggle = tokens?.control('toggle');
     final sharp = toggle?.shape == ShapeKind.sharp ||
         toggle?.shape == ShapeKind.cut;
@@ -1402,7 +1402,7 @@ class _PackSharpSwitch extends StatelessWidget {
                 color: thumbColor,
                 shape: thumbShape,
                 shadows: recipe.elevation > 0
-                    ? AsemanTokens.maybeOf(context)
+                    ? BuddyTokens.maybeOf(context)
                         ?.language.shadow
                         .resolve(scheme, accent: scheme.primary)
                     : null,
@@ -1448,7 +1448,7 @@ class _PackInkWellState extends State<PackInkWell> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AsemanTokens.maybeOf(context);
+    final tokens = BuddyTokens.maybeOf(context);
     final recipe = tokens?.control(widget.slot);
     final ink = recipe?.ink ??
         tokens?.language.interaction.ink ??

@@ -1,4 +1,4 @@
-import 'package:aseman/src/data/models/space.dart';
+import 'package:buddy/src/data/models/space.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 RoomMessage _msg(String id, DateTime at, [String body = '']) => RoomMessage(

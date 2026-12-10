@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/shared/widgets/network_content_image.dart';
+import 'package:buddy/src/shared/widgets/network_content_image.dart';
 
 void main() {
   const fileUrl =

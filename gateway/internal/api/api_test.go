@@ -5,7 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/keyhmoham/aseman/gateway/internal/plugins"
+	"github.com/keyhmoham/buddy/gateway/internal/plugins"
 	"io"
 	"log/slog"
 	"net/http"
@@ -18,12 +18,12 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
 )
 
 const (

@@ -53,16 +53,16 @@ install_registration() {
 write_gateway_registrations() {
   local esc; esc="$(yaml_regex_escape "$SERVER_NAME")"
   cat > "$RUN/gateway-registration.yaml" <<REG
-id: aseman-gateway
+id: buddy-gateway
 # No url: the gateway reads with /sync as the people it manages and is never pushed to.
 url:
 as_token: $GATEWAY_AS_TOKEN
 hs_token: $GATEWAY_HS_TOKEN
-sender_localpart: aseman-gateway
+sender_localpart: buddy-gateway
 rate_limited: false
 namespaces:
   users:
-    - regex: '@aseman_.*:$esc'
+    - regex: '@buddy_.*:$esc'
       exclusive: true
 REG
   cat > "$RUN/doublepuppet-registration.yaml" <<REG
@@ -77,7 +77,7 @@ namespaces:
     - regex: '@.*:$esc'
       exclusive: false
 REG
-  install_registration "$RUN/gateway-registration.yaml" aseman-gateway
+  install_registration "$RUN/gateway-registration.yaml" buddy-gateway
   install_registration "$RUN/doublepuppet-registration.yaml" doublepuppet
 }
 

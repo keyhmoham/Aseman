@@ -12,7 +12,7 @@ import '../theme/theme_pack.dart';
 /// to the platform store on Android, iOS, macOS, Windows, and Linux, and to
 /// `localStorage` on the web, so the choice survives a restart everywhere.
 class AppSettingsController extends ChangeNotifier {
-  static const storageKey = 'aseman.theme';
+  static const storageKey = 'buddy.theme';
   /// Kashi lapis — matches [DefaultThemePacks.kashi] default palette.
   static const defaultAccent = Color(0xFF23409A);
 

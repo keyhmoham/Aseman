@@ -548,7 +548,7 @@ class _AuditViewState extends State<AuditView> {
     if (out == null) return;
     final csv = '${out['csv'] ?? ''}';
     final name =
-        'aseman-audit-${DateTime.now().toIso8601String().substring(0, 10)}.csv';
+        'buddy-audit-${DateTime.now().toIso8601String().substring(0, 10)}.csv';
     final saved = await saveBytes(name, utf8.encode(csv));
     if (saved.isEmpty) {
       await launchUrl(

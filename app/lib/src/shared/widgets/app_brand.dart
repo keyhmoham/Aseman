@@ -30,7 +30,7 @@ class AppBrand extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       Flexible(
-          child: Text('aseman',
+          child: Text('buddy',
               maxLines: 1,
               overflow: TextOverflow.fade,
               softWrap: false,

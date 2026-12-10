@@ -1,4 +1,4 @@
-import 'package:aseman/src/data/models/bot.dart';
+import 'package:buddy/src/data/models/bot.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

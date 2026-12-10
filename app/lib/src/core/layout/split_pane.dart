@@ -23,7 +23,7 @@ class PaneLayout extends ChangeNotifier {
 
   static final PaneLayout instance = PaneLayout._();
 
-  static const storageKey = 'aseman.panes';
+  static const storageKey = 'buddy.panes';
 
   final Map<String, double> _widths = {};
   final Map<String, bool> _flags = {};

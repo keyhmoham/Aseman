@@ -17,7 +17,7 @@ HostAgent hostAgentFor(AppDependencies deps) =>
 /// Every command and write is confirmed on the desktop itself, on top of
 /// the node's own policy.
 Future<bool> _confirmOnDesktop(String tool, String summary) async {
-  final context = AsemanApp.navigatorKey.currentContext;
+  final context = BuddyApp.navigatorKey.currentContext;
   if (context == null) return false;
   final ok = await showAppDialog<bool>(
     context: context,

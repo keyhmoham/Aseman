@@ -5,7 +5,7 @@ import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/skeleton.dart';
 import 'admin_widgets.dart';
 
-/// Admin: what people asked their Aseman / chat assistant.
+/// Admin: what people asked their Buddy / chat assistant.
 Widget adminAILogPage(AppDependencies deps) => _Padded(_AILogPage(deps));
 
 /// Admin: site email templates + preview.
@@ -137,7 +137,7 @@ class _AILogPageState extends State<_AILogPage> {
         else if (_rows.isEmpty)
           const AdminEmptyState(
             'No AI log rows',
-            'Questions people ask their Aseman appear here.',
+            'Questions people ask their Buddy appear here.',
             icon: Icons.history_edu_outlined,
           )
         else

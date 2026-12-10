@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../agui/agui.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../files/presentation/html_preview/html_preview.dart';
 import '../../tools/elpian_app/elpian_app_view.dart';
 import '../domain/desk_models.dart';
@@ -53,7 +53,7 @@ class DeskReportView extends StatelessWidget {
     this.roomId = '',
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final DeskWindow window;
   final String spaceId;
   final String roomId;

@@ -10,7 +10,7 @@
     <!-- Android 13+ push notifications (FCM). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:label="Aseman"
+        android:label="Buddy"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">

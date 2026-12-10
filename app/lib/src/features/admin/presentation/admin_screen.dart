@@ -636,7 +636,7 @@ class _AppScreenState extends State<AdminScreen> {
   }
 
   static String _errorText(Object error) => '$error'.replaceFirst(
-    RegExp(r'^(Exception|AsemanException|ApiException):\s*'),
+    RegExp(r'^(Exception|BuddyException|ApiException):\s*'),
     '',
   );
 
@@ -1004,7 +1004,7 @@ class _Navigation extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
           child: SkySectionHeader(
             icon: Icons.admin_panel_settings_rounded,
-            title: 'Aseman',
+            title: 'Buddy',
             subtitle: 'Admin console',
             dense: true,
           ),

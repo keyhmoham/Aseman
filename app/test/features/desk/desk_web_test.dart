@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/core/theme/app_theme.dart';
-import 'package:aseman/src/features/desk/data/desk_api.dart';
-import 'package:aseman/src/features/desk/domain/desk_models.dart';
-import 'package:aseman/src/features/desk/presentation/desk_controller.dart';
-import 'package:aseman/src/features/desk/presentation/web_page_view.dart';
+import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/features/desk/data/desk_api.dart';
+import 'package:buddy/src/features/desk/domain/desk_models.dart';
+import 'package:buddy/src/features/desk/presentation/desk_controller.dart';
+import 'package:buddy/src/features/desk/presentation/web_page_view.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 const _page = '/v1/proxy/0000000000000001626f3df602aaad3d/orders';
 
@@ -94,7 +94,7 @@ void main() {
       '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
   test('the page loads signed in, in the app theme', () async {
-    final service = FakeAsemanService();
+    final service = FakeBuddyService();
     const accent = Color(0xFF8B7BFF);
     final theme = webPageTheme(AppTheme.darkWith(accent), accent: accent);
     expect(theme['mode'], 'dark');
@@ -130,7 +130,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     await tester.pumpWidget(MaterialApp(
         theme: AppTheme.light,
-        home: Scaffold(body: WebPageView(service: FakeAsemanService(), page: _page))));
+        home: Scaffold(body: WebPageView(service: FakeBuddyService(), page: _page))));
     expect(find.text('/orders'), findsOneWidget);
     expect(find.text('Opens in your browser'), findsOneWidget);
     expect(find.text('Open page'), findsOneWidget);

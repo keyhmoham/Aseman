@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app_dependencies.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../computer/preview_view.dart';
 import '../../desk/presentation/desk_controller.dart';
 import '../../../core/deferred/deferred_loader.dart';
@@ -90,7 +90,7 @@ class _DeferredElpianAppView extends StatefulWidget {
     required this.title,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final String page;
   final String entry;
   final String spaceId;

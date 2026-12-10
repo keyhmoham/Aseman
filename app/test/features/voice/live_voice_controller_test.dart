@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
-import 'package:aseman/src/features/voice/live/live_recording_session.dart';
-import 'package:aseman/src/features/voice/live/live_speaker.dart';
-import 'package:aseman/src/features/voice/live/live_vad.dart';
-import 'package:aseman/src/features/voice/live/live_voice_backend.dart';
-import 'package:aseman/src/features/voice/live/live_voice_controller.dart';
-import 'package:aseman/src/features/voice/live/live_voice_model.dart';
+import 'package:buddy/src/features/voice/live/live_recording_session.dart';
+import 'package:buddy/src/features/voice/live/live_speaker.dart';
+import 'package:buddy/src/features/voice/live/live_vad.dart';
+import 'package:buddy/src/features/voice/live/live_voice_backend.dart';
+import 'package:buddy/src/features/voice/live/live_voice_controller.dart';
+import 'package:buddy/src/features/voice/live/live_voice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A microphone whose loudness the test sets.

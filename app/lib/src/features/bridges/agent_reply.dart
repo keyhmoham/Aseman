@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../agui/agui.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 import '../files/presentation/html_preview/html_preview.dart';
 import '../rooms/presentation/widgets/workspace_links.dart';
 import '../search_feed/presentation/rich_post_content.dart';
@@ -22,7 +22,7 @@ class AgentRichHost {
   const AgentRichHost({this.service, this.spaceId = '', this.roomId = ''});
 
   /// The signed-in node.
-  final AsemanService? service;
+  final BuddyService? service;
 
   /// The thread this reply is in (the person's hidden workspace and its room), once known: an approval
   /// card acts on it, and an Elpian program runs in it.
@@ -208,7 +208,7 @@ class _AgentWebBlockState extends State<AgentWebBlock> {
 class AgentElpianBlock extends StatelessWidget {
   const AgentElpianBlock({super.key, required this.code, this.service, this.spaceId = '', this.roomId = ''});
   final String code;
-  final AsemanService? service;
+  final BuddyService? service;
   final String spaceId;
   final String roomId;
 

@@ -7,7 +7,7 @@ import '../../domain/models/room.dart';
 import 'backend_service.dart';
 
 /// Deterministic local source. Replace with the HTTP/WebSocket service later.
-class MockAsemanService implements BackendService {
+class MockBuddyService implements BackendService {
   @override
   Future<List<MarketQuote>> fetchMarketQuotes() async => const [
         MarketQuote(

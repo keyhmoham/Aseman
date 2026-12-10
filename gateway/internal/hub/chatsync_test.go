@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 func syncUser(t *testing.T, quiet time.Duration) *User {

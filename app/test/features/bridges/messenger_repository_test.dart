@@ -1,7 +1,7 @@
 
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
-import 'package:aseman/src/data/repositories/messenger_repository.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/repositories/agent_overlay_repository.dart';
+import 'package:buddy/src/data/repositories/messenger_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';

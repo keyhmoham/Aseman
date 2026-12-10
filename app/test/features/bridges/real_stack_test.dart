@@ -3,26 +3,26 @@ library;
 
 import 'dart:io';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/network/messenger_gateway.dart';
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/network/messenger_gateway.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/data/repositories/agent_overlay_repository.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The whole path with nothing faked: this app's own request signing, a REAL
 /// Decillion node, and the REAL Go gateway pointed at that node. Skipped unless
 /// both are running:
 ///
-///   ASEMAN_REAL_NODE=http://127.0.0.1:8080  ASEMAN_REAL_GATEWAY=http://127.0.0.1:18480
+///   BUDDY_REAL_NODE=http://127.0.0.1:8080  BUDDY_REAL_GATEWAY=http://127.0.0.1:18480
 void main() {
-  final node = Platform.environment['ASEMAN_REAL_NODE'] ?? '';
-  final gateway = Platform.environment['ASEMAN_REAL_GATEWAY'] ?? '';
-  final skip = node.isEmpty || gateway.isEmpty ? 'set ASEMAN_REAL_NODE and ASEMAN_REAL_GATEWAY to run against the real node and gateway' : false;
+  final node = Platform.environment['BUDDY_REAL_NODE'] ?? '';
+  final gateway = Platform.environment['BUDDY_REAL_GATEWAY'] ?? '';
+  final skip = node.isEmpty || gateway.isEmpty ? 'set BUDDY_REAL_NODE and BUDDY_REAL_GATEWAY to run against the real node and gateway' : false;
 
   test('a person signed in on a real node gets a gateway session and the platform list', skip: skip, () async {
-    final client = AsemanApiClient(baseUrl: node);
-    final service = AsemanService(client);
+    final client = BuddyApiClient(baseUrl: node);
+    final service = BuddyService(client);
     final handle = 'real${DateTime.now().millisecondsSinceEpoch % 100000000}';
     final session = await service.register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     expect(session.isLoggedIn, isTrue);
@@ -44,7 +44,7 @@ void main() {
     final proof = await gw.buildProof();
     final raw = HttpClient();
     Future<int> post() async {
-      final req = await raw.postUrl(Uri.parse('$gateway/_aseman/v1/session'));
+      final req = await raw.postUrl(Uri.parse('$gateway/_buddy/v1/session'));
       req.headers.contentType = ContentType.json;
       req.write('{"proof":{"authorization":"${proof['authorization']}","nonce":"${proof['nonce']}","timestamp":"${proof['timestamp']}","signature":"${proof['signature']}"}}');
       final resp = await req.close();
@@ -58,17 +58,17 @@ void main() {
   });
 
   test('the agent service actions work on the real node', skip: skip, () async {
-    final client = AsemanApiClient(baseUrl: node);
-    final service = AsemanService(client);
+    final client = BuddyApiClient(baseUrl: node);
+    final service = BuddyService(client);
     final handle = 'agent${DateTime.now().millisecondsSinceEpoch % 100000000}';
     final me = await service.register(handle: handle, email: '$handle@example.test', password: 'correct horse battery 9');
     expect(me.isLoggedIn, isTrue);
     // Metered runs cost credits. Ask the way a person does and let the node's admin approve.
-    final adminPassword = Platform.environment['ASEMAN_REAL_ADMIN_PASSWORD'] ?? '';
+    final adminPassword = Platform.environment['BUDDY_REAL_ADMIN_PASSWORD'] ?? '';
     if (adminPassword.isNotEmpty) {
       await client.call('finance', 'credit_request', body: {'reason': 'Trying the agent service from the messenger inbox'});
-      final admin = AsemanApiClient(baseUrl: node);
-      await AsemanService(admin).login(account: Platform.environment['ASEMAN_REAL_ADMIN_HANDLE'] ?? 'node-a', password: adminPassword);
+      final admin = BuddyApiClient(baseUrl: node);
+      await BuddyService(admin).login(account: Platform.environment['BUDDY_REAL_ADMIN_HANDLE'] ?? 'node-a', password: adminPassword);
       final mine = await client.call('finance', 'credit_requests_mine');
       final id = ((mine.body as Map)['requests'] as List).first['id'];
       await admin.call('finance', 'credit_request_resolve', body: {'id': id, 'status': 'approved', 'amount': 5000000, 'notify': false});

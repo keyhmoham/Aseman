@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:aseman/src/features/voice/live/transcribe_queue.dart';
+import 'package:buddy/src/features/voice/live/transcribe_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

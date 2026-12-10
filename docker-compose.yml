@@ -1,38 +1,38 @@
-# Aseman: ONE container that serves the Flutter client and hosts the messenger
+# Buddy: ONE container that serves the Flutter client and hosts the messenger
 # stack (Synapse, the mautrix bridges and the unified gateway).
 #
-#   ./aseman.sh up                 # hot-reload client only (no messenger stack)
+#   ./buddy.sh up                 # hot-reload client only (no messenger stack)
 #   docker compose up -d --build   # the whole thing, built from ./Dockerfile
 #
 # The app's API is a Decillion node: by default https://preview.decillionai.com
-# (or DECILLION_API_URL). `./aseman.sh up --local` points it at a self-hosted
+# (or DECILLION_API_URL). `./buddy.sh up --local` points it at a self-hosted
 # Decillion stack on the host's own localhost:8080 instead.
 #
-# Messengers: set ASEMAN_BRIDGES to the ones to run (e.g. telegram,whatsapp).
+# Messengers: set BUDDY_BRIDGES to the ones to run (e.g. telegram,whatsapp).
 # They are off by default, because each one costs memory.
 #
 # Everything the stack stores (Synapse's data, every bridge's logins, the secrets)
-# is in PostgreSQL, reached through ASEMAN_DATABASE_URL: back THAT up. In
+# is in PostgreSQL, reached through BUDDY_DATABASE_URL: back THAT up. In
 # production it is a Supabase project (see docs/messenger-container.md). Here it
 # defaults to the `db` service below, so a local `docker compose up` needs nothing.
 # The /data volume holds only Synapse's uploaded media.
-name: aseman
+name: buddy
 
 services:
-  # A local stand-in for Supabase. Not used when ASEMAN_DATABASE_URL points elsewhere
+  # A local stand-in for Supabase. Not used when BUDDY_DATABASE_URL points elsewhere
   # (then `docker compose up --no-deps web`).
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_PASSWORD: ${ASEMAN_DB_PASSWORD:-aseman-dev-only}
-      POSTGRES_DB: aseman
+      POSTGRES_PASSWORD: ${BUDDY_DB_PASSWORD:-buddy-dev-only}
+      POSTGRES_DB: buddy
       # Synapse asks for a C-collated database, which Supabase cannot give but a local one can.
       POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
     volumes:
-      - aseman-db:/var/lib/postgresql/data
+      - buddy-db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d aseman"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d buddy"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -44,9 +44,9 @@ services:
       args:
         # The developer API console shows where to call once a developer host is set.
         DEVELOPER_API_BASE: ${DEVELOPER_API_BASE:-${DEVELOPER_DOMAIN:+https://${DEVELOPER_DOMAIN}/v1}}
-        # The bridges built into the image (which of them run is ASEMAN_BRIDGES below).
-        BRIDGES: ${ASEMAN_BUILD_BRIDGES:-whatsapp telegram signal facebook instagram gmessages discord slack twitter linkedin}
-    image: aseman/aseman:latest
+        # The bridges built into the image (which of them run is BUDDY_BRIDGES below).
+        BRIDGES: ${BUDDY_BUILD_BRIDGES:-whatsapp telegram signal facebook instagram gmessages discord slack twitter linkedin}
+    image: buddy/buddy:latest
     restart: unless-stopped
     init: true
     depends_on:
@@ -54,29 +54,29 @@ services:
         condition: service_healthy
     environment:
       # Supabase: the Session pooler string (port 5432), password percent-encoded.
-      ASEMAN_DATABASE_URL: ${ASEMAN_DATABASE_URL:-postgresql://postgres:${ASEMAN_DB_PASSWORD:-aseman-dev-only}@db:5432/aseman?sslmode=disable}
+      BUDDY_DATABASE_URL: ${BUDDY_DATABASE_URL:-postgresql://postgres:${BUDDY_DB_PASSWORD:-buddy-dev-only}@db:5432/buddy?sslmode=disable}
       DECILLION_API_URL: ${DECILLION_API_URL:-https://preview.decillionai.com}
       DECILLION_API_HOST: ${DECILLION_API_HOST:-}
       DECILLION_API_RESOLVER: ${DECILLION_API_RESOLVER:-1.1.1.1 8.8.8.8}
       # The homeserver's name is part of every Matrix id it makes: choose it once.
-      ASEMAN_SERVER_NAME: ${ASEMAN_SERVER_NAME:-aseman.local}
-      ASEMAN_BRIDGES: ${ASEMAN_BRIDGES:-}
+      BUDDY_SERVER_NAME: ${BUDDY_SERVER_NAME:-buddy.local}
+      BUDDY_BRIDGES: ${BUDDY_BRIDGES:-}
       # Telegram needs the node's own app credentials from https://my.telegram.org/apps
-      ASEMAN_TELEGRAM_API_ID: ${ASEMAN_TELEGRAM_API_ID:-}
-      ASEMAN_TELEGRAM_API_HASH: ${ASEMAN_TELEGRAM_API_HASH:-}
+      BUDDY_TELEGRAM_API_ID: ${BUDDY_TELEGRAM_API_ID:-}
+      BUDDY_TELEGRAM_API_HASH: ${BUDDY_TELEGRAM_API_HASH:-}
       # Comma-separated Decillion account ids allowed to use the messengers; empty: everyone the node signs in.
-      ASEMAN_ALLOWED_ACCOUNTS: ${ASEMAN_ALLOWED_ACCOUNTS:-}
+      BUDDY_ALLOWED_ACCOUNTS: ${BUDDY_ALLOWED_ACCOUNTS:-}
       # Selling credits through a Bale bot (docs/bale-payments.md). Leave all empty to keep it off; set one and
       # the gateway refuses to start until the rest it needs are set too.
-      ASEMAN_BALE_BOT_TOKEN: ${ASEMAN_BALE_BOT_TOKEN:-}
-      ASEMAN_BALE_PAY_TOKEN: ${ASEMAN_BALE_PAY_TOKEN:-}
-      ASEMAN_BALE_DECILLION_API_KEY: ${ASEMAN_BALE_DECILLION_API_KEY:-}
-      ASEMAN_BALE_GIFT_CARD_CODES: ${ASEMAN_BALE_GIFT_CARD_CODES:-}
-      ASEMAN_BALE_TOMAN_PER_CREDIT: ${ASEMAN_BALE_TOMAN_PER_CREDIT:-}
-      ASEMAN_BALE_PACK_CREDITS: ${ASEMAN_BALE_PACK_CREDITS:-}
+      BUDDY_BALE_BOT_TOKEN: ${BUDDY_BALE_BOT_TOKEN:-}
+      BUDDY_BALE_PAY_TOKEN: ${BUDDY_BALE_PAY_TOKEN:-}
+      BUDDY_BALE_DECILLION_API_KEY: ${BUDDY_BALE_DECILLION_API_KEY:-}
+      BUDDY_BALE_GIFT_CARD_CODES: ${BUDDY_BALE_GIFT_CARD_CODES:-}
+      BUDDY_BALE_TOMAN_PER_CREDIT: ${BUDDY_BALE_TOMAN_PER_CREDIT:-}
+      BUDDY_BALE_PACK_CREDITS: ${BUDDY_BALE_PACK_CREDITS:-}
     volumes:
-      - aseman-data:/data
-    # So a literal "localhost" API (`./aseman.sh up --local`) can still be
+      - buddy-data:/data
+    # So a literal "localhost" API (`./buddy.sh up --local`) can still be
     # reached from inside the container; see app/deploy/api.local.conf.
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -84,5 +84,5 @@ services:
       - "${WEB_PORT:-3000}:80"
 
 volumes:
-  aseman-data:
-  aseman-db:
+  buddy-data:
+  buddy-db:

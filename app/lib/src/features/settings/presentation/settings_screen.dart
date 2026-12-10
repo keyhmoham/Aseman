@@ -105,7 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _clearCache() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      const sessionKey = 'aseman.session';
+      const sessionKey = 'buddy.session';
       final session = prefs.getString(sessionKey);
       // Appearance is a device preference kept in the same store. Clearing
       // drafts and other cached data leaves the chosen theme in place.
@@ -524,7 +524,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   row(
                     _SettingsPane.about,
-                    'About Aseman',
+                    'About Buddy',
                     Icons.info_outline_rounded,
                     subtitle: 'Pricing and how it works',
                   ),
@@ -990,7 +990,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _SwitchTile(
                 icon: Icons.fingerprint_rounded,
                 title: 'Biometric unlock',
-                subtitle: 'Use fingerprint or face to open Aseman',
+                subtitle: 'Use fingerprint or face to open Buddy',
                 value: biometrics,
                 onChanged: (v) =>
                     _toggle((x) => biometrics = x, v, 'biometrics'),
@@ -1007,7 +1007,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _SwitchTile(
                 icon: Icons.insights_rounded,
                 title: 'Share anonymous analytics',
-                subtitle: 'Helps improve Aseman. Never includes your content',
+                subtitle: 'Helps improve Buddy. Never includes your content',
                 value: analytics,
                 onChanged: (v) => _toggle((x) => analytics = x, v, 'analytics'),
               ),
@@ -1214,7 +1214,7 @@ class _SettingsNav extends StatelessWidget {
     _SettingsPane.agents => 'Agents & actions',
     _SettingsPane.privacy => 'Privacy & security',
     _SettingsPane.storage => 'Storage & data',
-    _SettingsPane.about => 'About Aseman',
+    _SettingsPane.about => 'About Buddy',
     _SettingsPane.admin => 'Admin console',
     _ => _items.firstWhere((i) => i.pane == pane).label,
   };

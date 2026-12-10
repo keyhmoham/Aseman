@@ -7,7 +7,7 @@ import '../../../../app_dependencies.dart';
 import '../../../../core/theme/theme_chrome.dart';
 import '../../../../core/utils/context_extensions.dart';
 import '../../../../data/models/bot.dart';
-import '../../../../data/services/aseman_service.dart';
+import '../../../../data/services/buddy_service.dart';
 import '../../../../shared/widgets/bot_avatar.dart';
 import '../../../../shared/widgets/overlay_panels.dart';
 import '../../../../shared/widgets/panel_empty.dart';
@@ -776,7 +776,7 @@ class _PreviewCard extends StatelessWidget {
     required this.onOpen,
     required this.onRemove,
   });
-  final AsemanService service;
+  final BuddyService service;
   final PublishedPreview preview;
   final ComputerState state;
   final VoidCallback onOpen;
@@ -878,7 +878,7 @@ class _PreviewCard extends StatelessWidget {
 /// Publishes a port of the computer: what is served there gets a link.
 class _PublishDialog extends StatefulWidget {
   const _PublishDialog({required this.service, required this.spaceId});
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
   @override
   State<_PublishDialog> createState() => _PublishDialogState();

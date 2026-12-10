@@ -1,8 +1,8 @@
 # Elpian engine (copied)
 
-The engine Aseman's tool frontends and miniapps run on, copied from
+The engine Buddy's tool frontends and miniapps run on, copied from
 [Elpian](https://github.com/cosmopole-org/elpian)'s Flutter host
-(`flutter/lib/src`, BSD-3-Clause). Aseman does not depend on any Elpian
+(`flutter/lib/src`, BSD-3-Clause). Buddy does not depend on any Elpian
 package: this code, the native VM library (`packages/elpian_vm_native`) and
 the web runtimes (`assets/elpian`) are part of the app.
 
@@ -14,7 +14,7 @@ the web runtimes (`assets/elpian`) are part of the app.
 | `scope/`, `stream/`, `diagnostics/` | scoped components, streamed UI, tracing |
 | `godot/` | the `Scene3D` widget: an embedded Godot 4 3D scene, driven by ops (its native engine is `packages/elpian_godot_native`; without the engine artifacts it shows a placeholder) |
 
-Left out: the Next.js bridge, the `elpiand` fullstack client (Aseman wires
+Left out: the Next.js bridge, the `elpiand` fullstack client (Buddy wires
 frontends to backends through its own node) and the generic WASM runtime.
 
 Changes made to the copy, so a refresh can repeat them:
@@ -35,7 +35,7 @@ Changes made to the copy, so a refresh can repeat them:
 * `Canvas` fills its box when unsized (300 px where unbounded), clips its
   drawing and reports `resize`;
 
-Aseman's code imports it only through `elpian.dart`. Elpian's own tests for
+Buddy's code imports it only through `elpian.dart`. Elpian's own tests for
 it run from `test/elpian`. Analysis follows Elpian's settings
 (`analysis_options.yaml` here), not the app's stricter ones.
 

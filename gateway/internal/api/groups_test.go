@@ -16,13 +16,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
-	"github.com/keyhmoham/aseman/gateway/internal/hub"
-	"github.com/keyhmoham/aseman/gateway/internal/identity"
-	"github.com/keyhmoham/aseman/gateway/internal/matrix"
-	"github.com/keyhmoham/aseman/gateway/internal/platform"
-	"github.com/keyhmoham/aseman/gateway/internal/store"
-	"github.com/keyhmoham/aseman/gateway/internal/unified"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/hub"
+	"github.com/keyhmoham/buddy/gateway/internal/identity"
+	"github.com/keyhmoham/buddy/gateway/internal/matrix"
+	"github.com/keyhmoham/buddy/gateway/internal/platform"
+	"github.com/keyhmoham/buddy/gateway/internal/store"
+	"github.com/keyhmoham/buddy/gateway/internal/unified"
 )
 
 // A homeserver with one bridged group in it, and a bridge that answers the way a real one does: it
@@ -640,7 +640,7 @@ func TestAddingSomeoneInvitesOnlyThatNetworksPeople(t *testing.T) {
 	if puts := g.hs.putsList(); len(puts) != 1 || puts[0] != `m.room.member/@telegram_15551230000:s.test {"membership":"invite"}` {
 		t.Fatalf("%v", puts)
 	}
-	for _, bad := range []string{"@someone:" + server, "@aseman_" + acctB + ":" + server, "@whatsapp_1:" + server, "@telegram_1:other.org", "telegram_1", ""} {
+	for _, bad := range []string{"@someone:" + server, "@buddy_" + acctB + ":" + server, "@whatsapp_1:" + server, "@telegram_1:other.org", "telegram_1", ""} {
 		if code, out := g.do(t, "POST", path, g.tok, map[string]any{"user": bad}); code != 400 {
 			t.Errorf("%q must not be invited: %d %v", bad, code, out)
 		}

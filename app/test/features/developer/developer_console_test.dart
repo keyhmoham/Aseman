@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aseman/src/features/developer/presentation/developer_console.dart';
+import 'package:buddy/src/features/developer/presentation/developer_console.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
-class _Service extends FakeAsemanService {
+class _Service extends FakeBuddyService {
   final calls = <String>[];
   final bodies = <String, Map<String, dynamic>>{};
   Map<String, dynamic>? frontend;

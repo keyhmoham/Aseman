@@ -1,26 +1,26 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/core/theme/app_colors.dart';
-import 'package:aseman/src/data/models/bot.dart';
-import 'package:aseman/src/data/models/post.dart';
-import 'package:aseman/src/data/models/profile.dart';
-import 'package:aseman/src/data/models/space.dart';
-import 'package:aseman/src/data/models/uploaded_file.dart';
-import 'package:aseman/src/data/services/aseman_service.dart';
-import 'package:aseman/src/domain/models/market_quote.dart';
-import 'package:aseman/src/domain/models/message.dart';
-import 'package:aseman/src/domain/models/room.dart';
-import 'package:aseman/src/features/rooms/domain/room_work.dart';
-import 'package:aseman/src/features/tools/domain/widget_dsl.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/core/theme/app_colors.dart';
+import 'package:buddy/src/data/models/bot.dart';
+import 'package:buddy/src/data/models/post.dart';
+import 'package:buddy/src/data/models/profile.dart';
+import 'package:buddy/src/data/models/space.dart';
+import 'package:buddy/src/data/models/uploaded_file.dart';
+import 'package:buddy/src/data/services/buddy_service.dart';
+import 'package:buddy/src/domain/models/market_quote.dart';
+import 'package:buddy/src/domain/models/message.dart';
+import 'package:buddy/src/domain/models/room.dart';
+import 'package:buddy/src/features/rooms/domain/room_work.dart';
+import 'package:buddy/src/features/tools/domain/widget_dsl.dart';
 
-/// Deterministic in-memory `AsemanService` used by widget tests. It stands
+/// Deterministic in-memory `BuddyService` used by widget tests. It stands
 /// in for the backend gateway so tests exercise the real UI with stable data,
 /// with no network and no showcase fallbacks.
-class FakeAsemanService extends AsemanService {
-  FakeAsemanService({AsemanApiClient? client, this.admin = true})
-    : super(client ?? AsemanApiClient(baseUrl: 'http://localhost:8080'));
+class FakeBuddyService extends BuddyService {
+  FakeBuddyService({BuddyApiClient? client, this.admin = true})
+    : super(client ?? BuddyApiClient(baseUrl: 'http://localhost:8080'));
 
   /// Whether `auth.me` reports the signed-in account as an admin.
   final bool admin;
@@ -75,8 +75,8 @@ class FakeAsemanService extends AsemanService {
   }
 
   List<Workspace> _spaces = const [
-    // Home is the personal Aseman chat — one space, not a separate project.
-    Workspace(id: homeId, ownerId: 'me', name: 'Aseman', home: true),
+    // Home is the personal Buddy chat — one space, not a separate project.
+    Workspace(id: homeId, ownerId: 'me', name: 'Buddy', home: true),
     Workspace(id: atlasId, ownerId: 'me', name: 'Atlas Collective'),
     Workspace(id: sharedId, ownerId: 'u1', name: 'Shared Desk'),
   ];
@@ -474,14 +474,14 @@ class FakeAsemanService extends AsemanService {
   static const directId = '00000000000000010000000000000007';
   static const agentDirectId = '00000000000000010000000000000008';
 
-  /// The messenger's conversations: personal Aseman (= home), two directs, Atlas rooms.
+  /// The messenger's conversations: personal Buddy (= home), two directs, Atlas rooms.
   List<ChatSummary> chats = [
     ChatSummary(
       spaceId: homeId,
       roomId: 's1',
       direct: true,
       saved: true,
-      spaceName: 'Aseman',
+      spaceName: 'Buddy',
       roomName: 'general',
       role: 'owner',
       peer: const ChatPeer(
@@ -550,7 +550,7 @@ class FakeAsemanService extends AsemanService {
     String query = '',
     bool includeSaved = false,
   }) async => chats
-      .where((c) => includeSaved || !c.isAseman)
+      .where((c) => includeSaved || !c.isBuddy)
       .where((c) => kind.isEmpty || (kind == 'direct') == c.direct)
       .where(
         (c) =>
@@ -794,7 +794,7 @@ class FakeAsemanService extends AsemanService {
       roomId: 's1',
       direct: true,
       saved: true,
-      spaceName: 'Aseman',
+      spaceName: 'Buddy',
       role: 'owner',
       peer: ChatPeer(id: '00000000000000010000000000000001', handle: 'test'),
     ),
@@ -1125,7 +1125,7 @@ class FakeAsemanService extends AsemanService {
   @override
   Future<SpaceProfile> fetchSpaceProfile(String spaceId) async {
     final name = switch (spaceId) {
-      homeId => 'Aseman',
+      homeId => 'Buddy',
       sharedId => 'Shared Desk',
       _ => 'Atlas Collective',
     };
@@ -1155,7 +1155,7 @@ class FakeAsemanService extends AsemanService {
     name: 'general',
     topic: 'Room topic',
     spaceId: homeId,
-    spaceName: 'Aseman',
+    spaceName: 'Buddy',
     memberCount: 3,
     agentCount: 1,
     messageCount: 5,
@@ -1283,7 +1283,7 @@ class FakeAsemanService extends AsemanService {
       },
       {
         'key': '',
-        'label': 'aseman',
+        'label': 'buddy',
         'requests': 2,
         'tokens_in': 350,
         'tokens_out': 100,

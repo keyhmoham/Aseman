@@ -2,7 +2,7 @@
 /// a code block.
 library;
 
-import 'package:aseman/src/elpian/core/lenient.dart';
+import 'package:buddy/src/elpian/core/lenient.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

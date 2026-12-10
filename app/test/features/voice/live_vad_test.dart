@@ -1,4 +1,4 @@
-import 'package:aseman/src/features/voice/live/live_vad.dart';
+import 'package:buddy/src/features/voice/live/live_vad.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

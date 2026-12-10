@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../app_dependencies.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../desk/data/desk_api.dart';
 import '../../desk/presentation/desk_controller.dart';
 import '../../desk/presentation/tool_avatar.dart';
@@ -41,7 +41,7 @@ class WorkspaceController extends ChangeNotifier {
   /// The screen supplies this so it can read [GadgetsScope] from context.
   final VoidCallback? onAttachGadgets;
 
-  AsemanService get _service => dependencies.service;
+  BuddyService get _service => dependencies.service;
 
   String workspace;
 

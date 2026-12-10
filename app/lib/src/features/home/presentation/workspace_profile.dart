@@ -531,8 +531,8 @@ class _EntityProfileScreenState extends State<_EntityProfileScreen> {
   Future<void> _share(BuildContext buttonContext) async {
     final u = _user;
     final text = u != null
-        ? '$_name (@${u.handle}) on Aseman'
-        : '$singular "$_name" on Aseman';
+        ? '$_name (@${u.handle}) on Buddy'
+        : '$singular "$_name" on Buddy';
     final box = buttonContext.findRenderObject() as RenderBox?;
     final origin = box != null && box.hasSize
         ? box.localToGlobal(Offset.zero) & box.size

@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
-# One-command launcher for the Aseman Flutter client.
+# One-command launcher for the Buddy Flutter client.
 #
-#   ./aseman.sh up [--local] [--hot-reload|--no-hot-reload]
+#   ./buddy.sh up [--local] [--hot-reload|--no-hot-reload]
 #       build + start the client (detached).
 #       Hot reload is on by default: the app is served in debug mode
 #       (flutter run) and reloads when its source under app/ changes.
@@ -10,9 +10,9 @@
 #       https://preview.decillionai.com (or DECILLION_API_URL). --local
 #       talks instead to a self-hosted Decillion stack on the host's own
 #       localhost:8080.
-#   ./aseman.sh down                stop the client
-#   ./aseman.sh logs                follow its logs
-#   ./aseman.sh ps                  show its status
+#   ./buddy.sh down                stop the client
+#   ./buddy.sh logs                follow its logs
+#   ./buddy.sh ps                  show its status
 set -eu
 cd "$(dirname "$0")"
 
@@ -25,7 +25,7 @@ hot_reload_files="-f docker-compose.yml -f docker-compose.hotreload.yml"
 # Image of the running (or stopped) web container, if compose has created one.
 web_container_image() {
   cid=$(docker ps -aq \
-    --filter label=com.docker.compose.project=aseman \
+    --filter label=com.docker.compose.project=buddy \
     --filter label=com.docker.compose.service=web | head -n 1)
   if [ -n "$cid" ]; then
     docker inspect -f '{{.Config.Image}}' "$cid"
@@ -102,7 +102,7 @@ case "$cmd" in
     fi
     echo
     if ! wait_for_web; then
-      echo "Container is still starting; ./aseman.sh logs follows it, ./aseman.sh ps shows its status." >&2
+      echo "Container is still starting; ./buddy.sh logs follows it, ./buddy.sh ps shows its status." >&2
       exit 1
     fi
     echo

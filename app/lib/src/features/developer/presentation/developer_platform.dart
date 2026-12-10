@@ -209,7 +209,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
           label: '${frontend['title']}',
           subtitle: frontend['ui'] == 'web'
               ? 'Web app'
-              : 'Elpian app · runs natively in Aseman clients',
+              : 'Elpian app · runs natively in Buddy clients',
           trailing: IconButton(
             tooltip: 'Copy address',
             onPressed: () =>
@@ -291,7 +291,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
             'A lightweight app of this platform: the Elpian engine and its '
-            'frontend, nothing else of Aseman. People sign in with their '
+            'frontend, nothing else of Buddy. People sign in with their '
             'platform accounts, and opening it wakes the platform\'s computer '
             'wherever they are.',
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
@@ -424,7 +424,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
           child: Text(
               'Create an isolated product environment for this organization '
               '(it can have several). Its users, spaces and agents stay private '
-              'unless the node admin bridges it to main Aseman. Auth (password, '
+              'unless the node admin bridges it to main Buddy. Auth (password, '
               'Google, Apple) is the same system — pass the platform slug when '
               'signing people up.',
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
@@ -461,7 +461,7 @@ class _PlatformsState extends _LoadedState<_Platforms> {
           const SizedBox(height: AppSpacing.sm),
           Text(
               platform['mainAccess'] == true
-                  ? 'Bridged to main Aseman: your users and Aseman users can see each other.'
+                  ? 'Bridged to main Buddy: your users and Buddy users can see each other.'
                   : 'Isolated: only this platform’s accounts see its spaces and agents.',
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
           const SizedBox(height: AppSpacing.xs),
@@ -571,7 +571,7 @@ class _PlatformState extends _LoadedState<_Platform> {
         icon: Icons.hub_rounded,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-              'Every non-admin product action on this node — the same surface the Aseman client uses — callable with a developer key that has Platform access.',
+              'Every non-admin product action on this node — the same surface the Buddy client uses — callable with a developer key that has Platform access.',
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35)),
           const SizedBox(height: AppSpacing.sm),
           SelectableText(

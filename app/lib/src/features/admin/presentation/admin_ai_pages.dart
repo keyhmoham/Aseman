@@ -558,7 +558,7 @@ Widget _buildVoicePage(_AppPageContentState state) {
             title: 'Speech (TTS)',
             icon: Icons.volume_up_outlined,
             subtitle:
-                'Speaks Aseman\'s reply aloud. Mark a model "Speech" on the Models page (e.g. kokoro). Optional voice name is passed to the provider.',
+                'Speaks Buddy\'s reply aloud. Mark a model "Speech" on the Models page (e.g. kokoro). Optional voice name is passed to the provider.',
             roles: roles,
             providers: providers,
             showVoiceName: true,

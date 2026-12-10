@@ -7,21 +7,21 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:aseman/src/app.dart';
-import 'package:aseman/src/app_dependencies.dart';
-import 'package:aseman/src/core/network/api_client.dart';
-import 'package:aseman/src/features/desk/data/desk_api.dart';
-import 'package:aseman/src/features/desk/domain/desk_models.dart';
-import 'package:aseman/src/features/desk/presentation/desk_controller.dart';
-import 'package:aseman/src/features/files/data/workspace_files.dart';
-import 'package:aseman/src/features/files/domain/documents.dart';
-import 'package:aseman/src/features/files/domain/file_types.dart';
-import 'package:aseman/src/features/files/presentation/code_view.dart';
-import 'package:aseman/src/features/files/presentation/document_views.dart';
-import 'package:aseman/src/features/files/presentation/file_tree.dart';
-import 'package:aseman/src/features/files/presentation/file_viewer.dart';
+import 'package:buddy/src/app.dart';
+import 'package:buddy/src/app_dependencies.dart';
+import 'package:buddy/src/core/network/api_client.dart';
+import 'package:buddy/src/features/desk/data/desk_api.dart';
+import 'package:buddy/src/features/desk/domain/desk_models.dart';
+import 'package:buddy/src/features/desk/presentation/desk_controller.dart';
+import 'package:buddy/src/features/files/data/workspace_files.dart';
+import 'package:buddy/src/features/files/domain/documents.dart';
+import 'package:buddy/src/features/files/domain/file_types.dart';
+import 'package:buddy/src/features/files/presentation/code_view.dart';
+import 'package:buddy/src/features/files/presentation/document_views.dart';
+import 'package:buddy/src/features/files/presentation/file_tree.dart';
+import 'package:buddy/src/features/files/presentation/file_viewer.dart';
 
-import '../../fake_aseman_service.dart';
+import '../../fake_buddy_service.dart';
 
 import '../../navigation.dart';
 
@@ -68,7 +68,7 @@ final _png = base64Decode(
 );
 
 /// Plays the node's desk: windows opened are kept and read back.
-class _DeskClient extends AsemanApiClient {
+class _DeskClient extends BuddyApiClient {
   _DeskClient() : super(baseUrl: 'http://localhost:8080');
   final windows = <Map<String, dynamic>>[];
   var version = 1;
@@ -119,7 +119,7 @@ class _DeskClient extends AsemanApiClient {
 }
 
 /// A workspace with a few files, answering `spaces.sandbox_files`.
-class _Service extends FakeAsemanService {
+class _Service extends FakeBuddyService {
   _Service({super.client});
   final reads = <String>[];
   final changes = <String>[];
@@ -614,7 +614,7 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
-      'aseman.session':
+      'buddy.session':
           '{"account_id":"00000000000000010000000000000001","handle":"test",'
           '"token":"x","private_key":"","public_key":"",'
           '"home_space_id":"00000000000000010000000000000002"}',
@@ -624,7 +624,7 @@ void main() {
     final client = _DeskClient();
     final service = _Service(client: client);
     await tester.pumpWidget(
-      AsemanApp(dependencies: AppDependencies.withService(service)),
+      BuddyApp(dependencies: AppDependencies.withService(service)),
     );
     await tester.pumpAndSettle();
     await openSpaceRoom(tester);
@@ -653,7 +653,7 @@ void main() {
     'a file opens in a bottom sheet',
     (tester) async {
       SharedPreferences.setMockInitialValues({
-        'aseman.session':
+        'buddy.session':
             '{"account_id":"00000000000000010000000000000001","handle":"test",'
             '"token":"x","private_key":"","public_key":"",'
             '"home_space_id":"00000000000000010000000000000002"}',
@@ -662,7 +662,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       final service = _Service();
       await tester.pumpWidget(
-        AsemanApp(dependencies: AppDependencies.withService(service)),
+        BuddyApp(dependencies: AppDependencies.withService(service)),
       );
       await tester.pumpAndSettle();
       await openSpaceRoom(tester);

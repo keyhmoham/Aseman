@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:aseman/src/data/models/messenger.dart';
-import 'package:aseman/src/features/bridges/plugins/plugin_contract.dart';
-import 'package:aseman/src/features/bridges/plugins/plugin_host.dart';
-import 'package:aseman/src/features/bridges/plugins/plugin_runtime.dart';
+import 'package:buddy/src/data/models/messenger.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_contract.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_host.dart';
+import 'package:buddy/src/features/bridges/plugins/plugin_runtime.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 

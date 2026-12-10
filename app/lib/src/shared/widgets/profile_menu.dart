@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app.dart' show AsemanApp;
+import '../../app.dart' show BuddyApp;
 import '../../app_dependencies.dart';
 import '../../core/deferred/deferred_loader.dart';
 import '../../core/layout/breakpoints.dart';
@@ -223,7 +223,7 @@ class _AccountShortcut extends StatelessWidget {
 /// Prefer the app navigator — You-tab builder contexts can be deactivated
 /// while a deferred library loads (theme sync rebuilds the shell).
 BuildContext? _navContext(BuildContext fallback) {
-  final nav = AsemanApp.navigatorKey.currentContext;
+  final nav = BuddyApp.navigatorKey.currentContext;
   if (nav != null && nav.mounted) return nav;
   return fallback.mounted ? fallback : null;
 }

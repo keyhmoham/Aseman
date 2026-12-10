@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 
 /// Signaling for voice/video calls. Media (WebRTC) runs on native targets via
 /// [RtcSession]; the node only exchanges offer / answer / ICE via users.call_*.
 class CallService {
   CallService(this.service);
 
-  final AsemanService service;
+  final BuddyService service;
 
   /// WebRTC media is gated off on web (stub session); signaling UI still works.
   static bool get mediaSupported =>

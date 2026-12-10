@@ -302,7 +302,7 @@ class ConnectionsPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Send this to the Aseman app in ${available.map((k) => _channelNames[k]).join(', ')} '
+              'Send this to the Buddy app in ${available.map((k) => _channelNames[k]).join(', ')} '
               'within ${out['expires_in_minutes'] ?? 10} minutes:',
             ),
             const SizedBox(height: 12),

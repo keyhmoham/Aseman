@@ -1,7 +1,7 @@
 {
- "bridge_bot": "@slackbot:aseman.local",
+ "bridge_bot": "@slackbot:buddy.local",
  "command_prefix": "!slack",
- "homeserver": "aseman.local",
+ "homeserver": "buddy.local",
  "login_flows": [
   {
    "description": "Sign in with your Slack email address",

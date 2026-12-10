@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../domain/mcp_directory.dart';
 import 'mcp_connect_dialog.dart';
 import 'mcp_directory_view.dart';
@@ -22,7 +22,7 @@ class McpLoginCardView extends StatefulWidget {
     this.sign,
   });
 
-  final AsemanService service;
+  final BuddyService service;
   final LoginCard card;
 
   /// Replaces the sign-in flow (tests).

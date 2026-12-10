@@ -18,7 +18,7 @@ import '../../../core/theme/halo_ring_cache.dart';
 import '../../../data/models/agent_humanoid.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
-import '../../../data/services/aseman_service.dart';
+import '../../../data/services/buddy_service.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/bot_avatar.dart';
 import '../../../shared/widgets/floating_chat_header.dart';
@@ -54,7 +54,7 @@ Future<void> loadChatScreens() async {
   await _dmDesk.ensure();
 }
 
-/// Opens [chat]: on a wide screen a direct chat (or personal Aseman) is a
+/// Opens [chat]: on a wide screen a direct chat (or personal Buddy) is a
 /// full-height sheet stuck to the trailing edge; project rooms and compact
 /// widths keep a full-page push
 /// on the root navigator (so an embedded chats tab never hosts the chat).
@@ -92,7 +92,7 @@ Future<void> showChat(
 /// use a Chat/Desk dual-tab shell (like a space room); each participant has
 /// their own desk. Every direct gets a collapsible avatar header above the
 /// tabs — agents use the configurable humanoid; person↔person uses that
-/// peer's picture. AI / Aseman directs also get a voice-call FAB.
+/// peer's picture. AI / Buddy directs also get a voice-call FAB.
 class ChatPage extends StatefulWidget {
   const ChatPage({
     super.key,
@@ -112,7 +112,7 @@ class ChatPage extends StatefulWidget {
   /// Shown as a floating desktop panel: close control instead of back-to-list.
   final bool asModal;
 
-  /// Hosted inside the home Aseman tab (no back/close; respects [bottomInset]).
+  /// Hosted inside the home Buddy tab (no back/close; respects [bottomInset]).
   final bool embedded;
 
   /// Extra bottom padding when embedded under the home tab pill.
@@ -195,12 +195,12 @@ class _ChatPageState extends State<ChatPage> {
 
   /// Where the open conversation's messages live: the thread, else the room.
   String get _roomId => _thread?.id ?? chat.roomId;
-  AsemanService get _service => widget.dependencies.service;
+  BuddyService get _service => widget.dependencies.service;
   String get _me =>
       widget.dependencies.sessionController.session?.accountId ?? '';
 
   bool get _isAiChat =>
-      chat.isAseman || (chat.direct && (chat.peer?.isAgent ?? false));
+      chat.isBuddy || (chat.direct && (chat.peer?.isAgent ?? false));
 
   /// Phones keep Desk and Chat as tabs. A wide window puts the desk beside
   /// the chat, the way a workspace room does.
@@ -967,7 +967,7 @@ class _ChatPageState extends State<ChatPage> {
     card: card,
   );
 
-  /// Talks with this chat's Aseman or agent aloud: listening starts as the
+  /// Talks with this chat's Buddy or agent aloud: listening starts as the
   /// sheet opens, and closing it ends the call.
   Future<void> _openVoiceSheet() async {
     final voice = _voice;
@@ -1025,7 +1025,7 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   String get _headerSubtitle {
-    if (chat.isAseman) return 'Your personal assistant';
+    if (chat.isBuddy) return 'Your personal assistant';
     final peer = chat.peer;
     if (peer?.isAgent ?? false) return 'AI agent';
     if (peer == null) return 'Direct chat';
@@ -1153,10 +1153,10 @@ class _ChatPageState extends State<ChatPage> {
         showListHeader: !useOuterAvatar,
         topContentInset: chat.direct ? topPad + chrome : 0,
         bottomContentInset: embedded ? bottomInset : 0,
-        hint: chat.isAseman
+        hint: chat.isBuddy
             ? 'Message Decillion assistant…'
             : 'Message ${chat.title}…',
-        subtitle: chat.isAseman
+        subtitle: chat.isBuddy
             ? 'Your personal assistant'
             : chat.direct
                 ? (peer == null
@@ -1189,8 +1189,8 @@ class _ChatPageState extends State<ChatPage> {
     );
 
     // Outside the workspace shell (home chats), space gadgets still float
-    // over this page; Aseman's own stay universal on the app overlay.
-    if (!chat.isAseman && chat.spaceId.isNotEmpty) {
+    // over this page; Buddy's own stay universal on the app overlay.
+    if (!chat.isBuddy && chat.spaceId.isNotEmpty) {
       chatBody = Stack(
         fit: StackFit.expand,
         children: [
@@ -1212,7 +1212,7 @@ class _ChatPageState extends State<ChatPage> {
           // The chat and its desk: the desk's width is the person's to drag,
           // and the two can trade places (kept per kind of chat).
           SplitPane(
-            storageKey: chat.isAseman ? 'desk.assistant' : 'desk.direct',
+            storageKey: chat.isBuddy ? 'desk.assistant' : 'desk.direct',
             sideLabel: 'desk',
             swappable: true,
             minSideWidth: 220,
@@ -1225,7 +1225,7 @@ class _ChatPageState extends State<ChatPage> {
                   Positioned.fill(
                     child: Column(
                       children: [
-                        if (chat.isAseman)
+                        if (chat.isBuddy)
                           BrainProposalsBar(dependencies: widget.dependencies),
                         Expanded(child: chatBody),
                       ],
@@ -1294,7 +1294,7 @@ class _ChatPageState extends State<ChatPage> {
     } else if (!_showDualTabs) {
       body = Column(
         children: [
-          if (chat.isAseman)
+          if (chat.isBuddy)
             BrainProposalsBar(dependencies: widget.dependencies),
           Expanded(child: chatBody),
         ],
@@ -1327,7 +1327,7 @@ class _ChatPageState extends State<ChatPage> {
                 ),
                 Column(
                   children: [
-                    if (chat.isAseman)
+                    if (chat.isBuddy)
                       BrainProposalsBar(dependencies: widget.dependencies),
                     Expanded(child: chatBody),
                   ],
@@ -1443,7 +1443,7 @@ class _ChatPageState extends State<ChatPage> {
       );
     }
 
-    // The home Aseman tab hosts this inside glass — stay clear so the frost
+    // The home Buddy tab hosts this inside glass — stay clear so the frost
     // shows. Full-page pushes and floating panels need an opaque theme fill
     // or dark mode falls through to a white route backdrop.
     final background = embedded
@@ -1751,9 +1751,9 @@ class ChatAvatar extends StatelessWidget {
     final corners = kashi
         ? BorderRadius.circular(chat.direct ? radius : size * .3)
         : context.avatarBorderRadius(size);
-    if (chat.isAseman) {
+    if (chat.isBuddy) {
       return HaloRing(
-        identity: HaloRingCache.agent('aseman'),
+        identity: HaloRingCache.agent('buddy'),
         accent: scheme.primary,
         borderRadius: corners,
         child: AvatarFace(

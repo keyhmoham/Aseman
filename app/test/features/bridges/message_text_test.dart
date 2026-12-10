@@ -1,5 +1,5 @@
-import 'package:aseman/src/features/bridges/chat/message_text.dart';
-import 'package:aseman/src/features/search_feed/presentation/rich_post_parser.dart';
+import 'package:buddy/src/features/bridges/chat/message_text.dart';
+import 'package:buddy/src/features/search_feed/presentation/rich_post_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -13,7 +13,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/keyhmoham/aseman/gateway/internal/bridge"
+	"github.com/keyhmoham/buddy/gateway/internal/bridge"
 )
 
 // Support says whether the container can run a platform.

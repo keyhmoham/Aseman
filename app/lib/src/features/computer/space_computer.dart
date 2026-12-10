@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../data/services/aseman_service.dart';
+import '../../data/services/buddy_service.dart';
 
 /// What a project's computer is doing, as people see it.
 enum ComputerState {
@@ -137,13 +137,13 @@ class SpaceComputer extends ChangeNotifier {
   static final _all = <String, SpaceComputer>{};
 
   /// The computer of [spaceId], shared by everything showing it.
-  static SpaceComputer of(AsemanService service, String spaceId) =>
+  static SpaceComputer of(BuddyService service, String spaceId) =>
       _all.putIfAbsent(
         '${identityHashCode(service)}/$spaceId',
         () => SpaceComputer._(service, spaceId),
       );
 
-  final AsemanService service;
+  final BuddyService service;
   final String spaceId;
 
   ComputerInfo _info = const ComputerInfo();

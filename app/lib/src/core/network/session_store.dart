@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n.dart';
+import '../l10n/l10n.dart';
 
 /// A signed-in device session: bearer token plus this device's Ed25519
 /// signing key. Each device gets its own key and server-side metadata.
@@ -138,11 +139,11 @@ class DeviceSession {
     if (label.isNotEmpty) return label;
     final platform = '${meta['platform'] ?? ''}';
     if (platform == 'ios') return 'iPhone';
-    if (platform == 'android') return 'Android';
-    if (platform == 'web') return 'Web browser';
-    if (platform == 'macos') return 'Mac';
-    if (platform == 'windows') return 'Windows';
-    if (platform == 'linux') return 'Linux';
+    if (platform == 'android') return appL10n.android;
+    if (platform == 'web') return appL10n.webBrowser;
+    if (platform == 'macos') return appL10n.mac;
+    if (platform == 'windows') return appL10n.windows;
+    if (platform == 'linux') return appL10n.linux;
     return current ? appL10n.thisDevice : appL10n.signedInDevice;
   }
 
@@ -158,10 +159,10 @@ class DeviceSession {
     final t = DateTime.tryParse(iso)?.toLocal();
     if (t == null) return iso;
     final sec = DateTime.now().difference(t).inSeconds;
-    if (sec < 60) return 'Active now';
-    if (sec < 3600) return 'Active ${sec ~/ 60} min ago';
-    if (sec < 86400) return 'Active ${sec ~/ 3600} h ago';
-    if (sec < 86400 * 7) return 'Active ${sec ~/ 86400} d ago';
+    if (sec < 60) return appL10n.activeNow;
+    if (sec < 3600) return appL10n.activeMinAgo(sec ~/ 60);
+    if (sec < 86400) return appL10n.activeHAgo(sec ~/ 3600);
+    if (sec < 86400 * 7) return appL10n.activeDAgo(sec ~/ 86400);
     return appL10n.seen2(t.year, t.month.toString().padLeft(2, '0'), t.day.toString().padLeft(2, '0'));
   }
 }

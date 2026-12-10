@@ -300,8 +300,9 @@ class _PlatformsState extends _LoadedState<_Platforms> {
         if (client.isNotEmpty) ...[
           QuietTile(
             icon: Icons.download_rounded,
-            label: 'Version ${client['version']}'
-                '${client['godot'] == true ? ' · with Godot' : ''}',
+            label: client['godot'] == true
+                ? context.l10n.versionNumberWithGodot('${client['version']}')
+                : context.l10n.versionNumber('${client['version']}'),
             subtitle:
                 context.l10n.mb(((client['size'] as num? ?? 0) / (1 << 20)).toStringAsFixed(1), "${client['appId']}"),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [

@@ -34,7 +34,7 @@ Future<Map<String, dynamic>?> showAdminActionForm(
     'users.account_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.person_remove_rounded,
-        title: 'Delete ${name.isEmpty ? 'this user' : name}?',
+        title: context.l10n.deleteNameQuestion(name.isEmpty ? context.l10n.thisUser : name),
         message:
             context.l10n.theAccountItsSignInAnd,
         submit: context.l10n.deleteUser,
@@ -42,7 +42,7 @@ Future<Map<String, dynamic>?> showAdminActionForm(
     'spaces.space_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.folder_delete_rounded,
-        title: 'Delete ${name.isEmpty ? 'this project' : name}?',
+        title: context.l10n.deleteNameQuestion(name.isEmpty ? context.l10n.thisProject : name),
         message:
             context.l10n.itsRoomsFilesMachineAndVolume,
         submit: context.l10n.deleteProject,
@@ -50,7 +50,7 @@ Future<Map<String, dynamic>?> showAdminActionForm(
     'bots.bot_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.delete_forever_rounded,
-        title: 'Delete ${name.isEmpty ? 'this agent' : name}?',
+        title: context.l10n.deleteNameQuestion(name.isEmpty ? context.l10n.thisAgent : name),
         message:
             context.l10n.projectsUsingItLoseItAnd,
         submit: context.l10n.deleteAgent,
@@ -58,7 +58,7 @@ Future<Map<String, dynamic>?> showAdminActionForm(
     'tools.mcp_delete' => _ConfirmForm(
         initial: body,
         icon: Icons.delete_forever_rounded,
-        title: 'Delete ${name.isEmpty ? 'this app' : name}?',
+        title: context.l10n.deleteNameQuestion(name.isEmpty ? context.l10n.thisAppLower : name),
         message:
             context.l10n.projectsThatAddedItCanNo,
         submit: context.l10n.delete2,
@@ -325,7 +325,7 @@ class _UserFormState extends State<_UserForm> {
     return AppFormFrame(
       formKey: formKey,
       icon: Icons.manage_accounts_rounded,
-      title: 'Edit ${name.isEmpty ? '@${handle.text}' : name.join(' ')}',
+      title: context.l10n.editName(name.isEmpty ? '@${handle.text}' : name.join(' ')),
       subtitle: context.l10n.identityRoleAndAccessOnlyWhat,
       submit: context.l10n.saveChanges,
       onSubmit: submit,
@@ -446,7 +446,7 @@ class _PasswordFormState extends State<_PasswordForm> {
       icon: Icons.password_rounded,
       title: context.l10n.setANewPassword,
       subtitle:
-          '${name.isEmpty ? 'The user' : name} signs in with it from now on. Share it with them over a private channel.',
+          context.l10n.signsInWithItFromNowOn(name.isEmpty ? context.l10n.theUser : name),
       submit: context.l10n.setPassword,
       onSubmit: () {
         if (!(formKey.currentState?.validate() ?? false)) return;
@@ -495,7 +495,7 @@ class _GrantFormState extends State<_GrantForm> {
       icon: Icons.add_card_rounded,
       title: context.l10n.grantCredits,
       subtitle:
-          'Added to ${name.isEmpty ? 'this wallet' : '$name’s wallet'} right away. 100 credits = \$1.',
+          context.l10n.addedToWalletRightAway(name.isEmpty ? context.l10n.thisWallet : context.l10n.namesWallet(name)),
       submit: context.l10n.grantCredits2(compactDecimal(credits)),
       onSubmit: credits <= 0 || (reason == 'Other' && note.text.trim().isEmpty)
           ? null
@@ -1067,7 +1067,7 @@ class _DenyFormState extends State<_DenyForm> {
     return AppFormFrame(
       icon: Icons.block_rounded,
       destructive: true,
-      title: 'Deny ${name.isEmpty ? 'this listing' : name}?',
+      title: context.l10n.denyNameQuestion(name.isEmpty ? context.l10n.thisListing : name),
       subtitle: context.l10n.theOwnerSeesWhyAndCan,
       submit: context.l10n.denyListing,
       onSubmit: reason == 'Other' && note.text.trim().isEmpty

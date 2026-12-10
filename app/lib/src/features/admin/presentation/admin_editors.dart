@@ -2011,7 +2011,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
             ),
             AdminStatCard(
               label: context.l10n.budget,
-              value: _number(cap) == 0 ? 'No limit' : _credits(cap),
+              value: _number(cap) == 0 ? context.l10n.noLimit2 : _credits(cap),
               hint: context.l10n.spent2(_credits(spent)),
               progress: _number(cap) == 0
                   ? null
@@ -2207,7 +2207,7 @@ class _ProjectDialogState extends State<_ProjectDialog> {
           end.year < 2000) {
         return '';
       }
-      return ' · took ${ms(end.difference(start).inMilliseconds)}';
+      return context.l10n.took(ms(end.difference(start).inMilliseconds));
     }
 
     Widget heading(String text) => Padding(
@@ -2514,7 +2514,7 @@ String _usd(double v) =>
 
 String _perMinute(dynamic units) {
   if (units == null || '$units'.isEmpty || _number(units) == 0)
-    return 'Default';
+    return appL10n.defaultLabel;
   return '${formatLedgerUsd(_number(units))}/min';
 }
 
@@ -2577,7 +2577,7 @@ String _displayName(Map<String, dynamic> user) {
 
 String _owner(Map<String, dynamic> space) {
   final owner = _map(space['owner']);
-  if (owner['deleted'] == true) return 'Deleted account';
+  if (owner['deleted'] == true) return appL10n.deletedAccount;
   final handle = owner['handle'] ?? space['owner_handle'];
   return handle == null
       ? _shortId(space['owner_id'])
@@ -2636,7 +2636,7 @@ String _unitUsd(num units) {
 
 /// What a model costs, in one line: tokens, or its unit, as it is priced.
 String _modelPriceText(Map<String, dynamic> m) {
-  if (m['unpriced'] == true) return 'needs a price';
+  if (m['unpriced'] == true) return appL10n.needsAPrice2;
   final kind = _modelKinds
       .firstWhere(
         (k) => k.$2 == _modelPurpose(m),

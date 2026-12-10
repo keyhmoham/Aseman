@@ -826,8 +826,9 @@ class _HexView extends StatelessWidget {
           color: scheme.surfaceContainer,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           child: Text(
-            'Binary file · ${formatBytes(bytes.length)}'
-            '${bytes.length > _limit ? ' · first ${formatBytes(_limit)} shown' : ''}',
+            bytes.length > _limit
+                ? context.l10n.binaryFileSizeTruncated(formatBytes(bytes.length), formatBytes(_limit))
+                : context.l10n.binaryFileSize(formatBytes(bytes.length)),
             style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
           ),
         ),

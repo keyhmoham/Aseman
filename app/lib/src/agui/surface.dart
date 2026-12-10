@@ -47,7 +47,7 @@ class AgUiSurface {
     layout: 'chat',
     title: appL10n.question,
     root: {
-      'c': 'Question',
+      'c': appL10n.question,
       'p': {'question': question, 'options': options, 'allowFreeText': true},
     },
   );

@@ -23,7 +23,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get sky => ThemePack(
         meta: ThemePackMeta(
           id: skyId,
-          name: 'Sky',
+          name: appL10n.sky,
           description: appL10n.defaultBuddyGlassAndMaterial3,
           author: 'Buddy',
           previewColors: [
@@ -97,7 +97,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get highContrast => ThemePack(
         meta: ThemePackMeta(
           id: contrastId,
-          name: 'High contrast',
+          name: appL10n.highContrast,
           description: appL10n.strongerBordersDenserInkReducedGlass,
           author: 'Buddy',
           previewColors: [
@@ -197,7 +197,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get compact => ThemePack(
         meta: ThemePackMeta(
           id: compactId,
-          name: 'Compact',
+          name: appL10n.compact,
           description: appL10n.tighterSpacingSmallerRadiiPhoneTabs,
           author: 'Buddy',
           previewColors: [
@@ -299,7 +299,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get fluent => ThemePack(
         meta: ThemePackMeta(
           id: fluentId,
-          name: 'Fluent',
+          name: appL10n.fluent,
           description: appL10n.sharpIshCornersCompactControlsHighlight,
           author: 'Buddy',
           previewColors: [
@@ -478,7 +478,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get cupertino => ThemePack(
         meta: ThemePackMeta(
           id: cupertinoId,
-          name: 'Cupertino',
+          name: appL10n.cupertino,
           description: appL10n.iosLikeContinuousCornersAndHighlight,
           author: 'Buddy',
           previewColors: [
@@ -634,7 +634,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get paper => ThemePack(
         meta: ThemePackMeta(
           id: paperId,
-          name: 'Paper',
+          name: appL10n.paper,
           description:
               appL10n.flatMaterial3ExpressiveWarmPaper,
           author: 'Buddy',
@@ -937,7 +937,7 @@ abstract final class DefaultThemePacks {
   static ThemePack get kashi => ThemePack(
         meta: ThemePackMeta(
           id: kashiId,
-          name: 'Kashi',
+          name: appL10n.kashi,
           description:
               appL10n.isfahanTileworkColoursLapisFiroozehSaffron,
           author: 'Buddy',

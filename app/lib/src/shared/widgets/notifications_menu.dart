@@ -395,10 +395,10 @@ class _InviteTile extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final d = DateTime.now().difference(parsed);
-    if (d.inMinutes < 1) return 'just now';
-    if (d.inHours < 1) return '${d.inMinutes}m ago';
-    if (d.inDays < 1) return '${d.inHours}h ago';
-    if (d.inDays < 7) return '${d.inDays}d ago';
+    if (d.inMinutes < 1) return appL10n.justNow;
+    if (d.inHours < 1) return appL10n.mAgo(d.inMinutes);
+    if (d.inDays < 1) return appL10n.hAgo(d.inHours);
+    if (d.inDays < 7) return appL10n.dAgo2(d.inDays);
     return '${parsed.year}-${parsed.month.toString().padLeft(2, '0')}-${parsed.day.toString().padLeft(2, '0')}';
   }
 }

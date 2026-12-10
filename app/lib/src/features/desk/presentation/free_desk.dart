@@ -1635,7 +1635,7 @@ class _FreeDeskState extends State<FreeDesk>
                 const SizedBox(width: 10),
                 Flexible(
                   child: Text(
-                    'Open ${p.label.isEmpty ? 'pinned app' : p.label}',
+                    context.l10n.openNamed(p.label.isEmpty ? context.l10n.pinnedApp : p.label),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

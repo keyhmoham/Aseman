@@ -337,10 +337,10 @@ class _LoginFlowSheetState extends State<LoginFlowSheet> {
         decoration: InputDecoration(hintText: f.placeholder.isEmpty ? null : f.placeholder),
         validator: (v) {
           final value = (v ?? '').trim();
-          if (value.isEmpty) return f.optional ? null : 'Required';
+          if (value.isEmpty) return f.optional ? null : context.l10n.requiredLabel;
           if (f.pattern.isNotEmpty) {
             try {
-              if (!RegExp(f.pattern).hasMatch(value)) return 'Not in the expected format';
+              if (!RegExp(f.pattern).hasMatch(value)) return context.l10n.notInTheExpectedFormat;
             } catch (_) {
               // A pattern Dart cannot read is the bridge's to enforce.
             }

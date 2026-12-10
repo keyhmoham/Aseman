@@ -130,18 +130,18 @@ class _NewGroupPageState extends State<NewGroupPage> {
   String get _problem {
     final n = _name.text.trim();
     final nr = _type.name;
-    if (nr.required && n.isEmpty) return 'Give the group a name.';
-    if (n.isNotEmpty && n.length < nr.minLength) return 'The name needs at least ${nr.minLength} characters.';
-    if (nr.maxLength > 0 && n.length > nr.maxLength) return 'The name can have ${nr.maxLength} characters at most.';
+    if (nr.required && n.isEmpty) return context.l10n.giveTheGroupAName;
+    if (n.isNotEmpty && n.length < nr.minLength) return context.l10n.theNameNeedsAtLeastCharacters(nr.minLength);
+    if (nr.maxLength > 0 && n.length > nr.maxLength) return context.l10n.theNameCanHaveCharactersAt(nr.maxLength);
     final pr = _type.participants;
-    if (_people.length < pr.minLength) return 'Add at least ${pr.minLength} ${pr.minLength == 1 ? 'person' : 'people'}.';
-    if (pr.required && _people.isEmpty) return 'Add at least one person.';
-    if (pr.maxLength > 0 && _people.length > pr.maxLength) return 'A group here can have ${pr.maxLength} people besides you at most.';
+    if (_people.length < pr.minLength) return context.l10n.addAtLeast(pr.minLength, pr.minLength == 1 ? 'person' : 'people');
+    if (pr.required && _people.isEmpty) return context.l10n.addAtLeastOnePerson;
+    if (pr.maxLength > 0 && _people.length > pr.maxLength) return context.l10n.aGroupHereCanHavePeople(pr.maxLength);
     final tr = _type.topic;
-    if (tr.required && _topic.text.trim().isEmpty) return 'This kind of group needs a topic.';
-    if (tr.maxLength > 0 && _topic.text.trim().length > tr.maxLength) return 'The topic can have ${tr.maxLength} characters at most.';
-    if (_type.username.required && _username.text.trim().isEmpty) return 'This kind of group needs a username.';
-    if (_type.avatar.required && _picture == null) return 'This kind of group needs a picture.';
+    if (tr.required && _topic.text.trim().isEmpty) return context.l10n.thisKindOfGroupNeedsA;
+    if (tr.maxLength > 0 && _topic.text.trim().length > tr.maxLength) return context.l10n.theTopicCanHaveCharactersAt(tr.maxLength);
+    if (_type.username.required && _username.text.trim().isEmpty) return context.l10n.thisKindOfGroupNeedsA2;
+    if (_type.avatar.required && _picture == null) return context.l10n.thisKindOfGroupNeedsA3;
     return '';
   }
 

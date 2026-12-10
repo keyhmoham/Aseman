@@ -937,7 +937,7 @@ class ForwardedTag extends StatelessWidget {
         .toString()
         .toUpperCase();
     return Tooltip(
-      message: onTap == null ? '' : 'Open ${handle.isEmpty ? name : '@$handle'}',
+      message: onTap == null ? '' : context.l10n.openNamed(handle.isEmpty ? name : '@$handle'),
       child: Material(
         color: scheme.primary.withValues(alpha: .1),
         shape: const StadiumBorder(),

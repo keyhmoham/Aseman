@@ -48,12 +48,12 @@ Future<PickedAttachment?> pickAttachment(AttachmentKind kind) async {
 
 /// Why a file cannot be sent to this chat, or null when it can.
 String? attachmentProblem(PickedAttachment a, BridgedCaps caps, String platformName) {
-  if (!caps.files) return '$platformName does not take files in this chat.';
+  if (!caps.files) return appL10n.doesNotTakeFilesInThis(platformName);
   if (caps.maxFileBytes > 0 && a.bytes.length > caps.maxFileBytes) {
     final mb = (caps.maxFileBytes / (1 << 20)).toStringAsFixed(caps.maxFileBytes >= 10 << 20 ? 0 : 1);
     return appL10n.thatFileIsTooBigFor(platformName, mb);
   }
-  if (a.bytes.isEmpty) return 'That file is empty.';
+  if (a.bytes.isEmpty) return appL10n.thatFileIsEmpty;
   return null;
 }
 

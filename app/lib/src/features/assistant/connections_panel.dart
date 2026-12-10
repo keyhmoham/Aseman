@@ -245,9 +245,8 @@ class ConnectionsPanel extends StatelessWidget {
           SettingsGroup(
             caption: context.l10n.onItsOwn,
             footer:
-                '${'${proactive['last_result'] ?? ''}'.isNotEmpty ? 'Last look: ${proactive['last_result']}\n' : ''}'
-                'What your assistant does while you are away. It only reads: '
-                'anything else waits for you.',
+                '${'${proactive['last_result'] ?? ''}'.isNotEmpty ? context.l10n.lastLookResult('${proactive['last_result']}') : ''}'
+                '${context.l10n.whatYourAssistantDoesAway}',
             children: [
               QuietSwitchTile(
                 icon: Icons.wb_twilight_rounded,

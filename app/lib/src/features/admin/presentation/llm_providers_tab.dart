@@ -407,8 +407,8 @@ class _ProviderDialogState extends State<_ProviderDialog> {
       ));
     }
     String? problem;
-    if (models.isEmpty) problem = 'Add at least one model.';
-    if (!editing && apiKey.text.trim().isEmpty) problem = 'API key required.';
+    if (models.isEmpty) problem = context.l10n.addAtLeastOneModel;
+    if (!editing && apiKey.text.trim().isEmpty) problem = context.l10n.apiKeyRequired;
     if (problem != null) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(problem)));

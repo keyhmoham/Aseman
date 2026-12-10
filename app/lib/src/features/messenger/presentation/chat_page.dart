@@ -1025,12 +1025,12 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   String get _headerSubtitle {
-    if (chat.isBuddy) return 'Your personal assistant';
+    if (chat.isBuddy) return context.l10n.yourPersonalAssistant;
     final peer = chat.peer;
-    if (peer?.isAgent ?? false) return 'AI agent';
-    if (peer == null) return 'Direct chat';
+    if (peer?.isAgent ?? false) return context.l10n.aiAgent;
+    if (peer == null) return context.l10n.directChat;
     final handle = peer.handle.isNotEmpty ? '@${peer.handle}' : '';
-    if (handle.isEmpty) return 'Direct chat';
+    if (handle.isEmpty) return context.l10n.directChat;
     return context.l10n.directChat2(handle);
   }
 

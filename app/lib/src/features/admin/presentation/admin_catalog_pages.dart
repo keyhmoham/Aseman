@@ -1033,7 +1033,7 @@ Widget _buildTalentRequestsPage(_AppPageContentState state) {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     subtitle: SelectableText(
-                      '${k['prefix']}…${k['last4']} · ${_integer(k['requests'])} calls · last used ${_date(k['last_used_at'])}',
+                      state.context.l10n.partnerKeyUsage('${k['prefix']}', '${k['last4']}', '${_integer(k['requests'])}', '${_date(k['last_used_at'])}'),
                     ),
                     actions: [
                       AdminStatusPill('${k['status']}'),

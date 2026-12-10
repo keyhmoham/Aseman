@@ -701,8 +701,9 @@ class _SpaceSettingsPanelState extends State<SpaceSettingsPanel> {
           Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                '$totalIn in / $totalOut out tokens'
-                '${totalCost > 0 ? ' · ${formatLedgerCredits(totalCost, exact: true)}' : ''}',
+                totalCost > 0
+                    ? context.l10n.tokensInOutCost('$totalIn', '$totalOut', formatLedgerCredits(totalCost, exact: true))
+                    : context.l10n.tokensInOut('$totalIn', '$totalOut'),
                 style:
                     const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
               )),

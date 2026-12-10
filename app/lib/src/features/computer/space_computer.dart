@@ -303,7 +303,7 @@ class SpaceComputer extends ChangeNotifier {
       final m = response is Map ? response : const <String, dynamic>{};
       final page = '${m['viewer'] ?? m['url'] ?? ''}';
       if (page.isEmpty) {
-        throw StateError('The desktop did not say where it is.');
+        throw StateError(appL10n.theDesktopDidNotSayWhere);
       }
       return ComputerDesktop(page: page, password: '${m['password'] ?? ''}');
     } catch (_) {

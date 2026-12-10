@@ -291,7 +291,7 @@ Future<void> _buildImportVercel(_AppPageContentState state, List<Map<String, dyn
               if (skipped.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Skipped: ${skipped.entries.map((e) => '${e.value} ${e.key}').join(', ')}.',
+                  state.context.l10n.skippedList(skipped.entries.map((e) => '${e.value} ${e.key}').join(', ')),
                   style: state._muted(),
                 ),
               ],

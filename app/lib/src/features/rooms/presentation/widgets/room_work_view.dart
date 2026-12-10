@@ -104,7 +104,7 @@ class RoomWorkNeeds extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                       padding: EdgeInsets.zero),
                   onPressed: () => onAnswer(q,
-                      'Use reasonable placeholders for now and carry on; I will fill them in later.'),
+                      context.l10n.useReasonablePlaceholdersForNowAnd),
                   child: Text(context.l10n.usePlaceholdersForNow,
                       style: const TextStyle(fontSize: 12)),
                 ),
@@ -282,9 +282,9 @@ class RoomWorkPanel extends StatelessWidget {
 
   static String _when(DateTime at) {
     final d = DateTime.now().difference(at);
-    if (d.inMinutes < 1) return 'just now';
-    if (d.inHours < 1) return '${d.inMinutes} min ago';
-    if (d.inDays < 1) return '${d.inHours} h ago';
+    if (d.inMinutes < 1) return appL10n.justNow;
+    if (d.inHours < 1) return appL10n.minAgo(d.inMinutes);
+    if (d.inDays < 1) return appL10n.hAgo2(d.inHours);
     return appL10n.dAgo(d.inDays);
   }
 }
@@ -296,7 +296,7 @@ String formatWorkDuration(Duration d) {
     final s = d.inSeconds % 60;
     return s == 0 ? '${d.inMinutes} min' : appL10n.minS(d.inMinutes, s);
   }
-  return '${d.inHours} h ${d.inMinutes % 60} min';
+  return appL10n.hMin2(d.inHours, d.inMinutes % 60);
 }
 
 /// The prompt commands that match what is being typed at the start of the

@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 /// Money and credit conversions used at API/UI boundaries.
 ///
 /// The backend stores one US dollar as 1,000,000 ledger units. People see
@@ -21,7 +22,7 @@ String compactDecimal(num value, {int decimals = 4}) {
 String formatLedgerCredits(num units, {bool exact = false}) {
   final value = ledgerToCredits(units.abs());
   final sign = units < 0 ? '−' : '';
-  if (!exact && value > 0 && value < 1) return '${sign}<1 credit';
+  if (!exact && value > 0 && value < 1) return appL10n.n1Credit(sign);
   final amount = exact ? compactDecimal(value) : value.floor().toString();
   return '$sign$amount credit${value == 1 ? '' : 's'}';
 }

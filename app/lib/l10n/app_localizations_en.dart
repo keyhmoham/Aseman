@@ -11805,4 +11805,614 @@ class AppLocalizationsEn extends AppLocalizations {
   String showLabel2(Object label) {
     return 'Show $label';
   }
+
+  @override
+  String get aCredential => 'a credential';
+
+  @override
+  String signInToApp(Object app) {
+    return 'Sign in to $app';
+  }
+
+  @override
+  String get anApp => 'an app';
+
+  @override
+  String confirmThatEmailIsYours(Object email) {
+    return 'Confirm that $email is yours';
+  }
+
+  @override
+  String get yourEmail => 'your email';
+
+  @override
+  String invitedByWhoOnDate(Object who, Object date) {
+    return 'Invited by @$who · $date';
+  }
+
+  @override
+  String get aTeammate => 'a teammate';
+
+  @override
+  String youWillBeTakenToBaleChat(Object bot) {
+    return 'You will be taken to the $bot chat in Bale to pay. Prices are set by the server.';
+  }
+
+  @override
+  String get baleBotName => 'Bale bot';
+
+  @override
+  String oneTimeCodeSendOnlyTo(Object valid, Object bot) {
+    return 'One-time code. ${valid}Only send it to $bot.';
+  }
+
+  @override
+  String validUntilClock(Object time) {
+    return 'Valid until $time. ';
+  }
+
+  @override
+  String get theBot => 'the bot';
+
+  @override
+  String skippedList(Object list) {
+    return 'Skipped: $list.';
+  }
+
+  @override
+  String partnerKeyUsage(
+    Object prefix,
+    Object last4,
+    Object calls,
+    Object date,
+  ) {
+    return '$prefix…$last4 · $calls calls · last used $date';
+  }
+
+  @override
+  String vcpuAndMemory(Object cpu, Object memory) {
+    return '$cpu vCPU · $memory';
+  }
+
+  @override
+  String deleteNameQuestion(Object name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get thisUser => 'this user';
+
+  @override
+  String get thisProject => 'this project';
+
+  @override
+  String get thisAgent => 'this agent';
+
+  @override
+  String editName(Object name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String signsInWithItFromNowOn(Object name) {
+    return '$name signs in with it from now on. Share it with them over a private channel.';
+  }
+
+  @override
+  String get theUser => 'The user';
+
+  @override
+  String addedToWalletRightAway(Object wallet) {
+    return 'Added to $wallet right away. 100 credits = \$1.';
+  }
+
+  @override
+  String get thisWallet => 'this wallet';
+
+  @override
+  String namesWallet(Object name) {
+    return '$name’s wallet';
+  }
+
+  @override
+  String denyNameQuestion(Object name) {
+    return 'Deny $name?';
+  }
+
+  @override
+  String get thisListing => 'this listing';
+
+  @override
+  String updatedAtLive(Object time) {
+    return 'Updated $time · live every 3s';
+  }
+
+  @override
+  String updatedAtPaused(Object time) {
+    return 'Updated $time · paused';
+  }
+
+  @override
+  String adminsAlreadyInStayMembers(Object project) {
+    return 'Admins already in $project stay members; new admins are no longer added.';
+  }
+
+  @override
+  String get theProject => 'the project';
+
+  @override
+  String reasonOnAPost(Object reason) {
+    return '$reason · a post';
+  }
+
+  @override
+  String reasonOnAPostRemoved(Object reason) {
+    return '$reason · a post (removed)';
+  }
+
+  @override
+  String lastLookResult(Object result) {
+    return 'Last look: $result\n';
+  }
+
+  @override
+  String get whatYourAssistantDoesAway =>
+      'What your assistant does while you are away. It only reads: anything else waits for you.';
+
+  @override
+  String connectSourceName(Object source) {
+    return 'Connect $source';
+  }
+
+  @override
+  String get theSource => 'the source';
+
+  @override
+  String projectWorkspacePath(Object project, Object path) {
+    return '$project · /workspace/$path';
+  }
+
+  @override
+  String get aProject => 'A project';
+
+  @override
+  String get aboutTheMessageYouChose => 'About the message you chose';
+
+  @override
+  String aboutCountMessages(Object count) {
+    return 'About $count messages';
+  }
+
+  @override
+  String youAskedAgent(Object agent) {
+    return 'You asked $agent';
+  }
+
+  @override
+  String openNamed(Object name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get pinnedApp => 'pinned app';
+
+  @override
+  String modelsOpenAiCompatibleCalls(Object host) {
+    return 'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more$host.';
+  }
+
+  @override
+  String get onYourNodesDeveloperHost => ' on your node\'s developer host';
+
+  @override
+  String logStatusLine(Object status, Object latency, Object cost) {
+    return 'Status $status · $latency ms · $cost';
+  }
+
+  @override
+  String logModelLine(Object model, Object asked) {
+    return 'Model $model$asked';
+  }
+
+  @override
+  String logAskedFor(Object model) {
+    return ' (asked for $model)';
+  }
+
+  @override
+  String logKeyLine(Object key, Object date) {
+    return 'Key $key · $date';
+  }
+
+  @override
+  String logErrorLine(Object error) {
+    return 'Error $error';
+  }
+
+  @override
+  String get logRequestTitle => 'Request';
+
+  @override
+  String get logResponseTitle => 'Response';
+
+  @override
+  String versionNumber(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String versionNumberWithGodot(Object version) {
+    return 'Version $version · with Godot';
+  }
+
+  @override
+  String binaryFileSize(Object size) {
+    return 'Binary file · $size';
+  }
+
+  @override
+  String binaryFileSizeTruncated(Object size, Object limit) {
+    return 'Binary file · $size · first $limit shown';
+  }
+
+  @override
+  String tokensInOut(Object tokensIn, Object tokensOut) {
+    return '$tokensIn in / $tokensOut out tokens';
+  }
+
+  @override
+  String tokensInOutCost(Object tokensIn, Object tokensOut, Object cost) {
+    return '$tokensIn in / $tokensOut out tokens · $cost';
+  }
+
+  @override
+  String syncingNamesNoCount(Object names) {
+    return 'Syncing $names';
+  }
+
+  @override
+  String syncingNamesOneChat(Object names) {
+    return 'Syncing $names · 1 chat';
+  }
+
+  @override
+  String syncingNamesChats(Object names, Object count) {
+    return 'Syncing $names · $count chats';
+  }
+
+  @override
+  String forwardedPostFrom(Object who) {
+    return 'Forwarded post from $who';
+  }
+
+  @override
+  String stagePercentContinue(Object value) {
+    return '↓ $value continue';
+  }
+
+  @override
+  String anAgentNeedsThing(Object thing) {
+    return 'An agent needs $thing';
+  }
+
+  @override
+  String get thisAppLower => 'this app';
+
+  @override
+  String everyOneIsBilledByProvider(Object provider) {
+    return 'Every one is billed by $provider.';
+  }
+
+  @override
+  String get youAskedPlain => 'You asked';
+
+  @override
+  String get forwardedPostPlain => 'Forwarded post';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String mAgo(Object inMinutes) {
+    return '${inMinutes}m ago';
+  }
+
+  @override
+  String hAgo(Object inHours) {
+    return '${inHours}h ago';
+  }
+
+  @override
+  String dAgo2(Object inDays) {
+    return '${inDays}d ago';
+  }
+
+  @override
+  String get theFileIsEmpty => 'the file is empty';
+
+  @override
+  String get addAtLeastOneModel => 'Add at least one model.';
+
+  @override
+  String get apiKeyRequired => 'API key required.';
+
+  @override
+  String get neverInventFactsFiguresOrDates =>
+      'Never invent facts, figures or dates; say when you are not sure.';
+
+  @override
+  String took(Object ms) {
+    return ' · took $ms';
+  }
+
+  @override
+  String get deletedAccount => 'Deleted account';
+
+  @override
+  String get needsAPrice2 => 'needs a price';
+
+  @override
+  String get finishSigningInInYourBrowser =>
+      'Finish signing in in your browser; the web app opens signed in.';
+
+  @override
+  String get floatsOverHome => 'Floats over home';
+
+  @override
+  String get aDeletedPlatform => 'a deleted platform';
+
+  @override
+  String get useReasonablePlaceholdersForNowAnd =>
+      'Use reasonable placeholders for now and carry on; I will fill them in later.';
+
+  @override
+  String minAgo(Object inMinutes) {
+    return '$inMinutes min ago';
+  }
+
+  @override
+  String hAgo2(Object inHours) {
+    return '$inHours h ago';
+  }
+
+  @override
+  String hMin2(Object inHours, Object value) {
+    return '$inHours h $value min';
+  }
+
+  @override
+  String get dispatching => 'Dispatching';
+
+  @override
+  String get plan => 'Plan';
+
+  @override
+  String get sandboxOutput => 'Sandbox output';
+
+  @override
+  String get calling => 'Calling…';
+
+  @override
+  String theLatestMessages(Object n) {
+    return 'the latest $n messages';
+  }
+
+  @override
+  String get yourAnswer2 => 'your answer';
+
+  @override
+  String get notInTheExpectedFormat => 'Not in the expected format';
+
+  @override
+  String get notRespondingRightNow => 'Not responding right now.';
+
+  @override
+  String doesNotTakeFilesInThis(Object platformName) {
+    return '$platformName does not take files in this chat.';
+  }
+
+  @override
+  String get thatFileIsEmpty => 'That file is empty.';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get deletedMessage => 'Deleted message';
+
+  @override
+  String get photo2 => '📷 Photo';
+
+  @override
+  String get video3 => '🎬 Video';
+
+  @override
+  String get voiceMessage => '🎤 Voice message';
+
+  @override
+  String get sticker => 'Sticker';
+
+  @override
+  String get location2 => '📍 Location';
+
+  @override
+  String get theyAreAlreadyInOrCannot =>
+      'They are already in, or cannot be added from here.';
+
+  @override
+  String get giveTheGroupAName => 'Give the group a name.';
+
+  @override
+  String theNameNeedsAtLeastCharacters(Object minLength) {
+    return 'The name needs at least $minLength characters.';
+  }
+
+  @override
+  String theNameCanHaveCharactersAt(Object maxLength) {
+    return 'The name can have $maxLength characters at most.';
+  }
+
+  @override
+  String addAtLeast(Object minLength, Object value) {
+    return 'Add at least $minLength $value.';
+  }
+
+  @override
+  String get addAtLeastOnePerson => 'Add at least one person.';
+
+  @override
+  String aGroupHereCanHavePeople(Object maxLength) {
+    return 'A group here can have $maxLength people besides you at most.';
+  }
+
+  @override
+  String get thisKindOfGroupNeedsA => 'This kind of group needs a topic.';
+
+  @override
+  String theTopicCanHaveCharactersAt(Object maxLength) {
+    return 'The topic can have $maxLength characters at most.';
+  }
+
+  @override
+  String get thisKindOfGroupNeedsA2 => 'This kind of group needs a username.';
+
+  @override
+  String get thisKindOfGroupNeedsA3 => 'This kind of group needs a picture.';
+
+  @override
+  String get theTitleNeeds5To120 => 'The title needs 5 to 120 characters.';
+
+  @override
+  String get addAtMost10Skills => 'Add at most 10 skills.';
+
+  @override
+  String get hallRoom => 'Hall room';
+
+  @override
+  String addFailed(Object e) {
+    return 'Add failed: $e';
+  }
+
+  @override
+  String sAgo(Object inSeconds) {
+    return '${inSeconds}s ago';
+  }
+
+  @override
+  String inS(Object value) {
+    return 'in ${value}s';
+  }
+
+  @override
+  String inM(Object inMinutes) {
+    return 'in ${inMinutes}m';
+  }
+
+  @override
+  String inH(Object inHours) {
+    return 'in ${inHours}h';
+  }
+
+  @override
+  String get theDesktopDidNotSayWhere => 'The desktop did not say where it is.';
+
+  @override
+  String get buddyIsFreeToStartBuy =>
+      'Buddy is free to start. Buy credits for agent work, models and compute. Granted and purchased credits appear in your wallet; projects spend from the balance of whoever pays for the work.';
+
+  @override
+  String get enterTheDockerImage => 'Enter the docker image.';
+
+  @override
+  String get enterAPort165535 => 'Enter a port (1–65535).';
+
+  @override
+  String get theMcpPathStartsWith => 'The MCP path starts with /.';
+
+  @override
+  String get theAppSentNothingToShow => 'the app sent nothing to show';
+
+  @override
+  String get thatAppDidNotOfferA => 'That app did not offer a sign-in page.';
+
+  @override
+  String get theProviderDidNotReturnAn =>
+      'The provider did not return an authorization code.';
+
+  @override
+  String get signInCameBackForA => 'Sign-in came back for a different attempt.';
+
+  @override
+  String get couldNotCompleteSignInWith =>
+      'Could not complete sign-in with that app.';
+
+  @override
+  String get aiAgent => 'AI agent';
+
+  @override
+  String get notesVoice => 'Notes & voice';
+
+  @override
+  String get main => 'Main';
+
+  @override
+  String get invalidGatewayPreviewPath => 'Invalid gateway preview path';
+
+  @override
+  String get folder => 'Folder';
+
+  @override
+  String get useTheGoogleProvidedSignIn =>
+      'Use the Google-provided sign-in button on this platform';
+
+  @override
+  String get appleDidNotReturnAnIdentity =>
+      'Apple did not return an identity token';
+
+  @override
+  String n1Credit(Object sign) {
+    return '$sign<1 credit';
+  }
+
+  @override
+  String get activeNow => 'Active now';
+
+  @override
+  String activeMinAgo(Object value) {
+    return 'Active $value min ago';
+  }
+
+  @override
+  String activeHAgo(Object value) {
+    return 'Active $value h ago';
+  }
+
+  @override
+  String activeDAgo(Object value) {
+    return 'Active $value d ago';
+  }
+
+  @override
+  String get metaIdRequired => 'meta.id required';
+
+  @override
+  String get metaNameRequired => 'meta.name required';
+
+  @override
+  String get sky => 'Sky';
+
+  @override
+  String get highContrast => 'High contrast';
+
+  @override
+  String get compact => 'Compact';
+
+  @override
+  String get paper => 'Paper';
+
+  @override
+  String get kashi => 'Kashi';
+
+  @override
+  String get vazirmatn => 'Vazirmatn';
 }

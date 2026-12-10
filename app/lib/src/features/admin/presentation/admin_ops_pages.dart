@@ -800,7 +800,7 @@ Widget _buildLogsPage(_AppPageContentState state) {
         ),
         const SizedBox(height: 8),
         Text(
-          'Updated ${TimeOfDay.now().format(state.context)}${state.live ? ' · live every 3s' : ' · paused'}',
+          state.live ? state.context.l10n.updatedAtLive(TimeOfDay.now().format(state.context)) : state.context.l10n.updatedAtPaused(TimeOfDay.now().format(state.context)),
           style: state._muted(),
         ),
       ],
@@ -866,7 +866,7 @@ Widget _buildSandboxesPage(_AppPageContentState state) {
               title: state.context.l10n.runningNow,
               icon: Icons.computer_rounded,
               subtitle:
-                  'Every one is billed by ${response['provider'] ?? 'the provider'}.',
+                  state.context.l10n.everyOneIsBilledByProvider('${response['provider'] ?? state.context.l10n.theProvider}'),
               child: AdminDonutPanel(
                 size: 132,
                 center: '${rows.length}',

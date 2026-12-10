@@ -300,7 +300,7 @@ class _AgUiSecretState extends State<AgUiSecret> {
     final site = '${p['site'] ?? ''}';
     return AgUiCard(
       icon: Icons.key_rounded,
-      title: 'An agent needs ${p['name'] ?? 'a credential'}',
+      title: context.l10n.anAgentNeedsThing('${p['name'] ?? context.l10n.aCredential}'),
       subtitle: site.isEmpty ? '' : context.l10n.forLabel(site),
       status: done,
       statusTone: done == context.l10n.declined ? AgUiTone.neutral : AgUiTone.success,
@@ -591,7 +591,7 @@ class AgUiConnect extends StatelessWidget {
     if (build != null) return build(context, props);
     return AgUiCard(
       icon: Icons.login_rounded,
-      title: 'Sign in to ${props['name'] ?? 'an app'}',
+      title: context.l10n.signInToApp('${props['name'] ?? context.l10n.anApp}'),
       children: [
         _note(context, context.l10n.openThisConversationInTheApp2),
       ],

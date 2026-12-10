@@ -783,7 +783,7 @@ Widget _buildAdminsSpaceCard(
               onPressed: () async {
                 if (await state._confirm(
                   state.context.l10n.stopUsingAnAdminsSpace,
-                  'Admins already in ${chosen.isEmpty ? 'the project' : name} stay members; new admins are no longer added.',
+                  state.context.l10n.adminsAlreadyInStayMembers(chosen.isEmpty ? state.context.l10n.theProject : name),
                   state.context.l10n.stop,
                 )) {
                   // Expo has no spaces.admins_space_set.
@@ -1047,7 +1047,7 @@ Widget _buildPostReportsPage(_AppPageContentState state) {
           ? '@$handle'
           : name.isNotEmpty
           ? name
-          : 'Unknown';
+          : state.context.l10n.unknown;
     }
 
     Future<void> resolve(
@@ -1137,7 +1137,7 @@ Widget _buildPostReportsPage(_AppPageContentState state) {
                           avatar: _avatarOf(r['accused']),
                         ),
                         title: Text(
-                          '${_humanKey('${r['reason'] ?? 'other'}')} · a post${r['deleted'] == true ? ' (removed)' : ''}',
+                          r['deleted'] == true ? state.context.l10n.reasonOnAPostRemoved(_humanKey('${r['reason'] ?? 'other'}')) : state.context.l10n.reasonOnAPost(_humanKey('${r['reason'] ?? 'other'}')),
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: Text(

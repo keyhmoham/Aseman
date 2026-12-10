@@ -82,7 +82,7 @@ class _ResponsibilitiesViewState extends State<ResponsibilitiesView> {
       await showAppDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text('Connect ${trigger['label'] ?? 'the source'}'),
+          title: Text(context.l10n.connectSourceName('${trigger['label'] ?? context.l10n.theSource}')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

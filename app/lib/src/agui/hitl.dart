@@ -634,7 +634,7 @@ class _AgUiFormState extends State<AgUiForm> {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   controlAffinity: ListTileControlAffinity.leading,
-                  value: _picked[f.key] == 'Yes',
+                  value: _picked[f.key] == context.l10n.yes,
                   title: Text(f.placeholder.isEmpty ? f.label : f.placeholder),
                   onChanged: locked
                       ? null

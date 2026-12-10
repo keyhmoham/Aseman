@@ -71,7 +71,7 @@ class _VideoBubbleState extends State<VideoBubble> {
       widget.file ??
       UploadedFile(
           id: sharedFileIdOf(widget.url),
-          name: 'Video',
+          name: context.l10n.video,
           mime: 'video/mp4',
           size: 0);
 

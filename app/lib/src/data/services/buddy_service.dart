@@ -731,7 +731,7 @@ class BuddyService implements BackendService {
         body: {'space': spaceId, 'room': roomId});
     final body = (resp.body as Map?)?.cast<String, dynamic>() ?? const {};
     final main = (body['main'] as Map?)?.cast<String, dynamic>() ??
-        {'id': body['room'] ?? roomId, 'title': 'Main'};
+        {'id': body['room'] ?? roomId, 'title': appL10n.main};
     return (
       main: RoomThread.fromJson(main, isMain: true),
       threads: (body['threads'] as List? ?? const [])
@@ -1452,7 +1452,7 @@ class BuddyService implements BackendService {
         !RegExp(r'^/v1/(proxy/[0-9a-fA-F]{32}|platforms/[a-z][a-z0-9-]{1,47}/app)/')
             .hasMatch(path.path) ||
         path.pathSegments.any((segment) => segment == '..' || segment == '.')) {
-      throw const FormatException('Invalid gateway preview path');
+      throw FormatException(appL10n.invalidGatewayPreviewPath);
     }
     final base =
         Uri.parse('${client.baseUrl.replaceFirst(RegExp(r'/$'), '')}$p');
@@ -1652,7 +1652,7 @@ class BuddyService implements BackendService {
           'id': id,
           'kind': 'folder',
           'mime': 'inode/directory',
-          'name': f['name'] ?? 'Folder',
+          'name': f['name'] ?? appL10n.folder,
           'path': f['path'] == null ? null : '/workspace/${f['path']}',
           'access': f['access'],
         }));

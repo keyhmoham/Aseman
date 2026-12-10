@@ -108,7 +108,7 @@ class McpSignIn {
         case 'authorize':
           break;
         default:
-          throw StateError('That app did not offer a sign-in page.');
+          throw StateError(context.l10n.thatAppDidNotOfferA);
       }
       final returned =
           Uri.parse(await open(start.authorizationUrl, redirect, start.state));
@@ -120,11 +120,11 @@ class McpSignIn {
       if (error != null && error.isNotEmpty) throw StateError(error);
       final code = params['code'] ?? '';
       if (code.isEmpty) {
-        throw StateError('The provider did not return an authorization code.');
+        throw StateError(context.l10n.theProviderDidNotReturnAn);
       }
       final back = params['state'] ?? '';
       if (back.isNotEmpty && back != start.state) {
-        throw StateError('Sign-in came back for a different attempt.');
+        throw StateError(context.l10n.signInCameBackForA);
       }
       await service.mcpConnectFinish(start.state, code);
       _failed.remove(botId);
@@ -155,7 +155,7 @@ String mcpSignInMessage(Object error) {
       })
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
-  if (text.isEmpty) return 'Could not complete sign-in with that app.';
+  if (text.isEmpty) return appL10n.couldNotCompleteSignInWith;
   if (text.length > 180) text = '${text.substring(0, 177)}…';
   return text;
 }

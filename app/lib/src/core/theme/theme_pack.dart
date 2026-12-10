@@ -428,8 +428,8 @@ class ThemePack {
 
   /// Validates required fields and size; returns an error message or null.
   String? validate() {
-    if (meta.id.trim().isEmpty) return 'meta.id required';
-    if (meta.name.trim().isEmpty) return 'meta.name required';
+    if (meta.id.trim().isEmpty) return appL10n.metaIdRequired;
+    if (meta.name.trim().isEmpty) return appL10n.metaNameRequired;
     final encoded = encode();
     if (encoded.length > themePackMaxBytes) {
       return appL10n.themePackExceedsBytes(themePackMaxBytes);

@@ -124,7 +124,7 @@ class _AskSheetState extends State<_AskSheet> {
           if (widget.selectedCount != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Chip(avatar: const Icon(Icons.check_rounded, size: 16), label: Text('About ${widget.selectedCount == 1 ? 'the message you chose' : '${widget.selectedCount} messages'}')),
+              child: Chip(avatar: const Icon(Icons.check_rounded, size: 16), label: Text(widget.selectedCount == 1 ? context.l10n.aboutTheMessageYouChose : context.l10n.aboutCountMessages('${widget.selectedCount}'))),
             ),
           Wrap(spacing: 8, runSpacing: 4, children: [
             for (final q in quickAsks) ActionChip(label: Text(q.$1), onPressed: () => setState(() => _text.text = q.$2)),
@@ -236,7 +236,7 @@ class _AgentExchangeCardState extends State<AgentExchangeCard> {
               if (e.working) IconButton(tooltip: context.l10n.stop, visualDensity: VisualDensity.compact, onPressed: widget.onCancel, icon: const Icon(Icons.stop_circle_outlined, size: 20)),
             ]),
             const SizedBox(height: AppSpacing.xs),
-            Text('You asked${e.agentName.isEmpty ? '' : ' ${e.agentName}'}${e.about.isEmpty ? '' : ' · ${e.about}'}', style: muted),
+            Text('${e.agentName.isEmpty ? context.l10n.youAskedPlain : context.l10n.youAskedAgent(e.agentName)}${e.about.isEmpty ? '' : ' · ${e.about}'}', style: muted),
             Text(e.instruction, style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: AppSpacing.xs),
             if (e.working) Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text(context.l10n.working, style: muted)]),

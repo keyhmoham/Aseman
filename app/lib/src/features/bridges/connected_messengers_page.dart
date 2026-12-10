@@ -175,7 +175,7 @@ class _MessengersPanelState extends State<MessengersPanel> {
       final needs = p.requires.isEmpty ? '' : appL10n.needs(p.requires.join(', '));
       return appL10n.notTurnedOnOnThisServer(needs);
     }
-    if (p.state == 'down') return 'Not responding right now.';
+    if (p.state == 'down') return appL10n.notRespondingRightNow;
     return p.error.isEmpty ? appL10n.notAvailable : p.error;
   }
 }

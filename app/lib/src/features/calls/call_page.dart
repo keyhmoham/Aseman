@@ -103,7 +103,7 @@ class _CallPageState extends State<CallPage> {
     }
     _status = widget.incoming
         ? (widget.video ? 'Incoming video call' : 'Incoming voice call')
-        : 'Calling…';
+        : context.l10n.calling;
     final every = CallService.mediaSupported
         ? const Duration(seconds: 1)
         : const Duration(seconds: 2);

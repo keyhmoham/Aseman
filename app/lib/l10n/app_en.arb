@@ -6068,5 +6068,516 @@
     "placeholders": {
       "label": {}
     }
-  }
+  },
+  "aCredential": "a credential",
+  "signInToApp": "Sign in to {app}",
+  "@signInToApp": {
+    "placeholders": {
+      "app": {}
+    }
+  },
+  "anApp": "an app",
+  "confirmThatEmailIsYours": "Confirm that {email} is yours",
+  "@confirmThatEmailIsYours": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "yourEmail": "your email",
+  "invitedByWhoOnDate": "Invited by @{who} · {date}",
+  "@invitedByWhoOnDate": {
+    "placeholders": {
+      "who": {},
+      "date": {}
+    }
+  },
+  "aTeammate": "a teammate",
+  "youWillBeTakenToBaleChat": "You will be taken to the {bot} chat in Bale to pay. Prices are set by the server.",
+  "@youWillBeTakenToBaleChat": {
+    "placeholders": {
+      "bot": {}
+    }
+  },
+  "baleBotName": "Bale bot",
+  "oneTimeCodeSendOnlyTo": "One-time code. {valid}Only send it to {bot}.",
+  "@oneTimeCodeSendOnlyTo": {
+    "placeholders": {
+      "valid": {},
+      "bot": {}
+    }
+  },
+  "validUntilClock": "Valid until {time}. ",
+  "@validUntilClock": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "theBot": "the bot",
+  "skippedList": "Skipped: {list}.",
+  "@skippedList": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "partnerKeyUsage": "{prefix}…{last4} · {calls} calls · last used {date}",
+  "@partnerKeyUsage": {
+    "placeholders": {
+      "prefix": {},
+      "last4": {},
+      "calls": {},
+      "date": {}
+    }
+  },
+  "vcpuAndMemory": "{cpu} vCPU · {memory}",
+  "@vcpuAndMemory": {
+    "placeholders": {
+      "cpu": {},
+      "memory": {}
+    }
+  },
+  "deleteNameQuestion": "Delete {name}?",
+  "@deleteNameQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "thisUser": "this user",
+  "thisProject": "this project",
+  "thisAgent": "this agent",
+  "editName": "Edit {name}",
+  "@editName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "signsInWithItFromNowOn": "{name} signs in with it from now on. Share it with them over a private channel.",
+  "@signsInWithItFromNowOn": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "theUser": "The user",
+  "addedToWalletRightAway": "Added to {wallet} right away. 100 credits = $1.",
+  "@addedToWalletRightAway": {
+    "placeholders": {
+      "wallet": {}
+    }
+  },
+  "thisWallet": "this wallet",
+  "namesWallet": "{name}’s wallet",
+  "@namesWallet": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "denyNameQuestion": "Deny {name}?",
+  "@denyNameQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "thisListing": "this listing",
+  "updatedAtLive": "Updated {time} · live every 3s",
+  "@updatedAtLive": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "updatedAtPaused": "Updated {time} · paused",
+  "@updatedAtPaused": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "adminsAlreadyInStayMembers": "Admins already in {project} stay members; new admins are no longer added.",
+  "@adminsAlreadyInStayMembers": {
+    "placeholders": {
+      "project": {}
+    }
+  },
+  "theProject": "the project",
+  "reasonOnAPost": "{reason} · a post",
+  "@reasonOnAPost": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
+  "reasonOnAPostRemoved": "{reason} · a post (removed)",
+  "@reasonOnAPostRemoved": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
+  "lastLookResult": "Last look: {result}\n",
+  "@lastLookResult": {
+    "placeholders": {
+      "result": {}
+    }
+  },
+  "whatYourAssistantDoesAway": "What your assistant does while you are away. It only reads: anything else waits for you.",
+  "connectSourceName": "Connect {source}",
+  "@connectSourceName": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "theSource": "the source",
+  "projectWorkspacePath": "{project} · /workspace/{path}",
+  "@projectWorkspacePath": {
+    "placeholders": {
+      "project": {},
+      "path": {}
+    }
+  },
+  "aProject": "A project",
+  "aboutTheMessageYouChose": "About the message you chose",
+  "aboutCountMessages": "About {count} messages",
+  "@aboutCountMessages": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "youAskedAgent": "You asked {agent}",
+  "@youAskedAgent": {
+    "placeholders": {
+      "agent": {}
+    }
+  },
+  "openNamed": "Open {name}",
+  "@openNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "pinnedApp": "pinned app",
+  "modelsOpenAiCompatibleCalls": "Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more{host}.",
+  "@modelsOpenAiCompatibleCalls": {
+    "placeholders": {
+      "host": {}
+    }
+  },
+  "onYourNodesDeveloperHost": " on your node''s developer host",
+  "logStatusLine": "Status {status} · {latency} ms · {cost}",
+  "@logStatusLine": {
+    "placeholders": {
+      "status": {},
+      "latency": {},
+      "cost": {}
+    }
+  },
+  "logModelLine": "Model {model}{asked}",
+  "@logModelLine": {
+    "placeholders": {
+      "model": {},
+      "asked": {}
+    }
+  },
+  "logAskedFor": " (asked for {model})",
+  "@logAskedFor": {
+    "placeholders": {
+      "model": {}
+    }
+  },
+  "logKeyLine": "Key {key} · {date}",
+  "@logKeyLine": {
+    "placeholders": {
+      "key": {},
+      "date": {}
+    }
+  },
+  "logErrorLine": "Error {error}",
+  "@logErrorLine": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "logRequestTitle": "Request",
+  "logResponseTitle": "Response",
+  "versionNumber": "Version {version}",
+  "@versionNumber": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "versionNumberWithGodot": "Version {version} · with Godot",
+  "@versionNumberWithGodot": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "binaryFileSize": "Binary file · {size}",
+  "@binaryFileSize": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "binaryFileSizeTruncated": "Binary file · {size} · first {limit} shown",
+  "@binaryFileSizeTruncated": {
+    "placeholders": {
+      "size": {},
+      "limit": {}
+    }
+  },
+  "tokensInOut": "{tokensIn} in / {tokensOut} out tokens",
+  "@tokensInOut": {
+    "placeholders": {
+      "tokensIn": {},
+      "tokensOut": {}
+    }
+  },
+  "tokensInOutCost": "{tokensIn} in / {tokensOut} out tokens · {cost}",
+  "@tokensInOutCost": {
+    "placeholders": {
+      "tokensIn": {},
+      "tokensOut": {},
+      "cost": {}
+    }
+  },
+  "syncingNamesNoCount": "Syncing {names}",
+  "@syncingNamesNoCount": {
+    "placeholders": {
+      "names": {}
+    }
+  },
+  "syncingNamesOneChat": "Syncing {names} · 1 chat",
+  "@syncingNamesOneChat": {
+    "placeholders": {
+      "names": {}
+    }
+  },
+  "syncingNamesChats": "Syncing {names} · {count} chats",
+  "@syncingNamesChats": {
+    "placeholders": {
+      "names": {},
+      "count": {}
+    }
+  },
+  "forwardedPostFrom": "Forwarded post from {who}",
+  "@forwardedPostFrom": {
+    "placeholders": {
+      "who": {}
+    }
+  },
+  "stagePercentContinue": "↓ {value} continue",
+  "@stagePercentContinue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "anAgentNeedsThing": "An agent needs {thing}",
+  "@anAgentNeedsThing": {
+    "placeholders": {
+      "thing": {}
+    }
+  },
+  "thisAppLower": "this app",
+  "everyOneIsBilledByProvider": "Every one is billed by {provider}.",
+  "@everyOneIsBilledByProvider": {
+    "placeholders": {
+      "provider": {}
+    }
+  },
+  "youAskedPlain": "You asked",
+  "forwardedPostPlain": "Forwarded post",
+  "justNow": "just now",
+  "mAgo": "{inMinutes}m ago",
+  "@mAgo": {
+    "placeholders": {
+      "inMinutes": {}
+    }
+  },
+  "hAgo": "{inHours}h ago",
+  "@hAgo": {
+    "placeholders": {
+      "inHours": {}
+    }
+  },
+  "dAgo2": "{inDays}d ago",
+  "@dAgo2": {
+    "placeholders": {
+      "inDays": {}
+    }
+  },
+  "theFileIsEmpty": "the file is empty",
+  "addAtLeastOneModel": "Add at least one model.",
+  "apiKeyRequired": "API key required.",
+  "neverInventFactsFiguresOrDates": "Never invent facts, figures or dates; say when you are not sure.",
+  "took": " · took {ms}",
+  "@took": {
+    "placeholders": {
+      "ms": {}
+    }
+  },
+  "deletedAccount": "Deleted account",
+  "needsAPrice2": "needs a price",
+  "finishSigningInInYourBrowser": "Finish signing in in your browser; the web app opens signed in.",
+  "floatsOverHome": "Floats over home",
+  "aDeletedPlatform": "a deleted platform",
+  "useReasonablePlaceholdersForNowAnd": "Use reasonable placeholders for now and carry on; I will fill them in later.",
+  "minAgo": "{inMinutes} min ago",
+  "@minAgo": {
+    "placeholders": {
+      "inMinutes": {}
+    }
+  },
+  "hAgo2": "{inHours} h ago",
+  "@hAgo2": {
+    "placeholders": {
+      "inHours": {}
+    }
+  },
+  "hMin2": "{inHours} h {value} min",
+  "@hMin2": {
+    "placeholders": {
+      "inHours": {},
+      "value": {}
+    }
+  },
+  "dispatching": "Dispatching",
+  "plan": "Plan",
+  "sandboxOutput": "Sandbox output",
+  "calling": "Calling…",
+  "theLatestMessages": "the latest {n} messages",
+  "@theLatestMessages": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "yourAnswer2": "your answer",
+  "notInTheExpectedFormat": "Not in the expected format",
+  "notRespondingRightNow": "Not responding right now.",
+  "doesNotTakeFilesInThis": "{platformName} does not take files in this chat.",
+  "@doesNotTakeFilesInThis": {
+    "placeholders": {
+      "platformName": {}
+    }
+  },
+  "thatFileIsEmpty": "That file is empty.",
+  "yesterday": "Yesterday",
+  "deletedMessage": "Deleted message",
+  "photo2": "📷 Photo",
+  "video3": "🎬 Video",
+  "voiceMessage": "🎤 Voice message",
+  "sticker": "Sticker",
+  "location2": "📍 Location",
+  "theyAreAlreadyInOrCannot": "They are already in, or cannot be added from here.",
+  "giveTheGroupAName": "Give the group a name.",
+  "theNameNeedsAtLeastCharacters": "The name needs at least {minLength} characters.",
+  "@theNameNeedsAtLeastCharacters": {
+    "placeholders": {
+      "minLength": {}
+    }
+  },
+  "theNameCanHaveCharactersAt": "The name can have {maxLength} characters at most.",
+  "@theNameCanHaveCharactersAt": {
+    "placeholders": {
+      "maxLength": {}
+    }
+  },
+  "addAtLeast": "Add at least {minLength} {value}.",
+  "@addAtLeast": {
+    "placeholders": {
+      "minLength": {},
+      "value": {}
+    }
+  },
+  "addAtLeastOnePerson": "Add at least one person.",
+  "aGroupHereCanHavePeople": "A group here can have {maxLength} people besides you at most.",
+  "@aGroupHereCanHavePeople": {
+    "placeholders": {
+      "maxLength": {}
+    }
+  },
+  "thisKindOfGroupNeedsA": "This kind of group needs a topic.",
+  "theTopicCanHaveCharactersAt": "The topic can have {maxLength} characters at most.",
+  "@theTopicCanHaveCharactersAt": {
+    "placeholders": {
+      "maxLength": {}
+    }
+  },
+  "thisKindOfGroupNeedsA2": "This kind of group needs a username.",
+  "thisKindOfGroupNeedsA3": "This kind of group needs a picture.",
+  "theTitleNeeds5To120": "The title needs 5 to 120 characters.",
+  "addAtMost10Skills": "Add at most 10 skills.",
+  "hallRoom": "Hall room",
+  "addFailed": "Add failed: {e}",
+  "@addFailed": {
+    "placeholders": {
+      "e": {}
+    }
+  },
+  "sAgo": "{inSeconds}s ago",
+  "@sAgo": {
+    "placeholders": {
+      "inSeconds": {}
+    }
+  },
+  "inS": "in {value}s",
+  "@inS": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "inM": "in {inMinutes}m",
+  "@inM": {
+    "placeholders": {
+      "inMinutes": {}
+    }
+  },
+  "inH": "in {inHours}h",
+  "@inH": {
+    "placeholders": {
+      "inHours": {}
+    }
+  },
+  "theDesktopDidNotSayWhere": "The desktop did not say where it is.",
+  "buddyIsFreeToStartBuy": "Buddy is free to start. Buy credits for agent work, models and compute. Granted and purchased credits appear in your wallet; projects spend from the balance of whoever pays for the work.",
+  "enterTheDockerImage": "Enter the docker image.",
+  "enterAPort165535": "Enter a port (1–65535).",
+  "theMcpPathStartsWith": "The MCP path starts with /.",
+  "theAppSentNothingToShow": "the app sent nothing to show",
+  "thatAppDidNotOfferA": "That app did not offer a sign-in page.",
+  "theProviderDidNotReturnAn": "The provider did not return an authorization code.",
+  "signInCameBackForA": "Sign-in came back for a different attempt.",
+  "couldNotCompleteSignInWith": "Could not complete sign-in with that app.",
+  "aiAgent": "AI agent",
+  "notesVoice": "Notes & voice",
+  "main": "Main",
+  "invalidGatewayPreviewPath": "Invalid gateway preview path",
+  "folder": "Folder",
+  "useTheGoogleProvidedSignIn": "Use the Google-provided sign-in button on this platform",
+  "appleDidNotReturnAnIdentity": "Apple did not return an identity token",
+  "n1Credit": "{sign}<1 credit",
+  "@n1Credit": {
+    "placeholders": {
+      "sign": {}
+    }
+  },
+  "activeNow": "Active now",
+  "activeMinAgo": "Active {value} min ago",
+  "@activeMinAgo": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "activeHAgo": "Active {value} h ago",
+  "@activeHAgo": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "activeDAgo": "Active {value} d ago",
+  "@activeDAgo": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "metaIdRequired": "meta.id required",
+  "metaNameRequired": "meta.name required",
+  "sky": "Sky",
+  "highContrast": "High contrast",
+  "compact": "Compact",
+  "paper": "Paper",
+  "kashi": "Kashi",
+  "vazirmatn": "Vazirmatn"
 }

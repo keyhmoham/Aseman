@@ -800,7 +800,7 @@ class _AppScreenState extends State<AdminScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          sections[section].label.toUpperCase(),
+                          context.l10n.data(sections[section].label).toUpperCase(),
                           style: TextStyle(
                             fontSize: 11,
                             letterSpacing: 1.2,
@@ -809,7 +809,7 @@ class _AppScreenState extends State<AdminScreen> {
                           ),
                         ),
                         Text(
-                          current.label,
+                          context.l10n.data(current.label),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -820,7 +820,7 @@ class _AppScreenState extends State<AdminScreen> {
                           ),
                         ),
                         Text(
-                          current.hint,
+                          context.l10n.data(current.hint),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -911,7 +911,7 @@ class _AppScreenState extends State<AdminScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  current.label,
+                  context.l10n.data(current.label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -921,7 +921,7 @@ class _AppScreenState extends State<AdminScreen> {
                   ),
                 ),
                 Text(
-                  current.hint,
+                  context.l10n.data(current.hint),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -1013,7 +1013,7 @@ class _Navigation extends StatelessWidget {
         for (var s = 0; s < sections.length; s++) ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-            child: EyebrowLabel(sections[s].label, color: scheme.primary),
+            child: EyebrowLabel(context.l10n.data(sections[s].label), color: scheme.primary),
           ),
           for (var p = 0; p < sections[s].pages.length; p++)
             _NavTile(
@@ -1083,7 +1083,7 @@ class _NavTile extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      page.label,
+                      context.l10n.data(page.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1128,15 +1128,15 @@ class _AdminSearch extends SearchDelegate<(int, int)?> {
     final q = query.toLowerCase().trim();
     final shown = entries.where(
       (e) =>
-          q.isEmpty || '${e.$3.label} ${e.$3.hint}'.toLowerCase().contains(q),
+          q.isEmpty || '${context.l10n.data(e.$3.label)} ${context.l10n.data(e.$3.hint)} ${e.$3.label}'.toLowerCase().contains(q),
     );
     return ListView(
       children: [
         for (final e in shown)
           ListTile(
             leading: Icon(e.$3.icon),
-            title: Text(e.$3.label),
-            subtitle: Text(e.$3.hint),
+            title: Text(context.l10n.data(e.$3.label)),
+            subtitle: Text(context.l10n.data(e.$3.hint)),
             onTap: () => close(context, (e.$1, e.$2)),
           ),
       ],

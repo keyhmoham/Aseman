@@ -4,6 +4,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
 
 export '../../../l10n/app_localizations.dart';
+export 'static_labels.dart';
 
 /// The languages the app is translated into. English is the template;
 /// Persian is right-to-left, and Flutter flips the whole widget tree for it.

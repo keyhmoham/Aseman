@@ -527,7 +527,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
     final messages = widget.repo.messagesOf(chat.id);
     final context0 = agentContextFor(chat, _platformName, messages, only: choice.onlySelected ? only : null);
     final n = (context0['messages'] as List).length;
-    await agent.ask(choice.instruction, context0, agent: choice.agent, computer: choice.computer, about: choice.onlySelected ? '$n selected' : 'the latest $n messages');
+    await agent.ask(choice.instruction, context0, agent: choice.agent, computer: choice.computer, about: choice.onlySelected ? '$n selected' : context.l10n.theLatestMessages(n));
     if (agent.error != null && mounted) _snack(agent.error!);
     if (_selecting && mounted) setState(_selected.clear);
   }
@@ -543,7 +543,7 @@ class _BridgedChatPageState extends State<BridgedChatPage> {
       return;
     }
     final shown = agentContextFor(chat, _platformName, widget.repo.messagesOf(chat.id));
-    await agent.ask(text.trim(), shown, agent: from.agentId, computer: from.computer, about: 'your answer');
+    await agent.ask(text.trim(), shown, agent: from.agentId, computer: from.computer, about: context.l10n.yourAnswer2);
     if (agent.error != null && mounted) _snack(agent.error!);
   }
 

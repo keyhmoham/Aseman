@@ -327,8 +327,8 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                 AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
             child: SkySectionHeader(
               icon: page.selectedIcon,
-              title: page.label,
-              subtitle: page.hint,
+              title: context.l10n.data(page.label),
+              subtitle: context.l10n.data(page.hint),
               dense: wide,
               actions: [
                 _orgPicker(),
@@ -391,7 +391,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                     alignment: Alignment.centerLeft,
                     labels: [
                       for (final e in flat)
-                        _sections[e.$1].pages[e.$2].label,
+                        context.l10n.data(_sections[e.$1].pages[e.$2].label),
                     ],
                     icons: [
                       for (final e in flat)
@@ -443,7 +443,7 @@ class _DeveloperConsoleState extends State<DeveloperConsole> {
                     for (var s = 0; s < _sections.length; s++) ...[
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-                        child: EyebrowLabel(_sections[s].label,
+                        child: EyebrowLabel(context.l10n.data(_sections[s].label),
                             color: scheme.primary),
                       ),
                       for (var p = 0; p < _sections[s].pages.length; p++)
@@ -513,7 +513,7 @@ class _DevNavTile extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    page.label,
+                    context.l10n.data(page.label),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -560,7 +560,7 @@ Future<String?> _ask(BuildContext context, String title, String label,
             child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: Text(action)),
+            child: Text(context.l10n.data(action))),
       ],
     ),
   );
@@ -581,7 +581,7 @@ Future<bool> _confirm(BuildContext context, String title, String body,
             child: Text(context.l10n.cancel)),
         FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(action)),
+            child: Text(context.l10n.data(action))),
       ],
     ),
   );

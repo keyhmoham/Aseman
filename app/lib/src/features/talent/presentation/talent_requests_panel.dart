@@ -299,7 +299,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
     final description = _description.text.trim().length;
     final company = _company.text.trim().length;
     final budget = double.tryParse(_budget.text.trim().replaceAll(',', ''));
-    if (title < 5 || title > 120) return 'The title needs 5 to 120 characters.';
+    if (title < 5 || title > 120) return context.l10n.theTitleNeeds5To120;
     if (description < 50 || description > 5000) {
       return context.l10n.describeTheWorkIn50To(description);
     }
@@ -309,7 +309,7 @@ class _TalentRequestFormState extends State<TalentRequestForm> {
     if (company < 2 || company > 80) {
       return context.l10n.nameTheCompanyOrProject2;
     }
-    if (_skillList.length > 10) return 'Add at most 10 skills.';
+    if (_skillList.length > 10) return context.l10n.addAtMost10Skills;
     return null;
   }
 

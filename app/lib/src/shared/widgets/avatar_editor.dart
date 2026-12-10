@@ -144,7 +144,7 @@ class _AvatarEditorState extends State<AvatarEditor> {
     setState(() => _busy = true);
     try {
       final bytes = await picked.readAsBytes();
-      if (bytes.isEmpty) throw const FormatException('the file is empty');
+      if (bytes.isEmpty) throw FormatException(context.l10n.theFileIsEmpty);
       if (bytes.length > maxAvatarBytes) {
         _say(context.l10n.isLargerThan5Mb(picked.name));
         return;

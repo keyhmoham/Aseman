@@ -1057,7 +1057,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
         ),
         validator: (value) {
           final text = (value ?? '').trim();
-          if (text.isEmpty) return f.required ? 'Required' : null;
+          if (text.isEmpty) return f.required ? context.l10n.requiredLabel : null;
           try {
             final decoded = jsonDecode(text);
             if (f.type == BackendFieldType.object && decoded is! Map) {
@@ -1142,7 +1142,7 @@ class _BackendActionDialogState extends State<BackendActionDialog> {
       ),
       validator: (value) {
         final text = (value ?? '').trim();
-        if (f.required && text.isEmpty) return 'Required';
+        if (f.required && text.isEmpty) return context.l10n.requiredLabel;
         if (text.isEmpty) return null;
         if (f.type == BackendFieldType.integer && int.tryParse(text) == null) {
           return context.l10n.enterAWholeNumber;

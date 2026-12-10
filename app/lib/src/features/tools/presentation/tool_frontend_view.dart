@@ -129,7 +129,7 @@ class _ToolFrontendViewState extends State<ToolFrontendView> {
     final ok = await connectMcpTool(context, service,
         botId: widget.botId,
         spaceId: widget.spaceId,
-        name: _needsAccount ?? 'this app');
+        name: _needsAccount ?? context.l10n.thisApp2);
     if (!ok || !mounted) return;
     widget.onConnected?.call();
     await _load();

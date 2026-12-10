@@ -45,7 +45,7 @@ Future<void> signInWithSso(BuildContext context, AppDependencies deps, String em
   }
   if (!_inAppWebView) {
     await launchUrl(url, mode: LaunchMode.externalApplication);
-    throw 'Finish signing in in your browser; the web app opens signed in.';
+    throw context.l10n.finishSigningInInYourBrowser;
   }
   if (!context.mounted) return;
   final done = await Navigator.of(context).push<Uri>(

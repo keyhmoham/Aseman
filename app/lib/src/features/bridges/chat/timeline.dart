@@ -1,3 +1,4 @@
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/messenger.dart';
 import '../../../data/repositories/agent_overlay_repository.dart';
 
@@ -119,8 +120,8 @@ String dayLabel(DateTime day, {DateTime? now}) {
   final today = DateTime(n.year, n.month, n.day);
   final d = DateTime(day.year, day.month, day.day);
   final diff = today.difference(d).inDays;
-  if (diff == 0) return 'Today';
-  if (diff == 1) return 'Yesterday';
+  if (diff == 0) return appL10n.today;
+  if (diff == 1) return appL10n.yesterday;
   const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   if (diff > 1 && diff < 7) return weekdays[d.weekday - 1];
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -131,22 +132,22 @@ String clock(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toS
 
 /// A short line standing for a message (a reply quote, a chat list line, a draft banner).
 String previewOf(BridgedMessage m) {
-  if (m.redacted) return 'Deleted message';
+  if (m.redacted) return appL10n.deletedMessage;
   if (m.poll != null) return '📊 ${m.poll!.question}';
   final body = m.body.trim().replaceAll(RegExp(r'\s+'), ' ');
   switch (m.kind) {
     case 'image':
-      return body.isEmpty || body == m.media?.name ? '📷 Photo' : '📷 $body';
+      return body.isEmpty || body == m.media?.name ? appL10n.photo2 : '📷 $body';
     case 'video':
-      return body.isEmpty || body == m.media?.name ? '🎬 Video' : '🎬 $body';
+      return body.isEmpty || body == m.media?.name ? appL10n.video3 : '🎬 $body';
     case 'audio':
-      return (m.media?.voice ?? false) ? '🎤 Voice message' : '🎵 ${m.media?.name.isNotEmpty == true ? m.media!.name : 'Audio'}';
+      return (m.media?.voice ?? false) ? appL10n.voiceMessage : '🎵 ${m.media?.name.isNotEmpty == true ? m.media!.name : 'Audio'}';
     case 'file':
       return '📎 ${m.media?.name.isNotEmpty == true ? m.media!.name : 'File'}';
     case 'sticker':
-      return 'Sticker';
+      return appL10n.sticker;
     case 'location':
-      return '📍 Location';
+      return appL10n.location2;
   }
   return body;
 }

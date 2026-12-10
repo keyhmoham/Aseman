@@ -20436,6 +20436,929 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show {label}'**
   String showLabel2(Object label);
+
+  /// No description provided for @aCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'a credential'**
+  String get aCredential;
+
+  /// No description provided for @signInToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to {app}'**
+  String signInToApp(Object app);
+
+  /// No description provided for @anApp.
+  ///
+  /// In en, this message translates to:
+  /// **'an app'**
+  String get anApp;
+
+  /// No description provided for @confirmThatEmailIsYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that {email} is yours'**
+  String confirmThatEmailIsYours(Object email);
+
+  /// No description provided for @yourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'your email'**
+  String get yourEmail;
+
+  /// No description provided for @invitedByWhoOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited by @{who} · {date}'**
+  String invitedByWhoOnDate(Object who, Object date);
+
+  /// No description provided for @aTeammate.
+  ///
+  /// In en, this message translates to:
+  /// **'a teammate'**
+  String get aTeammate;
+
+  /// No description provided for @youWillBeTakenToBaleChat.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be taken to the {bot} chat in Bale to pay. Prices are set by the server.'**
+  String youWillBeTakenToBaleChat(Object bot);
+
+  /// No description provided for @baleBotName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bale bot'**
+  String get baleBotName;
+
+  /// No description provided for @oneTimeCodeSendOnlyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time code. {valid}Only send it to {bot}.'**
+  String oneTimeCodeSendOnlyTo(Object valid, Object bot);
+
+  /// No description provided for @validUntilClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {time}. '**
+  String validUntilClock(Object time);
+
+  /// No description provided for @theBot.
+  ///
+  /// In en, this message translates to:
+  /// **'the bot'**
+  String get theBot;
+
+  /// No description provided for @skippedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: {list}.'**
+  String skippedList(Object list);
+
+  /// No description provided for @partnerKeyUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{prefix}…{last4} · {calls} calls · last used {date}'**
+  String partnerKeyUsage(
+    Object prefix,
+    Object last4,
+    Object calls,
+    Object date,
+  );
+
+  /// No description provided for @vcpuAndMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'{cpu} vCPU · {memory}'**
+  String vcpuAndMemory(Object cpu, Object memory);
+
+  /// No description provided for @deleteNameQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteNameQuestion(Object name);
+
+  /// No description provided for @thisUser.
+  ///
+  /// In en, this message translates to:
+  /// **'this user'**
+  String get thisUser;
+
+  /// No description provided for @thisProject.
+  ///
+  /// In en, this message translates to:
+  /// **'this project'**
+  String get thisProject;
+
+  /// No description provided for @thisAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'this agent'**
+  String get thisAgent;
+
+  /// No description provided for @editName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editName(Object name);
+
+  /// No description provided for @signsInWithItFromNowOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} signs in with it from now on. Share it with them over a private channel.'**
+  String signsInWithItFromNowOn(Object name);
+
+  /// No description provided for @theUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The user'**
+  String get theUser;
+
+  /// No description provided for @addedToWalletRightAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {wallet} right away. 100 credits = \$1.'**
+  String addedToWalletRightAway(Object wallet);
+
+  /// No description provided for @thisWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'this wallet'**
+  String get thisWallet;
+
+  /// No description provided for @namesWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s wallet'**
+  String namesWallet(Object name);
+
+  /// No description provided for @denyNameQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny {name}?'**
+  String denyNameQuestion(Object name);
+
+  /// No description provided for @thisListing.
+  ///
+  /// In en, this message translates to:
+  /// **'this listing'**
+  String get thisListing;
+
+  /// No description provided for @updatedAtLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time} · live every 3s'**
+  String updatedAtLive(Object time);
+
+  /// No description provided for @updatedAtPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time} · paused'**
+  String updatedAtPaused(Object time);
+
+  /// No description provided for @adminsAlreadyInStayMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins already in {project} stay members; new admins are no longer added.'**
+  String adminsAlreadyInStayMembers(Object project);
+
+  /// No description provided for @theProject.
+  ///
+  /// In en, this message translates to:
+  /// **'the project'**
+  String get theProject;
+
+  /// No description provided for @reasonOnAPost.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · a post'**
+  String reasonOnAPost(Object reason);
+
+  /// No description provided for @reasonOnAPostRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · a post (removed)'**
+  String reasonOnAPostRemoved(Object reason);
+
+  /// No description provided for @lastLookResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Last look: {result}\n'**
+  String lastLookResult(Object result);
+
+  /// No description provided for @whatYourAssistantDoesAway.
+  ///
+  /// In en, this message translates to:
+  /// **'What your assistant does while you are away. It only reads: anything else waits for you.'**
+  String get whatYourAssistantDoesAway;
+
+  /// No description provided for @connectSourceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {source}'**
+  String connectSourceName(Object source);
+
+  /// No description provided for @theSource.
+  ///
+  /// In en, this message translates to:
+  /// **'the source'**
+  String get theSource;
+
+  /// No description provided for @projectWorkspacePath.
+  ///
+  /// In en, this message translates to:
+  /// **'{project} · /workspace/{path}'**
+  String projectWorkspacePath(Object project, Object path);
+
+  /// No description provided for @aProject.
+  ///
+  /// In en, this message translates to:
+  /// **'A project'**
+  String get aProject;
+
+  /// No description provided for @aboutTheMessageYouChose.
+  ///
+  /// In en, this message translates to:
+  /// **'About the message you chose'**
+  String get aboutTheMessageYouChose;
+
+  /// No description provided for @aboutCountMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'About {count} messages'**
+  String aboutCountMessages(Object count);
+
+  /// No description provided for @youAskedAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked {agent}'**
+  String youAskedAgent(Object agent);
+
+  /// No description provided for @openNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String openNamed(Object name);
+
+  /// No description provided for @pinnedApp.
+  ///
+  /// In en, this message translates to:
+  /// **'pinned app'**
+  String get pinnedApp;
+
+  /// No description provided for @modelsOpenAiCompatibleCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more{host}.'**
+  String modelsOpenAiCompatibleCalls(Object host);
+
+  /// No description provided for @onYourNodesDeveloperHost.
+  ///
+  /// In en, this message translates to:
+  /// **' on your node\'\'s developer host'**
+  String get onYourNodesDeveloperHost;
+
+  /// No description provided for @logStatusLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Status {status} · {latency} ms · {cost}'**
+  String logStatusLine(Object status, Object latency, Object cost);
+
+  /// No description provided for @logModelLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Model {model}{asked}'**
+  String logModelLine(Object model, Object asked);
+
+  /// No description provided for @logAskedFor.
+  ///
+  /// In en, this message translates to:
+  /// **' (asked for {model})'**
+  String logAskedFor(Object model);
+
+  /// No description provided for @logKeyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Key {key} · {date}'**
+  String logKeyLine(Object key, Object date);
+
+  /// No description provided for @logErrorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Error {error}'**
+  String logErrorLine(Object error);
+
+  /// No description provided for @logRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get logRequestTitle;
+
+  /// No description provided for @logResponseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get logResponseTitle;
+
+  /// No description provided for @versionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionNumber(Object version);
+
+  /// No description provided for @versionNumberWithGodot.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · with Godot'**
+  String versionNumberWithGodot(Object version);
+
+  /// No description provided for @binaryFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary file · {size}'**
+  String binaryFileSize(Object size);
+
+  /// No description provided for @binaryFileSizeTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary file · {size} · first {limit} shown'**
+  String binaryFileSizeTruncated(Object size, Object limit);
+
+  /// No description provided for @tokensInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{tokensIn} in / {tokensOut} out tokens'**
+  String tokensInOut(Object tokensIn, Object tokensOut);
+
+  /// No description provided for @tokensInOutCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{tokensIn} in / {tokensOut} out tokens · {cost}'**
+  String tokensInOutCost(Object tokensIn, Object tokensOut, Object cost);
+
+  /// No description provided for @syncingNamesNoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {names}'**
+  String syncingNamesNoCount(Object names);
+
+  /// No description provided for @syncingNamesOneChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {names} · 1 chat'**
+  String syncingNamesOneChat(Object names);
+
+  /// No description provided for @syncingNamesChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {names} · {count} chats'**
+  String syncingNamesChats(Object names, Object count);
+
+  /// No description provided for @forwardedPostFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Forwarded post from {who}'**
+  String forwardedPostFrom(Object who);
+
+  /// No description provided for @stagePercentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'↓ {value} continue'**
+  String stagePercentContinue(Object value);
+
+  /// No description provided for @anAgentNeedsThing.
+  ///
+  /// In en, this message translates to:
+  /// **'An agent needs {thing}'**
+  String anAgentNeedsThing(Object thing);
+
+  /// No description provided for @thisAppLower.
+  ///
+  /// In en, this message translates to:
+  /// **'this app'**
+  String get thisAppLower;
+
+  /// No description provided for @everyOneIsBilledByProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Every one is billed by {provider}.'**
+  String everyOneIsBilledByProvider(Object provider);
+
+  /// No description provided for @youAskedPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked'**
+  String get youAskedPlain;
+
+  /// No description provided for @forwardedPostPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Forwarded post'**
+  String get forwardedPostPlain;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @mAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inMinutes}m ago'**
+  String mAgo(Object inMinutes);
+
+  /// No description provided for @hAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inHours}h ago'**
+  String hAgo(Object inHours);
+
+  /// No description provided for @dAgo2.
+  ///
+  /// In en, this message translates to:
+  /// **'{inDays}d ago'**
+  String dAgo2(Object inDays);
+
+  /// No description provided for @theFileIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'the file is empty'**
+  String get theFileIsEmpty;
+
+  /// No description provided for @addAtLeastOneModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one model.'**
+  String get addAtLeastOneModel;
+
+  /// No description provided for @apiKeyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'API key required.'**
+  String get apiKeyRequired;
+
+  /// No description provided for @neverInventFactsFiguresOrDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Never invent facts, figures or dates; say when you are not sure.'**
+  String get neverInventFactsFiguresOrDates;
+
+  /// No description provided for @took.
+  ///
+  /// In en, this message translates to:
+  /// **' · took {ms}'**
+  String took(Object ms);
+
+  /// No description provided for @deletedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted account'**
+  String get deletedAccount;
+
+  /// No description provided for @needsAPrice2.
+  ///
+  /// In en, this message translates to:
+  /// **'needs a price'**
+  String get needsAPrice2;
+
+  /// No description provided for @finishSigningInInYourBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish signing in in your browser; the web app opens signed in.'**
+  String get finishSigningInInYourBrowser;
+
+  /// No description provided for @floatsOverHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Floats over home'**
+  String get floatsOverHome;
+
+  /// No description provided for @aDeletedPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'a deleted platform'**
+  String get aDeletedPlatform;
+
+  /// No description provided for @useReasonablePlaceholdersForNowAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Use reasonable placeholders for now and carry on; I will fill them in later.'**
+  String get useReasonablePlaceholdersForNowAnd;
+
+  /// No description provided for @minAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inMinutes} min ago'**
+  String minAgo(Object inMinutes);
+
+  /// No description provided for @hAgo2.
+  ///
+  /// In en, this message translates to:
+  /// **'{inHours} h ago'**
+  String hAgo2(Object inHours);
+
+  /// No description provided for @hMin2.
+  ///
+  /// In en, this message translates to:
+  /// **'{inHours} h {value} min'**
+  String hMin2(Object inHours, Object value);
+
+  /// No description provided for @dispatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatching'**
+  String get dispatching;
+
+  /// No description provided for @plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get plan;
+
+  /// No description provided for @sandboxOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox output'**
+  String get sandboxOutput;
+
+  /// No description provided for @calling.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling…'**
+  String get calling;
+
+  /// No description provided for @theLatestMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'the latest {n} messages'**
+  String theLatestMessages(Object n);
+
+  /// No description provided for @yourAnswer2.
+  ///
+  /// In en, this message translates to:
+  /// **'your answer'**
+  String get yourAnswer2;
+
+  /// No description provided for @notInTheExpectedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the expected format'**
+  String get notInTheExpectedFormat;
+
+  /// No description provided for @notRespondingRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not responding right now.'**
+  String get notRespondingRightNow;
+
+  /// No description provided for @doesNotTakeFilesInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'{platformName} does not take files in this chat.'**
+  String doesNotTakeFilesInThis(Object platformName);
+
+  /// No description provided for @thatFileIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty.'**
+  String get thatFileIsEmpty;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @deletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted message'**
+  String get deletedMessage;
+
+  /// No description provided for @photo2.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Photo'**
+  String get photo2;
+
+  /// No description provided for @video3.
+  ///
+  /// In en, this message translates to:
+  /// **'🎬 Video'**
+  String get video3;
+
+  /// No description provided for @voiceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🎤 Voice message'**
+  String get voiceMessage;
+
+  /// No description provided for @sticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker'**
+  String get sticker;
+
+  /// No description provided for @location2.
+  ///
+  /// In en, this message translates to:
+  /// **'📍 Location'**
+  String get location2;
+
+  /// No description provided for @theyAreAlreadyInOrCannot.
+  ///
+  /// In en, this message translates to:
+  /// **'They are already in, or cannot be added from here.'**
+  String get theyAreAlreadyInOrCannot;
+
+  /// No description provided for @giveTheGroupAName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the group a name.'**
+  String get giveTheGroupAName;
+
+  /// No description provided for @theNameNeedsAtLeastCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'The name needs at least {minLength} characters.'**
+  String theNameNeedsAtLeastCharacters(Object minLength);
+
+  /// No description provided for @theNameCanHaveCharactersAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The name can have {maxLength} characters at most.'**
+  String theNameCanHaveCharactersAt(Object maxLength);
+
+  /// No description provided for @addAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least {minLength} {value}.'**
+  String addAtLeast(Object minLength, Object value);
+
+  /// No description provided for @addAtLeastOnePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one person.'**
+  String get addAtLeastOnePerson;
+
+  /// No description provided for @aGroupHereCanHavePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'A group here can have {maxLength} people besides you at most.'**
+  String aGroupHereCanHavePeople(Object maxLength);
+
+  /// No description provided for @thisKindOfGroupNeedsA.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of group needs a topic.'**
+  String get thisKindOfGroupNeedsA;
+
+  /// No description provided for @theTopicCanHaveCharactersAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The topic can have {maxLength} characters at most.'**
+  String theTopicCanHaveCharactersAt(Object maxLength);
+
+  /// No description provided for @thisKindOfGroupNeedsA2.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of group needs a username.'**
+  String get thisKindOfGroupNeedsA2;
+
+  /// No description provided for @thisKindOfGroupNeedsA3.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of group needs a picture.'**
+  String get thisKindOfGroupNeedsA3;
+
+  /// No description provided for @theTitleNeeds5To120.
+  ///
+  /// In en, this message translates to:
+  /// **'The title needs 5 to 120 characters.'**
+  String get theTitleNeeds5To120;
+
+  /// No description provided for @addAtMost10Skills.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at most 10 skills.'**
+  String get addAtMost10Skills;
+
+  /// No description provided for @hallRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall room'**
+  String get hallRoom;
+
+  /// No description provided for @addFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add failed: {e}'**
+  String addFailed(Object e);
+
+  /// No description provided for @sAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inSeconds}s ago'**
+  String sAgo(Object inSeconds);
+
+  /// No description provided for @inS.
+  ///
+  /// In en, this message translates to:
+  /// **'in {value}s'**
+  String inS(Object value);
+
+  /// No description provided for @inM.
+  ///
+  /// In en, this message translates to:
+  /// **'in {inMinutes}m'**
+  String inM(Object inMinutes);
+
+  /// No description provided for @inH.
+  ///
+  /// In en, this message translates to:
+  /// **'in {inHours}h'**
+  String inH(Object inHours);
+
+  /// No description provided for @theDesktopDidNotSayWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The desktop did not say where it is.'**
+  String get theDesktopDidNotSayWhere;
+
+  /// No description provided for @buddyIsFreeToStartBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy is free to start. Buy credits for agent work, models and compute. Granted and purchased credits appear in your wallet; projects spend from the balance of whoever pays for the work.'**
+  String get buddyIsFreeToStartBuy;
+
+  /// No description provided for @enterTheDockerImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the docker image.'**
+  String get enterTheDockerImage;
+
+  /// No description provided for @enterAPort165535.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port (1–65535).'**
+  String get enterAPort165535;
+
+  /// No description provided for @theMcpPathStartsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'The MCP path starts with /.'**
+  String get theMcpPathStartsWith;
+
+  /// No description provided for @theAppSentNothingToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'the app sent nothing to show'**
+  String get theAppSentNothingToShow;
+
+  /// No description provided for @thatAppDidNotOfferA.
+  ///
+  /// In en, this message translates to:
+  /// **'That app did not offer a sign-in page.'**
+  String get thatAppDidNotOfferA;
+
+  /// No description provided for @theProviderDidNotReturnAn.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider did not return an authorization code.'**
+  String get theProviderDidNotReturnAn;
+
+  /// No description provided for @signInCameBackForA.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in came back for a different attempt.'**
+  String get signInCameBackForA;
+
+  /// No description provided for @couldNotCompleteSignInWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete sign-in with that app.'**
+  String get couldNotCompleteSignInWith;
+
+  /// No description provided for @aiAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'AI agent'**
+  String get aiAgent;
+
+  /// No description provided for @notesVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & voice'**
+  String get notesVoice;
+
+  /// No description provided for @main.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get main;
+
+  /// No description provided for @invalidGatewayPreviewPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid gateway preview path'**
+  String get invalidGatewayPreviewPath;
+
+  /// No description provided for @folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get folder;
+
+  /// No description provided for @useTheGoogleProvidedSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the Google-provided sign-in button on this platform'**
+  String get useTheGoogleProvidedSignIn;
+
+  /// No description provided for @appleDidNotReturnAnIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple did not return an identity token'**
+  String get appleDidNotReturnAnIdentity;
+
+  /// No description provided for @n1Credit.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign}<1 credit'**
+  String n1Credit(Object sign);
+
+  /// No description provided for @activeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Active now'**
+  String get activeNow;
+
+  /// No description provided for @activeMinAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Active {value} min ago'**
+  String activeMinAgo(Object value);
+
+  /// No description provided for @activeHAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Active {value} h ago'**
+  String activeHAgo(Object value);
+
+  /// No description provided for @activeDAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Active {value} d ago'**
+  String activeDAgo(Object value);
+
+  /// No description provided for @metaIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'meta.id required'**
+  String get metaIdRequired;
+
+  /// No description provided for @metaNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'meta.name required'**
+  String get metaNameRequired;
+
+  /// No description provided for @sky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get sky;
+
+  /// No description provided for @highContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get highContrast;
+
+  /// No description provided for @compact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get compact;
+
+  /// No description provided for @paper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get paper;
+
+  /// No description provided for @kashi.
+  ///
+  /// In en, this message translates to:
+  /// **'Kashi'**
+  String get kashi;
+
+  /// No description provided for @vazirmatn.
+  ///
+  /// In en, this message translates to:
+  /// **'Vazirmatn'**
+  String get vazirmatn;
 }
 
 class _AppLocalizationsDelegate

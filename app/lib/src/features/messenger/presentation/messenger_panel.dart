@@ -770,8 +770,11 @@ class _ChatListState extends State<_ChatList> {
       chats += repo.syncState[p.id]?.chats ?? 0;
     }
     if (names.isEmpty) return null;
-    final label = 'Syncing ${names.join(', ')}'
-        '${chats > 0 ? ' · $chats ${chats == 1 ? 'chat' : 'chats'}' : ''}';
+    final label = chats <= 0
+        ? context.l10n.syncingNamesNoCount(names.join(', '))
+        : chats == 1
+            ? context.l10n.syncingNamesOneChat(names.join(', '))
+            : context.l10n.syncingNamesChats(names.join(', '), '$chats');
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       key: const ValueKey('messenger-sync-notice'),
@@ -1077,8 +1080,8 @@ class _SpaceChatTile extends StatelessWidget {
   final VoidCallback onToggle;
 
   String get _status {
-    if (space.working) return 'Agent is working…';
-    if (space.typing) return 'typing…';
+    if (space.working) return appL10n.agentIsWorking;
+    if (space.typing) return appL10n.typing2;
     final latest = space.latest;
     final room = latest.roomName.isEmpty ? appL10n.room2 : latest.roomName;
     final preview = _chatPreview(latest, me);
@@ -1545,7 +1548,7 @@ String _chatPreview(ChatSummary chat, String me) {
             : '📎 ${chat.lastAttachments} attachments')
       : '';
   if (text.isEmpty) {
-    if (chat.isBuddy) return 'Notes & voice';
+    if (chat.isBuddy) return appL10n.notesVoice;
     return chat.direct ? appL10n.sayHello : appL10n.noMessagesYet;
   }
   if (chat.lastSenderId == me) return 'You: $text';
@@ -1564,7 +1567,7 @@ String _chatWhen(DateTime? t) {
   if (days <= 0) {
     return '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
   }
-  if (days == 1) return 'Yesterday';
+  if (days == 1) return appL10n.yesterday;
   if (days < 7) {
     return const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][t.weekday -
         1];

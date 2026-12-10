@@ -480,7 +480,7 @@ class _GadgetTile extends StatelessWidget {
   final VoidCallback? onRemove;
 
   String get _where {
-    if (gadget.appWide) return 'Floats over home';
+    if (gadget.appWide) return appL10n.floatsOverHome;
     return switch (gadget.placement) {
       GadgetPlacement.page => appL10n.ownPage,
       _ => appL10n.floatsOnWorkspace,

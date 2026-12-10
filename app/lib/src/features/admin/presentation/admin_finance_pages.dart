@@ -288,7 +288,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                     label: context.l10n.monthlyCap,
                     value: _number(settings['accountMonthlyCap']) > 0
                         ? _money(settings['accountMonthlyCap'])
-                        : 'None',
+                        : context.l10n.none,
                     hint: context.l10n.thisMonth(_money(settings['spentMonth'])),
                     icon: Icons.savings_rounded,
                   ),
@@ -373,7 +373,7 @@ Future<void> _buildShowDeveloperOrg(_AppPageContentState state, Map<String, dyna
                         _primaryCell('${c['name']}', '${c['image']}'),
                         AdminStatusPill('${c['status']}'),
                         Text(
-                          '${compactDecimal(_number(_map(c['spec'])['state.cpu']))} vCPU · ${_bytes(_number(_map(c['spec'])['memoryMb']) * 1024 * 1024)}',
+                          state.context.l10n.vcpuAndMemory(compactDecimal(_number(_map(c['spec'])['state.cpu'])), _bytes(_number(_map(c['spec'])['memoryMb']) * 1024 * 1024)),
                         ),
                         Text(
                           compactDecimal(_number(c['minutes']), decimals: 1),

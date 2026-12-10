@@ -148,7 +148,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                 icon: Icons.mark_email_unread_outlined,
                 label: context.l10n.sendVerificationEmail,
                 subtitle:
-                    'Confirm that ${me['email'] ?? 'your email'} is yours',
+                    context.l10n.confirmThatEmailIsYours('${me['email'] ?? context.l10n.yourEmail}'),
                 onTap: () =>
                     widget.onAction('auth', 'send_verification', const {}),
               ),
@@ -614,7 +614,7 @@ class _AccountHubContentState extends State<AccountHubContent> {
                           style: const TextStyle(fontWeight: FontWeight.w900),
                         ),
                         Text(
-                          'Invited by @${invite['inviter_handle'] ?? _map(invite['inviter'])['handle'] ?? 'a teammate'} · ${_date(invite['created_at'])}',
+                          context.l10n.invitedByWhoOnDate('${invite['inviter_handle'] ?? _map(invite['inviter'])['handle'] ?? context.l10n.aTeammate}', '${_date(invite['created_at'])}'),
                           style: TextStyle(
                             fontSize: 12,
                             color: Theme.of(

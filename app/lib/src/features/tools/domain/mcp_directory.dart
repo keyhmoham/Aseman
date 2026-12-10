@@ -360,7 +360,7 @@ class LoginCard {
     return LoginCard(
       bot: bot,
       space: space,
-      name: name.isEmpty ? 'this app' : name,
+      name: name.isEmpty ? appL10n.thisApp2 : name,
       reason: _text(raw['reason'] ?? raw['subtitle']),
       // Only Glama's own addresses are linked.
       glamaUrl: link.startsWith('https://glama.ai/') ? link : '',

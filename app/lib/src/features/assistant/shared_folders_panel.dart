@@ -186,7 +186,7 @@ class _SharedFoldersPanelState extends State<SharedFoldersPanel> {
                           ],
                         ),
                         Text(
-                          '${projectNames[f['space_id']] ?? 'A project'} · /workspace/${f['path']}',
+                          context.l10n.projectWorkspacePath('${projectNames[f['space_id']] ?? context.l10n.aProject}', '${f['path']}'),
                           style: const TextStyle(fontSize: 12),
                         ),
                         Row(

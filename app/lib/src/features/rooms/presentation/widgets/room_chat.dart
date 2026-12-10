@@ -3286,14 +3286,14 @@ class _WorkingDots extends StatelessWidget {
 String _logTitle(String body) {
   final first = body.trim().split('\n').first.trim();
   final lower = first.toLowerCase();
-  if (first.startsWith('📋')) return 'Dispatching';
-  if (lower.contains('execution plan') || lower.startsWith('1.')) return 'Plan';
+  if (first.startsWith('📋')) return appL10n.dispatching;
+  if (lower.contains('execution plan') || lower.startsWith('1.')) return appL10n.plan;
   if (first.startsWith('###')) {
     final t = first.replaceAll('#', '').trim();
     return t.isEmpty ? appL10n.agentContribution : t;
   }
   if (first.startsWith('exit=') || lower.contains('error'))
-    return 'Sandbox output';
+    return appL10n.sandboxOutput;
   return first.length > 48 ? first.substring(0, 48) + '…' : first;
 }
 

@@ -651,7 +651,7 @@ String markupPreview(String source, {int depth = 0}) {
             final inner =
                 markupPreview('${d['body'] ?? ''}', depth: depth + 1);
             return [
-              'Forwarded post${who.isEmpty ? '' : ' from $who'}',
+              who.isEmpty ? appL10n.forwardedPostPlain : appL10n.forwardedPostFrom(who),
               if (inner.isNotEmpty) inner,
             ].join(': ');
           }(),

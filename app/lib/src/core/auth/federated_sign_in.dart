@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../l10n/l10n.dart';
+import '../l10n/l10n.dart';
 
 /// Owns the native/provider SDK sessions and emits identity tokens that the
 /// Buddy backend exchanges for a platform session.
@@ -55,7 +56,7 @@ class FederatedSignIn {
     }
     if (!google.supportsAuthenticate()) {
       throw UnsupportedError(
-          'Use the Google-provided sign-in button on this platform');
+          appL10n.useTheGoogleProvidedSignIn);
     }
     await google.authenticate();
   }
@@ -80,7 +81,7 @@ class FederatedSignIn {
     );
     final token = credential.identityToken;
     if (token == null || token.isEmpty) {
-      throw StateError('Apple did not return an identity token');
+      throw StateError(appL10n.appleDidNotReturnAnIdentity);
     }
     return token;
   }

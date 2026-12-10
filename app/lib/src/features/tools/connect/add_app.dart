@@ -185,7 +185,7 @@ class _AddAppDialogState extends State<AddAppDialog> {
       setState(() => _error = 'Paste the server’s https address.');
       return;
     }
-    if (name.isEmpty) name = Uri.tryParse(url)?.host ?? 'My app';
+    if (name.isEmpty) name = Uri.tryParse(url)?.host ?? context.l10n.myApp;
     setState(() {
       _busy = 'custom';
       _error = null;

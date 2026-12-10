@@ -52,7 +52,7 @@ class FunnelChart extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Center(
                   child: Text(
-                    '↓ ${formatValue(stages[n - 1].$3 <= 0 ? 0 : v / stages[n - 1].$3, 'percent:1')} continue',
+                    context.l10n.stagePercentContinue(formatValue(stages[n - 1].$3 <= 0 ? 0 : v / stages[n - 1].$3, 'percent:1')),
                     style: VizText.label(p).copyWith(fontSize: 11),
                   ),
                 ),

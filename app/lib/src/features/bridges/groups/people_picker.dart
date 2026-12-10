@@ -112,7 +112,7 @@ class _PeoplePickerState extends State<PeoplePicker> {
     if (!mounted) return;
     setState(() {
       _found = out.where(_offered).toList();
-      if (out.isNotEmpty && _found.isEmpty) _error = 'They are already in, or cannot be added from here.';
+      if (out.isNotEmpty && _found.isEmpty) _error = context.l10n.theyAreAlreadyInOrCannot;
       _finding = false;
     });
   }

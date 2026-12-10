@@ -107,7 +107,7 @@ class _OverviewState extends _LoadedState<_Overview> {
             const SizedBox(height: AppSpacing.xs),
           ],
           Text(
-              'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more${kDeveloperApiBase.isEmpty ? " on your node's developer host" : ""}.',
+              context.l10n.modelsOpenAiCompatibleCalls(kDeveloperApiBase.isEmpty ? context.l10n.onYourNodesDeveloperHost : ''),
               style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   height: 1.35)),
@@ -194,7 +194,7 @@ class _KeysState extends _LoadedState<_Keys> {
   String _platformName(dynamic id) {
     if ('${id ?? ''}'.isEmpty) return '';
     final p = _platforms.firstWhere((p) => p['id'] == id,
-        orElse: () => {'name': 'a deleted platform'});
+        orElse: () => {'name': context.l10n.aDeletedPlatform});
     return '${p['name']}';
   }
 
@@ -591,11 +591,11 @@ class _LogsState extends _LoadedState<_Logs> {
           width: 640,
           child: SingleChildScrollView(
             child: SelectableText(
-                'Status ${l['status']} · ${l['latencyMs']} ms · ${_usd(l['cost'])}\n'
-                'Model ${l['model'] ?? '—'}${l['requestedModel'] != null && l['requestedModel'] != l['model'] ? ' (asked for ${l['requestedModel']})' : ''}\n'
-                'Key ${l['keyName']} · ${_date(l['at'])}\n'
-                '${'${l['error'] ?? ''}'.isEmpty ? '' : 'Error ${l['error']}\n'}'
-                '\nRequest\n${pretty(l['request'])}\n\nResponse\n${pretty(l['response'])}',
+                '${context.l10n.logStatusLine('${l['status']}', '${l['latencyMs']}', _usd(l['cost']))}\n'
+                '${context.l10n.logModelLine('${l['model'] ?? '—'}', l['requestedModel'] != null && l['requestedModel'] != l['model'] ? context.l10n.logAskedFor('${l['requestedModel']}') : '')}\n'
+                '${context.l10n.logKeyLine('${l['keyName']}', _date(l['at']))}\n'
+                '${'${l['error'] ?? ''}'.isEmpty ? '' : '${context.l10n.logErrorLine('${l['error']}')}\n'}'
+                '\n${context.l10n.logRequestTitle}\n${pretty(l['request'])}\n\n${context.l10n.logResponseTitle}\n${pretty(l['response'])}',
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
           ),
         ),

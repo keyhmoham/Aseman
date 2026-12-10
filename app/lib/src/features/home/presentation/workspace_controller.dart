@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../app_dependencies.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
 import '../../../data/services/buddy_service.dart';
@@ -212,7 +213,7 @@ class WorkspaceController extends ChangeNotifier {
       await loadSpaceBots();
       return null;
     } catch (e) {
-      return 'Add failed: $e';
+      return appL10n.addFailed(e);
     }
   }
 
@@ -226,7 +227,7 @@ class WorkspaceController extends ChangeNotifier {
       await loadSpaceBots();
       return null;
     } catch (e) {
-      return 'Remove failed: $e';
+      return appL10n.removeFailed(e);
     }
   }
 

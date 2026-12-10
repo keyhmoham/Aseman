@@ -242,8 +242,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
       ],
       const SizedBox(height: AppSpacing.md),
       Text(
-        'You will be taken to the ${widget.info.bot.isEmpty ? 'Bale bot' : '@${widget.info.bot}'} chat in Bale to pay. '
-        'Prices are set by the server.',
+        context.l10n.youWillBeTakenToBaleChat(widget.info.bot.isEmpty ? context.l10n.baleBotName : '@${widget.info.bot}'),
         style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant, height: 1.4),
       ),
     ];
@@ -351,8 +350,7 @@ class _BalePayPanelState extends State<BalePayPanel> {
         ),
         const SizedBox(height: AppSpacing.xs + 2),
         Text(
-          'One-time code. ${p.expiresAt == null ? '' : 'Valid until ${_clock(p.expiresAt!)}. '}'
-          'Only send it to ${c.bot.isEmpty ? 'the bot' : '@${c.bot}'}.',
+          context.l10n.oneTimeCodeSendOnlyTo(p.expiresAt == null ? '' : context.l10n.validUntilClock(_clock(p.expiresAt!)), c.bot.isEmpty ? context.l10n.theBot : '@${c.bot}'),
           style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant, height: 1.4),
         ),
         const SizedBox(height: AppSpacing.md),

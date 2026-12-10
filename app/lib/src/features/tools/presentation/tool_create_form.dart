@@ -144,7 +144,7 @@ class _ToolFormState extends State<_ToolForm> {
   }
 
   String? _problem() {
-    if (name.text.trim().isEmpty) return 'Name the app.';
+    if (name.text.trim().isEmpty) return context.l10n.nameTheApp;
     final initial = widget.initial;
     if (initial != null && initial.mode != BackendMode.external) {
       // Its runtime cannot change; only its program can.
@@ -162,11 +162,11 @@ class _ToolFormState extends State<_ToolForm> {
       case BackendMode.managed:
       case BackendMode.installed:
         if (runtime == ToolRuntime.docker) {
-          if (image.text.trim().isEmpty) return 'Enter the docker image.';
+          if (image.text.trim().isEmpty) return context.l10n.enterTheDockerImage;
           final p = int.tryParse(port.text.trim());
-          if (p == null || p < 1 || p > 65535) return 'Enter a port (1–65535).';
+          if (p == null || p < 1 || p > 65535) return context.l10n.enterAPort165535;
           if (!path.text.trim().startsWith('/'))
-            return 'The MCP path starts with /.';
+            return context.l10n.theMcpPathStartsWith;
         } else if (backendSource.text.trim().isEmpty) {
           return context.l10n.uploadOrWriteTheBackendProgram;
         }

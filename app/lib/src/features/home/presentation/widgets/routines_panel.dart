@@ -851,16 +851,16 @@ String fmtRel(DateTime t, DateTime now) {
   final d = t.difference(now);
   if (d.isNegative) {
     final ago = d.abs();
-    if (ago.inSeconds < 5) return 'just now';
-    if (ago.inSeconds < 60) return '${ago.inSeconds}s ago';
-    if (ago.inMinutes < 60) return '${ago.inMinutes}m ago';
-    if (ago.inHours < 24) return '${ago.inHours}h ago';
+    if (ago.inSeconds < 5) return appL10n.justNow;
+    if (ago.inSeconds < 60) return appL10n.sAgo(ago.inSeconds);
+    if (ago.inMinutes < 60) return appL10n.mAgo(ago.inMinutes);
+    if (ago.inHours < 24) return appL10n.hAgo(ago.inHours);
     final local = t.toLocal();
     return '${local.month}/${local.day} ${two(local.hour)}:${two(local.minute)}';
   }
-  if (d.inSeconds < 60) return 'in ${math.max(0, d.inSeconds)}s';
-  if (d.inMinutes < 60) return 'in ${d.inMinutes}m';
-  if (d.inHours < 24) return 'in ${d.inHours}h';
+  if (d.inSeconds < 60) return appL10n.inS(math.max(0, d.inSeconds));
+  if (d.inMinutes < 60) return appL10n.inM(d.inMinutes);
+  if (d.inHours < 24) return appL10n.inH(d.inHours);
   final local = t.toLocal();
   return '${local.month}/${local.day} ${two(local.hour)}:${two(local.minute)}';
 }

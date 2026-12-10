@@ -12,6 +12,7 @@ import 'package:buddy/src/core/l10n/l10n.dart';
 import 'package:buddy/src/core/network/session_store.dart';
 import 'package:buddy/src/core/settings/app_settings.dart';
 import 'package:buddy/src/core/theme/app_theme.dart';
+import 'package:buddy/src/core/theme/theme_chrome.dart';
 import 'package:buddy/src/data/models/space.dart';
 import 'package:buddy/src/features/account/presentation/account_panel.dart';
 import 'package:buddy/src/features/admin/presentation/admin_screen.dart';
@@ -25,6 +26,7 @@ import 'package:buddy/src/features/market/presentation/market_screen.dart';
 import 'package:buddy/src/features/messenger/presentation/chat_page.dart';
 import 'package:buddy/src/features/messenger/presentation/messenger_panel.dart';
 import 'package:buddy/src/features/home/presentation/space_settings_panel.dart';
+import 'package:buddy/src/features/home/presentation/workspace_screen.dart';
 import 'package:buddy/src/features/home/presentation/widgets/routines_panel.dart';
 import 'package:buddy/src/features/home/presentation/widgets/space_facility_tabs.dart';
 import 'package:buddy/src/features/settings/presentation/settings_screen.dart';
@@ -592,24 +594,73 @@ void main() {
     t.view.resetDevicePixelRatio();
   });
 
-  testWidgets('fa phone store · the header scrolls away with the list', (t) async {
+  testWidgets('fa phone store · fixed app bar, sections scroll with the list', (t) async {
     // Short on purpose: the fake store has little to list, and a page that fits has nothing to scroll.
     t.view.physicalSize = const Size(390, 480);
     t.view.devicePixelRatio = 1;
-    await t.pumpWidget(host(Scaffold(body: SafeArea(child: BotsStoreScreen(dependencies: deps(), page: true)))));
+    final d = deps();
+    await t.pumpWidget(host(Builder(
+      builder: (context) => TextButton(
+        onPressed: () => showBotsStore(context, d),
+        child: const Text('open store'),
+      ),
+    )));
+    await t.tap(find.text('open store'));
     await settle(t);
-    // Open Discover (the listings) and measure the title before and after a scroll.
-    await tapT(t, 'Discover');
-    final title = find.text(tt('Decillion Store'));
+    // The title and back arrow are a real AppBar, which the list never moves.
+    final title = find.descendant(of: find.byType(AppBar), matching: find.text(tt('Decillion Store')));
     expect(title, findsOneWidget);
-    final before = t.getTopLeft(title).dy;
+    // In Persian the back arrow leads, so it sits on the right.
+    final back = t.getCenter(find.byType(BackButton));
+    expect(back.dx, greaterThan(195), reason: 'the back arrow starts on the right in RTL');
+    // Open Discover (the listings) and measure the sections bar and app bar before and after a scroll.
+    await tapT(t, 'Discover');
+    final sections = find.text(tt('Library')).first;
+    final before = t.getTopLeft(sections).dy;
+    final barBefore = t.getTopLeft(title).dy;
     await t.drag(
       find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first,
       const Offset(0, -300),
     );
     await settle(t);
-    final after = title.evaluate().isEmpty ? -1000.0 : t.getTopLeft(title).dy;
-    expect(after, lessThan(before - 50), reason: 'the store title did not move with the content');
+    expect(t.getTopLeft(title).dy, barBefore, reason: 'the app bar must stay fixed');
+    final after = sections.evaluate().isEmpty ? -1000.0 : t.getTopLeft(sections).dy;
+    expect(after, lessThan(before - 50), reason: 'the sections bar did not move with the content');
+    t.view.resetPhysicalSize();
+    t.view.resetDevicePixelRatio();
+  });
+
+  testWidgets('fa chat bubble · the sharp corner sits on the side the message comes from', (t) async {
+    late BoxDecoration mine, theirs;
+    await t.pumpWidget(host(Builder(builder: (context) {
+      mine = ThemeChrome.chatBubble(context, mine: true);
+      theirs = ThemeChrome.chatBubble(context, mine: false);
+      return const SizedBox.shrink();
+    })));
+    final rtl = TextDirection.rtl;
+    final m = mine.borderRadius!.resolve(rtl);
+    final o = theirs.borderRadius!.resolve(rtl);
+    // Your own bubbles sit on the left in RTL, so their tip is top-left; others' top-right.
+    expect(m.topLeft.x, lessThan(m.topRight.x));
+    expect(o.topRight.x, lessThan(o.topLeft.x));
+    final ltr = TextDirection.ltr;
+    expect(mine.borderRadius!.resolve(ltr).topRight.x, lessThan(mine.borderRadius!.resolve(ltr).topLeft.x));
+  });
+
+  testWidgets('fa workspace room · the drawer button starts on the right', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    seed();
+    await t.pumpWidget(host(WorkspaceScreen(
+      dependencies: AppDependencies.withService(roomService()),
+      initialWorkspace: 'Atlas Collective',
+      initialSpaceId: FakeBuddyService.atlasId,
+      initialRoom: 'general',
+    )));
+    await settle(t);
+    final menu = find.byTooltip(tt('Rooms and workspace'));
+    expect(menu, findsOneWidget);
+    expect(t.getCenter(menu).dx, greaterThan(195), reason: 'in Persian the drawer button starts on the right');
     t.view.resetPhysicalSize();
     t.view.resetDevicePixelRatio();
   });

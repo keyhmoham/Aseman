@@ -834,9 +834,9 @@ class _WorkspaceScreenState extends State<WorkspaceScreen>
           ),
         ),
         // Below the app bar: opens the rooms / library drawer.
-        Positioned(
+        PositionedDirectional(
           top: appBarInset + 12,
-          left: 12,
+          start: 12,
           child: GlassSurface(
             alpha: AppSurfaces.overlayAlphaOf(context),
             blur: AppSurfaces.blurSigmaOf(context),
@@ -997,15 +997,15 @@ class _SpaceLibraryFlyoutState extends State<SpaceLibraryFlyout>
                   ),
                 ),
               ),
-              Positioned(
-                left: 12,
+              PositionedDirectional(
+                start: 12,
                 top: 8,
                 bottom: 12,
                 width: width,
                 child: FadeTransition(
                   opacity: _fade,
                   child: ScaleTransition(
-                    alignment: Alignment.topLeft,
+                    alignment: AlignmentDirectional.topStart.resolve(Directionality.of(context)),
                     scale: _scale,
                     child: GestureDetector(
                       onTap: () {},

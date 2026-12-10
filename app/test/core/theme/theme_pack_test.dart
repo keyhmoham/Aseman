@@ -542,7 +542,7 @@ void main() {
     final theme = AppTheme.fromPack(DefaultThemePacks.fluent, Brightness.light);
     final tokens = theme.extension<BuddyTokens>()!;
     late BorderRadius inputRadius;
-    late BorderRadius bubbleRadius;
+    late BorderRadiusDirectional bubbleRadius;
     await tester.pumpWidget(
       MaterialApp(
         theme: theme,
@@ -551,7 +551,7 @@ void main() {
             inputRadius = ThemeChrome.inputShell(context).radius;
             bubbleRadius =
                 ThemeChrome.chatBubble(context, mine: true).borderRadius
-                    as BorderRadius;
+                    as BorderRadiusDirectional;
             return const SizedBox.shrink();
           },
         ),
@@ -559,7 +559,7 @@ void main() {
     );
     expect(inputRadius, tokens.control('input').borderRadius);
     expect(
-      bubbleRadius.topRight,
+      bubbleRadius.topEnd,
       Radius.circular(math.max(4.0, tokens.control('chat_bubble').radius * .3)),
     );
   });

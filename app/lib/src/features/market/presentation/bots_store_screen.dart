@@ -16,8 +16,9 @@ import 'themes_store_screen.dart';
 /// Decillion Store: Library for what you own, Discover for what you can
 /// install, Themes for installable visual packs.
 ///
-/// On a phone it is a full page like Settings, and the whole page (title,
-/// sections, search) scrolls; wider screens keep the floating panel.
+/// On a phone it is a full page like Settings: a fixed app bar, with the
+/// sections and search scrolling with the listings; wider screens keep the
+/// floating panel.
 Future<void> showBotsStore(
   BuildContext context,
   AppDependencies dependencies,
@@ -25,8 +26,15 @@ Future<void> showBotsStore(
   if (MediaQuery.sizeOf(context).width < Breakpoints.compact) {
     return Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          body: SafeArea(child: BotsStoreScreen(dependencies: dependencies, page: true)),
+        builder: (context) => Scaffold(
+          // A standard app bar, fixed above the content: back arrow (which
+          // follows the reading direction) and the store's title. Only the
+          // sections and listings below it scroll.
+          appBar: AppBar(title: Text(context.l10n.decillionStore)),
+          body: SafeArea(
+            top: false,
+            child: BotsStoreScreen(dependencies: dependencies, page: true),
+          ),
         ),
       ),
     );
@@ -85,8 +93,9 @@ class BotsStoreScreen extends StatelessWidget {
       _ => const SizedBox.shrink(),
     };
     if (compact) {
-      // One scrolling page: the bar is the first thing in whichever list is
-      // showing, so it scrolls away with it.
+      // One scrolling page: the sections bar is the first thing in whichever
+      // list is showing, so it scrolls away with it. As a pushed `page` the
+      // title and back arrow live in the route's fixed AppBar instead.
       return DefaultTabController(
         length: resolved.length,
         child: Builder(
@@ -98,7 +107,7 @@ class BotsStoreScreen extends StatelessWidget {
                 header: _StoreBar(
                   tabs: resolved,
                   controller: controller,
-                  onBack: page ? () => Navigator.pop(context) : null,
+                  titled: !page,
                   onClose: page || fullPage ? null : () => Navigator.pop(context),
                 ),
                 child: SelectedTabPage(
@@ -138,13 +147,19 @@ class BotsStoreScreen extends StatelessWidget {
 /// Title and store sections on one band. Subtitles and section captions
 /// used to stack under this and push the catalog down.
 class _StoreBar extends StatelessWidget {
-  const _StoreBar({required this.tabs, this.onClose, this.onBack, this.controller});
+  const _StoreBar({
+    required this.tabs,
+    this.onClose,
+    this.titled = true,
+    this.controller,
+  });
 
   final List<ShellTabMeta> tabs;
   final VoidCallback? onClose;
 
-  /// A back button in place of the store mark, for a page of its own.
-  final VoidCallback? onBack;
+  /// False when an app bar above already carries the title (a page of its
+  /// own): only the sections are drawn.
+  final bool titled;
 
   /// The tabs' controller, given explicitly because the bar can be drawn
   /// inside another page's own tab controller.
@@ -162,13 +177,7 @@ class _StoreBar extends StatelessWidget {
             letterSpacing: -.3,
           ),
     );
-    final Widget mark = onBack == null
-        ? Icon(Icons.storefront_rounded, size: 18, color: scheme.primary)
-        : IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded),
-          );
+    final Widget mark = Icon(Icons.storefront_rounded, size: 18, color: scheme.primary);
     final sections = SegmentedTabBar(
       controller: controller,
       alignment: AlignmentDirectional.centerStart,
@@ -182,6 +191,7 @@ class _StoreBar extends StatelessWidget {
             onPressed: onClose,
             icon: const Icon(Icons.close_rounded),
           );
+    if (!titled) return sections;
     return LayoutBuilder(
       builder: (context, box) {
         final stacked = box.maxWidth < 560;

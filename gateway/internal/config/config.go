@@ -13,6 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/keyhmoham/aseman/gateway/internal/balepay"
 )
 
 // Config is everything the gateway needs to run.
@@ -43,6 +45,9 @@ type Config struct {
 	// AllowedAccounts, when set, restricts the gateway to those Decillion
 	// accounts (comma-separated ids). Empty: every person the node signs in.
 	AllowedAccounts map[string]bool
+	// BalePay is the Bale bot payment service's settings; nil when no ASEMAN_BALE_*
+	// secret is set (credits cannot be bought through Bale).
+	BalePay *balepay.Config
 }
 
 // Getenv is os.Getenv, replaceable in tests.
@@ -105,6 +110,9 @@ func Load(get Getenv) (*Config, error) {
 		}
 		c.SessionSecret = []byte(s)
 	}
+	pay, payProblems := balepay.LoadConfig(balepay.Getenv(get))
+	problems = append(problems, payProblems...)
+	c.BalePay = pay
 	if len(problems) > 0 {
 		return nil, errors.Join(problems...)
 	}

@@ -50,6 +50,7 @@ or `docker compose up -d --build` (same variables, see `docker-compose.yml`; wit
 | `ASEMAN_TELEGRAM_API_ID`, `ASEMAN_TELEGRAM_API_HASH` | Telegram only: an app registered at https://my.telegram.org/apps. Without them Telegram is skipped, with a log line saying so |
 | `DECILLION_API_URL` | The Decillion node people sign in to. Default `https://preview.decillionai.com` |
 | `ASEMAN_ALLOWED_ACCOUNTS` | Comma-separated Decillion account ids allowed to use the messengers. Empty: everyone the node signs in |
+| `ASEMAN_BALE_*` | Optional: sell credits through a Bale bot's payment service (پرداخت بازو). Unset: off. See [bale-payments.md](bale-payments.md) |
 | `PORT` | nginx's port (Render sets it). Default 80 |
 
 **Everything that matters is in the database**: Synapse's data and signing key, every

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../app_dependencies.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/notifications/push_notification_service.dart';
+import '../../../data/models/bale_pay.dart';
 import '../../../shared/widgets/overlay_panels.dart';
 import '../../../shared/widgets/panel_header.dart';
 import '../../../shared/widgets/panel_scaffold.dart';
@@ -10,6 +11,7 @@ import '../../../shared/widgets/settings_kit.dart';
 import '../../../shared/widgets/skeleton.dart';
 import 'account_forms.dart';
 import 'account_hub_content.dart';
+import 'bale_pay_panel.dart';
 
 class _Endpoint {
   const _Endpoint(this.namespace, this.action, [this.body = const {}]);
@@ -82,6 +84,9 @@ class _AccountPanelState extends State<AccountPanel> {
   bool loading = false;
   Map<String, dynamic> results = const {};
 
+  /// What this server sells through Bale; off where it sells nothing (or has no gateway).
+  BalePayInfo balePay = BalePayInfo.off;
+
   @override
   void initState() {
     super.initState();
@@ -109,6 +114,29 @@ class _AccountPanelState extends State<AccountPanel> {
     setState(() {
       results = Map.fromEntries(values);
       loading = false;
+    });
+    await loadBalePay();
+  }
+
+  /// The wallet shows the Bale button only once the server says it takes payments.
+  /// A failure here never blocks the wallet: the button just does not appear.
+  Future<void> loadBalePay() async {
+    final api = widget.dependencies.messengerApi;
+    if (widget.area != AccountArea.wallet || api == null) return;
+    BalePayInfo info;
+    try {
+      info = await api.balePayInfo();
+    } catch (_) {
+      info = BalePayInfo.off;
+    }
+    if (mounted) setState(() => balePay = info);
+  }
+
+  Future<void> buyWithBale() async {
+    final api = widget.dependencies.messengerApi;
+    if (api == null || !balePay.canBuy) return;
+    await showBalePayPanel(context, api: api, info: balePay, onCredited: () {
+      if (mounted) load();
     });
   }
 
@@ -176,6 +204,8 @@ class _AccountPanelState extends State<AccountPanel> {
                 run(_Endpoint(namespace, action, body)),
             onNotifications: setNotifications,
             notificationsSupported: PushNotificationService.supported,
+            balePay: balePay,
+            onBalePay: buyWithBale,
           );
     if (widget.embedded) {
       return SettingsRefreshHook(onRefresh: load, child: body);

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:aseman/src/core/network/messenger_gateway.dart';
+import 'package:aseman/src/data/models/bale_pay.dart';
 import 'package:aseman/src/data/models/messenger.dart';
 import 'package:aseman/src/data/repositories/agent_overlay_repository.dart';
 
@@ -264,6 +265,40 @@ class FakeMessengerApi implements MessengerApi {
 
   @override
   String? mediaUrlNow(String relative) => relative.isEmpty ? null : 'http://example.test/$relative';
+
+  // ── paying for credits through Bale ──
+  BalePayInfo baleInfo = BalePayInfo.off;
+  final baleCheckouts = <String>[];
+  final baleStatusCalls = <String>[];
+
+  /// What each status poll answers, in order (the last one repeats).
+  final List<BalePayStatus> baleStatuses = [];
+  Object? baleCheckoutError;
+
+  @override
+  Future<BalePayInfo> balePayInfo() async => baleInfo;
+
+  @override
+  Future<BaleCheckout> balePayCheckout(String packId) async {
+    baleCheckouts.add(packId);
+    final err = baleCheckoutError;
+    if (err != null) throw err;
+    final pack = baleInfo.packs.firstWhere((p) => p.id == packId);
+    return BaleCheckout(
+      payment: BalePayment(id: 'pay1', status: BalePayStatus.pending, credits: pack.credits, priceToman: pack.priceToman, expiresAt: DateTime.now().add(const Duration(minutes: 30))),
+      code: 'ABCD-2345',
+      bot: baleInfo.bot,
+      botUrl: 'https://ble.ir/${baleInfo.bot}',
+      startUrl: 'https://ble.ir/${baleInfo.bot}?start=ABCD2345',
+    );
+  }
+
+  @override
+  Future<BalePayment> balePayStatus(String paymentId) async {
+    baleStatusCalls.add(paymentId);
+    final status = baleStatuses.length > 1 ? baleStatuses.removeAt(0) : (baleStatuses.isEmpty ? BalePayStatus.pending : baleStatuses.first);
+    return BalePayment(id: paymentId, status: status, credits: 500, priceToman: 50000);
+  }
 
   @override
   Stream<GatewayEvent> events() {

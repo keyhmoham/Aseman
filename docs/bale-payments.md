@@ -166,6 +166,22 @@ one purchase end to end on a staging bot with Bale's test payment token**:
 `inquireTransaction` exists in the SDKs but its parameters differ between them, so the
 gateway does not call it: it trusts `successful_payment` arriving over its own authenticated poll.
 
-Not done here: the **Flutter screen** for this (a "Buy credits with Bale" button that
-calls the three endpoints above). The Flutter SDK is not available in the environment
-this was built in, so nothing could be compiled or tested.
+## In the app
+
+The Wallet (profile menu → Wallet, and Settings → Wallet) shows a **Buy with Bale**
+button next to **Add credits** when `GET /payments/bale` says `enabled` and lists packs;
+on a server without Bale payments the button is simply absent. It opens
+`BalePayPanel` (`app/lib/src/features/account/presentation/bale_pay_panel.dart`):
+
+1. the person picks a pack (credits and toman price as the server listed them);
+2. the app calls `POST /payments/bale/checkout {pack_id}` and opens `start_url` in Bale
+   (only an `https` link is ever launched); the one-time code is shown and can be copied;
+3. the app polls `GET /payments/bale/{id}` every 3 s, showing *open the bot* → *pay the
+   invoice* → *payment received* → *credits added*, and reloads the wallet when
+   the payment is `credited`. It stops at `credited` or `expired`.
+
+Closing the panel does not cancel anything: a payment already made is credited by the
+gateway whether or not the app is open.
+
+The app tests (`app/test/features/account/bale_pay_test.dart`) run against a fake gateway;
+nothing has been run against real Bale.

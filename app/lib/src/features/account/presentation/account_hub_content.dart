@@ -7,6 +7,7 @@ import '../../../core/theme/app_shape.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_chrome.dart';
 import '../../../core/theme/theme_roles.dart';
+import '../../../data/models/bale_pay.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/fleet_metric.dart';
 import '../../../shared/widgets/settings_kit.dart';
@@ -30,6 +31,8 @@ class AccountHubContent extends StatefulWidget {
     required this.onNotifications,
     required this.notificationsSupported,
     this.shrinkWrap = false,
+    this.balePay = BalePayInfo.off,
+    this.onBalePay,
   });
   final AccountArea area;
   final Map<String, dynamic> results;
@@ -39,6 +42,10 @@ class AccountHubContent extends StatefulWidget {
 
   /// Size to the content so settings can scroll this area with the page.
   final bool shrinkWrap;
+
+  /// What this server sells through Bale. The wallet offers it only when it can sell something.
+  final BalePayInfo balePay;
+  final VoidCallback? onBalePay;
 
   @override
   State<AccountHubContent> createState() => _AccountHubContentState();
@@ -205,6 +212,188 @@ class _AccountHubContentState extends State<AccountHubContent> {
 
   // ----------------------------------------------------- settings: wallet
 
+  /// The wallet's header: the balance first, what a person can do about it
+  /// second, the lifetime figures last.
+  Widget _balanceCard({
+    required dynamic balance,
+    required dynamic locked,
+    required dynamic bought,
+    required dynamic spent,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    final bale = widget.balePay.canBuy && widget.onBalePay != null;
+    final value = _num(balance);
+    final credits = ledgerToCredits(value);
+    final whole = credits.floor();
+    // The cents of a credit, only when there are some: "3,048" is calmer than "3048.0041".
+    final fraction = balance == null || credits == whole
+        ? ''
+        : compactDecimal(credits - whole).replaceFirst('0', '');
+
+    Widget action(IconData icon, String label, VoidCallback? onTap, {required bool primary, Key? key}) {
+      final child = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis);
+      final i = Icon(icon, size: 18);
+      return primary
+          ? FilledButton.icon(key: key, onPressed: onTap, icon: i, label: child)
+          : FilledButton.tonalIcon(key: key, onPressed: onTap, icon: i, label: child);
+    }
+
+    final addCredits = action(
+      Icons.add_card_rounded,
+      'Add credits',
+      () => widget.onAction('finance', 'purchase_confirm', const {}),
+      primary: !bale,
+      key: const Key('wallet-add-credits'),
+    );
+    final payWithBale = bale
+        ? action(
+            Icons.payments_outlined,
+            'Buy with Bale',
+            widget.onBalePay,
+            primary: true,
+            key: const Key('wallet-bale-pay'),
+          )
+        : null;
+
+    Widget stat(IconData icon, String label, dynamic v) => Expanded(
+      child: Column(
+        children: [
+          Icon(icon, size: 16, color: scheme.onSurfaceVariant),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              v == null ? '—' : groupDigits(ledgerToCredits(_num(v)).floor()),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
+
+    final divider = SizedBox(
+      height: 36,
+      child: VerticalDivider(
+        width: 1,
+        color: scheme.outlineVariant.withValues(alpha: .6),
+      ),
+    );
+
+    return SoftCard(
+      radius: AppShape.card,
+      wash: true,
+      padding: const EdgeInsets.all(AppSpacing.md + 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const EyebrowLabel('Available balance'),
+          const SizedBox(height: AppSpacing.xs + 2),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text.rich(
+                    key: const Key('wallet-balance'),
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: balance == null ? '—' : groupDigits(whole),
+                          style: const TextStyle(
+                            fontSize: 38,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -1,
+                          ),
+                        ),
+                        if (fraction.isNotEmpty)
+                          TextSpan(
+                            text: fraction,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                      ],
+                    ),
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                whole == 1 && fraction.isEmpty ? 'credit' : 'credits',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            balance == null ? '' : '≈ ${_usd(balance)}',
+            style: TextStyle(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          // Side by side where there is room; stacked, full width, on a narrow phone.
+          LayoutBuilder(
+            builder: (context, box) {
+              if (payWithBale == null) {
+                return SizedBox(width: double.infinity, child: addCredits);
+              }
+              if (box.maxWidth < 330) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    payWithBale,
+                    const SizedBox(height: AppSpacing.sm),
+                    addCredits,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: payWithBale),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: addCredits),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm + 2),
+            decoration: BoxDecoration(
+              color: scheme.surface.withValues(alpha: .55),
+              borderRadius: BorderRadius.circular(AppShape.inner),
+              border: Border.all(
+                color: scheme.outlineVariant.withValues(alpha: .5),
+              ),
+            ),
+            child: Row(
+              children: [
+                stat(Icons.lock_outline_rounded, 'Locked', locked),
+                divider,
+                stat(Icons.shopping_bag_outlined, 'Bought', bought),
+                divider,
+                stat(Icons.local_fire_department_outlined, 'Spent', spent),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _walletGroups() {
     final scheme = Theme.of(context).colorScheme;
     final account = _map(widget.results['finance.account']);
@@ -228,77 +417,17 @@ class _AccountHubContentState extends State<AccountHubContent> {
     final pending = requests.where((r) => '${r['status']}' == 'pending');
     const shown = 12;
 
-    Widget stat(String label, String value) => Expanded(
-      child: Column(
-        children: [
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),
-          ),
-        ],
-      ),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Balance: the one number people come here for.
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-          child: SoftCard(
-            radius: AppShape.card,
-            wash: true,
-            padding: const EdgeInsets.all(AppSpacing.md + 2),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const EyebrowLabel('Available balance'),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  _credits(balance),
-                  style: const TextStyle(
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -1,
-                    height: 1.1,
-                  ),
-                ),
-                Text(
-                  _usd(balance),
-                  style: TextStyle(color: scheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                FilledButton.icon(
-                  onPressed: () =>
-                      widget.onAction('finance', 'purchase_confirm', const {}),
-                  icon: const Icon(Icons.add_card_rounded, size: 18),
-                  label: const Text('Add credits'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Divider(
-                  height: 1,
-                  color: scheme.outlineVariant.withValues(alpha: .5),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: [
-                    stat(
-                      'Locked',
-                      _credits(wallet['locked'] ?? account['locked']),
-                    ),
-                    stat('Bought', _credits(account['bought'])),
-                    stat('Spent', _credits(account['spent'])),
-                  ],
-                ),
-              ],
-            ),
+          child: _balanceCard(
+            balance: balance,
+            locked: wallet['locked'] ?? account['locked'],
+            bought: account['bought'],
+            spent: account['spent'],
           ),
         ),
         if (expiring.isNotEmpty)
@@ -615,6 +744,15 @@ class _AccountHubContentState extends State<AccountHubContent> {
         Row(
           children: [
             const Expanded(child: EyebrowLabel('Wallet activity')),
+            if (widget.balePay.canBuy && widget.onBalePay != null) ...[
+              FilledButton.icon(
+                key: const Key('wallet-bale-pay-wide'),
+                onPressed: widget.onBalePay,
+                icon: const Icon(Icons.payments_outlined, size: 17),
+                label: const Text('Buy with Bale'),
+              ),
+              const SizedBox(width: 8),
+            ],
             FilledButton.icon(
               onPressed: () =>
                   widget.onAction('finance', 'purchase_confirm', const {}),

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/theme_pack.dart';
 
 /// Device theme: light, dark, or system, plus the active pack's palette.
@@ -22,6 +23,9 @@ class AppSettingsController extends ChangeNotifier {
   /// Fresh installs resolve to Paper's grey via [defaultAccent] matching.
   String paletteId = '';
 
+  /// The language the person chose; null follows the device's.
+  Locale? locale;
+
   bool _dirty = false;
   Future<void>? _save;
 
@@ -39,7 +43,12 @@ class AppSettingsController extends ChangeNotifier {
       final mode = _mode(decoded['mode']);
       final color = _color(decoded['accent']);
       final palette = decoded['palette'];
+      final chosen = AppLocales.fromCode(decoded['locale']);
       var changed = false;
+      if (chosen != locale) {
+        locale = chosen;
+        changed = true;
+      }
       if (mode != null && mode != themeMode) {
         themeMode = mode;
         changed = true;
@@ -61,6 +70,16 @@ class AppSettingsController extends ChangeNotifier {
   void setThemeMode(ThemeMode value) {
     if (themeMode == value) return;
     themeMode = value;
+    _epoch++;
+    notifyListeners();
+    _scheduleSave();
+  }
+
+  /// Switches the app's language (null: follow the device). Everything that
+  /// reads the locale, text direction included, rebuilds.
+  void setLocale(Locale? value) {
+    if (locale == value) return;
+    locale = value;
     _epoch++;
     notifyListeners();
     _scheduleSave();
@@ -143,6 +162,7 @@ class AppSettingsController extends ChangeNotifier {
         final mode = themeMode;
         final color = accent;
         final palette = paletteId;
+        final language = locale?.languageCode;
         try {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString(
@@ -151,6 +171,7 @@ class AppSettingsController extends ChangeNotifier {
               'mode': mode.name,
               'accent': color.toARGB32().toRadixString(16).padLeft(8, '0'),
               'palette': palette,
+              if (language != null) 'locale': language,
             }),
           );
         } catch (_) {

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app_dependencies.dart';
 import '../../../core/layout/app_layout.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -681,6 +682,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           accent: settings.accent,
         );
         return [
+          SettingsCard(
+            caption: context.l10n.languageTitle,
+            child: _LanguagePicker(settings: settings),
+          ),
           SettingsCard(
             caption: 'Mode',
             child: SizedBox(
@@ -1427,6 +1432,53 @@ class _AccentChoice extends StatelessWidget {
           child: selected ? Icon(Icons.check_rounded, color: onAccent) : null,
         ),
       ),
+    );
+  }
+}
+
+
+/// The language switch: the device's, English, or Persian (which turns the
+/// whole app right-to-left). Each language is named in its own script.
+class _LanguagePicker extends StatelessWidget {
+  const _LanguagePicker({required this.settings});
+
+  final AppSettingsController settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<Locale?>(
+            key: const ValueKey('language-picker'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment<Locale?>(
+                value: null,
+                icon: const Icon(Icons.translate_rounded),
+                label: Text(l10n.languageSystem),
+              ),
+              for (final locale in AppLocales.supported)
+                ButtonSegment<Locale?>(
+                  value: locale,
+                  label: Text(AppLocales.autonym(locale)),
+                ),
+            ],
+            selected: {settings.locale},
+            onSelectionChanged: (value) => settings.setLocale(value.first),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.languageHint,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
     );
   }
 }

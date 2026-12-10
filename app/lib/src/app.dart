@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
+import '../l10n/app_localizations.dart';
 import 'app_dependencies.dart';
 import 'core/deferred/deferred_loader.dart';
+import 'core/l10n/l10n.dart';
 import 'core/layout/split_pane.dart';
 import 'core/platform/platform_mode.dart';
 import 'core/settings/app_settings.dart';
@@ -117,6 +120,19 @@ class _BuddyAppState extends State<BuddyApp> {
             paletteId: settings.paletteId,
           ),
           themeMode: settings.themeMode,
+          // Language: the person's choice (null follows the device, then
+          // English). Persian is right-to-left, and the framework mirrors
+          // every directional widget for it.
+          locale: settings.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          localeListResolutionCallback: (locales, supported) =>
+              AppLocales.resolve(locales, supported),
           // Overlay above the navigator so the gadgets edge handle and
           // GadgetsScope cover home and every pushed workspace.
           builder: (context, child) => _DesktopSnackBarWidth(

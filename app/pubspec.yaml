@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   cupertino_icons: ^1.0.8
   http: ^1.2.2
   crypto: ^3.0.3
@@ -53,6 +56,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # gen-l10n: lib/l10n/*.arb -> AppLocalizations (see l10n.yaml).
+  generate: true
   assets:
     - assets/images/
     # The Elpian VM (WebAssembly) and QuickJS runtimes for the web build.

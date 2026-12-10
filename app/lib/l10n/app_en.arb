@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "languageTitle": "Language",
+  "@languageTitle": {"description": "Settings: caption of the language picker."},
+  "languageSystem": "System default",
+  "@languageSystem": {"description": "Settings: follow the device language."},
+  "languageHint": "Persian switches the whole app to right-to-left.",
+  "@languageHint": {"description": "Settings: help text under the language picker."}
+}

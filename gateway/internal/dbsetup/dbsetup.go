@@ -27,6 +27,7 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"os"
 	"regexp"
 	"strings"
 	"time"
@@ -206,7 +207,72 @@ func scrub(s string, c *Conn) string {
 // ---------------------------------------------------------------------------
 // The key-value table for secrets.
 
+// migrateLegacyNames renames what versions before the Aseman → Buddy rename made:
+// the "aseman" schema (the stored secrets and the homeserver's name) and the
+// aseman_* roles of the services. Without it a database in use would be treated
+// as a new one: new secrets, and a homeserver whose tables belong to roles that
+// no longer log in. It changes nothing when there is nothing old, and never
+// overwrites: if both an old and a new name exist, it leaves both and says so.
+func migrateLegacyNames(ctx context.Context, db *pgx.Conn) error {
+	exists := func(q string, args ...any) (bool, error) {
+		var ok bool
+		err := db.QueryRow(ctx, q, args...).Scan(&ok)
+		return ok, err
+	}
+	const hasSchema = `SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = $1)`
+	oldSchema, err := exists(hasSchema, "aseman")
+	if err != nil {
+		return err
+	}
+	if oldSchema {
+		newSchema, err := exists(hasSchema, AdminSchema)
+		if err != nil {
+			return err
+		}
+		if newSchema {
+			fmt.Fprintf(os.Stderr, "dbsetup: both the old schema \"aseman\" and \"%s\" exist; leaving both. The secrets in \"aseman\" are NOT used.\n", AdminSchema)
+		} else if _, err := db.Exec(ctx, `ALTER SCHEMA aseman RENAME TO `+AdminSchema); err != nil {
+			return fmt.Errorf("renaming the old schema aseman to %s: %w", AdminSchema, err)
+		}
+	}
+	rows, err := db.Query(ctx, `SELECT rolname FROM pg_roles WHERE rolname LIKE 'aseman\_%'`)
+	if err != nil {
+		return err
+	}
+	var old []string
+	for rows.Next() {
+		var r string
+		if err := rows.Scan(&r); err != nil {
+			rows.Close()
+			return err
+		}
+		old = append(old, r)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for _, r := range old {
+		next := "buddy_" + strings.TrimPrefix(r, "aseman_")
+		taken, err := exists(`SELECT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1)`, next)
+		if err != nil {
+			return err
+		}
+		if taken {
+			fmt.Fprintf(os.Stderr, "dbsetup: both role %s and %s exist; leaving both\n", r, next)
+			continue
+		}
+		if _, err := db.Exec(ctx, `ALTER ROLE `+pgx.Identifier{r}.Sanitize()+` RENAME TO `+pgx.Identifier{next}.Sanitize()); err != nil {
+			return fmt.Errorf("renaming the old role %s to %s: %w", r, next, err)
+		}
+	}
+	return nil
+}
+
 func ensureAdminSchema(ctx context.Context, db *pgx.Conn) error {
+	if err := migrateLegacyNames(ctx, db); err != nil {
+		return err
+	}
 	for _, q := range []string{
 		`CREATE SCHEMA IF NOT EXISTS ` + AdminSchema,
 		`CREATE TABLE IF NOT EXISTS ` + AdminSchema + `.kv (

@@ -666,7 +666,7 @@ class _AgUiFormState extends State<AgUiForm> {
           AgUiAnswered(prefix: context.l10n.sent)
         else
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton(
               onPressed: locked || !agUiFormReady(_fields, _values)
                   ? null

@@ -1259,8 +1259,8 @@ class _ChatPageState extends State<ChatPage> {
                     ),
                   ),
                   if (_isAiChat)
-                    Positioned(
-                      right: 18,
+                    PositionedDirectional(
+                      end: 18,
                       bottom: _voiceFabBottom + (embedded ? bottomInset : 0),
                       child: _VoiceFab(
                         active: _voice?.active ?? false,
@@ -1383,9 +1383,9 @@ class _ChatPageState extends State<ChatPage> {
             ),
           ),
           // Below the app bar, same glass control as a workspace room.
-          Positioned(
+          PositionedDirectional(
             top: topPad + _avatarHeaderHeight + 12,
-            left: 12,
+            start: 12,
             child: GlassSurface(
               alpha: AppSurfaces.overlayAlphaOf(context),
               blur: AppSurfaces.blurSigmaOf(context),
@@ -1400,9 +1400,9 @@ class _ChatPageState extends State<ChatPage> {
           // The phone home's tab pill, put away on the Assistant tab: its
           // shortcut mirrors the Library button on the tabs row.
           if (widget.onHomeNav != null)
-            Positioned(
+            PositionedDirectional(
               top: topPad + _avatarHeaderHeight + 12,
-              right: 12,
+              end: 12,
               child: GlassSurface(
                 alpha: AppSurfaces.overlayAlphaOf(context),
                 blur: AppSurfaces.blurSigmaOf(context),
@@ -1429,8 +1429,8 @@ class _ChatPageState extends State<ChatPage> {
           // On Chat the call button floats over the composer's band; the
           // desk carries its own in its bottom row.
           if (_isAiChat && _surface == 1)
-            Positioned(
-              right: 16,
+            PositionedDirectional(
+              end: 16,
               // RoomChat's flat composer sits in a ~72px bottom band; clear
               // that band (+ gap) so the FAB floats above the message bar.
               bottom: _voiceFabBottom + (embedded ? bottomInset : 0),

@@ -102,7 +102,7 @@ class ChatComposer extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
-                    border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+                    border: BorderDirectional(start: BorderSide(color: scheme.primary, width: 3)),
                   ),
                   child: Row(children: [
                     Icon(c.editing ? Icons.edit_outlined : Icons.reply_rounded, size: 18, color: scheme.primary),

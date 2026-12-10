@@ -37,7 +37,7 @@ class SegmentedTabBar extends StatefulWidget {
   final List<IconData>? icons;
   final TabController? controller;
   final bool compact;
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
   final double? width;
 
   /// The selected tab when neither [controller] nor an enclosing

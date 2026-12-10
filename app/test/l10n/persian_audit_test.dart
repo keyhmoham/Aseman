@@ -17,6 +17,9 @@ import 'package:buddy/src/features/account/presentation/account_panel.dart';
 import 'package:buddy/src/features/admin/presentation/admin_screen.dart';
 import 'package:buddy/src/features/agents/presentation/agents_screen.dart';
 import 'package:buddy/src/features/developer/presentation/developer_console.dart';
+import 'package:buddy/src/core/theme/shell_layout.dart';
+import 'package:buddy/src/features/search_feed/presentation/search_feed_screen.dart';
+import 'package:buddy/src/features/assistant/tasks_panel.dart';
 import 'package:buddy/src/features/market/presentation/bots_store_screen.dart';
 import 'package:buddy/src/features/market/presentation/market_screen.dart';
 import 'package:buddy/src/features/messenger/presentation/chat_page.dart';
@@ -250,6 +253,7 @@ void main() {
       'market': (d) => MarketScreen(dependencies: d),
       'my_agents': (d) => AgentsScreen(dependencies: d),
       'bots_store': (d) => BotsStoreScreen(dependencies: d),
+      'tasks': (d) => TasksPanel(dependencies: d),
       for (final area in AccountArea.values)
         'account_${area.name}': (d) =>
             AccountPanel(dependencies: d, area: area),
@@ -556,6 +560,82 @@ void main() {
       );
     });
   }
+
+  // ── layout regressions reported from the phone ───────────────────────────
+  testWidgets('fa tasks sheet · both header buttons are the same height', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    await t.pumpWidget(host(TasksPanel(dependencies: deps())));
+    await settle(t);
+    final refresh = t.getSize(find.byTooltip(tt('Refresh')).first);
+    final look = t.getSize(find.ancestor(of: find.text(tt('Look')), matching: find.byType(FilledButton)).first);
+    expect(look.height, refresh.height, reason: 'the text button is taller than the icon button');
+    t.view.resetPhysicalSize();
+    t.view.resetDevicePixelRatio();
+  });
+
+  testWidgets('fa bottom navigation · the indicator sits under the selected tab', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    for (final slot in [FeatureSlots.homeChats, FeatureSlots.homeExplore, FeatureSlots.homeYou]) {
+      await t.pumpWidget(host(Align(
+        alignment: Alignment.bottomCenter,
+        child: HomeTabBar(selectedSlot: slot, onSelect: (_) {}),
+      )));
+      await settle(t);
+      final indicator = t.getRect(find.byType(AnimatedPositionedDirectional));
+      final selected = t.getRect(find.byWidgetPredicate((w) => w is Semantics && w.properties.selected == true).first);
+      expect((indicator.center.dx - selected.center.dx).abs() < 2, isTrue,
+          reason: '$slot: indicator at ${indicator.center.dx}, selected tab at ${selected.center.dx}');
+    }
+    t.view.resetPhysicalSize();
+    t.view.resetDevicePixelRatio();
+  });
+
+  testWidgets('fa phone store · the header scrolls away with the list', (t) async {
+    // Short on purpose: the fake store has little to list, and a page that fits has nothing to scroll.
+    t.view.physicalSize = const Size(390, 480);
+    t.view.devicePixelRatio = 1;
+    await t.pumpWidget(host(Scaffold(body: SafeArea(child: BotsStoreScreen(dependencies: deps(), page: true)))));
+    await settle(t);
+    // Open Discover (the listings) and measure the title before and after a scroll.
+    await tapT(t, 'Discover');
+    final title = find.text(tt('Decillion Store'));
+    expect(title, findsOneWidget);
+    final before = t.getTopLeft(title).dy;
+    await t.drag(
+      find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first,
+      const Offset(0, -300),
+    );
+    await settle(t);
+    final after = title.evaluate().isEmpty ? -1000.0 : t.getTopLeft(title).dy;
+    expect(after, lessThan(before - 50), reason: 'the store title did not move with the content');
+    t.view.resetPhysicalSize();
+    t.view.resetDevicePixelRatio();
+  });
+
+  testWidgets('fa chat toolbar · menu button leads, home button trails', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    await t.pumpWidget(host(ChatPage(
+      dependencies: deps(),
+      chat: FakeBuddyService().chats.firstWhere((c) => c.peer?.isAgent ?? false),
+      onHomeNav: () {},
+    )));
+    await settle(t);
+    final menu = t.getCenter(find.byTooltip(tt('Library')).first);
+    final home = t.getCenter(find.byKey(const ValueKey('assistant-home-nav')));
+    expect(menu.dx, greaterThan(home.dx), reason: 'in Persian the menu button starts on the right');
+    t.view.resetPhysicalSize();
+    t.view.resetDevicePixelRatio();
+  });
+
+  test('message direction follows the first strong letter', () {
+    expect(scriptDirectionOf('What can you do?'), TextDirection.ltr);
+    expect(scriptDirectionOf('۱۲ سلام world'), TextDirection.rtl);
+    expect(scriptDirectionOf('123 !? 😀'), isNull);
+    expect(scriptDirectionOf('😀 hello'), TextDirection.ltr);
+  });
 
   testWidgets('fa signed-out auth screen', (t) async {
     seed(signedIn: false);

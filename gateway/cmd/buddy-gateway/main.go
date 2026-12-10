@@ -39,6 +39,10 @@ import (
 )
 
 func main() {
+	// Deployments from before the rename (Aseman → Buddy) still set ASEMAN_* variables.
+	if old := config.ImportLegacyEnv(); len(old) > 0 {
+		fmt.Fprintf(os.Stderr, "buddy-gateway: using the old ASEMAN_* names of %s; rename them to BUDDY_*\n", strings.Join(old, ", "))
+	}
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
 		case "healthcheck":

@@ -132,12 +132,23 @@ class _TasksPanelState extends State<TasksPanel> {
                       : context.l10n.whatYourAgentsAreDoingAnd,
               onClose: () => Navigator.of(context).maybePop(),
               actions: [
+                // Both 40 high: a Persian label's taller line box made the text
+                // button taller than the icon button beside it.
                 IconButton.filledTonal(
                   tooltip: context.l10n.refresh,
                   onPressed: _reload,
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(40),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   icon: const Icon(Icons.refresh_rounded),
                 ),
                 FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    maximumSize: const Size(double.infinity, 40),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   onPressed: _research,
                   icon: const Icon(Icons.travel_explore_rounded, size: 18),
                   label: Text(compact ? context.l10n.look : context.l10n.lookNow),
@@ -420,7 +431,7 @@ class _FilterChip extends StatelessWidget {
       selected: selected,
       showCheckmark: false,
       label: Text(
-        '$label · $count',
+        '${context.l10n.data(label)} · $count',
         style: TextStyle(
           fontWeight: FontWeight.w700,
           color: selected ? scheme.onSecondaryContainer : null,

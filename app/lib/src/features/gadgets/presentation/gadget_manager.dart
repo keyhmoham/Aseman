@@ -70,12 +70,13 @@ class GadgetsEdgeHandle extends StatelessWidget {
                             painter: EdgeBumpPainter(
                               fill: ThemeRoles.selectedFill(context),
                               shadow: scheme.shadow,
+                              mirror: Directionality.of(context) == TextDirection.rtl,
                             ),
                             child: SizedBox(
                               width: _width,
                               height: _height,
                               child: Align(
-                                alignment: const Alignment(.35, 0),
+                                alignment: const AlignmentDirectional(.35, 0),
                                 child: Badge(
                                   isLabelVisible: onScreen > 0,
                                   smallSize: 7,
@@ -115,9 +116,9 @@ class _KashiEdgeTab extends StatelessWidget {
       height: 52,
       decoration: BoxDecoration(
         color: scheme.surface,
-        borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
-        border: Border(
-          left: BorderSide(color: scheme.outlineVariant),
+        borderRadius: const BorderRadiusDirectional.horizontal(start: Radius.circular(12)),
+        border: BorderDirectional(
+          start: BorderSide(color: scheme.outlineVariant),
           top: BorderSide(color: scheme.outlineVariant),
           bottom: BorderSide(color: scheme.outlineVariant),
         ),

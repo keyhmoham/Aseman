@@ -487,7 +487,7 @@ class _AgUiHandoverState extends State<AgUiHandover> {
           _note(context, context.l10n.theAgentsContinue)
         else
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: busy ? null : () => _run('control_take'),
               icon: const Icon(Icons.mouse_outlined, size: 18),
@@ -552,7 +552,7 @@ class _AgUiSuggestionState extends State<AgUiSuggestion> {
         if (done.isNotEmpty)
           (a?.onOpenTasks != null && done == appL10n.data('Started'))
               ? Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton(
                     onPressed: a!.onOpenTasks,
                     child: Text(context.l10n.seeItInTasks),

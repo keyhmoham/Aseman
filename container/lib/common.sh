@@ -1,5 +1,17 @@
 # Shared helpers for the container's entrypoint. Sourced, never run.
 
+# A deployment from before the rename (Aseman → Buddy) still sets ASEMAN_* variables
+# (the database URL, the server name, the Bale tokens, …). Each one is copied to its
+# BUDDY_* name unless that is already set, so an upgrade needs no change of settings.
+for _legacy in $(compgen -e | grep '^ASEMAN_' || true); do
+  _name="BUDDY_${_legacy#ASEMAN_}"
+  if [ -z "${!_name:-}" ] && [ -n "${!_legacy:-}" ]; then
+    export "$_name=${!_legacy}"
+    printf '[buddy] using the old %s as %s; rename it in the service settings\n' "$_legacy" "$_name" >&2
+  fi
+done
+unset _legacy _name
+
 DATA="${BUDDY_DATA:-/data}"
 RUN="$DATA/runtime"
 OPT=/opt/buddy

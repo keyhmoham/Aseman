@@ -11,6 +11,7 @@ import '../../../core/theme/buddy_tokens.dart';
 import '../../../core/theme/theme_roles.dart';
 import '../../../data/models/bot.dart';
 import '../../../data/models/space.dart';
+import '../../../shared/widgets/scroll_header.dart';
 import '../../../shared/widgets/app_form.dart';
 import '../../../shared/widgets/app_inputs.dart';
 import '../../../shared/widgets/bot_avatar.dart';
@@ -204,7 +205,7 @@ class _MarketScreenState extends State<MarketScreen> {
 
   Widget _kindTabs({required bool compact}) => SegmentedTabBar(
     compact: compact,
-    alignment: Alignment.centerLeft,
+    alignment: AlignmentDirectional.centerStart,
     labels: [context.l10n.data('Agents'), context.l10n.data('Apps')],
     icons: const [Icons.smart_toy_outlined, Icons.apps_outlined],
   );
@@ -234,12 +235,11 @@ class _MarketScreenState extends State<MarketScreen> {
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width < Breakpoints.compact;
-    final body = _loading
-        ? const SkeletonList(item: SkeletonCard(mediaHeight: 0), spacing: 10)
-        : _error != null
-        ? Center(child: Text(_error!))
-        : TabBarView(
-            children: [
+    // On a phone the store hands its header down: this page's own controls
+    // join it, and the lot scrolls with the listings.
+    final outer = widget.embedded ? ScrollHeaderScope.maybeOf(context) : null;
+    final scrolling = outer != null;
+    final lists = [
               _ListingList(
                 items: _agents.items,
                 editorial: _query.isEmpty,
@@ -259,11 +259,41 @@ class _MarketScreenState extends State<MarketScreen> {
                 onLoadMore: () => _loadMore(_tools, 'tool'),
                 onInstall: _addTo,
               ),
-            ],
-          );
+    ];
+    Widget body(BuildContext context) => _loading
+        ? scrollHeaderPage(
+            context,
+            const SkeletonList(item: SkeletonCard(mediaHeight: 0), spacing: 10),
+          )
+        : _error != null
+        ? scrollHeaderPage(context, Center(child: Text(_error!)))
+        : scrolling
+        ? SelectedTabPage(controller: DefaultTabController.of(context), pages: lists)
+        : TabBarView(children: lists);
     return DefaultTabController(
       length: 2,
-      child: widget.embedded
+      child: scrolling
+          ? ScrollHeaderScope(
+              header: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  outer,
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(child: _searchField()),
+                      const SizedBox(width: 8),
+                      ..._actions,
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  _kindTabs(compact: true),
+                  const SizedBox(height: 6),
+                ],
+              ),
+              child: Builder(builder: body),
+            )
+          : widget.embedded
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -277,7 +307,7 @@ class _MarketScreenState extends State<MarketScreen> {
                 const SizedBox(height: 6),
                 _kindTabs(compact: true),
                 const SizedBox(height: 6),
-                Expanded(child: body),
+                Expanded(child: Builder(builder: body)),
               ],
             )
           : PanelScaffold(
@@ -290,7 +320,7 @@ class _MarketScreenState extends State<MarketScreen> {
                 actions: _actions,
               ),
               toolbar: _toolbar(compact: compact),
-              body: body,
+              body: Builder(builder: body),
             ),
     );
   }
@@ -387,13 +417,13 @@ class _ListingListState extends State<_ListingList> {
     final items = _visible;
     if (widget.items.isEmpty) {
       final apps = widget.shelfNoun == 'apps';
-      return PanelEmpty(
+      return scrollHeaderPage(context, PanelEmpty(
         icon: apps ? Icons.apps_outlined : Icons.smart_toy_outlined,
         title: context.l10n.nothingPublishedHereYet,
         message: apps
             ? context.l10n.appsAppearHereWhenCreatorsPublish
             : context.l10n.browseAgentsThenAddOneTo,
-      );
+      ));
     }
     final editorial = widget.editorial && _category == null && items.isNotEmpty;
     final railCount = editorial ? (items.length - 1).clamp(0, 8) : 0;
@@ -426,7 +456,7 @@ class _ListingListState extends State<_ListingList> {
           return ListView(
             controller: _scroll,
             padding: const EdgeInsets.only(top: 4, bottom: 18),
-            children: [
+            children: withScrollHeader(context, [
               if (_categories.isNotEmpty) ...[
                 _CategoryRail(
                   categories: _categories,
@@ -459,7 +489,7 @@ class _ListingListState extends State<_ListingList> {
                     const SizedBox(height: 18),
                     _ShelfLabel(
                       context.l10n.topCharts,
-                      trailing: '${items.length} ${widget.shelfNoun}',
+                      trailing: '${items.length} ${context.l10n.dataLoose(widget.shelfNoun)}',
                     ),
                     const SizedBox(height: 8),
                     SizedBox(
@@ -491,7 +521,7 @@ class _ListingListState extends State<_ListingList> {
                     _ShelfLabel(
                       railCount > 0
                           ? context.l10n.moreToExplore
-                          : context.l10n.all2(widget.shelfNoun),
+                          : context.l10n.all2(context.l10n.dataLoose(widget.shelfNoun)),
                     ),
                     const SizedBox(height: 8),
                   ],
@@ -526,7 +556,7 @@ class _ListingListState extends State<_ListingList> {
                 const SizedBox(height: 12),
                 const SkeletonCard(mediaHeight: 0),
               ],
-            ],
+            ]),
           );
         },
       ),

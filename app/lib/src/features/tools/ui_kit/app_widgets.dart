@@ -261,7 +261,7 @@ class _KitCalendarState extends State<KitCalendar> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
         Flexible(
-          child: Text('${monthNames[_month.month - 1]} ${_month.year}',
+          child: Text('${appL10n.data(monthNames[_month.month - 1])} ${_month.year}',
               maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
         ),
         const SizedBox(width: 12),

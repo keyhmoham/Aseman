@@ -211,7 +211,7 @@ class _SearchSectionNav extends StatelessWidget {
       width: box.maxWidth,
       selectedIndex: selected,
       onTap: onSelect,
-      labels: sections,
+      labels: [for (final s in sections) context.l10n.data(s)],
       icons: [for (final section in sections) _sectionIcon(section)],
     ),
   );

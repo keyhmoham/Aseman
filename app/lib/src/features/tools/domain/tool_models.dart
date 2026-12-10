@@ -16,9 +16,10 @@ enum BackendMode {
   /// that space.
   installed('installed', 'Installed');
 
-  const BackendMode(this.wire, this.label);
+  const BackendMode(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static BackendMode parse(String? v) =>
       values.firstWhere((m) => m.wire == v, orElse: () => BackendMode.external);
@@ -39,9 +40,10 @@ enum ToolRuntime {
   /// (plugin frontends only: the fallback for 3D and rich visualization).
   web('web', 'Web');
 
-  const ToolRuntime(this.wire, this.label);
+  const ToolRuntime(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static ToolRuntime? parse(String? v) {
     for (final r in values) {
@@ -58,9 +60,10 @@ enum FrontendMode {
   /// An Elpian app: a program on the Elpian VM or QuickJS.
   static('static', 'Static');
 
-  const FrontendMode(this.wire, this.label);
+  const FrontendMode(this.wire, this._label);
   final String wire;
-  final String label;
+  final String _label;
+  String get label => appL10n.data(_label);
 
   static FrontendMode parse(String? v) {
     return values

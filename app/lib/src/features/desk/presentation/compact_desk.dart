@@ -992,7 +992,7 @@ class _WidgetMenuState extends State<_WidgetMenu> {
                       ],
                     ),
                   ),
-                  SoftMetaChip(label: _sizeLabels[_size] ?? _size),
+                  SoftMetaChip(label: context.l10n.data(_sizeLabels[_size] ?? _size)),
                 ],
               ),
             ),
@@ -1006,7 +1006,7 @@ class _WidgetMenuState extends State<_WidgetMenu> {
                     SegmentedButton<String>(
                       segments: [
                         for (final s in DeskCompact.sizes)
-                          ButtonSegment(value: s, label: Text(_sizeLabels[s]!)),
+                          ButtonSegment(value: s, label: Text(context.l10n.data(_sizeLabels[s]!))),
                       ],
                       selected: {_size},
                       onSelectionChanged: (v) => _set(size: v.first),
@@ -1031,7 +1031,7 @@ class _WidgetMenuState extends State<_WidgetMenu> {
                           return Semantics(
                             button: true,
                             selected: selected,
-                            label: _shapeLabels[s],
+                            label: context.l10n.data(_shapeLabels[s]!),
                             child: InkWell(
                               customBorder: boardShape(s),
                               onTap: () => _set(shape: s),
@@ -1063,7 +1063,7 @@ class _WidgetMenuState extends State<_WidgetMenu> {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      _shapeLabels[s]!,
+                                      context.l10n.data(_shapeLabels[s]!),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: text.labelSmall?.copyWith(

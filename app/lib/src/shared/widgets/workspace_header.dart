@@ -616,7 +616,7 @@ class _KashiWordmark extends StatelessWidget {
           if (persian) ...[
           const SizedBox(width: 6),
           Text(
-            context.l10n.msg,
+            'بادی',
             maxLines: 1,
             textDirection: TextDirection.rtl,
             style: TextStyle(

@@ -173,7 +173,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
           content: Text(
-              context.l10n.preview2(pack.language.label, pack.meta.name))),
+              context.l10n.preview2(pack.language.label, context.l10n.data(pack.meta.name)))),
     );
   }
 
@@ -359,7 +359,7 @@ class _ThemeStudioScreenState extends State<ThemeStudioScreen>
           children: [
             for (final pack in DefaultThemePacks.all)
               ChoiceChip(
-                label: Text(pack.meta.name),
+                label: Text(context.l10n.data(pack.meta.name)),
                 selected: _baseId == pack.id,
                 onSelected: (_) => _loadBase(pack.id),
               ),
@@ -675,7 +675,7 @@ class _LanguagePreview extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${pack.language.label} · ${pack.meta.name}',
+              '${pack.language.label} · ${context.l10n.data(pack.meta.name)}',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

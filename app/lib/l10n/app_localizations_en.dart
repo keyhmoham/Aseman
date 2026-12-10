@@ -591,9 +591,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin => 'Admin';
 
   @override
-  String get msg => 'بادی';
-
-  @override
   String get spaces => 'Spaces';
 
   @override
@@ -840,11 +837,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refuse => 'Refuse';
 
   @override
-  String anAgentNeeds(Object value) {
-    return 'An agent needs $value';
-  }
-
-  @override
   String forLabel(Object site) {
     return 'For $site';
   }
@@ -897,11 +889,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get start => 'Start';
-
-  @override
-  String signInTo(Object value) {
-    return 'Sign in to $value';
-  }
 
   @override
   String get openThisConversationInTheApp2 =>
@@ -1512,11 +1499,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String skipped(Object value) {
-    return 'Skipped: $value.';
-  }
-
-  @override
   String needAPriceBeforeTheyAre(Object count, Object value, Object value2) {
     return '$count need a price before they are served: $value$value2';
   }
@@ -1936,16 +1918,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noPartnerKeysYet => 'No partner keys yet.';
 
   @override
-  String callsLastUsed(
-    Object prefix,
-    Object last4,
-    Object integer,
-    Object date,
-  ) {
-    return '$prefix…$last4 · $integer calls · last used $date';
-  }
-
-  @override
   String get revoke => 'Revoke';
 
   @override
@@ -2142,11 +2114,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No lines yet for this filter. Reproduce the problem, then refresh.';
 
   @override
-  String updated(Object value, Object value2) {
-    return 'Updated $value$value2';
-  }
-
-  @override
   String started2(Object id, Object date) {
     return '$id · started $date';
   }
@@ -2159,11 +2126,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runningNow => 'Running now';
-
-  @override
-  String everyOneIsBilledBy(Object value) {
-    return 'Every one is billed by $value.';
-  }
 
   @override
   String get noneRunning => 'None running';
@@ -2963,11 +2925,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get minutes => 'Minutes';
 
   @override
-  String vcpu(Object compactDecimal, Object bytes) {
-    return '$compactDecimal vCPU · $bytes';
-  }
-
-  @override
   String get llmTokens => 'LLM tokens';
 
   @override
@@ -3351,11 +3308,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopUsingAnAdminsSpace => 'Stop using an admins space?';
 
   @override
-  String adminsAlreadyInStayMembersNew(Object value) {
-    return 'Admins already in $value stay members; new admins are no longer added.';
-  }
-
-  @override
   String get stop => 'Stop';
 
   @override
@@ -3434,11 +3386,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Posts people report in the feed show up here.';
 
   @override
-  String aPost(Object humanKey, Object value) {
-    return '$humanKey · a post$value';
-  }
-
-  @override
   String byReportedBy(Object person, Object person2, Object date) {
     return 'By $person · reported by $person2 · $date';
   }
@@ -3503,11 +3450,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preview => 'Preview';
-
-  @override
-  String delete3(Object value) {
-    return 'Delete $value?';
-  }
 
   @override
   String get theAccountItsSignInAnd =>
@@ -3644,11 +3586,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueLabel2 => 'Continue';
 
   @override
-  String edit3(Object value) {
-    return 'Edit $value';
-  }
-
-  @override
   String get identityRoleAndAccessOnlyWhat =>
       'Identity, role and access. Only what you change is saved.';
 
@@ -3699,11 +3636,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setANewPassword => 'Set a new password';
 
   @override
-  String signsInWithItFromNow(Object value) {
-    return '$value signs in with it from now on. Share it with them over a private channel.';
-  }
-
-  @override
   String get supportCredit => 'Support credit';
 
   @override
@@ -3717,11 +3649,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testing => 'Testing';
-
-  @override
-  String addedToRightAway100Credits(Object value) {
-    return 'Added to $value right away. 100 credits = \$1.';
-  }
 
   @override
   String grantCredits2(Object compactDecimal) {
@@ -3928,11 +3855,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descriptionIsUnclear => 'Description is unclear';
-
-  @override
-  String deny2(Object value) {
-    return 'Deny $value?';
-  }
 
   @override
   String get theOwnerSeesWhyAndCan =>
@@ -4931,11 +4853,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Off: a Scene3D shows its placeholder and the app stays small.';
 
   @override
-  String version(Object version, Object value) {
-    return 'Version $version$value';
-  }
-
-  @override
   String mb(Object value, Object appId) {
     return '$value MB · $appId';
   }
@@ -5016,11 +4933,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every non-admin product action on this node — the same surface the Buddy client uses — callable with a developer key that has Platform access.';
 
   @override
-  String postNamespaceActionAuthorizationBearerDk(Object value) {
-    return 'POST $value/{namespace}/{action}\nAuthorization: Bearer dk_live_…\nContent-Type: application/json';
-  }
-
-  @override
   String actionsAcrossNamespacesNodeAdministrationAdm(
     Object count,
     Object count2,
@@ -5064,11 +4976,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyBaseUrl => 'Copy base URL';
-
-  @override
-  String modelsOpenaiCompatibleBearerCallsTo(Object value) {
-    return 'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more$value.';
-  }
 
   @override
   String get platformPostV1PlatformNamespaceAction =>
@@ -5178,22 +5085,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get byService => 'By service';
-
-  @override
-  String statusMsModelKeyRequestResponse(
-    Object status,
-    Object latencyMs,
-    Object usd,
-    Object value,
-    Object value2,
-    Object keyName,
-    Object date,
-    Object value3,
-    Object pretty,
-    Object pretty2,
-  ) {
-    return 'Status $status · $latencyMs ms · $usd\nModel $value$value2\nKey $keyName · $date\n$value3\nRequest\n$pretty\n\nResponse\n$pretty2';
-  }
 
   @override
   String get searchPathModelOrKey => 'Search path, model or key';
@@ -6299,11 +6190,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ask => 'Ask';
 
   @override
-  String about(Object value) {
-    return 'About $value';
-  }
-
-  @override
   String get whatShouldItDo => 'What should it do?';
 
   @override
@@ -6328,11 +6214,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String thisWillBeSentNowAnd(Object text) {
     return 'This will be sent now, and the people in this chat will see it as your message:\n\n“$text”';
-  }
-
-  @override
-  String youAsked(Object value, Object value2) {
-    return 'You asked$value$value2';
   }
 
   @override
@@ -6492,18 +6373,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveEdit => 'Save edit';
-
-  @override
-  String htmlrun(
-    Object text,
-    Object value,
-    Object value2,
-    Object value3,
-    Object value4,
-    Object value5,
-  ) {
-    return 'HtmlRun($text$value$value2$value3$value4$value5)';
-  }
 
   @override
   String get spoilerTapToShow => 'Spoiler · tap to show';
@@ -6780,11 +6649,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendVerificationEmail => 'Send verification email';
 
   @override
-  String confirmThatIsYours(Object value) {
-    return 'Confirm that $value is yours';
-  }
-
-  @override
   String get editIdentity => 'Edit identity';
 
   @override
@@ -6882,11 +6746,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String agentModels(Object credits, Object credits2) {
     return 'Agent $credits · Models $credits2';
-  }
-
-  @override
-  String invitedBy2(Object value, Object date) {
-    return 'Invited by @$value · $date';
   }
 
   @override
@@ -7024,11 +6883,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseAPack => 'Choose a pack';
 
   @override
-  String youWillBeTakenToThe(Object value) {
-    return 'You will be taken to the $value chat in Bale to pay. Prices are set by the server.';
-  }
-
-  @override
   String creditsToman(Object groupDigits, Object groupDigits2) {
     return '$groupDigits credits · $groupDigits2 toman';
   }
@@ -7038,11 +6892,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyCode => 'Copy code';
-
-  @override
-  String oneTimeCodeOnlySendIt(Object value, Object value2) {
-    return 'One-time code. ${value}Only send it to $value2.';
-  }
 
   @override
   String get openBaleAgain => 'Open Bale again';
@@ -7367,11 +7216,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get abcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqr =>
       'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n!@#\$%^&*()[]{\'}<>?';
-
-  @override
-  String binaryFile(Object formatBytes, Object value) {
-    return 'Binary file · $formatBytes$value';
-  }
 
   @override
   String get wakeTheComputer => 'Wake the computer?';
@@ -8000,11 +7844,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No apps yet — ask an agent, or open one from the library';
 
   @override
-  String open2(Object label) {
-    return 'Open $label';
-  }
-
-  @override
   String get pinnedDesk => 'Pinned desk';
 
   @override
@@ -8238,11 +8077,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noStandingGrants2 => 'No standing grants';
 
   @override
-  String connect2(Object value) {
-    return 'Connect $value';
-  }
-
-  @override
   String get theSecretIsShownOnlyNow => 'The secret is shown only now.';
 
   @override
@@ -8319,11 +8153,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onItsOwn => 'On its own';
-
-  @override
-  String whatYourAssistantDoesWhileYou(Object value) {
-    return '${value}What your assistant does while you are away. It only reads: anything else waits for you.';
-  }
 
   @override
   String get morningBrief => 'Morning brief';
@@ -8405,11 +8234,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingSharedYet => 'Nothing shared yet.';
-
-  @override
-  String workspace2(Object value, Object path) {
-    return '$value · /workspace/$path';
-  }
 
   @override
   String get read => 'Read';
@@ -9288,11 +9112,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get llmUsage => 'LLM usage';
 
   @override
-  String inOutTokens(Object totalIn, Object totalOut, Object value) {
-    return '$totalIn in / $totalOut out tokens$value';
-  }
-
-  @override
   String get noTokenUsageYet => 'No token usage yet.';
 
   @override
@@ -9958,11 +9777,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pagination => 'Pagination';
 
   @override
-  String continueLabel3(Object formatValue) {
-    return '↓ $formatValue continue';
-  }
-
-  @override
   String get increase => 'Increase';
 
   @override
@@ -10539,11 +10353,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportComment => 'Report comment';
 
   @override
-  String forwardedPost(Object value) {
-    return 'Forwarded post$value';
-  }
-
-  @override
   String get photo => 'Photo';
 
   @override
@@ -10858,11 +10667,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aPost3 => 'a post';
 
   @override
-  String open4(Object value) {
-    return 'Open $value';
-  }
-
-  @override
   String get forwardedFrom2 => 'Forwarded from ';
 
   @override
@@ -11128,11 +10932,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startOneWithAPersonOr => 'Start one with a person or an agent.';
-
-  @override
-  String syncing(Object value, Object value2) {
-    return 'Syncing $value$value2';
-  }
 
   @override
   String get peopleAgentsYourRooms => 'People, agents & your rooms';
@@ -12415,4 +12214,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vazirmatn => 'Vazirmatn';
+
+  @override
+  String packColour(Object pack) {
+    return '$pack colour';
+  }
 }

@@ -640,7 +640,7 @@ class _CalHeatPainter extends CustomPainter {
     for (var c = 0; c < weeks; c++) {
       final weekStart = start.add(Duration(days: c * 7));
       if (weekStart.month != lastMonth) {
-        if (c < weeks - 1 || lastMonth == -1) paintText(canvas, monthNames[weekStart.month - 1].substring(0, 3), Offset(labelW + c * cell, 0), style);
+        if (c < weeks - 1 || lastMonth == -1) paintText(canvas, appL10n.data(monthNames[weekStart.month - 1].substring(0, 3)), Offset(labelW + c * cell, 0), style);
         lastMonth = weekStart.month;
       }
       for (var r = 0; r < 7; r++) {

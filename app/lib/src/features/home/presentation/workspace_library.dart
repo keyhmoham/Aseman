@@ -181,7 +181,7 @@ class _LibraryPanel extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 2),
                             child: Tooltip(
-                              message: labels[i],
+                              message: context.l10n.data(labels[i]),
                               child: Material(
                                 color: Colors.transparent,
                                 child: InkWell(
@@ -251,7 +251,7 @@ class _LibraryPanel extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            labels[active],
+                            context.l10n.data(labels[active]),
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w900,
@@ -276,7 +276,7 @@ class _LibraryPanel extends StatelessWidget {
                     if (active < facilitiesTab) ...[
                       IconButton.filledTonal(
                         visualDensity: VisualDensity.compact,
-                        tooltip: context.l10n.find2(labels[active].toLowerCase()),
+                        tooltip: context.l10n.find2(context.l10n.data(labels[active]).toLowerCase()),
                         onPressed: onSearch,
                         icon: const Icon(Icons.search_rounded, size: 18),
                       ),

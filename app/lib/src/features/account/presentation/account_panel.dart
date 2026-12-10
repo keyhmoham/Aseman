@@ -48,10 +48,12 @@ enum AccountArea {
       'Sign-in identity, password and account controls',
       [_Endpoint('auth', 'me'), _Endpoint('auth', 'config')]);
 
-  const AccountArea(this.label, this.icon, this.description, this.loads);
-  final String label;
+  const AccountArea(this._label, this.icon, this._description, this.loads);
+  final String _label;
+  String get label => appL10n.data(_label);
   final IconData icon;
-  final String description;
+  final String _description;
+  String get description => appL10n.data(_description);
   final List<_Endpoint> loads;
 }
 

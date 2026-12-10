@@ -123,9 +123,9 @@ String dayLabel(DateTime day, {DateTime? now}) {
   if (diff == 0) return appL10n.today;
   if (diff == 1) return appL10n.yesterday;
   const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  if (diff > 1 && diff < 7) return weekdays[d.weekday - 1];
+  if (diff > 1 && diff < 7) return appL10n.data(weekdays[d.weekday - 1]);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return '${months[d.month - 1]} ${d.day}${d.year == n.year ? '' : ', ${d.year}'}';
+  return '${appL10n.data(months[d.month - 1])} ${d.day}${d.year == n.year ? '' : ', ${d.year}'}';
 }
 
 String clock(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';

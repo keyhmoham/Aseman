@@ -18,1488 +18,1483 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languageHint => 'با انتخاب فارسی، کل برنامه راست‌به‌چپ می‌شود.';
 
   @override
-  String get accountId => 'Account ID';
+  String get accountId => 'شناسهٔ حساب';
 
   @override
-  String get userOrAdmin => 'user or admin';
+  String get userOrAdmin => 'کاربر یا مدیر';
 
   @override
-  String get creditsShownToTheUser => 'Credits shown to the user';
+  String get creditsShownToTheUser => 'اعتباری که به کاربر نمایش داده می‌شود';
 
   @override
-  String get optionalRfc3339Timestamp => 'Optional RFC 3339 timestamp';
+  String get optionalRfc3339Timestamp => 'مهر زمانی RFC 3339 (اختیاری)';
 
   @override
-  String get projectId => 'Project ID';
+  String get projectId => 'شناسهٔ پروژه';
 
   @override
-  String get payoutId => 'Payout ID';
+  String get payoutId => 'شناسهٔ پرداخت';
 
   @override
-  String get paidOrRejected => 'paid or rejected';
+  String get paidOrRejected => 'پرداخت‌شده یا ردشده';
 
   @override
   String get statusProvisionKeepaliveSleepReplaceOr =>
-      'status, provision, keepalive, sleep, replace or forget_logins';
+      'status، provision، keepalive، sleep، replace یا forget_logins';
 
   @override
   String get listReadWriteMkdirDeleteOr =>
-      'list, read, write, mkdir, delete, or preview';
+      'فهرست، خواندن، نوشتن، ساخت پوشه، حذف یا پیش‌نمایش';
 
   @override
-  String get previewProxyId => 'Preview/proxy ID';
+  String get previewProxyId => 'شناسهٔ پیش‌نمایش/پروکسی';
 
   @override
-  String get agentOrToolAnApp => 'agent or tool (an app)';
+  String get agentOrToolAnApp => 'عامل یا ابزار (یک برنامه)';
 
   @override
   String get agentsRunOnTheAgentRuntime =>
-      'Agents run on the agent runtime (harness)';
+      'عامل‌ها روی زمان‌اجرای عامل (harness) اجرا می‌شوند';
 
   @override
-  String get jsonListOfSkillObjects => 'JSON list of skill objects';
+  String get jsonListOfSkillObjects => 'فهرست JSON از اشیای مهارت';
 
   @override
-  String get agentId => 'Agent ID';
+  String get agentId => 'شناسهٔ عامل';
 
   @override
   String get partialDescriptorMergeAvatarDescription =>
-      'Partial descriptor merge (avatar, description, …)';
+      'ادغام جزئی توصیف‌گر (آواتار، توضیح، …)';
 
   @override
-  String get agentOrAppId => 'Agent or app ID';
+  String get agentOrAppId => 'شناسهٔ عامل یا برنامه';
 
   @override
-  String get listingIdOrSupplyBot => 'Listing ID (or supply bot)';
+  String get listingIdOrSupplyBot => 'شناسهٔ فهرست (یا ربات عرضه)';
 
   @override
-  String get botIdOrSupplyListing => 'Bot ID (or supply listing)';
+  String get botIdOrSupplyListing => 'شناسهٔ ربات (یا فهرست عرضه)';
 
   @override
   String get emptyForSharedCredentialsOrUser =>
-      'Empty for shared credentials or user';
+      'برای اعتبارنامه‌های مشترک یا کاربر خالی بگذارید';
 
   @override
-  String get appId => 'App ID';
+  String get appId => 'شناسهٔ برنامه';
 
   @override
-  String get spaceOrCommaSeparatedScopes => 'Space- or comma-separated scopes';
+  String get spaceOrCommaSeparatedScopes =>
+      'دامنه‌های جداشده با فاصله یا ویرگول';
 
   @override
   String get mcpServerAddressWhenTheApp =>
-      'MCP server address when the app is omitted';
+      'نشانی سرور MCP وقتی برنامه حذف شده باشد';
 
   @override
-  String get rfc3339Timestamp => 'RFC 3339 timestamp';
+  String get rfc3339Timestamp => 'مهر زمانی RFC 3339';
 
   @override
-  String get oauthExchangeState => 'OAuth exchange state';
+  String get oauthExchangeState => 'وضعیت تبادل OAuth';
 
   @override
-  String get offerId => 'Offer ID';
+  String get offerId => 'شناسهٔ پیشنهاد';
 
   @override
-  String get acceptedOrDeclined => 'accepted or declined';
+  String get acceptedOrDeclined => 'پذیرفته یا ردشده';
 
   @override
-  String get registeredModuleName => 'Registered module name';
+  String get registeredModuleName => 'نام ماژول ثبت‌شده';
 
   @override
-  String get orANativeModulePath => 'Or a native module path';
+  String get orANativeModulePath => 'یا مسیر یک ماژول بومی';
 
   @override
   String get databaseCacheNetworkFilesystemOrVmm =>
-      'database, cache, network, filesystem, or vmm';
+      'پایگاه داده، حافظهٔ نهان، شبکه، سامانهٔ فایل یا vmm';
 
   @override
-  String get dailyTimeForExample0900 => 'Daily time, for example 09:00';
+  String get dailyTimeForExample0900 => 'زمان روزانه، مثلاً 09:00';
 
   @override
-  String get ianaTimezone => 'IANA timezone';
+  String get ianaTimezone => 'منطقهٔ زمانی IANA';
 
   @override
-  String get accountOrAgentId => 'Account or agent ID';
+  String get accountOrAgentId => 'شناسهٔ حساب یا عامل';
 
   @override
-  String get developmentOrProduction => 'development or production';
+  String get developmentOrProduction => 'توسعه یا تولید';
 
   @override
-  String get leaveEmptyToCreate => 'Leave empty to create';
+  String get leaveEmptyToCreate => 'برای ساختن خالی بگذارید';
 
   @override
-  String get jsonListOfModelObjects => 'JSON list of model objects';
+  String get jsonListOfModelObjects => 'فهرست JSON از اشیای مدل';
 
   @override
-  String get providerId => 'Provider ID';
+  String get providerId => 'شناسهٔ ارائه‌دهنده';
 
   @override
-  String get editUser => 'Edit user';
+  String get editUser => 'ویرایش کاربر';
 
   @override
-  String get setUserPassword => 'Set user password';
+  String get setUserPassword => 'تعیین رمز عبور کاربر';
 
   @override
-  String get deleteUser => 'Delete user';
+  String get deleteUser => 'حذف کاربر';
 
   @override
-  String get grantCredits => 'Grant credits';
+  String get grantCredits => 'اهدای اعتبار';
 
   @override
-  String get setProjectBudget => 'Set project budget';
+  String get setProjectBudget => 'تعیین بودجهٔ پروژه';
 
   @override
-  String get updatePurchaseEnvironment => 'Update purchase environment';
+  String get updatePurchaseEnvironment => 'به‌روزرسانی محیط خرید';
 
   @override
-  String get resolvePayout => 'Resolve payout';
+  String get resolvePayout => 'حل‌وفصل پرداخت';
 
   @override
-  String get deleteProject => 'Delete project';
+  String get deleteProject => 'حذف پروژه';
 
   @override
-  String get computerOperation => 'Computer operation';
+  String get computerOperation => 'عملیات رایانه';
 
   @override
-  String get workspaceFile => 'Workspace file';
+  String get workspaceFile => 'فایل فضای کاری';
 
   @override
-  String get publishAPreview => 'Publish a preview';
+  String get publishAPreview => 'انتشار یک پیش‌نمایش';
 
   @override
-  String get createAgent => 'Create agent';
+  String get createAgent => 'ساخت عامل';
 
   @override
-  String get editAgent => 'Edit agent';
+  String get editAgent => 'ویرایش عامل';
 
   @override
-  String get deleteAgent => 'Delete agent';
+  String get deleteAgent => 'حذف عامل';
 
   @override
-  String get publishMarketplaceListing => 'Publish marketplace listing';
+  String get publishMarketplaceListing => 'انتشار فهرست بازار';
 
   @override
-  String get approveListing => 'Approve listing';
+  String get approveListing => 'تأیید فهرست';
 
   @override
-  String get denyListing => 'Deny listing';
+  String get denyListing => 'رد فهرست';
 
   @override
-  String get unpublishListing => 'Unpublish listing';
+  String get unpublishListing => 'لغو انتشار فهرست';
 
   @override
-  String get addAnApp => 'Add an app';
+  String get addAnApp => 'افزودن برنامه';
 
   @override
-  String get editApp => 'Edit app';
+  String get editApp => 'ویرایش برنامه';
 
   @override
-  String get deleteApp => 'Delete app';
+  String get deleteApp => 'حذف برنامه';
 
   @override
-  String get configureAppSignIn => 'Configure app sign-in';
+  String get configureAppSignIn => 'پیکربندی ورود برنامه';
 
   @override
-  String get connectAnApp => 'Connect an app';
+  String get connectAnApp => 'اتصال یک برنامه';
 
   @override
-  String get confirmCreditPurchase => 'Confirm credit purchase';
+  String get confirmCreditPurchase => 'تأیید خرید اعتبار';
 
   @override
-  String get requestPayout => 'Request payout';
+  String get requestPayout => 'درخواست پرداخت';
 
   @override
-  String get editProfile => 'Edit profile';
+  String get editProfile => 'ویرایش نمایه';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'حذف حساب';
 
   @override
-  String get createRoutine => 'Create routine';
+  String get createRoutine => 'ساخت روال';
 
   @override
-  String get editRoutine => 'Edit routine';
+  String get editRoutine => 'ویرایش روال';
 
   @override
   String get updateThisPersonSIdentityRole =>
-      'Update this person’s identity, role, and access.';
+      'هویت، نقش و دسترسی این فرد را به‌روز کنید.';
 
   @override
   String get addExpiringOrPermanentCreditsTo =>
-      'Add expiring or permanent credits to this wallet.';
+      'به این کیف پول اعتبار منقضی‌شونده یا دائمی اضافه کنید.';
 
   @override
   String get setTheMaximumCreditsThisProject =>
-      'Set the maximum credits this project may spend.';
+      'بیشترین اعتباری را که این پروژه می‌تواند خرج کند تعیین کنید.';
 
   @override
   String get recordTheExternalPaymentConfirmationOr =>
-      'Record the external payment confirmation or return the reserved funds.';
+      'تأیید پرداخت بیرونی را ثبت کنید یا وجه رزروشده را برگردانید.';
 
   @override
   String get chooseTheModelPublicDetailsPrice =>
-      'Choose the model, public details, price, and working instructions.';
+      'مدل، جزئیات عمومی، قیمت و دستورالعمل‌های کاری را انتخاب کنید.';
 
   @override
   String get updateTheAgentSModelPrice =>
-      'Update the agent’s model, price, and instructions.';
+      'مدل، قیمت و دستورالعمل‌های عامل را به‌روز کنید.';
 
   @override
   String get setHowThisItemAppearsAnd =>
-      'Set how this item appears and what it costs in the market.';
+      'نحوهٔ نمایش این مورد و هزینه‌اش را در بازار تعیین کنید.';
 
   @override
   String get connectAnAppSMcpServer =>
-      'Connect an app\'s MCP server and its shared credentials.';
+      'سرور MCP یک برنامه و اعتبارنامه‌های مشترکش را وصل کنید.';
 
   @override
   String get publishASandboxPortBehindA =>
-      'Publish a sandbox port behind a secure project preview link.';
+      'یک درگاه جعبه‌شنی را پشت پیوند امن پیش‌نمایش پروژه منتشر کنید.';
 
   @override
   String get theRequestedAmountIsReservedUntil =>
-      'The requested amount is reserved until an operator resolves it.';
+      'مبلغ درخواستی تا زمانی که یک اپراتور آن را حل‌وفصل کند رزرو می‌ماند.';
 
   @override
   String get thisPermanentlyRemovesYourAccountAnd =>
-      'This permanently removes your account and access.';
+      'این کار حساب و دسترسی شما را برای همیشه حذف می‌کند.';
 
   @override
-  String get user => 'User';
+  String get user => 'کاربر';
 
   @override
-  String get project => 'Project';
+  String get project => 'پروژه';
 
   @override
-  String get agentOrApp => 'Agent or app';
+  String get agentOrApp => 'عامل یا برنامه';
 
   @override
-  String get listing => 'Listing';
+  String get listing => 'آگهی';
 
   @override
-  String get payout => 'Payout';
+  String get payout => 'پرداخت';
 
   @override
   String get externalProviderConfirmationReference =>
-      'External provider confirmation reference';
+      'مرجع تأیید ارائه‌دهندهٔ بیرونی';
 
   @override
-  String get resolutionId => 'Resolution id';
+  String get resolutionId => 'شناسهٔ حل‌وفصل';
 
   @override
-  String get apiKey => 'API key';
+  String get apiKey => 'کلید API';
 
   @override
-  String get clientId => 'Client id';
+  String get clientId => 'شناسهٔ کلاینت';
 
   @override
-  String get clientSecret => 'Client secret';
+  String get clientSecret => 'رمز کلاینت';
 
   @override
-  String get baseUrl => 'Base URL';
+  String get baseUrl => 'نشانی پایه';
 
   @override
-  String get image => 'Image';
+  String get image => 'تصویر';
 
   @override
-  String get creditsPerMinute => 'Credits per minute';
+  String get creditsPerMinute => 'اعتبار در دقیقه';
 
   @override
-  String get maximumTokens => 'Maximum tokens';
+  String get maximumTokens => 'بیشینهٔ توکن';
 
   @override
-  String get maximumTurns => 'Maximum turns';
+  String get maximumTurns => 'بیشینهٔ نوبت';
 
   @override
-  String get allowedAppsAndFunctions => 'Allowed apps and functions';
+  String get allowedAppsAndFunctions => 'برنامه‌ها و تابع‌های مجاز';
 
   @override
-  String get transactions => 'Transactions';
+  String get transactions => 'تراکنش‌ها';
 
   @override
-  String get expiresAt => 'Expires at';
+  String get expiresAt => 'انقضا در';
 
   @override
-  String get profileLocation => 'Profile location';
+  String get profileLocation => 'مکان نمایه';
 
   @override
-  String get field => 'Field';
+  String get field => 'فیلد';
 
   @override
   String checkTheForm(Object error) {
-    return 'Check the form: $error';
+    return 'فرم را بررسی کنید: $error';
   }
 
   @override
   String fillIn(Object value) {
-    return 'Fill in: $value';
+    return 'پر کنید: $value';
   }
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => 'تأیید';
 
   @override
-  String get create => 'Create';
+  String get create => 'ایجاد';
 
   @override
-  String get save => 'Save';
+  String get save => 'ذخیره';
 
   @override
   String get iUnderstandThisCannotBeUndone =>
-      'I understand this cannot be undone';
+      'می‌دانم که این کار بازگشت‌پذیر نیست';
 
   @override
-  String get runsEveryDayAtThisTime => 'Runs every day at this time.';
+  String get runsEveryDayAtThisTime => 'هر روز در این زمان اجرا می‌شود.';
 
   @override
-  String get notDaily => 'Not daily';
+  String get notDaily => 'غیر روزانه';
 
   @override
-  String get pickATime => 'Pick a time';
+  String get pickATime => 'انتخاب زمان';
 
   @override
-  String get howMany => 'How many';
+  String get howMany => 'چند تا';
 
   @override
-  String get advancedJson => 'Advanced: JSON';
+  String get advancedJson => 'پیشرفته: JSON';
 
   @override
-  String get useAJsonObject => 'Use a JSON object';
+  String get useAJsonObject => 'یک شیء JSON استفاده کنید';
 
   @override
-  String get useAJsonList => 'Use a JSON list';
+  String get useAJsonList => 'یک فهرست JSON استفاده کنید';
 
   @override
-  String get notValidJson => 'Not valid JSON';
+  String get notValidJson => 'JSON معتبر نیست';
 
   @override
-  String get enterAWholeNumber => 'Enter a whole number';
+  String get enterAWholeNumber => 'یک عدد صحیح وارد کنید';
 
   @override
-  String get enterANumber => 'Enter a number';
+  String get enterANumber => 'یک عدد وارد کنید';
 
   @override
-  String get enterAValidEmailAddress => 'Enter a valid email address';
+  String get enterAValidEmailAddress => 'یک نشانی ایمیل معتبر وارد کنید';
 
   @override
-  String get noRecordsReturned => 'No records returned.';
+  String get noRecordsReturned => 'رکوردی برنگشت.';
 
   @override
-  String get noRecords => 'No records';
+  String get noRecords => 'رکوردی نیست';
 
   @override
   String item(Object value) {
-    return 'Item $value';
+    return 'مورد $value';
   }
 
   @override
-  String get details => 'Details';
+  String get details => 'جزئیات';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'لغو';
 
   @override
-  String get closeNotifications => 'Close notifications';
+  String get closeNotifications => 'بستن اعلان‌ها';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'اعلان‌ها';
 
   @override
-  String get mentionsRepliesAndUpdates => 'Mentions, replies and updates';
+  String get mentionsRepliesAndUpdates => 'اشاره‌ها، پاسخ‌ها و به‌روزرسانی‌ها';
 
   @override
   String get projectInvitationsWaitingOnYou =>
-      'Project invitations waiting on you';
+      'دعوت‌نامه‌های پروژه که منتظر شما هستند';
 
   @override
-  String get couldNotLoad => 'Could not load';
+  String get couldNotLoad => 'بارگیری نشد';
 
   @override
   String get notificationsCouldNotBeLoadedTry =>
-      'Notifications could not be loaded. Try again shortly.';
+      'اعلان‌ها بارگیری نشدند. کمی بعد دوباره تلاش کنید.';
 
   @override
-  String get youReAllCaughtUp => 'You\'re all caught up';
+  String get youReAllCaughtUp => 'همه‌چیز را دیده‌اید';
 
   @override
   String get newMentionsInvitesAndRepliesWill =>
-      'New mentions, invites, and replies will show up here.';
+      'اشاره‌ها، دعوت‌ها و پاسخ‌های تازه اینجا نمایش داده می‌شوند.';
 
   @override
   String get invitationsCouldNotBeLoadedTry =>
-      'Invitations could not be loaded. Try again shortly.';
+      'دعوت‌نامه‌ها بارگیری نشدند. کمی بعد دوباره تلاش کنید.';
 
   @override
-  String get noInvitations => 'No invitations';
+  String get noInvitations => 'دعوتی نیست';
 
   @override
   String get newProjectInvitationsWillAppearHere =>
-      'New project invitations will appear here.';
+      'دعوت‌های تازهٔ پروژه اینجا نمایش داده می‌شوند.';
 
   @override
   String invitedBy(Object handle, Object date) {
-    return 'Invited by @$handle · $date';
+    return 'دعوت از طرف @$handle · $date';
   }
 
   @override
-  String get decline => 'Decline';
+  String get decline => 'رد کردن';
 
   @override
-  String get accept => 'Accept';
+  String get accept => 'پذیرفتن';
 
   @override
-  String get dismiss => 'Dismiss';
+  String get dismiss => 'رد کردن';
 
   @override
-  String get closePanel => 'Close panel';
+  String get closePanel => 'بستن پنل';
 
   @override
-  String get exactValue => 'Exact value';
+  String get exactValue => 'مقدار دقیق';
 
   @override
-  String get setLabel => 'Set';
+  String get setLabel => 'تنظیم';
 
   @override
-  String get less => 'Less';
+  String get less => 'کمتر';
 
   @override
-  String get more => 'More';
+  String get more => 'بیشتر';
 
   @override
-  String get name => 'Name';
+  String get name => 'نام';
 
   @override
-  String get value => 'Value';
+  String get value => 'مقدار';
 
   @override
-  String get remove => 'Remove';
+  String get remove => 'حذف';
 
   @override
   String add(Object toLowerCase) {
-    return 'Add $toLowerCase';
+    return 'افزودن $toLowerCase';
   }
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => 'رمز عبور تازه';
 
   @override
-  String get useAtLeast8Characters => 'Use at least 8 characters';
+  String get useAtLeast8Characters => 'دست‌کم ۸ نویسه استفاده کنید';
 
   @override
-  String get showLabel => 'Show';
+  String get showLabel => 'نمایش';
 
   @override
-  String get hideLabel => 'Hide';
+  String get hideLabel => 'پنهان کردن';
 
   @override
-  String get copy => 'Copy';
+  String get copy => 'کپی';
 
   @override
-  String get generateStrongPassword => 'Generate strong password';
+  String get generateStrongPassword => 'ساخت رمز عبور قوی';
 
   @override
-  String get never => 'Never';
+  String get never => 'هرگز';
 
   @override
-  String get pickADate => 'Pick a date';
+  String get pickADate => 'انتخاب تاریخ';
 
   @override
   String lapsesOn(Object value) {
-    return 'Lapses on $value';
+    return 'در $value منقضی می‌شود';
   }
 
   @override
-  String get typeAndPressEnter => 'Type and press Enter';
+  String get typeAndPressEnter => 'بنویسید و Enter بزنید';
 
   @override
-  String get add2 => 'Add';
+  String get add2 => 'افزودن';
 
   @override
-  String get close => 'Close';
+  String get close => 'بستن';
 
   @override
-  String get search => 'Search…';
+  String get search => 'جستجو…';
 
   @override
-  String get loading => 'Loading';
+  String get loading => 'در حال بارگیری';
 
   @override
-  String get pictures => 'Pictures';
+  String get pictures => 'تصاویر';
 
   @override
-  String get uploadAPicture => 'Upload a picture';
+  String get uploadAPicture => 'بارگذاری تصویر';
 
   @override
-  String get uploadANewPicture => 'Upload a new picture';
+  String get uploadANewPicture => 'بارگذاری تصویر تازه';
 
   @override
-  String get pngJpegGifOrWebpUp => 'PNG, JPEG, GIF or WebP, up to 5 MB';
+  String get pngJpegGifOrWebpUp => 'PNG، JPEG، GIF یا WebP، حداکثر ۵ مگابایت';
 
   @override
   String removeThe(Object subject) {
-    return 'Remove the $subject';
+    return 'حذف $subject';
   }
 
   @override
   String thePictureCouldNotBeOpened(Object e) {
-    return 'The picture could not be opened: $e';
+    return 'تصویر باز نشد: $e';
   }
 
   @override
   String isLargerThan5Mb(Object name) {
-    return '$name is larger than 5 MB.';
+    return '$name بزرگ‌تر از ۵ مگابایت است.';
   }
 
   @override
   String theCouldNotBeChanged(Object subject, Object e) {
-    return 'The $subject could not be changed: $e';
+    return '$subject تغییر نکرد: $e';
   }
 
   @override
   String theWasRemoved(Object subject) {
-    return 'The $subject was removed.';
+    return '$subject حذف شد.';
   }
 
   @override
   String theWasChanged(Object subject) {
-    return 'The $subject was changed.';
+    return '$subject تغییر کرد.';
   }
 
   @override
   String changeThe(Object subject) {
-    return 'Change the $subject';
+    return 'تغییر $subject';
   }
 
   @override
-  String get yourProfile => 'Your profile';
+  String get yourProfile => 'نمایهٔ شما';
 
   @override
-  String get home => 'Home';
+  String get home => 'خانه';
 
   @override
-  String get libraryLabel => 'Library';
+  String get libraryLabel => 'کتابخانه';
 
   @override
-  String get workspaceHome => 'Workspace home';
+  String get workspaceHome => 'خانهٔ فضای کاری';
 
   @override
-  String get spaceFeed => 'Space feed';
+  String get spaceFeed => 'فید فضا';
 
   @override
-  String get widgetsWindows => 'Widgets & windows';
+  String get widgetsWindows => 'ابزارک‌ها و پنجره‌ها';
 
   @override
-  String get admin => 'Admin';
+  String get admin => 'مدیریت';
 
   @override
-  String get msg => 'بادی';
+  String get spaces => 'فضاها';
 
   @override
-  String get spaces => 'Spaces';
+  String get switchWorkspace => 'تعویض فضای کاری';
 
   @override
-  String get switchWorkspace => 'Switch workspace';
-
-  @override
-  String get openAWorkspaceOrStartA => 'Open a workspace or start a new one';
+  String get openAWorkspaceOrStartA =>
+      'یک فضای کاری باز کنید یا یکی تازه شروع کنید';
 
   @override
   String get driftBetweenRoomsDesksAndFeeds =>
-      'Drift between rooms, desks and feeds';
+      'گشت میان اتاق‌ها، میزهای کار و فیدها';
 
   @override
-  String get searchWorkspaces => 'Search workspaces…';
+  String get searchWorkspaces => 'جستجوی فضاهای کاری…';
 
   @override
-  String get yourFeed => 'Your feed';
+  String get yourFeed => 'فید شما';
 
   @override
   String settingsFor(Object name) {
-    return 'Settings for $name';
+    return 'تنظیمات $name';
   }
 
   @override
-  String get homeFeed => 'home feed';
+  String get homeFeed => 'فید خانه';
 
   @override
   String roomsYouReHere(Object value) {
-    return '$value rooms · You\'re here';
+    return '$value اتاق · شما اینجایید';
   }
 
   @override
-  String get newWorkspace => 'New workspace';
+  String get newWorkspace => 'فضای کاری تازه';
 
   @override
-  String get openAPortal => 'Open a portal';
+  String get openAPortal => 'باز کردن یک درگاه';
 
   @override
   String createFailed(Object e) {
-    return 'Create failed: $e';
+    return 'ایجاد ناموفق بود: $e';
   }
 
   @override
-  String get workspaceName => 'Workspace name';
+  String get workspaceName => 'نام فضای کاری';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'تلاش دوباره';
 
   @override
-  String get back => 'Back';
+  String get back => 'بازگشت';
 
   @override
-  String get accountIdCopied => 'Account id copied';
+  String get accountIdCopied => 'شناسهٔ حساب کپی شد';
 
   @override
-  String get profileUpdated => 'Profile updated';
+  String get profileUpdated => 'نمایه به‌روز شد';
 
   @override
   String updateFailed(Object e) {
-    return 'Update failed: $e';
+    return 'به‌روزرسانی ناموفق بود: $e';
   }
 
   @override
   String publishFailed(Object e) {
-    return 'Publish failed: $e';
+    return 'انتشار ناموفق بود: $e';
   }
 
   @override
-  String get profilePicture => 'profile picture';
+  String get profilePicture => 'تصویر نمایه';
 
   @override
-  String get shareAThesisChartOrSignal => 'Share a thesis, chart or signal…';
+  String get shareAThesisChartOrSignal =>
+      'یک تز، نمودار یا سیگنال به اشتراک بگذارید…';
 
   @override
-  String get chart => 'Chart';
+  String get chart => 'نمودار';
 
   @override
-  String get media => 'Media';
+  String get media => 'رسانه';
 
   @override
-  String get ticker => 'Ticker';
+  String get ticker => 'نماد';
 
   @override
-  String get publishing => 'Publishing…';
+  String get publishing => 'در حال انتشار…';
 
   @override
-  String get publish => 'Publish';
+  String get publish => 'انتشار';
 
   @override
-  String get yourPosts => 'Your posts';
+  String get yourPosts => 'پست‌های شما';
 
   @override
-  String get signalStream => 'Signal stream';
+  String get signalStream => 'جریان سیگنال';
 
   @override
-  String get yourPublishedPosts => 'Your published posts';
+  String get yourPublishedPosts => 'پست‌های منتشرشدهٔ شما';
 
   @override
-  String get filterPosts => 'Filter posts';
+  String get filterPosts => 'فیلتر پست‌ها';
 
   @override
-  String get noPostsYet => 'No posts yet';
+  String get noPostsYet => 'هنوز پستی نیست';
 
   @override
-  String get publishYourFirstSignalAbove => 'Publish your first signal above.';
+  String get publishYourFirstSignalAbove =>
+      'نخستین سیگنال خود را در بالا منتشر کنید.';
 
   @override
-  String get shareProfile => 'Share profile';
+  String get shareProfile => 'اشتراک‌گذاری نمایه';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'ویرایش';
 
   @override
-  String get posts => 'Posts';
+  String get posts => 'پست‌ها';
 
   @override
-  String get bots => 'Bots';
+  String get bots => 'ربات‌ها';
 
   @override
-  String get credits => 'Credits';
+  String get credits => 'اعتبار';
 
   @override
-  String get workspaces => 'Workspaces';
+  String get workspaces => 'فضاهای کاری';
 
   @override
-  String get displayName => 'Display name';
+  String get displayName => 'نام نمایشی';
 
   @override
-  String get bio => 'Bio';
+  String get bio => 'درباره من';
 
   @override
   String couldnTOpen(Object e) {
-    return 'Couldn’t open: $e';
+    return 'باز نشد: $e';
   }
 
   @override
-  String get store => 'Store';
+  String get store => 'فروشگاه';
 
   @override
-  String get decillionStore => 'Decillion Store';
+  String get decillionStore => 'فروشگاه Decillion';
 
   @override
   String get agentsAppsAndThemesInOne =>
-      'Agents, apps, and themes in one storefront';
+      'عامل‌ها، برنامه‌ها و پوسته‌ها در یک فروشگاه';
 
   @override
-  String get myBots => 'My bots';
+  String get myBots => 'ربات‌های من';
 
   @override
-  String get market => 'Market';
+  String get market => 'بازار';
 
   @override
-  String get themes => 'Themes';
+  String get themes => 'پوسته‌ها';
 
   @override
-  String get wallet => 'Wallet';
+  String get wallet => 'کیف پول';
 
   @override
-  String get balanceUsage => 'Balance · Usage';
+  String get balanceUsage => 'اعتبار · مصرف';
 
   @override
   String get creditsPurchasesAndWhatEachProject =>
-      'Credits, purchases and what each project spent';
+      'اعتبار، خریدها و آنچه هر پروژه خرج کرده است';
 
   @override
-  String get topUp => 'Top up';
+  String get topUp => 'شارژ';
 
   @override
-  String get usage => 'Usage';
+  String get usage => 'مصرف';
 
   @override
-  String get devices => 'Devices';
+  String get devices => 'دستگاه‌ها';
 
   @override
-  String get developerApi => 'Developer API';
+  String get developerApi => 'API توسعه‌دهنده';
 
   @override
-  String get adminConsole => 'Admin console';
+  String get adminConsole => 'کنسول مدیریت';
 
   @override
-  String get logOut => 'Log out';
+  String get logOut => 'خروج';
 
   @override
-  String get signedOut => 'Signed out';
+  String get signedOut => 'خارج شده';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'تنظیمات';
 
   @override
   String creditsAvailable(Object available) {
-    return '$available credits available';
+    return '$available اعتبار در دسترس';
   }
 
   @override
-  String get customizeAvatar => 'Customize avatar';
+  String get customizeAvatar => 'سفارشی‌سازی آواتار';
 
   @override
   String get allowedAndAlwaysAllowedFromNow =>
-      'Allowed, and always allowed from now on';
+      'مجاز شد و از این پس همیشه مجاز است';
 
   @override
-  String get allowedOnce => 'Allowed once';
+  String get allowedOnce => 'یک‌بار مجاز شد';
 
   @override
-  String get refused => 'Refused';
+  String get refused => 'پذیرفته نشد';
 
   @override
-  String get noAnswerInTimeNotDone => 'No answer in time: not done';
+  String get noAnswerInTimeNotDone => 'پاسخی در زمان مقرر نیامد: انجام نشد';
 
   @override
-  String get canceled => 'Canceled';
+  String get canceled => 'لغو شد';
 
   @override
-  String get allowed => 'Allowed';
+  String get allowed => 'مجاز شد';
 
   @override
-  String get expired => 'Expired';
+  String get expired => 'منقضی شد';
 
   @override
-  String get needsYou => 'Needs you';
+  String get needsYou => 'منتظر شماست';
 
   @override
-  String get waiting => 'Waiting';
+  String get waiting => 'در انتظار';
 
   @override
-  String get to => 'To ';
+  String get to => 'به ';
 
   @override
   String askedByTheRule(Object rule) {
-    return 'Asked by the rule $rule';
+    return 'بر اساس قانون $rule پرسیده شد';
   }
 
   @override
   String get waitingOnThePersonThisAgent =>
-      'Waiting on the person this agent works for.';
+      'منتظر فردی است که این عامل برای او کار می‌کند.';
 
   @override
-  String get allowOnce => 'Allow once';
+  String get allowOnce => 'یک‌بار اجازه بده';
 
   @override
-  String get alwaysAllow => 'Always allow';
+  String get alwaysAllow => 'همیشه اجازه بده';
 
   @override
-  String get refuse => 'Refuse';
-
-  @override
-  String anAgentNeeds(Object value) {
-    return 'An agent needs $value';
-  }
+  String get refuse => 'نپذیرفتن';
 
   @override
   String forLabel(Object site) {
-    return 'For $site';
+    return 'برای $site';
   }
 
   @override
-  String get declined => 'Declined';
+  String get declined => 'رد شد';
 
   @override
   String get openThisConversationInTheApp =>
-      'Open this conversation in the app to answer.';
+      'برای پاسخ دادن، این گفتگو را در برنامه باز کنید.';
 
   @override
   String get theAgentNeverSeesItIt =>
-      'The agent never sees it: it is sealed in this node\'s vault.';
+      'عامل هرگز آن را نمی‌بیند: در گاوصندوق همین گره مهر و موم شده است.';
 
   @override
-  String get yourTurnOnTheProjectComputer =>
-      'Your turn on the project computer';
+  String get yourTurnOnTheProjectComputer => 'نوبت شما روی رایانهٔ پروژه است';
 
   @override
-  String get youHaveIt => 'You have it';
+  String get youHaveIt => 'شما آن را در دست دارید';
 
   @override
-  String get handedBack => 'Handed back';
+  String get handedBack => 'بازگردانده شد';
 
   @override
   String get openThisProjectInTheApp =>
-      'Open this project in the app to take over.';
+      'برای در دست گرفتن کار، این پروژه را در برنامه باز کنید.';
 
   @override
-  String get whatYouDidOptional => 'What you did (optional)';
+  String get whatYouDidOptional => 'کاری که انجام دادید (اختیاری)';
 
   @override
-  String get handBackToTheAgents => 'Hand back to the agents';
+  String get handBackToTheAgents => 'بازگرداندن به عامل‌ها';
 
   @override
-  String get openComputer => 'Open computer';
+  String get openComputer => 'باز کردن رایانه';
 
   @override
-  String get theAgentsContinue => 'The agents continue.';
+  String get theAgentsContinue => 'عامل‌ها ادامه می‌دهند.';
 
   @override
-  String get takeControl => 'Take control';
+  String get takeControl => 'در دست گرفتن کنترل';
 
   @override
-  String get started => 'Started';
+  String get started => 'شروع شد';
 
   @override
-  String get seeItInTasks => 'See it in Tasks';
+  String get seeItInTasks => 'مشاهده در وظایف';
 
   @override
-  String get start => 'Start';
-
-  @override
-  String signInTo(Object value) {
-    return 'Sign in to $value';
-  }
+  String get start => 'شروع';
 
   @override
   String get openThisConversationInTheApp2 =>
-      'Open this conversation in the app to sign in.';
+      'برای ورود، این گفتگو را در برنامه باز کنید.';
 
   @override
-  String get nothingToShow => 'Nothing to show';
+  String get nothingToShow => 'چیزی برای نمایش نیست';
 
   @override
-  String get stat => 'Stat';
+  String get stat => 'آمار';
 
   @override
-  String get card => 'Card';
+  String get card => 'کارت';
 
   @override
-  String get gauge => 'Gauge';
+  String get gauge => 'سنجه';
 
   @override
-  String get progress => 'Progress';
+  String get progress => 'پیشرفت';
 
   @override
-  String get sparkline => 'Sparkline';
+  String get sparkline => 'اسپارک‌لاین';
 
   @override
-  String get section => 'Section';
+  String get section => 'بخش';
 
   @override
-  String get callout => 'Callout';
+  String get callout => 'کادر تأکید';
 
   @override
-  String get question => 'Question';
+  String get question => 'پرسش';
 
   @override
-  String get choices => 'Choices';
+  String get choices => 'گزینه‌ها';
 
   @override
-  String get form => 'Form';
+  String get form => 'فرم';
 
   @override
-  String get approval => 'Approval';
+  String get approval => 'تأیید';
 
   @override
-  String get secret => 'Secret';
+  String get secret => 'رمز';
 
   @override
-  String get handover => 'Handover';
+  String get handover => 'تحویل';
 
   @override
-  String get suggestion => 'Suggestion';
+  String get suggestion => 'پیشنهاد';
 
   @override
-  String get connect => 'Connect';
+  String get connect => 'اتصال';
 
   @override
-  String get suggestedReplies => 'Suggested replies';
+  String get suggestedReplies => 'پاسخ‌های پیشنهادی';
 
   @override
-  String get aQuestion => 'A question';
+  String get aQuestion => 'یک پرسش';
 
   @override
-  String get yourAnswer => 'Your answer';
+  String get yourAnswer => 'پاسخ شما';
 
   @override
-  String get orWriteAnAnswer => 'Or write an answer';
+  String get orWriteAnAnswer => 'یا پاسخی بنویسید';
 
   @override
-  String get sendAnswer => 'Send answer';
+  String get sendAnswer => 'ارسال پاسخ';
 
   @override
   String get onlyPeopleWhoCanWriteHere =>
-      'Only people who can write here can answer.';
+      'فقط کسانی که اجازهٔ نوشتن در اینجا را دارند می‌توانند پاسخ دهند.';
 
   @override
-  String get chooseOne => 'Choose one';
+  String get chooseOne => 'یکی را انتخاب کنید';
 
   @override
-  String get continueLabel => 'Continue?';
+  String get continueLabel => 'ادامه می‌دهید؟';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'بله';
 
   @override
-  String get no => 'No';
+  String get no => 'خیر';
 
   @override
-  String get submit => 'Submit';
+  String get submit => 'ارسال';
 
   @override
-  String get aFewDetails => 'A few details';
+  String get aFewDetails => 'چند جزئیات';
 
   @override
-  String get sent => 'Sent';
+  String get sent => 'ارسال شد';
 
   @override
-  String get youAnswered => 'You answered';
+  String get youAnswered => 'شما پاسخ دادید';
 
   @override
-  String get buildingACard => 'Building a card';
+  String get buildingACard => 'در حال ساخت کارت';
 
   @override
   String couldNotRefresh(Object e) {
-    return 'Could not refresh: $e';
+    return 'بازآوری نشد: $e';
   }
 
   @override
   String delete(Object name) {
-    return 'Delete $name?';
+    return '$name حذف شود؟';
   }
 
   @override
   String get agentsUsingThisProviderFallBack =>
-      'Agents using this provider fall back to the default provider.';
+      'عامل‌هایی که از این ارائه‌دهنده استفاده می‌کنند به ارائه‌دهندهٔ پیش‌فرض برمی‌گردند.';
 
   @override
-  String get delete2 => 'Delete';
+  String get delete2 => 'حذف';
 
   @override
   String deleteFailed(Object e) {
-    return 'Delete failed: $e';
+    return 'حذف ناموفق بود: $e';
   }
 
   @override
   String couldNotUpdateProvider(Object error) {
-    return 'Could not update provider: $error';
+    return 'ارائه‌دهنده به‌روز نشد: $error';
   }
 
   @override
-  String get couldNotLoadProviders => 'Could not load providers';
+  String get couldNotLoadProviders => 'ارائه‌دهندگان بارگیری نشدند';
 
   @override
-  String get providers => 'Providers';
+  String get providers => 'ارائه‌دهندگان';
 
   @override
-  String get models => 'Models';
+  String get models => 'مدل‌ها';
 
   @override
-  String get pricesAreSetUnderModels => 'Prices are set under Models';
+  String get pricesAreSetUnderModels => 'قیمت‌ها در بخش مدل‌ها تعیین می‌شوند';
 
   @override
-  String get missingKeys => 'Missing keys';
+  String get missingKeys => 'کلیدهای ناموجود';
 
   @override
-  String get agentsCannotUseThese => 'Agents cannot use these';
+  String get agentsCannotUseThese =>
+      'عامل‌ها نمی‌توانند از این‌ها استفاده کنند';
 
   @override
-  String get everyKeyIsSet => 'Every key is set';
+  String get everyKeyIsSet => 'همهٔ کلیدها تنظیم شده‌اند';
 
   @override
   String get agentsRunOnTheseProvidersToken =>
-      'Agents run on these providers. Token usage is charged to the agent’s users at each model’s price and paid to your wallet.';
+      'عامل‌ها روی این ارائه‌دهندگان اجرا می‌شوند. هزینهٔ توکن با قیمت هر مدل از کاربران عامل دریافت و به کیف پول شما پرداخت می‌شود.';
 
   @override
-  String get addProvider => 'Add provider';
+  String get addProvider => 'افزودن ارائه‌دهنده';
 
   @override
-  String get noProvidersYet => 'No providers yet';
+  String get noProvidersYet => 'هنوز ارائه‌دهنده‌ای نیست';
 
   @override
   String get agentsNeedAnEnabledProviderWith =>
-      'Agents need an enabled provider with an API key.';
+      'عامل‌ها به یک ارائه‌دهندهٔ فعال با کلید API نیاز دارند.';
 
   @override
-  String get endpoint => 'Endpoint';
+  String get endpoint => 'نقطهٔ پایانی';
 
   @override
-  String get missing => 'Missing';
+  String get missing => 'موجود نیست';
 
   @override
-  String get makeDefault => 'Make default';
+  String get makeDefault => 'پیش‌فرض کردن';
 
   @override
   String saveFailed(Object e) {
-    return 'Save failed: $e';
+    return 'ذخیره ناموفق بود: $e';
   }
 
   @override
-  String get editLlmProvider => 'Edit LLM provider';
+  String get editLlmProvider => 'ویرایش ارائه‌دهندهٔ LLM';
 
   @override
-  String get addLlmProvider => 'Add LLM provider';
+  String get addLlmProvider => 'افزودن ارائه‌دهندهٔ LLM';
 
   @override
-  String get provider => 'Provider';
+  String get provider => 'ارائه‌دهنده';
 
   @override
-  String get baseUrlOpenaiCompatible => 'Base URL (OpenAI-compatible)';
+  String get baseUrlOpenaiCompatible => 'نشانی پایه (سازگار با OpenAI)';
 
   @override
   String leaveEmptyToKeep(Object keyPreview) {
-    return 'Leave empty to keep $keyPreview';
+    return 'برای نگه داشتن $keyPreview خالی بگذارید';
   }
 
   @override
-  String get pasteTheProviderApiKey => 'Paste the provider API key';
+  String get pasteTheProviderApiKey => 'کلید API ارائه‌دهنده را بچسبانید';
 
   @override
-  String get enabled => 'Enabled';
+  String get enabled => 'فعال';
 
   @override
-  String get agentsCanRunOnThisProvider => 'Agents can run on this provider.';
+  String get agentsCanRunOnThisProvider =>
+      'عامل‌ها می‌توانند روی این ارائه‌دهنده اجرا شوند.';
 
   @override
-  String get defaultProvider => 'Default provider';
+  String get defaultProvider => 'ارائه‌دهندهٔ پیش‌فرض';
 
   @override
   String get usedByAgentsCreatedWithoutAn =>
-      'Used by agents created without an explicit provider.';
+      'برای عامل‌هایی که بدون ارائه‌دهندهٔ مشخص ساخته شده‌اند استفاده می‌شود.';
 
   @override
   String get modelsAndTokenPricesCreditsPer =>
-      'Models and token prices (credits per 1M tokens)';
+      'مدل‌ها و قیمت توکن‌ها (اعتبار به‌ازای هر ۱ میلیون توکن)';
 
   @override
-  String get modelId => 'Model id';
+  String get modelId => 'شناسهٔ مدل';
 
   @override
-  String get eGGpt54 => 'e.g. gpt-5.4';
+  String get eGGpt54 => 'مثلاً gpt-5.4';
 
   @override
-  String get inputPrice => 'Input price';
+  String get inputPrice => 'قیمت ورودی';
 
   @override
-  String get outputPrice => 'Output price';
+  String get outputPrice => 'قیمت خروجی';
 
   @override
-  String get removeModel => 'Remove model';
+  String get removeModel => 'حذف مدل';
 
   @override
-  String get addModel => 'Add model';
+  String get addModel => 'افزودن مدل';
 
   @override
-  String get imageGenerationOptional => 'Image generation (optional)';
+  String get imageGenerationOptional => 'ساخت تصویر (اختیاری)';
 
   @override
-  String get imageModel => 'Image model';
+  String get imageModel => 'مدل تصویر';
 
   @override
-  String get eGGptImage1 => 'e.g. gpt-image-1';
+  String get eGGptImage1 => 'مثلاً gpt-image-1';
 
   @override
-  String get creditsImage => 'Credits / image';
+  String get creditsImage => 'اعتبار / تصویر';
 
   @override
-  String get copied => 'Copied';
+  String get copied => 'کپی شد';
 
   @override
   String get letAgentsUsePeopleSOwn =>
-      'Let agents use people\'s own computers?';
+      'به عامل‌ها اجازهٔ استفاده از رایانه‌های شخصی افراد داده شود؟';
 
   @override
   String get peopleCouldThenConnectTheirComputer =>
-      'People could then connect their computer through the desktop app and let their agents run commands and change files in folders they share there. Every command and write is still decided by the policy and confirmed on the computer, but this reaches outside the project computers. Turn it on only if your organization accepts that.';
+      'آنگاه مردم می‌توانند رایانهٔ خود را از طریق برنامهٔ دسکتاپ وصل کنند و به عامل‌هایشان اجازه دهند در پوشه‌هایی که به اشتراک می‌گذارند فرمان اجرا و فایل تغییر دهند. هر فرمان و نوشتن همچنان با سیاست تعیین و روی رایانه تأیید می‌شود، اما این دسترسی از رایانه‌های پروژه فراتر می‌رود. فقط اگر سازمان شما این را می‌پذیرد روشنش کنید.';
 
   @override
-  String get turnOn => 'Turn on';
+  String get turnOn => 'روشن کردن';
 
   @override
-  String get hostAccess => 'Host access';
+  String get hostAccess => 'دسترسی میزبان';
 
   @override
   String get byDefaultAgentsWorkOnlyOn =>
-      'By default agents work only on project computers. Letting them reach people’s own computers through the desktop app is the highest access this node can give.';
+      'به‌طور پیش‌فرض عامل‌ها فقط روی رایانه‌های پروژه کار می‌کنند. اجازه دادن به آن‌ها برای دسترسی به رایانه‌های شخصی افراد از طریق برنامهٔ دسکتاپ، بالاترین سطح دسترسی است که این گره می‌تواند بدهد.';
 
   @override
-  String get agentsMayUsePeopleSOwn => 'Agents may use people’s own computers';
+  String get agentsMayUsePeopleSOwn =>
+      'عامل‌ها می‌توانند از رایانه‌های شخصی افراد استفاده کنند';
 
   @override
   String onComputersConnectedTurningItOff(Object connected) {
-    return 'On · $connected computers connected. Turning it off disconnects them all.';
+    return 'روشن · $connected رایانه متصل. خاموش کردن، همه را قطع می‌کند.';
   }
 
   @override
   String get offTheDefaultAgentsStayOn =>
-      'Off (the default). Agents stay on project computers only.';
+      'خاموش (پیش‌فرض). عامل‌ها فقط روی رایانه‌های پروژه می‌مانند.';
 
   @override
   String get peopleConnectTheirOwnGmailAnd =>
-      'People connect their own Gmail and Calendar with this OAuth client. Their agents read for triage and the morning brief, draft replies and ask before sending.';
+      'مردم Gmail و تقویم خودشان را با این کلاینت OAuth وصل می‌کنند. عامل‌هایشان برای اولویت‌بندی و خلاصهٔ صبحگاهی می‌خوانند، پاسخ پیش‌نویس می‌کنند و پیش از ارسال می‌پرسند.';
 
   @override
   String get talkingToAFakeGoogleDecillion =>
-      'Talking to a fake Google (DECILLION_FAKE_GOOGLE_URL): for development only.';
+      'در حال ارتباط با یک گوگل ساختگی (DECILLION_FAKE_GOOGLE_URL): فقط برای توسعه.';
 
   @override
   String get authorizedRedirectUriAddItTo =>
-      'Authorized redirect URI (add it to the OAuth client)';
+      'نشانی تغییر مسیر مجاز (آن را به کلاینت OAuth اضافه کنید)';
 
   @override
-  String get scopes => 'Scopes';
+  String get scopes => 'دامنه‌های دسترسی';
 
   @override
-  String get offerGoogleToPeople => 'Offer Google to people';
+  String get offerGoogleToPeople => 'پیشنهاد گوگل به مردم';
 
   @override
   String get shownInAppsSoPeopleCan =>
-      'Shown in Apps so people can connect their account.';
+      'در برنامه‌ها نمایش داده می‌شود تا مردم حساب خود را وصل کنند.';
 
   @override
   String get hiddenUntilYouTurnItOn =>
-      'Hidden until you turn it on and save a client.';
+      'تا زمانی که آن را روشن نکنید و یک کلاینت ذخیره نکنید، پنهان است.';
 
   @override
-  String get clientId2 => 'Client ID';
+  String get clientId2 => 'شناسهٔ کلاینت';
 
   @override
-  String get savedLeaveEmptyToKeepIt => 'Saved. Leave empty to keep it.';
+  String get savedLeaveEmptyToKeepIt =>
+      'ذخیره شد. برای نگه داشتن، خالی بگذارید.';
 
   @override
-  String get saveGoogle => 'Save Google';
+  String get saveGoogle => 'ذخیرهٔ گوگل';
 
   @override
   String get peopleLinkTheirTelegramSlackTeams =>
-      'People link their Telegram, Slack, Teams or phone number in Settings → Connections, then talk to their agents, answer approvals and get their brief there.';
+      'مردم تلگرام، اسلک، تیمز یا شمارهٔ تلفن خود را در «تنظیمات ← اتصال‌ها» وصل می‌کنند و سپس همان‌جا با عامل‌هایشان گفتگو می‌کنند، به تأییدها پاسخ می‌دهند و خلاصهٔ خود را می‌گیرند.';
 
   @override
   String theBotIsSetUpIn(Object app_id) {
-    return 'The bot @$app_id is set up in the node\'s environment.';
+    return 'ربات @$app_id در محیط این گره راه‌اندازی شده است.';
   }
 
   @override
   String get setDecillionTelegramBotTokenDecillion =>
-      'Set DECILLION_TELEGRAM_BOT_TOKEN, DECILLION_TELEGRAM_BOT_USERNAME and DECILLION_TELEGRAM_WEBHOOK_SECRET on the node to offer Telegram.';
+      'برای ارائهٔ تلگرام، DECILLION_TELEGRAM_BOT_TOKEN، DECILLION_TELEGRAM_BOT_USERNAME و DECILLION_TELEGRAM_WEBHOOK_SECRET را روی گره تنظیم کنید.';
 
   @override
-  String get onLabel => 'On';
+  String get onLabel => 'روشن';
 
   @override
-  String get peopleCanLinkThisChannel => 'People can link this channel.';
+  String get peopleCanLinkThisChannel =>
+      'مردم می‌توانند این کانال را وصل کنند.';
 
   @override
   String get notOfferedUntilYouTurnIt =>
-      'Not offered until you turn it on and save.';
+      'تا زمانی که آن را روشن نکنید و ذخیره نکنید، ارائه نمی‌شود.';
 
   @override
-  String get eventSubscriptionsUrl => 'Event subscriptions URL';
+  String get eventSubscriptionsUrl => 'نشانی اشتراک رویدادها';
 
   @override
-  String get interactivityUrl => 'Interactivity URL';
+  String get interactivityUrl => 'نشانی تعامل';
 
   @override
-  String get messagingEndpoint => 'Messaging endpoint';
+  String get messagingEndpoint => 'نقطهٔ پایانی پیام‌رسانی';
 
   @override
-  String get incomingMessageWebhook => 'Incoming message webhook';
+  String get incomingMessageWebhook => 'وب‌هوک پیام ورودی';
 
   @override
   String save2(Object value) {
-    return 'Save $value';
+    return 'ذخیرهٔ $value';
   }
 
   @override
   String get connectorHubsAreNotOnThis =>
-      'Connector hubs are not on this Decillion API';
+      'مراکز اتصال در این API دسیلیون نیستند';
 
   @override
-  String get composioAndArcade => 'Composio and Arcade';
+  String get composioAndArcade => 'Composio و Arcade';
 
   @override
   String get connectorHubsBringHundredsOfApps =>
-      'Connector hubs bring hundreds of apps through one MCP server. The node’s key is sent with every call, and each person’s id, so everyone uses their own connected accounts.';
+      'مراکز اتصال با یک سرور MCP صدها برنامه را می‌آورند. کلید گره با هر فراخوانی، همراه با شناسهٔ هر فرد فرستاده می‌شود تا همه از حساب‌های متصل خودشان استفاده کنند.';
 
   @override
-  String get noConnectorHubs => 'No connector hubs';
+  String get noConnectorHubs => 'هیچ مرکز اتصالی نیست';
 
   @override
   String get presetsFromTheNodeAppearHere =>
-      'Presets from the node appear here when available.';
+      'پیش‌تنظیم‌های گره در صورت موجود بودن اینجا نمایش داده می‌شوند.';
 
   @override
-  String get singleSignOn => 'Single sign-on';
+  String get singleSignOn => 'ورود یکپارچه';
 
   @override
   String get openidConnectProvidersOktaEntraId =>
-      'OpenID Connect providers (Okta, Entra ID, Google Workspace, Keycloak…). People of a provider’s email domains sign in through it; with “Required”, only through it.';
+      'ارائه‌دهندگان OpenID Connect (Okta، Entra ID، Google Workspace، Keycloak…). افراد دامنه‌های ایمیل یک ارائه‌دهنده از طریق آن وارد می‌شوند؛ با گزینهٔ «الزامی»، فقط از طریق آن.';
 
   @override
   String get redirectUriRegisterItWithThe =>
-      'Redirect URI (register it with the provider)';
+      'نشانی تغییر مسیر (آن را نزد ارائه‌دهنده ثبت کنید)';
 
   @override
   String get addAnOpenidConnectProviderSo =>
-      'Add an OpenID Connect provider so people can sign in with your directory.';
+      'یک ارائه‌دهندهٔ OpenID Connect اضافه کنید تا مردم با دایرکتوری شما وارد شوند.';
 
   @override
-  String get addAProvider => 'Add a provider';
+  String get addAProvider => 'افزودن ارائه‌دهنده';
 
   @override
   String edit2(Object name) {
-    return 'Edit $name';
+    return 'ویرایش $name';
   }
 
   @override
-  String get slug => 'Slug';
+  String get slug => 'شناسهٔ کوتاه';
 
   @override
-  String get shortIdEGOkta => 'Short id, e.g. okta';
+  String get shortIdEGOkta => 'شناسهٔ کوتاه، مثلاً okta';
 
   @override
-  String get nameShownOnTheSignIn => 'Name shown on the sign-in button';
+  String get nameShownOnTheSignIn => 'نامی که روی دکمهٔ ورود نمایش داده می‌شود';
 
   @override
-  String get issuerUrl => 'Issuer URL';
+  String get issuerUrl => 'نشانی صادرکننده';
 
   @override
-  String get eGHttpsAcmeOktaCom => 'e.g. https://acme.okta.com';
+  String get eGHttpsAcmeOktaCom => 'مثلاً https://acme.okta.com';
 
   @override
-  String get leaveEmptyToKeepIt => 'Leave empty to keep it';
+  String get leaveEmptyToKeepIt => 'برای نگه داشتن، خالی بگذارید';
 
   @override
-  String get emailDomains => 'Email domains';
+  String get emailDomains => 'دامنه‌های ایمیل';
 
   @override
-  String get commaSeparated => 'Comma separated';
+  String get commaSeparated => 'جداشده با ویرگول';
 
   @override
-  String get groupsClaim => 'Groups claim';
+  String get groupsClaim => 'ادعای گروه‌ها';
 
   @override
-  String get administratorGroups => 'Administrator groups';
+  String get administratorGroups => 'گروه‌های مدیر';
 
   @override
-  String get membersBecomeAdministrators => 'Members become administrators';
+  String get membersBecomeAdministrators => 'اعضا مدیر می‌شوند';
 
   @override
-  String get requiredForTheseDomains => 'Required for these domains';
+  String get requiredForTheseDomains => 'برای این دامنه‌ها الزامی است';
 
   @override
   String get peopleOnTheseDomainsCanOnly =>
-      'People on these domains can only sign in this way.';
+      'افراد این دامنه‌ها فقط از این راه می‌توانند وارد شوند.';
 
   @override
   String get offerThisProviderOnTheSign =>
-      'Offer this provider on the sign-in screen.';
+      'این ارائه‌دهنده را در صفحهٔ ورود پیشنهاد دهید.';
 
   @override
-  String get scimToken => 'SCIM token';
+  String get scimToken => 'توکن SCIM';
 
   @override
   String get bearerTokenShownOnceTheOld =>
-      'Bearer token (shown once; the old one stops working)';
+      'توکن Bearer (یک‌بار نمایش داده می‌شود؛ توکن قبلی از کار می‌افتد)';
 
   @override
-  String get done => 'Done';
+  String get done => 'انجام شد';
 
   @override
-  String get organizationName => 'Organization name';
+  String get organizationName => 'نام سازمان';
 
   @override
-  String get emailDomainsCommaSeparated => 'Email domains (comma separated)';
+  String get emailDomainsCommaSeparated => 'دامنه‌های ایمیل (جداشده با ویرگول)';
 
   @override
-  String get directoryScim20 => 'Directory (SCIM 2.0)';
+  String get directoryScim20 => 'دایرکتوری (SCIM 2.0)';
 
   @override
   String get yourIdentityProviderCreatesUpdatesAnd =>
-      'Your identity provider creates, updates and offboards people here. Offboarding disables the account, ends its sessions, revokes its connections and stops its computers.';
+      'ارائه‌دهندهٔ هویت شما افراد را اینجا می‌سازد، به‌روز می‌کند و خارج می‌کند. خارج کردن، حساب را غیرفعال می‌کند، نشست‌ها را پایان می‌دهد، اتصال‌ها را باطل و رایانه‌ها را متوقف می‌کند.';
 
   @override
-  String get newToken => 'New token';
+  String get newToken => 'توکن تازه';
 
   @override
-  String get needsSetup => 'needs setup';
+  String get needsSetup => 'نیازمند راه‌اندازی';
 
   @override
   String get directoryGroupsWhoseMembersAreAdministrators =>
-      'Directory groups whose members are administrators';
+      'گروه‌های دایرکتوری که اعضایشان مدیر هستند';
 
   @override
-  String get organizations => 'Organizations';
+  String get organizations => 'سازمان‌ها';
 
   @override
   String get peopleArePlacedInTheirOrganization =>
-      'People are placed in their organization by email domain, sharing its project.';
+      'افراد بر اساس دامنهٔ ایمیل در سازمان خود قرار می‌گیرند و پروژهٔ آن را به اشتراک می‌گذارند.';
 
   @override
-  String get noOrganizations => 'No organizations';
+  String get noOrganizations => 'سازمانی نیست';
 
   @override
   String get addOneSoPeopleLandIn =>
-      'Add one so people land in a shared project by email domain.';
+      'یکی اضافه کنید تا مردم بر اساس دامنهٔ ایمیل وارد یک پروژهٔ مشترک شوند.';
 
   @override
-  String get workloadIdentitySpiffe => 'Workload identity (SPIFFE)';
+  String get workloadIdentitySpiffe => 'هویت بار کاری (SPIFFE)';
 
   @override
   String get theAgentRuntimeProvesWhoIt =>
-      'The agent runtime proves who it is with a JWT-SVID before the node runs its calls.';
+      'زمان اجرای عامل پیش از اجرای فراخوانی‌هایش با یک JWT-SVID هویت خود را ثابت می‌کند.';
 
   @override
-  String get trustDomain => 'Trust domain';
+  String get trustDomain => 'دامنهٔ اعتماد';
 
   @override
-  String get eGBuddyInternal => 'e.g. buddy.internal';
+  String get eGBuddyInternal => 'مثلاً buddy.internal';
 
   @override
-  String get jwksBundleUrl => 'JWKS bundle URL';
+  String get jwksBundleUrl => 'نشانی بستهٔ JWKS';
 
   @override
-  String get eGHttpSpireOidc8008 => 'e.g. http://spire-oidc:8008/keys';
+  String get eGHttpSpireOidc8008 => 'مثلاً http://spire-oidc:8008/keys';
 
   @override
-  String get audience => 'Audience';
+  String get audience => 'مخاطب';
 
   @override
-  String get requireIt => 'Require it';
+  String get requireIt => 'الزامی کردن';
 
   @override
   String get callsWithoutAValidSvidAre =>
-      'Calls without a valid SVID are refused.';
+      'فراخوانی‌های بدون SVID معتبر رد می‌شوند.';
 
   @override
-  String get optionalForNow => 'Optional for now.';
+  String get optionalForNow => 'فعلاً اختیاری است.';
 
   @override
-  String get saveDirectorySettings => 'Save directory settings';
+  String get saveDirectorySettings => 'ذخیرهٔ تنظیمات دایرکتوری';
 
   @override
-  String get peopleFromTheDirectory => 'People from the directory';
+  String get peopleFromTheDirectory => 'افراد دایرکتوری';
 
   @override
   String provisionedAccounts(Object count) {
-    return '$count provisioned accounts';
+    return '$count حساب تأمین‌شده';
   }
 
   @override
-  String get noDirectoryPeopleYet => 'No directory people yet';
+  String get noDirectoryPeopleYet => 'هنوز فردی از دایرکتوری نیست';
 
   @override
   String get accountsAppearHereOnceYourIdentity =>
-      'Accounts appear here once your identity provider syncs them.';
+      'وقتی ارائه‌دهندهٔ هویت شما حساب‌ها را همگام کند، اینجا نمایش داده می‌شوند.';
 
   @override
   String offboard(Object user_name) {
-    return 'Offboard $user_name?';
+    return '$user_name از سازمان خارج شود؟';
   }
 
   @override
   String get disablesTheAccountNowEndsIts =>
-      'Disables the account now, ends its sessions, revokes its connections and stops its computers.';
+      'حساب را همین حالا غیرفعال می‌کند، نشست‌ها را پایان می‌دهد، اتصال‌ها را باطل و رایانه‌ها را متوقف می‌کند.';
 
   @override
-  String get offboard2 => 'Offboard';
+  String get offboard2 => 'خروج از سازمان';
 
   @override
-  String get modelsByPurpose => 'Models by purpose';
+  String get modelsByPurpose => 'مدل‌ها بر اساس منظور';
 
   @override
-  String get outputPricePer1mTokens => 'Output price per 1M tokens';
+  String get outputPricePer1mTokens => 'قیمت خروجی برای هر ۱ میلیون توکن';
 
   @override
-  String get noPricedModelsYet => 'No priced models yet.';
+  String get noPricedModelsYet => 'هنوز مدل قیمت‌گذاری‌شده‌ای نیست.';
 
   @override
-  String get searchProviderOrModel => 'Search provider or model';
+  String get searchProviderOrModel => 'جستجوی ارائه‌دهنده یا مدل';
 
   @override
-  String get importFromVercel => 'Import from Vercel';
+  String get importFromVercel => 'وارد کردن از Vercel';
 
   @override
-  String get all => 'All';
+  String get all => 'همه';
 
   @override
-  String get needsAPrice => 'Needs a price';
+  String get needsAPrice => 'نیازمند قیمت';
 
   @override
-  String get disabled => 'Disabled';
+  String get disabled => 'غیرفعال';
 
   @override
   String get addAProviderFirstThenAdd =>
-      'Add a provider first, then add its models here.';
+      'ابتدا یک ارائه‌دهنده اضافه کنید، سپس مدل‌های آن را اینجا بیفزایید.';
 
   @override
-  String get noModelsMatch => 'No models match.';
+  String get noModelsMatch => 'هیچ مدلی مطابقت ندارد.';
 
   @override
-  String get model => 'Model';
+  String get model => 'مدل';
 
   @override
-  String get purpose => 'Purpose';
+  String get purpose => 'منظور';
 
   @override
-  String get price => 'Price';
+  String get price => 'قیمت';
 
   @override
-  String get actions => 'Actions';
+  String get actions => 'اقدام‌ها';
 
   @override
-  String get enableModel => 'Enable model';
+  String get enableModel => 'فعال کردن مدل';
 
   @override
-  String get disableModel => 'Disable model';
+  String get disableModel => 'غیرفعال کردن مدل';
 
   @override
-  String get editModel => 'Edit model';
+  String get editModel => 'ویرایش مدل';
 
   @override
-  String get vercelModelsImported => 'Vercel models imported';
+  String get vercelModelsImported => 'مدل‌های Vercel وارد شدند';
 
   @override
   String addedUpdatedUnchangedAtVercelS(
@@ -1508,17 +1503,12 @@ class AppLocalizationsFa extends AppLocalizations {
     Object integer3,
     Object compactDecimal,
   ) {
-    return '$integer added · $integer2 updated · $integer3 unchanged, at Vercel\'s price +$compactDecimal%.';
-  }
-
-  @override
-  String skipped(Object value) {
-    return 'Skipped: $value.';
+    return '$integer افزوده · $integer2 به‌روز · $integer3 بدون تغییر، با قیمت Vercel به‌علاوهٔ $compactDecimal٪.';
   }
 
   @override
   String needAPriceBeforeTheyAre(Object count, Object value, Object value2) {
-    return '$count need a price before they are served: $value$value2';
+    return '$count مورد پیش از ارائه به قیمت نیاز دارند: $value$value2';
   }
 
   @override
@@ -1527,1325 +1517,1310 @@ class AppLocalizationsFa extends AppLocalizations {
     Object value,
     Object value2,
   ) {
-    return '$count imported before are no longer listed by Vercel (kept, remove them if unused): $value$value2';
+    return '$count مورد که پیش‌تر وارد شده بودند دیگر در Vercel فهرست نمی‌شوند (نگه داشته شدند؛ اگر استفاده نمی‌شوند حذفشان کنید): $value$value2';
   }
 
   @override
   String remove2(Object id) {
-    return 'Remove $id?';
+    return '$id حذف شود؟';
   }
 
   @override
   String agentsUsingItWillFallBack(Object name) {
-    return 'Agents using it will fall back to the default model from $name.';
+    return 'عامل‌هایی که از آن استفاده می‌کنند به مدل پیش‌فرض $name برمی‌گردند.';
   }
 
   @override
-  String get fastDecisionModel => 'Fast decision model';
+  String get fastDecisionModel => 'مدل تصمیم سریع';
 
   @override
   String get appSelectionRoutingProgressAndCompletion =>
-      'App selection, routing, progress and completion checks.';
+      'انتخاب برنامه، مسیریابی، پیشرفت و بررسی تکمیل.';
 
   @override
-  String get off => 'Off';
+  String get off => 'خاموش';
 
   @override
   String get decisionsUseTheFastModelBelow =>
-      'Decisions use the fast model below together with each agent’s own model.';
+      'تصمیم‌ها از مدل سریع زیر در کنار مدل خود هر عامل استفاده می‌کنند.';
 
   @override
   String get pickAProviderAndModelBelow =>
-      'Pick a provider and model below to turn it on. Until then every agent decides with its own model.';
+      'برای روشن کردن آن، پایین یک ارائه‌دهنده و مدل انتخاب کنید. تا آن زمان هر عامل با مدل خودش تصمیم می‌گیرد.';
 
   @override
   String get everyAgentDecidesWithItsOwn =>
-      'Every agent decides with its own model.';
+      'هر عامل با مدل خودش تصمیم می‌گیرد.';
 
   @override
-  String get autoApproveLowRiskCalls => 'Auto-approve low-risk calls';
+  String get autoApproveLowRiskCalls => 'تأیید خودکار فراخوانی‌های کم‌خطر';
 
   @override
   String get everyOtherActionStillWaitsFor =>
-      'Every other action still waits for a person; approvals are written to the work log.';
+      'هر اقدام دیگری همچنان منتظر یک فرد می‌ماند؛ تأییدها در گزارش کار ثبت می‌شوند.';
 
   @override
   String get agentsMakeImagesThroughThePlatform =>
-      'Agents make images through the platform\'s image function, never with their own chat model, so any agent can make images. Mark a model \"Image\" on the Models page to offer it here.';
+      'عامل‌ها تصویر را از طریق تابع تصویر پلتفرم می‌سازند، نه با مدل گفتگوی خودشان؛ پس هر عاملی می‌تواند تصویر بسازد. برای عرضهٔ یک مدل اینجا، آن را در صفحهٔ مدل‌ها «تصویر» علامت بزنید.';
 
   @override
   String get imagesAreMadeWithTheModel =>
-      'Images are made with the model below and charged at its prices on the Models page.';
+      'تصاویر با مدل زیر ساخته می‌شوند و با قیمت‌های آن در صفحهٔ مدل‌ها محاسبه می‌شوند.';
 
   @override
   String get pickAProviderAndModelBelow2 =>
-      'Pick a provider and model below to turn it on. Until then agents cannot make images.';
+      'برای روشن کردن آن، پایین یک ارائه‌دهنده و مدل انتخاب کنید. تا آن زمان عامل‌ها نمی‌توانند تصویر بسازند.';
 
   @override
-  String get agentsCannotMakeImages => 'Agents cannot make images.';
+  String get agentsCannotMakeImages => 'عامل‌ها نمی‌توانند تصویر بسازند.';
 
   @override
-  String get liveVoice => 'Live voice';
+  String get liveVoice => 'صدای زنده';
 
   @override
   String get powersTalkOnTheHomeDecillion =>
-      'Powers Talk on the home Decillion assistant sheet: mic → transcription → Decillion assistant → speech. Run deploy/voice (Parakeet V3 + Kokoro) as an OpenAI-compatible provider, mark its models Speech / Transcription, then enable the roles below.';
+      'گفتگوی صوتی را در برگهٔ دستیار Decillion صفحهٔ اصلی راه می‌اندازد: میکروفون ← رونویسی ← دستیار Decillion ← گفتار. deploy/voice (Parakeet V3 + Kokoro) را به‌عنوان یک ارائه‌دهندهٔ سازگار با OpenAI اجرا کنید، مدل‌هایش را «گفتار» و «رونویسی» علامت بزنید و سپس نقش‌های زیر را فعال کنید.';
 
   @override
   String get noEnabledLlmProviderWithAn =>
-      'No enabled LLM provider with an API key yet. Add one under AI › Providers first.';
+      'هنوز هیچ ارائه‌دهندهٔ LLM فعال با کلید API نیست. ابتدا یکی را در «هوش مصنوعی › ارائه‌دهندگان» اضافه کنید.';
 
   @override
   String get eachRoleNeedsAModelMarked =>
-      'Each role needs a model marked for that purpose on AI › Models.';
+      'هر نقش به مدلی نیاز دارد که برای آن منظور در «هوش مصنوعی › مدل‌ها» علامت خورده باشد.';
 
   @override
-  String get transcriptionStt => 'Transcription (STT)';
+  String get transcriptionStt => 'رونویسی (STT)';
 
   @override
   String get turnsThePersonSSpokenAudio =>
-      'Turns the person\'s spoken audio into text before the Decillion assistant answers. Mark a model \"Transcription\" on the Models page (e.g. parakeet-tdt-0.6b-v3).';
+      'صدای گفتاری فرد را پیش از پاسخ دستیار Decillion به متن تبدیل می‌کند. در صفحهٔ مدل‌ها یک مدل را «رونویسی» علامت بزنید (مثلاً parakeet-tdt-0.6b-v3).';
 
   @override
-  String get speechTts => 'Speech (TTS)';
+  String get speechTts => 'گفتار (TTS)';
 
   @override
   String get speaksBuddySReplyAloudMark =>
-      'Speaks Buddy\'s reply aloud. Mark a model \"Speech\" on the Models page (e.g. kokoro). Optional voice name is passed to the provider.';
+      'پاسخ بادی را با صدای بلند می‌خواند. در صفحهٔ مدل‌ها یک مدل را «گفتار» علامت بزنید (مثلاً kokoro). نام صدا (اختیاری) به ارائه‌دهنده ارسال می‌شود.';
 
   @override
-  String get liveRealtime => 'Live (realtime)';
+  String get liveRealtime => 'زنده (بلادرنگ)';
 
   @override
   String get optionalEndToEndRealtimeModel =>
-      'Optional end-to-end realtime model. Leave off when using separate transcription + speech (recommended for the local sidecar).';
+      'مدل بلادرنگ سرتاسری (اختیاری). هنگام استفاده از رونویسی و گفتار جداگانه خاموش بگذارید (برای سایدکار محلی توصیه می‌شود).';
 
   @override
   String get pickAProviderAndModelBelow3 =>
-      'Pick a provider and model below to turn it on.';
+      'برای روشن کردن آن، پایین یک ارائه‌دهنده و مدل انتخاب کنید.';
 
   @override
-  String get roleIsOffTalkWillNot => 'Role is off; Talk will not use it.';
+  String get roleIsOffTalkWillNot =>
+      'این نقش خاموش است؛ گفتگوی صوتی از آن استفاده نمی‌کند.';
 
   @override
-  String get voiceNameOptional => 'Voice name (optional)';
+  String get voiceNameOptional => 'نام صدا (اختیاری)';
 
   @override
   String get afHeartAlloyPuck => 'af_heart, alloy, Puck…';
 
   @override
   String get pressEnterToSaveLeaveBlank =>
-      'Press Enter to save. Leave blank for the model default.';
+      'برای ذخیره Enter بزنید. برای مدل پیش‌فرض خالی بگذارید.';
 
   @override
-  String get noneNotUsed => 'None — not used';
+  String get noneNotUsed => 'هیچ — استفاده نمی‌شود';
 
   @override
   String get thisProviderOffersNoModelFor =>
-      'This provider offers no model for this purpose yet. Mark one for it on the Models page.';
+      'این ارائه‌دهنده هنوز مدلی برای این منظور ندارد. در صفحهٔ مدل‌ها یکی را برای آن علامت بزنید.';
 
   @override
-  String get memoryChatModel => 'Memory chat model';
+  String get memoryChatModel => 'مدل گفتگوی حافظه';
 
   @override
   String get readsEachFinishedConversationAndWrites =>
-      'Reads each finished conversation and writes down preferences, decisions, people, and ways of working.';
+      'هر گفتگوی پایان‌یافته را می‌خواند و ترجیحات، تصمیم‌ها، افراد و روش‌های کار را یادداشت می‌کند.';
 
   @override
-  String get embeddingModel => 'Embedding model';
+  String get embeddingModel => 'مدل تعبیه';
 
   @override
   String get turnsMemoriesIntoVectorsSoAgents =>
-      'Turns memories into vectors so agents find relevant context by meaning. Changing it re-indexes every project.';
+      'حافظه‌ها را به بردار تبدیل می‌کند تا عامل‌ها زمینهٔ مرتبط را از روی معنا پیدا کنند. تغییر آن، نمایهٔ همهٔ پروژه‌ها را دوباره می‌سازد.';
 
   @override
   String get projectsPayForMemoryTokenUse =>
-      'Projects pay for memory token use at the model prices configured on Models, counted against the project budget.';
+      'پروژه‌ها هزینهٔ توکن حافظه را با قیمت مدل‌های تنظیم‌شده در صفحهٔ مدل‌ها می‌پردازند و از بودجهٔ پروژه کسر می‌شود.';
 
   @override
-  String get reIndexEveryProject => 'Re-index every project?';
+  String get reIndexEveryProject => 'نمایهٔ همهٔ پروژه‌ها دوباره ساخته شود؟';
 
   @override
   String get changingTheEmbeddingModelRebuildsEvery =>
-      'Changing the embedding model rebuilds every project’s memory index. Recall is slower until it finishes.';
+      'تغییر مدل تعبیه، نمایهٔ حافظهٔ همهٔ پروژه‌ها را دوباره می‌سازد. تا پایان کار، بازیابی کندتر است.';
 
   @override
-  String get changeModel => 'Change model';
+  String get changeModel => 'تغییر مدل';
 
   @override
-  String get inEffect => 'In effect';
+  String get inEffect => 'در حال اجرا';
 
   @override
-  String get partlyInEffect => 'Partly in effect';
+  String get partlyInEffect => 'تا حدی در حال اجرا';
 
   @override
-  String get notInEffect => 'Not in effect';
+  String get notInEffect => 'در حال اجرا نیست';
 
   @override
   String agentsOnThisNode(Object count) {
-    return '$count agents on this node';
+    return '$count عامل روی این گره';
   }
 
   @override
-  String get importCatalogue => 'Import catalogue';
+  String get importCatalogue => 'وارد کردن فهرست';
 
   @override
-  String get addAgent => 'Add agent';
+  String get addAgent => 'افزودن عامل';
 
   @override
-  String get marketplace => 'Marketplace';
+  String get marketplace => 'بازارچه';
 
   @override
-  String get listed => 'Listed';
+  String get listed => 'فهرست‌شده';
 
   @override
-  String get inReview => 'In review';
+  String get inReview => 'در حال بررسی';
 
   @override
-  String get denied => 'Denied';
+  String get denied => 'ردشده';
 
   @override
-  String get unlisted => 'Unlisted';
+  String get unlisted => 'خارج‌شده از فهرست';
 
   @override
-  String get backboneModels => 'Backbone models';
+  String get backboneModels => 'مدل‌های ستون اصلی';
 
   @override
-  String get noAgentsYet => 'No agents yet.';
+  String get noAgentsYet => 'هنوز عاملی نیست.';
 
   @override
   String get searchAgentNameHandleOwnerModel =>
-      'Search agent name, @handle, owner, model, or fallbacks…';
+      'جستجوی نام عامل، @شناسه، مالک، مدل یا جایگزین‌ها…';
 
   @override
-  String get review => 'Review';
+  String get review => 'بررسی';
 
   @override
   String get noAgentsHaveBeenCreatedOn =>
-      'No agents have been created on this node yet.';
+      'هنوز عاملی روی این گره ساخته نشده است.';
 
   @override
   String get noAgentsMatchThisSearchOr =>
-      'No agents match this search or filter.';
+      'هیچ عاملی با این جستجو یا پالایه مطابقت ندارد.';
 
   @override
-  String get agent => 'Agent';
+  String get agent => 'عامل';
 
   @override
-  String get owner => 'Owner';
+  String get owner => 'مالک';
 
   @override
-  String get backbone => 'Backbone';
+  String get backbone => 'ستون اصلی';
 
   @override
-  String get rate => 'Rate';
+  String get rate => 'نرخ';
 
   @override
-  String get listInMarket => 'List in market';
+  String get listInMarket => 'فهرست کردن در بازار';
 
   @override
-  String get unlist => 'Unlist';
+  String get unlist => 'برداشتن از فهرست';
 
   @override
-  String get apps => 'Apps';
+  String get apps => 'برنامه‌ها';
 
   @override
-  String get fromMcpServers => 'From MCP servers';
+  String get fromMcpServers => 'از سرورهای MCP';
 
   @override
-  String get mcpDirectoryOff => 'MCP directory (off)';
+  String get mcpDirectoryOff => 'فهرست MCP (خاموش)';
 
   @override
-  String get fromTheMcpDirectory => 'From the MCP directory';
+  String get fromTheMcpDirectory => 'از فهرست MCP';
 
   @override
-  String get inTheCatalog => 'In the catalog';
+  String get inTheCatalog => 'در فهرست';
 
   @override
-  String get searchApps => 'Search apps';
+  String get searchApps => 'جستجوی برنامه‌ها';
 
   @override
   String apps2(Object count) {
-    return 'Apps ($count)';
+    return 'برنامه‌ها ($count)';
   }
 
   @override
-  String get noApps => 'No apps';
+  String get noApps => 'برنامه‌ای نیست';
 
   @override
   String get peopleAddAppsFromTheMcp =>
-      'People add apps from the MCP directory in a room’s Apps; add one for everyone by its address.';
+      'مردم از بخش برنامه‌های یک اتاق، برنامه را از فهرست MCP اضافه می‌کنند؛ برای افزودن یک برنامه برای همه، نشانی آن را بدهید.';
 
   @override
-  String get noAppsMatchYourSearch => 'No apps match your search.';
+  String get noAppsMatchYourSearch =>
+      'هیچ برنامه‌ای با جستجوی شما مطابقت ندارد.';
 
   @override
-  String get mcpServer => 'MCP server';
+  String get mcpServer => 'سرور MCP';
 
   @override
-  String get signInClient => 'Sign-in client';
+  String get signInClient => 'کلاینت ورود';
 
   @override
-  String get list => 'List';
+  String get list => 'فهرست';
 
   @override
-  String get authorizationEndpointOptional =>
-      'Authorization endpoint (optional)';
+  String get authorizationEndpointOptional => 'نقطهٔ پایانی مجوز (اختیاری)';
 
   @override
-  String get tokenEndpointOptional => 'Token endpoint (optional)';
+  String get tokenEndpointOptional => 'نقطهٔ پایانی توکن (اختیاری)';
 
   @override
-  String get scopesOptional => 'Scopes (optional)';
+  String get scopesOptional => 'دامنه‌ها (اختیاری)';
 
   @override
   String get extraSignInParametersOptionalName =>
-      'Extra sign-in parameters (optional, name=value&…)';
+      'پارامترهای اضافی ورود (اختیاری، name=value&…)';
 
   @override
   String signInClientFor(Object name) {
-    return 'Sign-in client for $name';
+    return 'کلاینت ورود برای $name';
   }
 
   @override
   String get forAProviderThatWillNot =>
-      'For a provider that will not register Buddy by itself: create an OAuth client there, then save it here. People sign in with it; its secret stays on the node.';
+      'برای ارائه‌دهنده‌ای که بادی را خودش ثبت نمی‌کند: همان‌جا یک کلاینت OAuth بسازید و اینجا ذخیره کنید. مردم با آن وارد می‌شوند؛ رمز آن روی گره می‌ماند.';
 
   @override
-  String get redirectAddress => 'Redirect address';
+  String get redirectAddress => 'نشانی تغییر مسیر';
 
   @override
-  String get savedTypeANewOneTo => 'Saved. Type a new one to replace it';
+  String get savedTypeANewOneTo =>
+      'ذخیره شد. برای جایگزینی، مقدار تازه‌ای بنویسید';
 
   @override
-  String get removeClient => 'Remove client';
+  String get removeClient => 'حذف کلاینت';
 
   @override
-  String get reviewStatus => 'Review status';
+  String get reviewStatus => 'وضعیت بررسی';
 
   @override
-  String get pending => 'Pending';
+  String get pending => 'در انتظار';
 
   @override
-  String get approved => 'Approved';
+  String get approved => 'تأییدشده';
 
   @override
-  String get mostOfferedSkills => 'Most offered skills';
+  String get mostOfferedSkills => 'پرعرضه‌ترین مهارت‌ها';
 
   @override
-  String get nobodyListsSkillsYet => 'Nobody lists skills yet.';
+  String get nobodyListsSkillsYet => 'هنوز کسی مهارتی ثبت نکرده است.';
 
   @override
-  String get searchNameUsernameOrSkills => 'Search name, username, or skills';
+  String get searchNameUsernameOrSkills => 'جستجوی نام، نام کاربری یا مهارت‌ها';
 
   @override
   String get noHireableTalentMatchesThisStatus =>
-      'No hireable talent matches this status.';
+      'هیچ استعداد قابل‌استخدامی با این وضعیت مطابقت ندارد.';
 
   @override
-  String get noPeopleMatchYourSearch => 'No people match your search.';
+  String get noPeopleMatchYourSearch => 'هیچ فردی با جستجوی شما مطابقت ندارد.';
 
   @override
-  String get person => 'Person';
+  String get person => 'فرد';
 
   @override
-  String get skills => 'Skills';
+  String get skills => 'مهارت‌ها';
 
   @override
-  String get status => 'Status';
+  String get status => 'وضعیت';
 
   @override
-  String get approve => 'Approve';
+  String get approve => 'تأیید';
 
   @override
-  String get deny => 'Deny';
+  String get deny => 'رد کردن';
 
   @override
   String hour(Object amount) {
-    return '\$$amount / hour';
+    return '\$$amount / ساعت';
   }
 
   @override
   String month(Object amount) {
-    return '\$$amount / month';
+    return '\$$amount / ماه';
   }
 
   @override
   String fixed(Object amount) {
-    return '\$$amount fixed';
+    return '\$$amount ثابت';
   }
 
   @override
-  String get openRequests => 'Open requests';
+  String get openRequests => 'درخواست‌های باز';
 
   @override
-  String get whatPartnersReadNow => 'What partners read now';
+  String get whatPartnersReadNow => 'آنچه شرکا اکنون می‌خوانند';
 
   @override
-  String get takenDown => 'Taken down';
+  String get takenDown => 'برداشته‌شده';
 
   @override
-  String get removedByAnAdmin => 'Removed by an admin';
+  String get removedByAnAdmin => 'توسط مدیر حذف شد';
 
   @override
-  String get partnerKeys => 'Partner keys';
+  String get partnerKeys => 'کلیدهای شریک';
 
   @override
   String get searchTitleCategoryCompanyOrPoster =>
-      'Search title, category, company or poster';
+      'جستجوی عنوان، دسته، شرکت یا ثبت‌کننده';
 
   @override
-  String get open => 'Open';
+  String get open => 'باز کردن';
 
   @override
-  String get closed => 'Closed';
+  String get closed => 'بسته';
 
   @override
-  String get deleted => 'Deleted';
+  String get deleted => 'حذف‌شده';
 
   @override
-  String get requests => 'Requests';
+  String get requests => 'درخواست‌ها';
 
   @override
-  String get noRequests => 'No requests';
+  String get noRequests => 'درخواستی نیست';
 
   @override
   String get jobsPeoplePostForTalentShow =>
-      'Jobs people post for talent show up here.';
+      'کارهایی که مردم برای استعدادها ثبت می‌کنند اینجا نمایش داده می‌شود.';
 
   @override
-  String get company => 'Company';
+  String get company => 'شرکت';
 
   @override
-  String get timeline => 'Timeline';
+  String get timeline => 'زمان‌بندی';
 
   @override
-  String get restore => 'Restore';
+  String get restore => 'بازیابی';
 
   @override
-  String get takeDown => 'Take down';
+  String get takeDown => 'برداشتن';
 
   @override
   String get partnersReadTheOpenRequestsOn =>
-      'Partners read the open requests on the developer host: GET /v1/partner/talent-requests with Authorization: Bearer pk_live_….';
+      'شرکا درخواست‌های باز را روی میزبان توسعه‌دهنده می‌خوانند: GET /v1/partner/talent-requests همراه با Authorization: Bearer pk_live_….';
 
   @override
-  String get newPartnerKey => 'New partner key';
+  String get newPartnerKey => 'کلید شریک تازه';
 
   @override
-  String get noPartnerKeysYet => 'No partner keys yet.';
+  String get noPartnerKeysYet => 'هنوز کلید شریکی نیست.';
 
   @override
-  String callsLastUsed(
-    Object prefix,
-    Object last4,
-    Object integer,
-    Object date,
-  ) {
-    return '$prefix…$last4 · $integer calls · last used $date';
-  }
+  String get revoke => 'ابطال';
 
   @override
-  String get revoke => 'Revoke';
+  String get partnerName => 'نام شریک';
 
   @override
-  String get partnerName => 'Partner name';
+  String get acmeRecruiting => 'شرکت استخدامی نمونه';
 
   @override
-  String get acmeRecruiting => 'Acme Recruiting';
-
-  @override
-  String get copyTheKeyNow => 'Copy the key now';
+  String get copyTheKeyNow => 'همین حالا کلید را کپی کنید';
 
   @override
   String get itIsShownOnlyThisOnce =>
-      'It is shown only this once. Give it to the partner; only its last four characters are kept.';
+      'فقط همین یک‌بار نمایش داده می‌شود. آن را به شریک بدهید؛ فقط چهار نویسهٔ آخر آن نگه داشته می‌شود.';
 
   @override
   String revoke2(Object name) {
-    return 'Revoke $name?';
+    return '$name ابطال شود؟';
   }
 
   @override
   String get thePartnerCanNoLongerRead =>
-      'The partner can no longer read requests with it. This cannot be undone.';
+      'شریک دیگر نمی‌تواند با آن درخواست‌ها را بخواند. این کار بازگشت‌پذیر نیست.';
 
   @override
   String workingWithToReview(Object warn) {
-    return 'Working, with $warn to review';
+    return 'کار می‌کند، با $warn مورد برای بررسی';
   }
 
   @override
-  String get healthyDeployment => 'Healthy deployment';
+  String get healthyDeployment => 'استقرار سالم';
 
   @override
   String get reCheckTheDeploymentToLoad =>
-      'Re-check the deployment to load live configuration checks.';
+      'برای بارگیری بررسی‌های زندهٔ پیکربندی، استقرار را دوباره بررسی کنید.';
 
   @override
   String checkedSecretsAreNeverShownOnly(Object date) {
-    return 'Checked $date. Secrets are never shown, only whether they are set.';
+    return 'بررسی‌شده در $date. رمزها هرگز نمایش داده نمی‌شوند، فقط اینکه تنظیم شده‌اند یا نه.';
   }
 
   @override
-  String get healthy => 'Healthy';
+  String get healthy => 'سالم';
 
   @override
-  String get worthALook => 'Worth a look';
+  String get worthALook => 'ارزش یک نگاه دارد';
 
   @override
-  String get needFixing => 'Need fixing';
+  String get needFixing => 'نیازمند رفع';
 
   @override
-  String get brokenOrUnsafe => 'Broken or unsafe';
+  String get brokenOrUnsafe => 'خراب یا ناامن';
 
   @override
-  String get nothingBroken => 'Nothing broken';
+  String get nothingBroken => 'چیزی خراب نیست';
 
   @override
-  String get worksButSomethingIsUnset => 'Works, but something is unset';
+  String get worksButSomethingIsUnset => 'کار می‌کند اما چیزی تنظیم نشده';
 
   @override
-  String get noHealthReport => 'No health report';
+  String get noHealthReport => 'گزارش سلامتی نیست';
 
   @override
   String live(Object period) {
-    return 'Live · $period';
+    return 'زنده · $period';
   }
 
   @override
-  String get paused => 'Paused';
+  String get paused => 'متوقف‌شده';
 
   @override
-  String get resources => 'Resources';
+  String get resources => 'منابع';
 
   @override
-  String get cpuLoad => 'CPU load';
+  String get cpuLoad => 'بار CPU';
 
   @override
-  String get memory => 'Memory';
+  String get memory => 'حافظه';
 
   @override
-  String get disk => 'Disk';
+  String get disk => 'دیسک';
 
   @override
-  String get modules => 'Modules';
+  String get modules => 'ماژول‌ها';
 
   @override
-  String get uptime => 'Uptime';
+  String get uptime => 'مدت فعالیت';
 
   @override
-  String get runtime => 'Runtime';
+  String get runtime => 'زمان اجرا';
 
   @override
   String process(Object bytes) {
-    return 'Process $bytes';
+    return 'فرایند $bytes';
   }
 
   @override
   String ofProcess(Object bytes, Object bytes2, Object bytes3) {
-    return '$bytes of $bytes2 · process $bytes3';
+    return '$bytes از $bytes2 · فرایند $bytes3';
   }
 
   @override
-  String get moduleHealth => 'Module health';
+  String get moduleHealth => 'سلامت ماژول‌ها';
 
   @override
-  String get noTelemetryYet => 'No telemetry yet.';
+  String get noTelemetryYet => 'هنوز تله‌متری‌ای نیست.';
 
   @override
-  String get mesh => 'Mesh';
+  String get mesh => 'مش';
 
   @override
   String get thisNodeIsNotFederatedWith =>
-      'This node is not federated with any other.';
+      'این گره با گرهٔ دیگری فدره نشده است.';
 
   @override
   String lastSeen(Object value, Object date) {
-    return '$value · last seen $date';
+    return '$value · آخرین بازدید $date';
   }
 
   @override
   String adapters(Object value) {
-    return 'Adapters · $value';
+    return 'آداپتورها · $value';
   }
 
   @override
-  String get actionNamespaces => 'Action namespaces';
+  String get actionNamespaces => 'فضاهای نام اقدام';
 
   @override
-  String get loaded => 'Loaded';
+  String get loaded => 'بارگیری‌شده';
 
   @override
-  String get activeAdapters => 'Active adapters';
+  String get activeAdapters => 'آداپتورهای فعال';
 
   @override
-  String get errors => 'Errors';
+  String get errors => 'خطاها';
 
   @override
-  String get searchNamespacesAndAdapters => 'Search namespaces and adapters';
+  String get searchNamespacesAndAdapters => 'جستجوی فضاهای نام و آداپتورها';
 
   @override
-  String get namespaces => 'Namespaces';
+  String get namespaces => 'فضاهای نام';
 
   @override
-  String get adapters2 => 'Adapters';
+  String get adapters2 => 'آداپتورها';
 
   @override
-  String get withErrors => 'With errors';
+  String get withErrors => 'دارای خطا';
 
   @override
-  String get active => 'Active';
+  String get active => 'فعال';
 
   @override
-  String get makeActive => 'Make active';
+  String get makeActive => 'فعال کردن';
 
   @override
   String unload(Object name) {
-    return 'Unload $name?';
+    return '$name خارج شود؟';
   }
 
   @override
   String get itsActionsStopAnsweringUntilIt =>
-      'Its actions stop answering until it is loaded again.';
+      'تا زمانی که دوباره بارگیری نشود، اقدام‌های آن پاسخ نمی‌دهند.';
 
   @override
-  String get unload2 => 'Unload';
+  String get unload2 => 'خارج کردن';
 
   @override
-  String get noModulesMatch => 'No modules match';
+  String get noModulesMatch => 'هیچ ماژولی مطابقت ندارد';
 
   @override
   String get tryADifferentNamespaceOrAdapter =>
-      'Try a different namespace or adapter name.';
+      'نام فضای نام یا آداپتور دیگری را امتحان کنید.';
 
   @override
-  String get info => 'Info';
+  String get info => 'اطلاعات';
 
   @override
-  String get warnings => 'Warnings';
+  String get warnings => 'هشدارها';
 
   @override
-  String get copyFilteredLog => 'Copy filtered log';
+  String get copyFilteredLog => 'کپی گزارش پالایش‌شده';
 
   @override
-  String get filteredLogCopied => 'Filtered log copied';
+  String get filteredLogCopied => 'گزارش پالایش‌شده کپی شد';
 
   @override
-  String get eventsPerMinute => 'Events per minute';
+  String get eventsPerMinute => 'رویداد در دقیقه';
 
   @override
-  String get filterByText => 'Filter by text…';
+  String get filterByText => 'پالایش با متن…';
 
   @override
   String get noLinesYetForThisFilter =>
-      'No lines yet for this filter. Reproduce the problem, then refresh.';
-
-  @override
-  String updated(Object value, Object value2) {
-    return 'Updated $value$value2';
-  }
+      'هنوز خطی برای این پالایه نیست. مشکل را بازتولید کنید و سپس بازآوری کنید.';
 
   @override
   String started2(Object id, Object date) {
-    return '$id · started $date';
+    return '$id · شروع $date';
   }
 
   @override
-  String get openProject => 'Open project';
+  String get openProject => 'باز کردن پروژه';
 
   @override
-  String get terminate => 'Terminate';
+  String get terminate => 'خاتمه دادن';
 
   @override
-  String get runningNow => 'Running now';
+  String get runningNow => 'اکنون در حال اجرا';
 
   @override
-  String everyOneIsBilledBy(Object value) {
-    return 'Every one is billed by $value.';
-  }
+  String get noneRunning => 'هیچ‌کدام در حال اجرا نیست';
 
   @override
-  String get noneRunning => 'None running';
+  String get projectsComputers => 'رایانه‌های پروژه‌ها';
 
   @override
-  String get projectsComputers => 'Projects\' computers';
-
-  @override
-  String get notUsedByAProject => 'Not used by a project';
+  String get notUsedByAProject => 'توسط هیچ پروژه‌ای استفاده نمی‌شود';
 
   @override
   String get everyRunningMachineBelongsToA =>
-      'Every running machine belongs to a project.';
+      'هر ماشین در حال اجرا متعلق به یک پروژه است.';
 
   @override
   String get runningWithoutAProjectCheckThese =>
-      'Running without a project: check these';
+      'بدون پروژه در حال اجراست: این‌ها را بررسی کنید';
 
   @override
   String get theseRunAtTheProviderBut =>
-      'These run at the provider but no project on this node uses them.';
+      'این‌ها نزد ارائه‌دهنده اجرا می‌شوند اما هیچ پروژه‌ای روی این گره از آن‌ها استفاده نمی‌کند.';
 
   @override
-  String get none => 'None';
+  String get none => 'هیچ‌کدام';
 
   @override
   String get noProjectComputerIsRunningRight =>
-      'No project computer is running right now.';
+      'اکنون هیچ رایانهٔ پروژه‌ای در حال اجرا نیست.';
 
   @override
-  String get terminateThisMachine => 'Terminate this machine?';
+  String get terminateThisMachine => 'این ماشین خاتمه یابد؟';
 
   @override
   String runsAtTheProviderWithoutA(Object id) {
-    return '$id runs at the provider without a project on this node. Terminating it stops its billing and deletes it; this cannot be undone.';
+    return '$id نزد ارائه‌دهنده بدون پروژه‌ای روی این گره اجرا می‌شود. خاتمه دادن آن، صورتحساب را متوقف و آن را حذف می‌کند؛ این کار بازگشت‌پذیر نیست.';
   }
 
   @override
-  String get volumes => 'Volumes';
+  String get volumes => 'حجم‌ها';
 
   @override
-  String get holdingAProjectSFiles => 'Holding a project\'s files';
+  String get holdingAProjectSFiles => 'نگه‌دارندهٔ فایل‌های یک پروژه';
 
   @override
-  String get withNoProject => 'With no project';
+  String get withNoProject => 'بدون پروژه';
 
   @override
   String get leftFromDeletedProjectsOrNot =>
-      'Left from deleted projects, or not this node\'s';
+      'بازمانده از پروژه‌های حذف‌شده یا متعلق به این گره نیست';
 
   @override
   String get searchByProjectVolumeNameOr =>
-      'Search by project, volume name or id';
+      'جستجو بر اساس پروژه، نام حجم یا شناسه';
 
   @override
   String projects(Object count) {
-    return 'Projects ($count)';
+    return 'پروژه‌ها ($count)';
   }
 
   @override
-  String get noVolumeHoldsAProjectS => 'No volume holds a project\'s files.';
+  String get noVolumeHoldsAProjectS =>
+      'هیچ حجمی فایل‌های یک پروژه را نگه نمی‌دارد.';
 
   @override
   String noProject(Object count) {
-    return 'No project ($count)';
+    return 'بدون پروژه ($count)';
   }
 
   @override
   String get nothingOnThisNodeUsesThese =>
-      'Nothing on this node uses these. Remove them at the provider only after checking they are not needed.';
+      'هیچ چیز در این گره از این‌ها استفاده نمی‌کند. فقط پس از اطمینان از اینکه لازم نیستند، آن‌ها را نزد ارائه‌دهنده حذف کنید.';
 
   @override
-  String get shownInTheMarket => 'Shown in the market';
+  String get shownInTheMarket => 'در بازار نمایش داده می‌شود';
 
   @override
   String get tapACategoryBelowToTurn =>
-      'Tap a category below to turn it on or off.';
+      'برای روشن یا خاموش کردن، روی یک دستهٔ زیر بزنید.';
 
   @override
-  String get custom => 'Custom';
+  String get custom => 'سفارشی';
 
   @override
-  String get addedForThisNode => 'Added for this node';
+  String get addedForThisNode => 'برای این گره افزوده شده';
 
   @override
-  String get filterCategories => 'Filter categories';
+  String get filterCategories => 'پالایش دسته‌ها';
 
   @override
-  String get addCategory => 'Add category';
+  String get addCategory => 'افزودن دسته';
 
   @override
   String get selectedCategoriesAreOfferedWhenListing =>
-      'Selected categories are offered when listing an agent.';
+      'دسته‌های انتخاب‌شده هنگام فهرست کردن یک عامل پیشنهاد می‌شوند.';
 
   @override
   String get noCustomCategoriesYetAddOne =>
-      'No custom categories yet. Add one for a niche your node serves.';
+      'هنوز دستهٔ سفارشی نیست. برای حوزه‌ای که گره شما خدمت می‌دهد یکی اضافه کنید.';
 
   @override
-  String get noCustomCategoryMatches => 'No custom category matches.';
+  String get noCustomCategoryMatches => 'هیچ دستهٔ سفارشی مطابقت ندارد.';
 
   @override
-  String get eGRealEstate => 'e.g. Real estate';
+  String get eGRealEstate => 'مثلاً املاک';
 
   @override
   String get enterTheProviderModelIdAnd =>
-      'Enter the provider model id and valid dollar prices (up to six decimals).';
+      'شناسهٔ مدل ارائه‌دهنده و قیمت‌های دلاری معتبر (تا شش رقم اعشار) را وارد کنید.';
 
   @override
   String aDollarAmountEG0(Object quoted) {
-    return '$quoted: a dollar amount, e.g. 0.04.';
+    return '$quoted: مبلغ به دلار، مثلاً ۰٫۰۴.';
   }
 
   @override
   String isAlreadyListed(Object modelId) {
-    return '$modelId is already listed.';
+    return '$modelId از قبل فهرست شده است.';
   }
 
   @override
   String couldNotSaveModel(Object error) {
-    return 'Could not save model: $error';
+    return 'مدل ذخیره نشد: $error';
   }
 
   @override
   String get agentsCanUseThisAsTheir =>
-      'Agents can use this as their main reasoning model.';
+      'عامل‌ها می‌توانند از این به‌عنوان مدل استدلال اصلی خود استفاده کنند.';
 
   @override
   String get usedForAppSelectionRoutingProgress =>
-      'Used for app selection, routing, progress, and completion checks. Agents cannot use it as their main model.';
+      'برای انتخاب برنامه، مسیریابی، پیشرفت و بررسی تکمیل استفاده می‌شود. عامل‌ها نمی‌توانند از آن به‌عنوان مدل اصلی استفاده کنند.';
 
   @override
   String get turnsMemoriesIntoVectorsForSemantic =>
-      'Turns memories into vectors for semantic recall. Agents cannot use it as their main model.';
+      'حافظه‌ها را برای بازیابی معنایی به بردار تبدیل می‌کند. عامل‌ها نمی‌توانند از آن به‌عنوان مدل اصلی استفاده کنند.';
 
   @override
   String get makesImagesTheNodeSImage =>
-      'Makes images: the node\'s image model and the developer API. Priced per image, by its tokens, or both.';
+      'تصویر می‌سازد: مدل تصویر گره و API توسعه‌دهنده. قیمت‌گذاری به‌ازای هر تصویر، بر پایهٔ توکن‌ها یا هر دو.';
 
   @override
   String get makesVideosForTheDeveloperApi =>
-      'Makes videos for the developer API, priced per second.';
+      'برای API توسعه‌دهنده ویدیو می‌سازد، با قیمت‌گذاری به‌ازای هر ثانیه.';
 
   @override
   String get turnsTextIntoSpeechForTalk =>
-      'Turns text into speech for Talk (Admin → AI → Voice) and the developer API, priced per character.';
+      'متن را برای «گفتگو» (مدیر ← هوش مصنوعی ← صدا) و API توسعه‌دهنده به گفتار تبدیل می‌کند، با قیمت‌گذاری به‌ازای هر نویسه.';
 
   @override
   String get turnsAudioIntoTextForTalk =>
-      'Turns audio into text for Talk (Admin → AI → Voice) and the developer API, priced per minute.';
+      'صدا را برای «گفتگو» (مدیر ← هوش مصنوعی ← صدا) و API توسعه‌دهنده به متن تبدیل می‌کند، با قیمت‌گذاری به‌ازای هر دقیقه.';
 
   @override
   String get optionalRealtimeSpeechToSpeechModel =>
-      'Optional realtime speech-to-speech model for Talk. Prefer separate Speech + Transcription for the local sidecar.';
+      'مدل اختیاری گفتار-به-گفتار بی‌درنگ برای «گفتگو». برای سایدکار محلی، گفتار و رونویسی جداگانه ترجیح داده می‌شود.';
 
   @override
   String get reranksSearchResultsForTheDeveloper =>
-      'Reranks search results for the developer API, priced per search.';
+      'نتایج جستجو را برای API توسعه‌دهنده دوباره رتبه‌بندی می‌کند، با قیمت‌گذاری به‌ازای هر جستجو.';
 
   @override
   String importedFromAtItsPriceTyping(Object source, Object compactDecimal) {
-    return 'Imported from $source at its price +$compactDecimal%. Typing a price here sets it by hand.';
+    return 'واردشده از $source با قیمت آن به‌علاوهٔ $compactDecimal٪. نوشتن قیمت در اینجا آن را دستی تعیین می‌کند.';
   }
 
   @override
   String importedFrom(Object source) {
-    return 'Imported from $source.';
+    return 'واردشده از $source.';
   }
 
   @override
-  String get exactlyAsTheProviderNamesIt => 'Exactly as the provider names it.';
+  String get exactlyAsTheProviderNamesIt =>
+      'دقیقاً همان‌طور که ارائه‌دهنده نامیده است.';
 
   @override
-  String get displayNameOptional => 'Display name (optional)';
+  String get displayNameOptional => 'نام نمایشی (اختیاری)';
 
   @override
-  String get whatThisModelIsFor => 'What this model is for';
+  String get whatThisModelIsFor => 'این مدل برای چه کاری است';
 
   @override
-  String get agentModel => 'Agent model';
+  String get agentModel => 'مدل عامل';
 
   @override
-  String get input1mTokens => 'Input \$/1M tokens';
+  String get input1mTokens => 'ورودی \$ به‌ازای ۱ میلیون توکن';
 
   @override
-  String get output1mTokens => 'Output \$/1M tokens';
+  String get output1mTokens => 'خروجی \$ به‌ازای ۱ میلیون توکن';
 
   @override
-  String get offered => 'Offered';
+  String get offered => 'عرضه‌شده';
 
   @override
   String get hiddenFromNewAgentsThePickers =>
-      'Hidden from new agents, the pickers and the developer API. Agents already on it keep running.';
+      'از عامل‌های تازه، انتخاب‌گرها و API توسعه‌دهنده پنهان است. عامل‌هایی که از قبل از آن استفاده می‌کنند به کار ادامه می‌دهند.';
 
   @override
   String get offeredForNewAgentsThePickers =>
-      'Offered for new agents, the pickers and the developer API.';
+      'برای عامل‌های تازه، انتخاب‌گرها و API توسعه‌دهنده عرضه می‌شود.';
 
   @override
-  String get saving => 'Saving…';
+  String get saving => 'در حال ذخیره…';
 
   @override
   String get enterAMarkupBetween0And =>
-      'Enter a markup between 0 and 1000 percent, e.g. 20.';
+      'حاشیهٔ سودی بین ۰ تا ۱۰۰۰ درصد وارد کنید، مثلاً ۲۰.';
 
   @override
   String get bringsVercelAiGatewaySModels =>
-      'Brings Vercel AI Gateway\'s models in at Vercel\'s price plus your markup. Importing again updates them in place; prices you typed by hand stay.';
+      'مدل‌های Vercel AI Gateway را با قیمت Vercel به‌علاوهٔ حاشیهٔ سود شما وارد می‌کند. وارد کردن دوباره آن‌ها را سر جایشان به‌روز می‌کند؛ قیمت‌هایی که دستی نوشته‌اید می‌مانند.';
 
   @override
-  String get into => 'Into';
+  String get into => 'در';
 
   @override
-  String get markup => 'Markup';
+  String get markup => 'حاشیهٔ سود';
 
   @override
-  String get importLabel => 'Import';
+  String get importLabel => 'وارد کردن';
 
   @override
-  String get youHaveUnsavedChanges => 'You have unsaved changes';
+  String get youHaveUnsavedChanges => 'تغییرات ذخیره‌نشده دارید';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'بازنشانی';
 
   @override
   String anHour(Object hint, Object value) {
-    return '$hint · \$$value an hour';
+    return '$hint · \$$value در ساعت';
   }
 
   @override
-  String get min => '\$ / min';
+  String get min => '\$ / دقیقه';
 
   @override
   String crMin(Object compactDecimal, Object unit) {
-    return '$compactDecimal cr / $unit / min';
+    return '$compactDecimal اعتبار / $unit / دقیقه';
   }
 
   @override
-  String get agentTime => 'Agent time';
+  String get agentTime => 'زمان عامل';
 
   @override
-  String get projectComputer => 'Project computer';
+  String get projectComputer => 'رایانهٔ پروژه';
 
   @override
-  String get anHourOfBusyWorkCosts => 'An hour of busy work costs a user';
+  String get anHourOfBusyWorkCosts => 'یک ساعت کار فشرده برای کاربر هزینه دارد';
 
   @override
   String get agentTimeItsProjectComputerAnd =>
-      'Agent time, its project computer and apps, before model tokens. Credits are shown at 100 per \$1.';
+      'زمان عامل، رایانه و برنامه‌های پروژه، پیش از توکن‌های مدل. اعتبار به نرخ ۱۰۰ در ازای هر ۱ دلار نمایش داده می‌شود.';
 
   @override
-  String get baseRates => 'Base rates';
+  String get baseRates => 'نرخ‌های پایه';
 
   @override
-  String get whatUsersPayPerMinute => 'What users pay per minute.';
+  String get whatUsersPayPerMinute => 'آنچه کاربران در هر دقیقه می‌پردازند.';
 
   @override
-  String get whileAnAgentWorks => 'While an agent works';
+  String get whileAnAgentWorks => 'هنگام کار یک عامل';
 
   @override
-  String get whileTheComputerIsAwake => 'While the computer is awake';
+  String get whileTheComputerIsAwake => 'هنگام بیدار بودن رایانه';
 
   @override
-  String get whileOneRuns => 'While one runs';
+  String get whileOneRuns => 'هنگام اجرای یکی';
 
   @override
-  String get developerStorage => 'Developer storage';
+  String get developerStorage => 'فضای ذخیرهٔ توسعه‌دهنده';
 
   @override
   String get whatADeveloperApiOrganizationPays =>
-      'What a developer API organization pays for each GB it keeps in Storage, per month.';
+      'آنچه یک سازمان API توسعه‌دهنده برای هر گیگابایتی که در فضای ذخیره نگه می‌دارد در ماه می‌پردازد.';
 
   @override
-  String get storage => 'Storage';
+  String get storage => 'ذخیره‌سازی';
 
   @override
-  String get gbMonth => '\$ / GB-month';
+  String get gbMonth => '\$ / گیگابایت‌ماه';
 
   @override
-  String get free => 'Free';
+  String get free => 'رایگان';
 
   @override
-  String get modelTokens => 'Model tokens';
+  String get modelTokens => 'توکن‌های مدل';
 
   @override
   String get inputAndOutputPricesAreSet =>
-      'Input and output prices are set per model.';
+      'قیمت ورودی و خروجی برای هر مدل جداگانه تعیین می‌شود.';
 
   @override
-  String get editModelPrices => 'Edit model prices';
+  String get editModelPrices => 'ویرایش قیمت مدل';
 
   @override
-  String get perResourceRates => 'Per-resource rates';
+  String get perResourceRates => 'نرخ به‌ازای هر منبع';
 
   @override
   String get chargeExtraForEachVcpuGb =>
-      'Charge extra for each vCPU, GB of RAM and GB of disk. Off means flat pricing.';
+      'برای هر vCPU، هر گیگابایت RAM و هر گیگابایت دیسک هزینهٔ بیشتری بگیرید. خاموش یعنی قیمت ثابت.';
 
   @override
   String get extraCreditsPerMinutePerUnit =>
-      'Extra credits per minute, per unit.';
+      'اعتبار اضافه در هر دقیقه، برای هر واحد.';
 
   @override
-  String get automatic => 'Automatic';
+  String get automatic => 'خودکار';
 
   @override
   String reserveBilledCeiling(Object value, Object size, Object value2) {
-    return 'reserve $value · billed $size · ceiling $value2';
+    return 'ذخیره $value · صورتحساب $size · سقف $value2';
   }
 
   @override
-  String get reserve => 'Reserve';
+  String get reserve => 'ذخیره';
 
   @override
-  String get billed => 'Billed';
+  String get billed => 'صورتحساب‌شده';
 
   @override
-  String get burst => 'Burst';
+  String get burst => 'جهش';
 
   @override
-  String get atAGlance => 'At a glance';
+  String get atAGlance => 'در یک نگاه';
 
   @override
   String get fromTheIdleReserveThroughThe =>
-      'From the idle reserve, through the billed size, up to the burst ceiling.';
+      'از ذخیرهٔ بیکاری، تا اندازهٔ صورتحساب، تا سقف جهش.';
 
   @override
-  String get billedSize => 'Billed size';
+  String get billedSize => 'اندازهٔ صورتحساب';
 
   @override
   String get whatAProjectSComputerIs =>
-      'What a project\'s computer is sold at and created with.';
+      'قیمت فروش و پیکربندی ساخت رایانهٔ یک پروژه.';
 
   @override
-  String get idleReserve => 'Idle reserve';
+  String get idleReserve => 'ذخیرهٔ بیکاری';
 
   @override
   String get theShareGuaranteedAndBilledWhile =>
-      'The share guaranteed and billed while a computer is awake and quiet.';
+      'سهم تضمین‌شده که در زمان بیدار و آرام بودن رایانه صورتحساب می‌شود.';
 
   @override
-  String get ceiling => 'Ceiling';
+  String get ceiling => 'سقف';
 
   @override
-  String get theMostABusyComputerCan => 'The most a busy computer can use.';
+  String get theMostABusyComputerCan =>
+      'بیشترین مقداری که یک رایانهٔ پرمشغله می‌تواند مصرف کند.';
 
   @override
-  String get timeLimits => 'Time limits';
+  String get timeLimits => 'محدودیت‌های زمانی';
 
   @override
   String get whenAnIdleComputerIsStopped =>
-      'When an idle computer is stopped at the provider, the longest any computer may run, and how long one command may take.';
+      'زمان توقف رایانهٔ بیکار نزد ارائه‌دهنده، بیشترین مدت اجرای هر رایانه و بیشترین زمان یک فرمان.';
 
   @override
-  String get stopWhenIdleFor => 'Stop when idle for';
+  String get stopWhenIdleFor => 'توقف پس از بیکاری به مدت';
 
   @override
-  String get longestRun => 'Longest run';
+  String get longestRun => 'طولانی‌ترین اجرا';
 
   @override
-  String get oneCommandMayTake => 'One command may take';
+  String get oneCommandMayTake => 'هر فرمان حداکثر می‌تواند طول بکشد';
 
   @override
   String hMin(Object floor, Object round) {
-    return '$floor h $round min';
+    return '$floor ساعت $round دقیقه';
   }
 
   @override
-  String get alwaysAnswerInTheUserS => 'Always answer in the user’s language.';
+  String get alwaysAnswerInTheUserS => 'همیشه به زبان کاربر پاسخ بده.';
 
   @override
   String get citeTheSourceOfEveryFigure =>
-      'Cite the source of every figure you use.';
+      'منبع هر رقمی را که استفاده می‌کنید ذکر کنید.';
 
   @override
   String get askBeforeAnyActionThatSpends =>
-      'Ask before any action that spends more than 100 credits.';
+      'پیش از هر کنشی که بیش از ۱۰۰ اعتبار خرج می‌کند بپرس.';
 
   @override
   String get keepAnswersShortAndLeadWith =>
-      'Keep answers short and lead with the conclusion.';
+      'پاسخ‌ها را کوتاه نگه دار و با نتیجه شروع کن.';
 
   @override
   String tooLongShortenToCharactersTo(Object limit) {
-    return 'Too long: shorten to $limit characters to save';
+    return 'بیش از حد طولانی است: برای ذخیره آن را به $limit نویسه کوتاه کنید';
   }
 
   @override
-  String get length => 'Length';
+  String get length => 'طول';
 
   @override
   String ofCharacters(Object limit) {
-    return 'of $limit characters';
+    return 'از $limit نویسه';
   }
 
   @override
-  String get tokensPerTurn => 'Tokens per turn';
+  String get tokensPerTurn => 'توکن در هر نوبت';
 
   @override
-  String get paidOnEveryAgentTurn => 'Paid on every agent turn';
+  String get paidOnEveryAgentTurn => 'در هر نوبت عامل پرداخت می‌شود';
 
   @override
-  String get rules => 'Rules';
+  String get rules => 'قوانین';
 
   @override
-  String get nonEmptyLines => 'Non-empty lines';
+  String get nonEmptyLines => 'خط‌های غیرخالی';
 
   @override
-  String get platformRules => 'Platform rules';
+  String get platformRules => 'قوانین پلتفرم';
 
   @override
   String get addedToEveryAgentSInstructions =>
-      'Added to every agent’s instructions. Keep it short — every turn pays for these tokens. Blank means none.';
+      'به دستورالعمل هر عامل افزوده می‌شود. کوتاه نگه دارید — هر نوبت هزینهٔ این توکن‌ها را می‌پردازد. خالی یعنی هیچ.';
 
   @override
-  String get quickAdd => 'Quick add';
+  String get quickAdd => 'افزودن سریع';
 
   @override
   String get alwaysAnswerInTheUserS2 =>
-      'Always answer in the user\'s language. Never invent delivery dates.';
+      'همیشه به زبان کاربر پاسخ بده. هرگز تاریخ تحویل از خودت نساز.';
 
   @override
   String overTheCharacterLimit(Object limit) {
-    return 'Over the $limit character limit';
+    return 'بیش از حد مجاز $limit نویسه';
   }
 
   @override
-  String get refresh => 'Refresh';
+  String get refresh => 'بازآوری';
 
   @override
-  String get balance => 'Balance';
+  String get balance => 'موجودی';
 
   @override
-  String get bought => 'Bought';
+  String get bought => 'خریداری‌شده';
 
   @override
   String packs(Object value, Object credits) {
-    return '$value packs · $credits';
+    return '$value بسته · $credits';
   }
 
   @override
-  String get addedByAdmin => 'Added by admin';
+  String get addedByAdmin => 'افزوده‌شده توسط مدیر';
 
   @override
-  String get spent => 'Spent';
+  String get spent => 'مصرف‌شده';
 
   @override
-  String get whatWasSpentOn => 'What was spent on';
+  String get whatWasSpentOn => 'مصرف برای چه بوده';
 
   @override
-  String get nothingSpent => 'Nothing spent';
+  String get nothingSpent => 'چیزی مصرف نشده';
 
   @override
-  String get spentPerProject => 'Spent per project';
+  String get spentPerProject => 'مصرف هر پروژه';
 
   @override
-  String get noProjectSpendingYet => 'No project spending yet.';
+  String get noProjectSpendingYet => 'هنوز مصرفی در پروژه‌ها نیست.';
 
   @override
-  String get noPurchasesForThisUser => 'No purchases for this user.';
+  String get noPurchasesForThisUser => 'این کاربر خریدی ندارد.';
 
   @override
-  String get purchased => 'Purchased';
+  String get purchased => 'خریداری‌شده';
 
   @override
-  String get product => 'Product';
+  String get product => 'محصول';
 
   @override
-  String get amount => 'Amount';
+  String get amount => 'مقدار';
 
   @override
-  String get transaction => 'Transaction';
+  String get transaction => 'تراکنش';
 
   @override
-  String get noWalletActivity => 'No wallet activity.';
+  String get noWalletActivity => 'فعالیتی در کیف پول نیست.';
 
   @override
-  String get when => 'When';
+  String get when => 'زمان';
 
   @override
-  String get description => 'Description';
+  String get description => 'توضیحات';
 
   @override
-  String get kind => 'Kind';
+  String get kind => 'نوع';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'نمایه';
 
   @override
-  String get username => 'Username';
+  String get username => 'نام کاربری';
 
   @override
-  String get email => 'Email';
+  String get email => 'ایمیل';
 
   @override
-  String get role => 'Role';
+  String get role => 'نقش';
 
   @override
-  String get joined => 'Joined';
+  String get joined => 'عضویت';
 
   @override
-  String get userId => 'User id';
+  String get userId => 'شناسهٔ کاربر';
 
   @override
-  String get allowSignIn => 'Allow sign-in';
+  String get allowSignIn => 'اجازهٔ ورود';
 
   @override
-  String get blockSignIn => 'Block sign-in';
+  String get blockSignIn => 'مسدود کردن ورود';
 
   @override
-  String get currentlyBlocked => 'Currently blocked';
+  String get currentlyBlocked => 'اکنون مسدود است';
 
   @override
-  String get dataAndWalletAreKept => 'Data and wallet are kept';
+  String get dataAndWalletAreKept => 'داده‌ها و کیف پول نگه داشته می‌شوند';
 
   @override
-  String get setNewPassword => 'Set new password';
+  String get setNewPassword => 'تعیین رمز عبور تازه';
 
   @override
-  String get replaceTheirSignInPassword => 'Replace their sign-in password';
+  String get replaceTheirSignInPassword => 'جایگزینی رمز ورود او';
 
   @override
-  String get addCreditsToTheirWallet => 'Add credits to their wallet';
+  String get addCreditsToTheirWallet => 'افزودن اعتبار به کیف پول او';
 
   @override
-  String get setBudget => 'Set budget';
+  String get setBudget => 'تعیین بودجه';
 
   @override
-  String get machine => 'Machine';
+  String get machine => 'ماشین';
 
   @override
-  String get agents => 'Agents';
+  String get agents => 'عامل‌ها';
 
   @override
-  String get rooms => 'Rooms';
+  String get rooms => 'اتاق‌ها';
 
   @override
-  String get budget => 'Budget';
+  String get budget => 'بودجه';
 
   @override
   String spent2(Object credits) {
-    return 'Spent $credits';
+    return 'مصرف: $credits';
   }
 
   @override
-  String get created => 'Created';
+  String get created => 'ایجادشده';
 
   @override
-  String get updated2 => 'Updated';
+  String get updated2 => 'به‌روزشده';
 
   @override
-  String get projectId2 => 'Project id';
+  String get projectId2 => 'شناسهٔ پروژه';
 
   @override
-  String get computer => 'Computer';
+  String get computer => 'رایانه';
 
   @override
-  String get providerId2 => 'Provider id';
+  String get providerId2 => 'شناسهٔ ارائه‌دهنده';
 
   @override
-  String get lastActive => 'Last active';
+  String get lastActive => 'آخرین فعالیت';
 
   @override
-  String get budgetAndSpend => 'Budget and spend';
+  String get budgetAndSpend => 'بودجه و مصرف';
 
   @override
-  String get noLimit => 'no limit';
+  String get noLimit => 'بدون محدودیت';
 
   @override
-  String get ofBudget => 'of budget';
+  String get ofBudget => 'از بودجه';
 
   @override
-  String get budgetCap => 'Budget cap';
+  String get budgetCap => 'سقف بودجه';
 
   @override
-  String get remaining => 'Remaining';
+  String get remaining => 'باقی‌مانده';
 
   @override
-  String get noProjectFiles => 'No project files.';
+  String get noProjectFiles => 'فایل پروژه‌ای نیست.';
 
   @override
-  String get path => 'Path';
+  String get path => 'مسیر';
 
   @override
-  String get size => 'Size';
+  String get size => 'اندازه';
 
   @override
-  String get modified => 'Modified';
+  String get modified => 'تغییر یافته';
 
   @override
-  String get noRuns => 'No runs';
+  String get noRuns => 'اجرایی نیست';
 
   @override
   String get agentWorkInThisProjectShows =>
-      'Agent work in this project shows up here.';
+      'کار عامل‌ها در این پروژه اینجا نمایش داده می‌شود.';
 
   @override
-  String get run => 'Run';
+  String get run => 'اجرا';
 
   @override
   String by(Object actor) {
-    return 'by @$actor';
+    return 'توسط @$actor';
   }
 
   @override
-  String get error => 'Error';
+  String get error => 'خطا';
 
   @override
-  String get whereTheTimeWent => 'Where the time went';
+  String get whereTheTimeWent => 'زمان کجا صرف شد';
 
   @override
-  String get meteredUsage => 'METERED USAGE';
+  String get meteredUsage => 'مصرف اندازه‌گیری‌شده';
 
   @override
-  String get noMeteredUsage => 'No metered usage.';
+  String get noMeteredUsage => 'مصرف اندازه‌گیری‌شده‌ای نیست.';
 
   @override
-  String get time => 'Time';
+  String get time => 'زمان';
 
   @override
-  String get cost => 'Cost';
+  String get cost => 'هزینه';
 
   @override
   String decisionsInOut(Object compact, Object compact2) {
-    return 'decisions $compact in / $compact2 out';
+    return 'تصمیم‌ها $compact ورودی / $compact2 خروجی';
   }
 
   @override
   String get theAgentsMemoryIsChargedTo =>
-      'The agents\' memory is charged to the project in batches, apart from any one run.';
+      'هزینهٔ حافظهٔ عامل‌ها به‌صورت دسته‌ای و جدا از هر اجرا از پروژه کسر می‌شود.';
 
   @override
-  String get noMemoryChargesYet => 'No memory charges yet.';
+  String get noMemoryChargesYet => 'هنوز هزینهٔ حافظه‌ای نیست.';
 
   @override
-  String get tokens => 'Tokens';
+  String get tokens => 'توکن‌ها';
 
   @override
-  String get ofWhichInput => 'Of which input';
+  String get ofWhichInput => 'که ورودی آن';
 
   @override
   String get noPeopleAttachedToThisProject =>
-      'No people attached to this project.';
+      'هیچ فردی به این پروژه متصل نیست.';
 
   @override
-  String get member => 'Member';
+  String get member => 'عضو';
 
   @override
   String dH(Object days, Object hours) {
-    return '${days}d ${hours}h';
+    return '$days روز $hours ساعت';
   }
 
   @override
   String hM(Object hours, Object minutes) {
-    return '${hours}h ${minutes}m';
+    return '$hours ساعت $minutes دقیقه';
   }
 
   @override
-  String get chooseTheAdminsSpace => 'Choose the admins space';
+  String get chooseTheAdminsSpace => 'فضای مدیران را انتخاب کنید';
 
   @override
-  String get searchTitleIdOrOwnerHandle => 'Search title, id, or owner handle';
+  String get searchTitleIdOrOwnerHandle => 'جستجوی عنوان، شناسه یا شناسهٔ مالک';
 
   @override
-  String get noProjectsCreatedYet => 'No projects created yet.';
+  String get noProjectsCreatedYet => 'هنوز پروژه‌ای ساخته نشده است.';
 
   @override
-  String get noProjectsMatch => 'No projects match.';
+  String get noProjectsMatch => 'هیچ پروژه‌ای مطابقت ندارد.';
 
   @override
   String activeInDays(Object integer, Object value) {
-    return '$integer active in $value days';
+    return '$integer فعال در $value روز';
   }
 
   @override
-  String get spend => 'Spend';
+  String get spend => 'مصرف';
 
   @override
-  String get failedRequests => 'Failed requests';
+  String get failedRequests => 'درخواست‌های ناموفق';
 
   @override
-  String get heldInBalances => 'Held in balances';
+  String get heldInBalances => 'نگه‌داشته در موجودی‌ها';
 
   @override
   String keysComputersRunningStored(
@@ -2853,2409 +2828,2335 @@ class AppLocalizationsFa extends AppLocalizations {
     Object integer2,
     Object bytes,
   ) {
-    return '$integer keys · $integer2 computers running · $bytes stored';
+    return '$integer کلید · $integer2 رایانهٔ در حال اجرا · $bytes ذخیره‌شده';
   }
 
   @override
-  String get searchOrganizationOrOwner => 'Search organization or owner';
+  String get searchOrganizationOrOwner => 'جستجوی سازمان یا مالک';
 
   @override
   String get noOrganizationUsesTheDeveloperApi =>
-      'No organization uses the developer API yet.';
+      'هنوز هیچ سازمانی از API توسعه‌دهنده استفاده نمی‌کند.';
 
   @override
-  String get organization => 'Organization';
+  String get organization => 'سازمان';
 
   @override
-  String get keysPeople => 'Keys · people';
+  String get keysPeople => 'کلیدها · افراد';
 
   @override
-  String get lastRequest => 'Last request';
+  String get lastRequest => 'آخرین درخواست';
 
   @override
-  String get latestRequests => 'Latest requests';
+  String get latestRequests => 'آخرین درخواست‌ها';
 
   @override
-  String get platforms => 'Platforms';
+  String get platforms => 'پلتفرم‌ها';
 
   @override
   String get isolatedByDefaultBridgingLetsThat =>
-      'Isolated by default. Bridging lets that platform and main Buddy see each other; platforms never see each other.';
+      'به‌طور پیش‌فرض جداست. پل زدن اجازه می‌دهد آن پلتفرم و بادی اصلی همدیگر را ببینند؛ پلتفرم‌ها هرگز همدیگر را نمی‌بینند.';
 
   @override
-  String get noPlatformsYet => 'No platforms yet.';
+  String get noPlatformsYet => 'هنوز پلتفرمی نیست.';
 
   @override
-  String get platform => 'Platform';
+  String get platform => 'پلتفرم';
 
   @override
-  String get mainBuddy => 'Main Buddy';
+  String get mainBuddy => 'بادی اصلی';
 
   @override
-  String get bridged => 'Bridged';
+  String get bridged => 'پل‌شده';
 
   @override
-  String get isolated => 'Isolated';
+  String get isolated => 'جداشده';
 
   @override
-  String get isolate => 'Isolate';
+  String get isolate => 'جداسازی';
 
   @override
-  String get bridgeToBuddy => 'Bridge to Buddy';
+  String get bridgeToBuddy => 'پل به بادی';
 
   @override
-  String get noRequestsYet => 'No requests yet.';
+  String get noRequestsYet => 'هنوز درخواستی نیست.';
 
   @override
-  String get request => 'Request';
+  String get request => 'درخواست';
 
   @override
   String heldForRunningWork(Object money) {
-    return '$money held for running work';
+    return '$money برای کارهای در حال اجرا نگه داشته شده';
   }
 
   @override
   String requestsFailed(Object compact, Object compact2) {
-    return '$compact requests · $compact2 failed';
+    return '$compact درخواست · $compact2 ناموفق';
   }
 
   @override
-  String get monthlyCap => 'Monthly cap';
+  String get monthlyCap => 'سقف ماهانه';
 
   @override
   String thisMonth(Object money) {
-    return '$money this month';
+    return '$money در این ماه';
   }
 
   @override
   String filesAMonth(Object integer, Object money) {
-    return '$integer files · $money a month';
+    return '$integer فایل · $money در ماه';
   }
 
   @override
-  String get keys => 'Keys';
+  String get keys => 'کلیدها';
 
   @override
-  String get noKeys => 'No keys.';
+  String get noKeys => 'کلیدی نیست.';
 
   @override
-  String get key => 'Key';
+  String get key => 'کلید';
 
   @override
-  String get thisMonth2 => 'This month';
+  String get thisMonth2 => 'این ماه';
 
   @override
-  String get lastUsed => 'Last used';
+  String get lastUsed => 'آخرین استفاده';
 
   @override
-  String get people => 'People';
+  String get people => 'افراد';
 
   @override
-  String get noMembers => 'No members.';
+  String get noMembers => 'عضوی نیست.';
 
   @override
-  String get computers => 'Computers';
+  String get computers => 'رایانه‌ها';
 
   @override
-  String get noComputers => 'No computers.';
+  String get noComputers => 'رایانه‌ای نیست.';
 
   @override
-  String get minutes => 'Minutes';
+  String get minutes => 'دقیقه';
 
   @override
-  String vcpu(Object compactDecimal, Object bytes) {
-    return '$compactDecimal vCPU · $bytes';
-  }
+  String get llmTokens => 'توکن‌های LLM';
 
   @override
-  String get llmTokens => 'LLM tokens';
+  String get creators => 'سازندگان';
 
   @override
-  String get creators => 'Creators';
+  String get last7Days => '۷ روز گذشته';
 
   @override
-  String get last7Days => 'Last 7 days';
+  String get last30Days => '۳۰ روز گذشته';
 
   @override
-  String get last30Days => 'Last 30 days';
+  String get last90Days => '۹۰ روز گذشته';
 
   @override
-  String get last90Days => 'Last 90 days';
+  String get allTime => 'از ابتدا';
 
   @override
-  String get allTime => 'All time';
-
-  @override
-  String get income => 'Income';
+  String get income => 'درآمد';
 
   @override
   String creditPacksSoldPurchases(Object integer) {
-    return 'Credit packs sold · $integer purchases';
+    return 'بسته‌های اعتبار فروخته‌شده · $integer خرید';
   }
 
   @override
-  String get customerSpend => 'Customer spend';
+  String get customerSpend => 'مصرف مشتریان';
 
   @override
   String usedOnWork(Object credits) {
-    return '$credits used on work';
+    return '$credits برای کار مصرف شد';
   }
 
   @override
-  String get paidToCreators => 'Paid to creators';
+  String get paidToCreators => 'پرداخت‌شده به سازندگان';
 
   @override
-  String get earnedByPeopleSAgentsAnd => 'Earned by people\'s agents and tools';
+  String get earnedByPeopleSAgentsAnd => 'درآمد عامل‌ها و ابزارهای مردم';
 
   @override
-  String get netRevenue => 'Net revenue';
+  String get netRevenue => 'درآمد خالص';
 
   @override
   String get keptByThePlatformBeforeProvider =>
-      'Kept by the platform, before provider bills';
+      'سهم پلتفرم، پیش از صورتحساب ارائه‌دهندگان';
 
   @override
-  String get whatCustomersSpentItOn => 'What customers spent it on';
+  String get whatCustomersSpentItOn => 'مشتریان آن را صرف چه کردند';
 
   @override
-  String get whereItEndedUp => 'Where it ended up';
+  String get whereItEndedUp => 'سرانجام به کجا رسید';
 
   @override
-  String get platformLlm => 'Platform LLM';
+  String get platformLlm => 'LLM پلتفرم';
 
   @override
-  String get platformCompute => 'Platform compute';
+  String get platformCompute => 'محاسبات پلتفرم';
 
   @override
-  String get platformBots => 'Platform bots';
+  String get platformBots => 'ربات‌های پلتفرم';
 
   @override
-  String get unspentCreditsUsersHold => 'Unspent credits users hold';
+  String get unspentCreditsUsersHold => 'اعتبار مصرف‌نشده‌ای که کاربران دارند';
 
   @override
   String get computersProviderBillVsWhatYou =>
-      'Computers: provider bill vs what you charged';
+      'رایانه‌ها: صورتحساب ارائه‌دهنده در برابر آنچه دریافت کرده‌اید';
 
   @override
-  String get customersCharged => 'Customers charged';
+  String get customersCharged => 'مشتریان پرداخت‌کننده';
 
   @override
-  String get providerBilled => 'Provider billed';
+  String get providerBilled => 'صورتحساب ارائه‌دهنده';
 
   @override
-  String get ledgerCheck => 'Ledger check';
+  String get ledgerCheck => 'بررسی دفتر کل';
 
   @override
-  String get reconcileWallets => 'Reconcile wallets';
+  String get reconcileWallets => 'تطبیق کیف پول‌ها';
 
   @override
   String balancedWalletsChecked(Object integer) {
-    return 'Balanced — $integer wallets checked';
+    return 'متوازن — $integer کیف پول بررسی شد';
   }
 
   @override
   String reconciliationInWallets(Object count, Object value, Object integer) {
-    return '$count reconciliation $value in $integer wallets';
+    return '$count $value تطبیق در $integer کیف پول';
   }
 
   @override
-  String get charged => 'Charged';
+  String get charged => 'دریافت‌شده';
 
   @override
   String livePurchases(Object count) {
-    return '$count live purchases';
+    return '$count خرید زنده';
   }
 
   @override
-  String get sandbox => 'Sandbox';
+  String get sandbox => 'سندباکس';
 
   @override
   String testTransactions(Object count) {
-    return '$count test transactions';
+    return '$count تراکنش آزمایشی';
   }
 
   @override
-  String get reversed => 'Reversed';
+  String get reversed => 'برگشت‌خورده';
 
   @override
-  String get purchasesByOutcome => 'Purchases by outcome';
+  String get purchasesByOutcome => 'خریدها بر اساس نتیجه';
 
   @override
-  String get live2 => 'Live';
+  String get live2 => 'زنده';
 
   @override
-  String get searchEmailProductOrStatus => 'Search email, product, or status';
+  String get searchEmailProductOrStatus => 'جستجوی ایمیل، محصول یا وضعیت';
 
   @override
-  String get clear => 'Clear';
+  String get clear => 'پاک کردن';
 
   @override
   String markSandbox(Object selectedLive) {
-    return 'Mark sandbox ($selectedLive)';
+    return 'علامت‌گذاری به‌عنوان آزمایشی ($selectedLive)';
   }
 
   @override
   String markLive(Object selectedSandbox) {
-    return 'Mark live ($selectedSandbox)';
+    return 'علامت‌گذاری به‌عنوان زنده ($selectedSandbox)';
   }
 
   @override
   String get creditPackSalesWillAppearHere =>
-      'Credit pack sales will appear here after the first top-up.';
+      'فروش بسته‌های اعتبار پس از نخستین شارژ اینجا نمایش داده می‌شود.';
 
   @override
-  String get noPurchasesMatch => 'No purchases match.';
+  String get noPurchasesMatch => 'هیچ خریدی مطابقت ندارد.';
 
   @override
-  String get customer => 'Customer';
+  String get customer => 'مشتری';
 
   @override
-  String get waitingToPay => 'Waiting to pay';
+  String get waitingToPay => 'در انتظار پرداخت';
 
   @override
-  String get markedPaid => 'Marked paid';
+  String get markedPaid => 'پرداخت‌شده علامت خورد';
 
   @override
-  String get thisQueueOnlyAlreadyResolved =>
-      'This queue only — already resolved';
+  String get thisQueueOnlyAlreadyResolved => 'فقط این صف — از قبل رسیدگی شده';
 
   @override
-  String get returned => 'Returned';
+  String get returned => 'بازگردانده‌شده';
 
   @override
-  String get queue => 'Queue';
+  String get queue => 'صف';
 
   @override
   String get payCreatorsExternallyThenRecordThe =>
-      'Pay creators externally, then record the provider confirmation here.';
+      'سازندگان را بیرونی پرداخت کنید و سپس تأییدیهٔ ارائه‌دهنده را اینجا ثبت کنید.';
 
   @override
-  String get noPayouts => 'No payouts';
+  String get noPayouts => 'تسویه‌ای نیست';
 
   @override
   String get creatorWithdrawalRequestsWillAppearHere =>
-      'Creator withdrawal requests will appear here.';
+      'درخواست‌های برداشت سازندگان اینجا نمایش داده می‌شود.';
 
   @override
-  String get destination => 'Destination';
+  String get destination => 'مقصد';
 
   @override
-  String get requestId => 'Request id';
+  String get requestId => 'شناسهٔ درخواست';
 
   @override
-  String get rejectAndReturnFunds => 'Reject and return funds';
+  String get rejectAndReturnFunds => 'رد کردن و بازگرداندن وجه';
 
   @override
-  String get markPaid => 'Mark paid';
+  String get markPaid => 'علامت‌گذاری به‌عنوان پرداخت‌شده';
 
   @override
-  String get pageUnavailable => 'Page unavailable';
+  String get pageUnavailable => 'صفحه در دسترس نیست';
 
   @override
-  String get thisAdminRouteHasNoVisual =>
-      'This admin route has no visual definition.';
+  String get thisAdminRouteHasNoVisual => 'این مسیر مدیریتی تعریف بصری ندارد.';
 
   @override
-  String get deepAgents => 'Deep agents';
+  String get deepAgents => 'عامل‌های عمیق';
 
   @override
   String get deepseekHarness => 'DeepSeek Harness';
 
   @override
   String get whatEveryAgentOnThisNode =>
-      'What every agent on this node runs on. Their memory, rooms and work stay as they are; each agent moves on its next turn.';
+      'آنچه همهٔ عامل‌های این گره بر آن اجرا می‌شوند. حافظه، اتاق‌ها و کار آن‌ها دست‌نخورده می‌ماند؛ هر عامل در نوبت بعدی خود منتقل می‌شود.';
 
   @override
-  String get nothingToShow2 => 'Nothing to show.';
+  String get nothingToShow2 => 'چیزی برای نمایش نیست.';
 
   @override
-  String get waitingForSamples => 'Waiting for samples…';
+  String get waitingForSamples => 'در انتظار نمونه‌ها…';
 
   @override
-  String get noDataYet => 'No data yet';
+  String get noDataYet => 'هنوز داده‌ای نیست';
 
   @override
-  String get nothingToRankYet => 'Nothing to rank yet.';
+  String get nothingToRankYet => 'هنوز چیزی برای رتبه‌بندی نیست.';
 
   @override
-  String get allClear => 'All clear';
+  String get allClear => 'همه‌چیز مرتب است';
 
   @override
   String get noReviewsPayoutsOrFailingChecks =>
-      'No reviews, payouts or failing checks are waiting.';
+      'هیچ بررسی، تسویه یا بررسی ناموفقی در انتظار نیست.';
 
   @override
   String get startWithTheMostUrgentBelow =>
-      'Start with the most urgent below; everything else is running.';
+      'از فوری‌ترین مورد زیر شروع کنید؛ بقیه همه در حال اجرا هستند.';
 
   @override
-  String get users => 'Users';
+  String get users => 'کاربران';
 
   @override
-  String get accountsAndWallets => 'Accounts and wallets';
+  String get accountsAndWallets => 'حساب‌ها و کیف پول‌ها';
 
   @override
-  String get projects2 => 'Projects';
+  String get projects2 => 'پروژه‌ها';
 
   @override
-  String get workspacesAndMachines => 'Workspaces and machines';
+  String get workspacesAndMachines => 'فضاهای کاری و ماشین‌ها';
 
   @override
-  String get agentsAndApps => 'Agents and apps';
+  String get agentsAndApps => 'عامل‌ها و برنامه‌ها';
 
   @override
-  String get agentRuns => 'Agent runs';
+  String get agentRuns => 'اجرای عامل‌ها';
 
   @override
-  String get turnsAcrossAllProjects => 'Turns across all projects';
+  String get turnsAcrossAllProjects => 'نوبت‌ها در همهٔ پروژه‌ها';
 
   @override
-  String get deploymentChecks => 'Deployment checks';
+  String get deploymentChecks => 'بررسی‌های استقرار';
 
   @override
-  String get health => 'Health';
+  String get health => 'سلامت';
 
   @override
-  String get recentAgentRuns => 'Recent agent runs';
+  String get recentAgentRuns => 'اجراهای اخیر عامل';
 
   @override
-  String get noRunsYet => 'No runs yet';
+  String get noRunsYet => 'هنوز اجرایی نیست';
 
   @override
-  String get finished => 'Finished';
+  String get finished => 'پایان‌یافته';
 
   @override
-  String get inProgress => 'In progress';
+  String get inProgress => 'در حال انجام';
 
   @override
-  String get failed => 'Failed';
+  String get failed => 'ناموفق';
 
   @override
-  String get other => 'Other';
+  String get other => 'سایر';
 
   @override
-  String get thisNode => 'This node';
+  String get thisNode => 'این گره';
 
   @override
-  String get nodeHost => 'Node · Host';
+  String get nodeHost => 'گره · میزبان';
 
   @override
-  String get noHostReadingYet => 'No host reading yet.';
+  String get noHostReadingYet => 'هنوز خوانشی از میزبان نیست.';
 
   @override
-  String get accounts => 'Accounts';
+  String get accounts => 'حساب‌ها';
 
   @override
-  String get largestWallets => 'Largest wallets';
+  String get largestWallets => 'بزرگ‌ترین کیف پول‌ها';
 
   @override
-  String get noWalletHoldsCreditsYet => 'No wallet holds credits yet.';
+  String get noWalletHoldsCreditsYet => 'هنوز هیچ کیف پولی اعتبار ندارد.';
 
   @override
   String get searchNameHandleEmailOrUser =>
-      'Search name, handle, email, or user id';
+      'جستجوی نام، شناسه، ایمیل یا شناسهٔ کاربر';
 
   @override
-  String get everyone => 'Everyone';
+  String get everyone => 'همه';
 
   @override
-  String get blocked => 'Blocked';
+  String get blocked => 'مسدود';
 
   @override
-  String get admins => 'Admins';
+  String get admins => 'مدیران';
 
   @override
-  String get noAccountsRegisteredYet => 'No accounts registered yet.';
+  String get noAccountsRegisteredYet => 'هنوز حسابی ثبت نشده است.';
 
   @override
-  String get noUsersMatch => 'No users match.';
+  String get noUsersMatch => 'هیچ کاربری مطابقت ندارد.';
 
   @override
-  String get lastSeen2 => 'Last seen';
+  String get lastSeen2 => 'آخرین بازدید';
 
   @override
-  String get editProfileAndAccess => 'Edit profile and access';
+  String get editProfileAndAccess => 'ویرایش نمایه و دسترسی';
 
   @override
-  String get moreActions => 'More actions';
+  String get moreActions => 'اقدام‌های بیشتر';
 
   @override
-  String get setPassword => 'Set password';
+  String get setPassword => 'تعیین رمز عبور';
 
   @override
-  String get walletActivity => 'Wallet activity';
+  String get walletActivity => 'فعالیت کیف پول';
 
   @override
   String ofUsers(Object count, Object count2) {
-    return '$count of $count2 users';
+    return '$count از $count2 کاربر';
   }
 
   @override
   String get awakeComputersAreBilledByThe =>
-      'Awake computers are billed by the minute.';
+      'رایانه‌های بیدار به‌ازای هر دقیقه صورتحساب می‌شوند.';
 
   @override
-  String get awake => 'Awake';
+  String get awake => 'بیدار';
 
   @override
-  String get asleepOrNone => 'Asleep or none';
+  String get asleepOrNone => 'خواب یا هیچ';
 
   @override
-  String get topSpenders => 'Top spenders';
+  String get topSpenders => 'پرمصرف‌ترین‌ها';
 
   @override
   String totalAcrossProjects(Object credits) {
-    return 'Total $credits across projects';
+    return 'مجموع $credits در همهٔ پروژه‌ها';
   }
 
   @override
   String get noProjectHasSpentAnythingYet =>
-      'No project has spent anything yet.';
+      'هنوز هیچ پروژه‌ای چیزی مصرف نکرده است.';
 
   @override
-  String get sortProjects => 'Sort projects';
+  String get sortProjects => 'مرتب‌سازی پروژه‌ها';
 
   @override
-  String get allProjects => 'All projects';
+  String get allProjects => 'همهٔ پروژه‌ها';
 
   @override
-  String get asleep => 'Asleep';
+  String get asleep => 'خواب';
 
   @override
   String projectsTapARowForOverview(Object count) {
-    return '$count projects · tap a row for overview, machine, cost, storage, logs, and people';
+    return '$count پروژه · برای نمای کلی، ماشین، هزینه، ذخیره‌سازی، گزارش‌ها و افراد روی یک ردیف بزنید';
   }
 
   @override
-  String get chooseProject => 'Choose project';
+  String get chooseProject => 'انتخاب پروژه';
 
   @override
-  String get change => 'Change';
+  String get change => 'تغییر';
 
   @override
-  String get platformAdminsSpace => 'Platform admins space';
+  String get platformAdminsSpace => 'فضای مدیران پلتفرم';
 
   @override
   String get everyPlatformAdminIsAddedTo =>
-      'Every platform admin is added to this project automatically, now and whenever someone is made an admin. Its agents and apps can read the platform database when they work for an admin.';
+      'هر مدیر پلتفرم به‌طور خودکار به این پروژه افزوده می‌شود، اکنون و هر زمان که کسی مدیر شود. عامل‌ها و برنامه‌های آن می‌توانند هنگام کار برای یک مدیر، پایگاه دادهٔ پلتفرم را بخوانند.';
 
   @override
   String get theChosenProjectWasDeletedChoose =>
-      'The chosen project was deleted. Choose another one.';
+      'پروژهٔ انتخاب‌شده حذف شده بود. پروژهٔ دیگری انتخاب کنید.';
 
   @override
   String get noProjectChosenAdminsAreNot =>
-      'No project chosen. Admins are not added anywhere.';
+      'پروژه‌ای انتخاب نشده است. مدیران به هیچ‌جا افزوده نمی‌شوند.';
 
   @override
-  String get stopUsingAnAdminsSpace => 'Stop using an admins space?';
+  String get stopUsingAnAdminsSpace => 'استفاده از فضای مدیران متوقف شود؟';
 
   @override
-  String adminsAlreadyInStayMembersNew(Object value) {
-    return 'Admins already in $value stay members; new admins are no longer added.';
-  }
+  String get stop => 'توقف';
 
   @override
-  String get stop => 'Stop';
+  String get unknown => 'نامشخص';
 
   @override
-  String get unknown => 'Unknown';
+  String get openReports => 'گزارش‌های باز';
 
   @override
-  String get openReports => 'Open reports';
-
-  @override
-  String get nothingWaitsForADecision => 'Nothing waits for a decision.';
+  String get nothingWaitsForADecision => 'چیزی منتظر تصمیم نیست.';
 
   @override
   String get readTheCopiedMessagesThenResolve =>
-      'Read the copied messages, then resolve or dismiss.';
+      'پیام‌های رونوشت‌شده را بخوانید و سپس رسیدگی یا رد کنید.';
 
   @override
-  String get shown => 'Shown';
+  String get shown => 'نمایش‌داده‌شده';
 
   @override
-  String get everyReport => 'Every report';
+  String get everyReport => 'همهٔ گزارش‌ها';
 
   @override
   String reports(Object status) {
-    return 'Reports $status';
+    return 'گزارش‌ها $status';
   }
 
   @override
-  String get reports2 => 'Reports';
+  String get reports2 => 'گزارش‌ها';
 
   @override
   String get eachReportCarriesACopyOf =>
-      'Each report carries a copy of the messages as they were when it was filed.';
+      'هر گزارش نسخه‌ای از پیام‌ها را همان‌طور که هنگام ثبت بودند همراه دارد.';
 
   @override
-  String get noReports => 'No reports';
+  String get noReports => 'گزارشی نیست';
 
   @override
   String get whatPeopleReportInTheirChats =>
-      'What people report in their chats shows up here.';
+      'آنچه مردم در گفتگوهایشان گزارش می‌کنند اینجا نمایش داده می‌شود.';
 
   @override
   String aboutBy(Object person, Object person2, Object date) {
-    return 'About $person · by $person2 · $date';
+    return 'دربارهٔ $person · توسط $person2 · $date';
   }
 
   @override
-  String get where => 'Where';
+  String get where => 'کجا';
 
   @override
-  String get note => 'Note';
+  String get note => 'یادداشت';
 
   @override
-  String get decidedBy => 'Decided by';
+  String get decidedBy => 'تصمیم‌گیرنده';
 
   @override
   String attachmentS(Object value) {
-    return '($value attachment(s))';
+    return '($value پیوست)';
   }
 
   @override
-  String get markResolved => 'Mark resolved';
+  String get markResolved => 'علامت‌گذاری به‌عنوان رسیدگی‌شده';
 
   @override
-  String get reopen => 'Reopen';
+  String get reopen => 'بازگشایی دوباره';
 
   @override
   String get readTheReportedPostThenRemove =>
-      'Read the reported post, then remove it, resolve or dismiss.';
+      'پست گزارش‌شده را بخوانید و سپس حذف، رسیدگی یا رد کنید.';
 
   @override
   String get eachReportCarriesACopyOf2 =>
-      'Each report carries a copy of the post as it was when it was filed.';
+      'هر گزارش نسخه‌ای از پست را همان‌طور که هنگام ثبت بود همراه دارد.';
 
   @override
   String get postsPeopleReportInTheFeed =>
-      'Posts people report in the feed show up here.';
-
-  @override
-  String aPost(Object humanKey, Object value) {
-    return '$humanKey · a post$value';
-  }
+      'پست‌هایی که مردم در فید گزارش می‌کنند اینجا نمایش داده می‌شود.';
 
   @override
   String byReportedBy(Object person, Object person2, Object date) {
-    return 'By $person · reported by $person2 · $date';
+    return 'توسط $person · گزارش از $person2 · $date';
   }
 
   @override
-  String get reportedPost => 'REPORTED POST';
+  String get reportedPost => 'پست گزارش‌شده';
 
   @override
-  String get editedSince => 'Edited since';
+  String get editedSince => 'ویرایش‌شده از آن زمان';
 
   @override
-  String get removePost => 'Remove post';
+  String get removePost => 'حذف پست';
 
   @override
-  String get aiLogEntry => 'AI log entry';
+  String get aiLogEntry => 'ردیف گزارش هوش مصنوعی';
 
   @override
   String promptAnswer(Object value, Object value2) {
-    return 'Prompt:\n$value\n\nAnswer:\n$value2';
+    return 'پرسش:\n$value\n\nپاسخ:\n$value2';
   }
 
   @override
-  String get searchPromptOrAnswer => 'Search prompt or answer';
+  String get searchPromptOrAnswer => 'جستجوی پرسش یا پاسخ';
 
   @override
-  String get search2 => 'Search';
+  String get search2 => 'جستجو';
 
   @override
-  String get couldNotLoadAiLog => 'Could not load AI log';
+  String get couldNotLoadAiLog => 'گزارش هوش مصنوعی بارگیری نشد';
 
   @override
-  String get noAiLogRows => 'No AI log rows';
+  String get noAiLogRows => 'ردیفی در گزارش هوش مصنوعی نیست';
 
   @override
   String get questionsPeopleAskTheirBuddyAppear =>
-      'Questions people ask their Buddy appear here.';
+      'پرسش‌هایی که مردم از بادی خود می‌پرسند اینجا نمایش داده می‌شود.';
 
   @override
-  String get recentAiActivity => 'Recent AI activity';
+  String get recentAiActivity => 'فعالیت‌های اخیر هوش مصنوعی';
 
   @override
   String mostRecentEntries(Object count) {
-    return '$count most recent entries';
+    return '$count ردیف آخر';
   }
 
   @override
-  String get couldNotLoadTemplates => 'Could not load templates';
+  String get couldNotLoadTemplates => 'قالب‌ها بارگیری نشدند';
 
   @override
-  String get emailTemplates => 'Email templates';
+  String get emailTemplates => 'قالب‌های ایمیل';
 
   @override
   String get siteEmailsTheNodeMaySend =>
-      'Site emails the node may send. Preview with sample values.';
+      'ایمیل‌های سایت که گره ممکن است بفرستد. با مقادیر نمونه پیش‌نمایش کنید.';
 
   @override
-  String get noTemplatesConfigured => 'No templates configured';
+  String get noTemplatesConfigured => 'هیچ قالبی پیکربندی نشده است';
 
   @override
   String get whenTheNodeRegistersSiteEmails =>
-      'When the node registers site emails they appear here.';
+      'وقتی گره ایمیل‌های سایت را ثبت کند، اینجا نمایش داده می‌شوند.';
 
   @override
-  String get preview => 'Preview';
-
-  @override
-  String delete3(Object value) {
-    return 'Delete $value?';
-  }
+  String get preview => 'پیش‌نمایش';
 
   @override
   String get theAccountItsSignInAnd =>
-      'The account, its sign-in and its profile are removed. Projects it owns lose their owner. This cannot be undone.';
+      'حساب، ورود و نمایهٔ آن حذف می‌شود. پروژه‌هایی که مالک آن است مالکشان را از دست می‌دهند. این کار بازگشت‌پذیر نیست.';
 
   @override
   String get itsRoomsFilesMachineAndVolume =>
-      'Its rooms, files, machine and volume are removed for everyone in it. This cannot be undone.';
+      'اتاق‌ها، فایل‌ها، ماشین و حجم آن برای همهٔ اعضا حذف می‌شود. این کار بازگشت‌پذیر نیست.';
 
   @override
   String get projectsUsingItLoseItAnd =>
-      'Projects using it lose it and its marketplace listing is removed. This cannot be undone.';
+      'پروژه‌هایی که از آن استفاده می‌کنند آن را از دست می‌دهند و آگهی آن در بازار حذف می‌شود. این کار بازگشت‌پذیر نیست.';
 
   @override
   String get projectsThatAddedItCanNo =>
-      'Projects that added it can no longer call it. This cannot be undone.';
+      'پروژه‌هایی که آن را اضافه کرده‌اند دیگر نمی‌توانند آن را فراخوانی کنند. این کار بازگشت‌پذیر نیست.';
 
   @override
-  String get importAgencyAgents => 'Import agency agents?';
+  String get importAgencyAgents => 'عامل‌های Agency وارد شوند؟';
 
   @override
   String get addsTheAgencyAgentsCatalogueHundreds =>
-      'Adds the Agency Agents catalogue (hundreds of specialists with their skills) to this node. Existing agents are left as they are.';
+      'فهرست عامل‌های Agency (صدها متخصص با مهارت‌هایشان) را به این گره می‌افزاید. عامل‌های موجود بدون تغییر می‌مانند.';
 
   @override
-  String get userUpdated => 'User updated';
+  String get userUpdated => 'کاربر به‌روز شد';
 
   @override
-  String get passwordChanged => 'Password changed';
+  String get passwordChanged => 'رمز عبور تغییر کرد';
 
   @override
-  String get userDeleted => 'User deleted';
+  String get userDeleted => 'کاربر حذف شد';
 
   @override
-  String get creditsGranted => 'Credits granted';
+  String get creditsGranted => 'اعتبار اهدا شد';
 
   @override
-  String get budgetSaved => 'Budget saved';
+  String get budgetSaved => 'بودجه ذخیره شد';
 
   @override
-  String get purchasesRelabelled => 'Purchases relabelled';
+  String get purchasesRelabelled => 'برچسب خریدها تغییر کرد';
 
   @override
-  String get payoutResolved => 'Payout resolved';
+  String get payoutResolved => 'تسویه رسیدگی شد';
 
   @override
-  String get projectDeleted => 'Project deleted';
+  String get projectDeleted => 'پروژه حذف شد';
 
   @override
-  String get computerUpdated => 'Computer updated';
+  String get computerUpdated => 'رایانه به‌روز شد';
 
   @override
-  String get reportUpdated => 'Report updated';
+  String get reportUpdated => 'گزارش به‌روز شد';
 
   @override
-  String get requestUpdated => 'Request updated';
+  String get requestUpdated => 'درخواست به‌روز شد';
 
   @override
-  String get partnerKeyCreated => 'Partner key created';
+  String get partnerKeyCreated => 'کلید شریک ایجاد شد';
 
   @override
-  String get partnerKeyRevoked => 'Partner key revoked';
+  String get partnerKeyRevoked => 'کلید شریک باطل شد';
 
   @override
-  String get machineTerminated => 'Machine terminated';
+  String get machineTerminated => 'ماشین خاتمه یافت';
 
   @override
-  String get agentCreated => 'Agent created';
+  String get agentCreated => 'عامل ایجاد شد';
 
   @override
-  String get agentSaved => 'Agent saved';
+  String get agentSaved => 'عامل ذخیره شد';
 
   @override
-  String get agentDeleted => 'Agent deleted';
+  String get agentDeleted => 'عامل حذف شد';
 
   @override
-  String get agencyAgentsImported => 'Agency agents imported';
+  String get agencyAgentsImported => 'عامل‌های Agency وارد شدند';
 
   @override
-  String get serverAdded => 'Server added';
+  String get serverAdded => 'سرور افزوده شد';
 
   @override
-  String get serverSaved => 'Server saved';
+  String get serverSaved => 'سرور ذخیره شد';
 
   @override
-  String get signInClientSaved => 'Sign-in client saved';
+  String get signInClientSaved => 'کلاینت ورود ذخیره شد';
 
   @override
-  String get listedInTheMarket => 'Listed in the market';
+  String get listedInTheMarket => 'در بازار فهرست شد';
 
   @override
-  String get listingApproved => 'Listing approved';
+  String get listingApproved => 'آگهی تأیید شد';
 
   @override
-  String get listingDenied => 'Listing denied';
+  String get listingDenied => 'آگهی رد شد';
 
   @override
-  String get removedFromTheMarket => 'Removed from the market';
+  String get removedFromTheMarket => 'از بازار حذف شد';
 
   @override
-  String get modelsSaved => 'Models saved';
+  String get modelsSaved => 'مدل‌ها ذخیره شدند';
 
   @override
-  String get decisionModelSaved => 'Decision model saved';
+  String get decisionModelSaved => 'مدل تصمیم ذخیره شد';
 
   @override
-  String get memoryModelsSaved => 'Memory models saved';
+  String get memoryModelsSaved => 'مدل‌های حافظه ذخیره شدند';
 
   @override
-  String get imageModelSaved => 'Image model saved';
+  String get imageModelSaved => 'مدل تصویر ذخیره شد';
 
   @override
-  String get voiceModelSaved => 'Voice model saved';
+  String get voiceModelSaved => 'مدل صدا ذخیره شد';
 
   @override
-  String get moduleLoaded => 'Module loaded';
+  String get moduleLoaded => 'ماژول بارگیری شد';
 
   @override
-  String get moduleUnloaded => 'Module unloaded';
+  String get moduleUnloaded => 'ماژول خارج شد';
 
   @override
-  String get moduleStopped => 'Module stopped';
+  String get moduleStopped => 'ماژول متوقف شد';
 
   @override
-  String get activeAdapterSwitched => 'Active adapter switched';
+  String get activeAdapterSwitched => 'آداپتور فعال تغییر کرد';
 
   @override
-  String get settingsSaved => 'Settings saved';
+  String get settingsSaved => 'تنظیمات ذخیره شد';
 
   @override
-  String get check => 'Check';
+  String get check => 'بررسی';
 
   @override
-  String get continueLabel2 => 'Continue';
-
-  @override
-  String edit3(Object value) {
-    return 'Edit $value';
-  }
+  String get continueLabel2 => 'ادامه';
 
   @override
   String get identityRoleAndAccessOnlyWhat =>
-      'Identity, role and access. Only what you change is saved.';
+      'هویت، نقش و دسترسی. فقط آنچه تغییر دهید ذخیره می‌شود.';
 
   @override
-  String get saveChanges => 'Save changes';
+  String get saveChanges => 'ذخیرهٔ تغییرات';
 
   @override
-  String get firstName => 'First name';
+  String get firstName => 'نام';
 
   @override
-  String get lastName => 'Last name';
+  String get lastName => 'نام خانوادگی';
 
   @override
-  String get aUsernameIsRequired => 'A username is required';
+  String get aUsernameIsRequired => 'نام کاربری لازم است';
 
   @override
   String get usesThePlatformNoAccessTo =>
-      'Uses the platform; no access to this console.';
+      'از پلتفرم استفاده می‌کند؛ بدون دسترسی به این کنسول.';
 
   @override
-  String get administrator => 'Administrator';
+  String get administrator => 'مدیر کل';
 
   @override
   String get fullAccessToThisConsoleEvery =>
-      'Full access to this console, every project and the node’s money.';
+      'دسترسی کامل به این کنسول، همهٔ پروژه‌ها و پول گره.';
 
   @override
-  String get access => 'Access';
+  String get access => 'دسترسی';
 
   @override
-  String get canSignIn => 'Can sign in';
+  String get canSignIn => 'می‌تواند وارد شود';
 
   @override
   String get signInIsRefusedTheirData =>
-      'Sign-in is refused; their data and wallet are kept.';
+      'ورود پذیرفته نمی‌شود؛ داده‌ها و کیف پول او نگه داشته می‌شود.';
 
   @override
-  String get listedForHire => 'Listed for hire';
+  String get listedForHire => 'برای استخدام فهرست شد';
 
   @override
   String get shownInTheTalentDirectoryOnce =>
-      'Shown in the talent directory once approved.';
+      'پس از تأیید در فهرست استعدادها نمایش داده می‌شود.';
 
   @override
-  String get talentReview => 'Talent review';
+  String get talentReview => 'بررسی استعدادها';
 
   @override
-  String get setANewPassword => 'Set a new password';
+  String get setANewPassword => 'تعیین رمز عبور تازه';
 
   @override
-  String signsInWithItFromNow(Object value) {
-    return '$value signs in with it from now on. Share it with them over a private channel.';
-  }
+  String get supportCredit => 'اعتبار پشتیبانی';
 
   @override
-  String get supportCredit => 'Support credit';
+  String get welcomeBonus => 'پاداش خوش‌آمد';
 
   @override
-  String get welcomeBonus => 'Welcome bonus';
+  String get refund => 'بازپرداخت';
 
   @override
-  String get refund => 'Refund';
+  String get promotion => 'تبلیغ';
 
   @override
-  String get promotion => 'Promotion';
-
-  @override
-  String get testing => 'Testing';
-
-  @override
-  String addedToRightAway100Credits(Object value) {
-    return 'Added to $value right away. 100 credits = \$1.';
-  }
+  String get testing => 'آزمایش';
 
   @override
   String grantCredits2(Object compactDecimal) {
-    return 'Grant $compactDecimal credits';
+    return 'اهدای $compactDecimal اعتبار';
   }
 
   @override
   String ofUsage(Object formatLedgerUsd) {
-    return '≈ $formatLedgerUsd of usage';
+    return '≈ $formatLedgerUsd مصرف';
   }
 
   @override
-  String get reason => 'Reason';
+  String get reason => 'دلیل';
 
   @override
-  String get shownOnTheUserSWallet => 'Shown on the user’s wallet activity.';
+  String get shownOnTheUserSWallet =>
+      'در فعالیت کیف پول کاربر نمایش داده می‌شود.';
 
   @override
-  String get describeTheReason => 'Describe the reason';
+  String get describeTheReason => 'دلیل را توضیح دهید';
 
   @override
-  String get noteOptional => 'Note (optional)';
+  String get noteOptional => 'یادداشت (اختیاری)';
 
   @override
-  String get expires => 'Expires';
+  String get expires => 'انقضا';
 
   @override
   String get unusedGrantedCreditsDisappearAfterThis =>
-      'Unused granted credits disappear after this date.';
+      'اعتبار اهداشدهٔ مصرف‌نشده پس از این تاریخ از بین می‌رود.';
 
   @override
-  String get projectBudget => 'Project budget';
+  String get projectBudget => 'بودجهٔ پروژه';
 
   @override
   String get workStopsWhenTheProjectHas =>
-      'Work stops when the project has spent this much. Set no limit to let it run on its owner’s wallet alone.';
+      'وقتی پروژه این مقدار مصرف کند کار متوقف می‌شود. برای اینکه فقط با کیف پول مالک ادامه یابد، بدون محدودیت بگذارید.';
 
   @override
-  String get removeLimit => 'Remove limit';
+  String get removeLimit => 'برداشتن محدودیت';
 
   @override
-  String get saveBudget => 'Save budget';
+  String get saveBudget => 'ذخیرهٔ بودجه';
 
   @override
-  String get spendingLimit => 'Spending limit';
+  String get spendingLimit => 'سقف مصرف';
 
   @override
-  String get noLimit2 => 'No limit';
+  String get noLimit2 => 'بدون محدودیت';
 
   @override
-  String get spentSoFar => 'Spent so far';
+  String get spentSoFar => 'مصرف تاکنون';
 
   @override
   String ofCredits(Object compactDecimal, Object compactDecimal2) {
-    return '$compactDecimal of $compactDecimal2 credits';
+    return '$compactDecimal از $compactDecimal2 اعتبار';
   }
 
   @override
-  String get paymentDetailsAreInvalid => 'Payment details are invalid';
+  String get paymentDetailsAreInvalid => 'جزئیات پرداخت نامعتبر است';
 
   @override
-  String get invalidDetails => 'Invalid details';
+  String get invalidDetails => 'جزئیات نامعتبر';
 
   @override
-  String get creatorAsked => 'Creator asked';
+  String get creatorAsked => 'درخواست سازنده';
 
   @override
-  String get suspicious => 'Suspicious';
+  String get suspicious => 'مشکوک';
 
   @override
   String get payTheCreatorOutsideBuddyFirst =>
-      'Pay the creator outside Buddy first, then record the transfer here.';
+      'ابتدا بیرون از بادی به سازنده پرداخت کنید و سپس انتقال را اینجا ثبت کنید.';
 
   @override
   String get theReservedAmountGoesBackTo =>
-      'The reserved amount goes back to the creator’s wallet.';
+      'مبلغ رزروشده به کیف پول سازنده برمی‌گردد.';
 
   @override
-  String get outcome => 'Outcome';
+  String get outcome => 'نتیجه';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'پرداخت‌شده';
 
   @override
-  String get rejected => 'Rejected';
+  String get rejected => 'ردشده';
 
   @override
-  String get transferReference => 'Transfer reference';
+  String get transferReference => 'شمارهٔ ارجاع انتقال';
 
   @override
   String get theConfirmationNumberFromYourBank =>
-      'The confirmation number from your bank or payment provider.';
+      'شمارهٔ تأییدیه از بانک یا ارائه‌دهندهٔ پرداخت شما.';
 
   @override
-  String get why => 'Why';
+  String get why => 'چرا';
 
   @override
-  String get theCreatorSeesThisReason => 'The creator sees this reason.';
+  String get theCreatorSeesThisReason => 'سازنده این دلیل را می‌بیند.';
 
   @override
   String edit4(Object noun) {
-    return 'Edit $noun';
+    return 'ویرایش $noun';
   }
 
   @override
   String newLabel(Object noun) {
-    return 'New $noun';
+    return '$noun تازه';
   }
 
   @override
   String get itsNameHowItWorksThe =>
-      'Its name, how it works, the model it thinks with and what it costs per minute.';
+      'نام آن، شیوهٔ کارکرد، مدلی که با آن فکر می‌کند و هزینهٔ هر دقیقه.';
 
   @override
-  String get itsNameAndWhatItCosts =>
-      'Its name and what it costs per minute of use.';
+  String get itsNameAndWhatItCosts => 'نام آن و هزینه‌اش در هر دقیقه استفاده.';
 
   @override
   String create2(Object noun) {
-    return 'Create $noun';
+    return 'ایجاد $noun';
   }
 
   @override
-  String get researchAnalyst => 'Research analyst';
+  String get researchAnalyst => 'تحلیلگر پژوهش';
 
   @override
-  String get giveItAName => 'Give it a name';
+  String get giveItAName => 'یک نام برایش بگذارید';
 
   @override
-  String get shortDescription => 'Short description';
+  String get shortDescription => 'توضیح کوتاه';
 
   @override
-  String get whatPeopleHireItFor => 'What people hire it for';
+  String get whatPeopleHireItFor => 'مردم آن را برای چه کاری استخدام می‌کنند';
 
   @override
-  String get instructions => 'Instructions';
+  String get instructions => 'دستورالعمل‌ها';
 
   @override
   String get youAreACarefulResearchAnalyst =>
-      'You are a careful research analyst. Cite every source…';
+      'شما یک تحلیلگر پژوهش دقیق هستید. هر منبع را ذکر کنید…';
 
   @override
   String charactersItsSystemPrompt(Object count) {
-    return '$count characters · its system prompt';
+    return '$count نویسه · پرامپت سیستمی آن';
   }
 
   @override
   String get noLlmProviderIsEnabledYet =>
-      'No LLM provider is enabled yet. Add one under AI › Providers, then pick the model here.';
+      'هنوز هیچ ارائه‌دهندهٔ LLM فعال نیست. یکی را در «هوش مصنوعی › ارائه‌دهندگان» اضافه کنید و سپس مدل را اینجا برگزینید.';
 
   @override
   String get pickAProviderFirstOrKeep =>
-      'Pick a provider first, or keep the platform default.';
+      'ابتدا یک ارائه‌دهنده انتخاب کنید یا پیش‌فرض پلتفرم را نگه دارید.';
 
   @override
-  String get platformDefault => 'Platform default';
+  String get platformDefault => 'پیش‌فرض پلتفرم';
 
   @override
-  String get pricePerMinute => 'Price per minute';
+  String get pricePerMinute => 'قیمت هر دقیقه';
 
   @override
   String usesThePlatformSRateFrom(Object value) {
-    return 'Uses the platform’s $value rate from Settings › Pricing.';
+    return 'از نرخ $value پلتفرم در «تنظیمات › قیمت‌گذاری» استفاده می‌کند.';
   }
 
   @override
   String creditsAMinuteOnTopOf(Object compactDecimal) {
-    return '$compactDecimal credits a minute, on top of model tokens.';
+    return '$compactDecimal اعتبار در دقیقه، علاوه بر توکن‌های مدل.';
   }
 
   @override
-  String get platformRate => 'Platform rate';
+  String get platformRate => 'نرخ پلتفرم';
 
   @override
   String min2(Object compactDecimal) {
-    return '\$$compactDecimal / min';
+    return '\$$compactDecimal / دقیقه';
   }
 
   @override
-  String get listInTheMarket => 'List in the market';
+  String get listInTheMarket => 'فهرست کردن در بازار';
 
   @override
   String howThisAppearsToPeopleBrowsing(Object type) {
-    return 'How this $type appears to people browsing, and what it costs to add.';
+    return 'چگونگی نمایش این $type برای کسانی که مرور می‌کنند و هزینهٔ افزودن آن.';
   }
 
   @override
-  String get listingTitle => 'Listing title';
+  String get listingTitle => 'عنوان آگهی';
 
   @override
-  String get whatItDoesAndWhoIt => 'What it does and who it is for';
+  String get whatItDoesAndWhoIt => 'چه کاری می‌کند و برای چه کسی است';
 
   @override
-  String get category => 'Category';
+  String get category => 'دسته';
 
   @override
   String get freeToAddUsageIsStill =>
-      'Free to add; usage is still billed per minute.';
+      'افزودن رایگان است؛ مصرف همچنان به‌ازای هر دقیقه حساب می‌شود.';
 
   @override
   String paidOnceWhenAdded(Object formatLedgerUsd) {
-    return '≈ $formatLedgerUsd, paid once when added.';
+    return '≈ $formatLedgerUsd، یک‌بار هنگام افزودن پرداخت می‌شود.';
   }
 
   @override
-  String get descriptionIsUnclear => 'Description is unclear';
-
-  @override
-  String deny2(Object value) {
-    return 'Deny $value?';
-  }
+  String get descriptionIsUnclear => 'توضیح نامشخص است';
 
   @override
   String get theOwnerSeesWhyAndCan =>
-      'The owner sees why and can fix it and submit again.';
+      'مالک دلیل را می‌بیند و می‌تواند آن را اصلاح و دوباره ارسال کند.';
 
   @override
-  String get unclearDescription => 'Unclear description';
+  String get unclearDescription => 'توضیح نامشخص';
 
   @override
-  String get doesNotWork => 'Does not work';
+  String get doesNotWork => 'کار نمی‌کند';
 
   @override
-  String get priceTooHigh => 'Price too high';
+  String get priceTooHigh => 'قیمت بیش از حد بالاست';
 
   @override
-  String get policyViolation => 'Policy violation';
+  String get policyViolation => 'نقض قوانین';
 
   @override
-  String get duplicate => 'Duplicate';
+  String get duplicate => 'تکراری';
 
   @override
-  String get adviceForTheOwnerOptional => 'Advice for the owner (optional)';
+  String get adviceForTheOwnerOptional => 'توصیه برای مالک (اختیاری)';
 
   @override
   String edit5(Object text) {
-    return 'Edit $text';
+    return 'ویرایش $text';
   }
 
   @override
   String get anAppServedByAnMcp =>
-      'An app served by an MCP server. With shared credentials the node checks that it answers before saving.';
+      'برنامه‌ای که توسط یک سرور MCP ارائه می‌شود. با اعتبارنامهٔ مشترک، گره پیش از ذخیره بررسی می‌کند که پاسخ می‌دهد.';
 
   @override
-  String get addApp => 'Add app';
+  String get addApp => 'افزودن برنامه';
 
   @override
-  String get marketData => 'Market data';
+  String get marketData => 'داده‌های بازار';
 
   @override
-  String get serverUrl => 'Server URL';
+  String get serverUrl => 'نشانی سرور';
 
   @override
-  String get enterTheFullHttpSAddress => 'Enter the full http(s) address';
+  String get enterTheFullHttpSAddress => 'نشانی کامل http(s) را وارد کنید';
 
   @override
-  String get sharedKey => 'Shared key';
+  String get sharedKey => 'کلید مشترک';
 
   @override
   String get everyoneUsesTheCredentialsYouEnter =>
-      'Everyone uses the credentials you enter here.';
+      'همه از اعتبارنامه‌ای که اینجا وارد می‌کنید استفاده می‌کنند.';
 
   @override
-  String get eachPerson => 'Each person';
+  String get eachPerson => 'هر فرد';
 
   @override
   String get peopleConnectTheirOwnAccountThe =>
-      'People connect their own account the first time they use it.';
+      'مردم نخستین بار که از آن استفاده می‌کنند، حساب خودشان را وصل می‌کنند.';
 
   @override
-  String get newAccessToken => 'New access token';
+  String get newAccessToken => 'توکن دسترسی تازه';
 
   @override
-  String get accessToken => 'Access token';
+  String get accessToken => 'توکن دسترسی';
 
   @override
   String get leaveEmptyToKeepTheCurrent =>
-      'Leave empty to keep the current one.';
+      'برای نگه داشتن مقدار فعلی، خالی بگذارید.';
 
   @override
   String get sentAsABearerTokenOptional =>
-      'Sent as a bearer token. Optional for open servers.';
+      'به‌صورت توکن Bearer فرستاده می‌شود. برای سرورهای باز اختیاری است.';
 
   @override
-  String get extraHeaders => 'Extra headers';
+  String get extraHeaders => 'سرآیندهای اضافی';
 
   @override
   String get forServersThatExpectTheirOwn =>
-      'For servers that expect their own key header.';
+      'برای سرورهایی که سرآیند کلید مخصوص خود را انتظار دارند.';
 
   @override
-  String get header => 'Header';
+  String get header => 'سرآیند';
 
   @override
-  String get listInTheCatalog => 'List in the catalog';
+  String get listInTheCatalog => 'فهرست کردن در فهرست';
 
   @override
   String get everyProjectOnThisNodeCan =>
-      'Every project on this node can add it.';
+      'هر پروژه‌ای روی این گره می‌تواند آن را اضافه کند.';
 
   @override
-  String get operate => 'Operate';
+  String get operate => 'بهره‌برداری';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'نمای کلی';
 
   @override
-  String get whatNeedsAttention => 'What needs attention';
+  String get whatNeedsAttention => 'آنچه نیاز به توجه دارد';
 
   @override
-  String get accountsWalletsAndRoles => 'Accounts, wallets and roles';
+  String get accountsWalletsAndRoles => 'حساب‌ها، کیف پول‌ها و نقش‌ها';
 
   @override
-  String get workspacesMachinesAndSpend => 'Workspaces, machines and spend';
+  String get workspacesMachinesAndSpend => 'فضاهای کاری، ماشین‌ها و هزینه';
 
   @override
-  String get chatReports => 'Chat reports';
+  String get chatReports => 'گزارش‌های گفتگو';
 
   @override
   String get messagesAndChatsPeopleReported =>
-      'Messages and chats people reported';
+      'پیام‌ها و گفتگوهایی که افراد گزارش کرده‌اند';
 
   @override
-  String get postReports => 'Post reports';
+  String get postReports => 'گزارش‌های پست';
 
   @override
-  String get feedPostsPeopleReported => 'Feed posts people reported';
+  String get feedPostsPeopleReported => 'پست‌های فیدی که افراد گزارش کرده‌اند';
 
   @override
-  String get catalog => 'Catalog';
+  String get catalog => 'فهرست';
 
   @override
-  String get createPriceAndApproveAgents => 'Create, price and approve agents';
+  String get createPriceAndApproveAgents => 'ساخت، قیمت‌گذاری و تأیید عامل‌ها';
 
   @override
   String get appsMcpServersAndWhatThey =>
-      'Apps, MCP servers and what they cost';
+      'برنامه‌ها، سرورهای MCP و هزینهٔ آن‌ها';
 
   @override
-  String get connectorApps => 'Connector apps';
+  String get connectorApps => 'برنامه‌های اتصال‌دهنده';
 
   @override
   String get googleComposioAndArcadeInThe =>
-      'Google, Composio and Arcade, in the Apps catalog';
+      'Google، Composio و Arcade، در فهرست برنامه‌ها';
 
   @override
-  String get talent => 'Talent';
+  String get talent => 'استعداد';
 
   @override
-  String get peopleListedForHire => 'People listed for hire';
+  String get peopleListedForHire => 'افراد فهرست‌شده برای استخدام';
 
   @override
-  String get talentRequests => 'Talent requests';
+  String get talentRequests => 'درخواست‌های استعداد';
 
   @override
   String get jobsPeoplePostAndPartnerKeys =>
-      'Jobs people post and partner keys';
+      'آگهی‌هایی که افراد ثبت می‌کنند و کلیدهای شرکا';
 
   @override
-  String get money => 'Money';
+  String get money => 'پول';
 
   @override
-  String get financeOverview => 'Finance · Overview';
+  String get financeOverview => 'امور مالی · نمای کلی';
 
   @override
-  String get revenueCostsAndReconciliation =>
-      'Revenue, costs and reconciliation';
+  String get revenueCostsAndReconciliation => 'درآمد، هزینه‌ها و تطبیق';
 
   @override
-  String get financePurchases => 'Finance · Purchases';
+  String get financePurchases => 'امور مالی · خریدها';
 
   @override
-  String get storeTransactionsAndEnvironments =>
-      'Store transactions and environments';
+  String get storeTransactionsAndEnvironments => 'تراکنش‌ها و محیط‌های فروشگاه';
 
   @override
-  String get financePayouts => 'Finance · Payouts';
+  String get financePayouts => 'امور مالی · پرداخت‌ها';
 
   @override
   String get reviewAndResolvePayoutRequests =>
-      'Review and resolve payout requests';
+      'بازبینی و حل‌وفصل درخواست‌های پرداخت';
 
   @override
   String get organizationsPlatformsAndRequests =>
-      'Organizations, platforms and requests';
+      'سازمان‌ها، پلتفرم‌ها و درخواست‌ها';
 
   @override
-  String get endpointsAndApiKeys => 'Endpoints and API keys';
+  String get endpointsAndApiKeys => 'نقاط پایانی و کلیدهای API';
 
   @override
-  String get modelListAndTokenPrices => 'Model list and token prices';
+  String get modelListAndTokenPrices => 'فهرست مدل‌ها و قیمت توکن‌ها';
 
   @override
-  String get decisionModel => 'Decision model';
+  String get decisionModel => 'مدل تصمیم‌گیر';
 
   @override
-  String get appSelectionAndWorkDecisions => 'App selection and work decisions';
+  String get appSelectionAndWorkDecisions => 'انتخاب برنامه و تصمیم‌های کاری';
 
   @override
-  String get whatAgentsMakeImagesWith => 'What agents make images with';
+  String get whatAgentsMakeImagesWith => 'آنچه عامل‌ها با آن تصویر می‌سازند';
 
   @override
-  String get voice => 'Voice';
+  String get voice => 'صدا';
 
   @override
-  String get speechAndTranscriptionForTalk =>
-      'Speech and transcription for Talk';
+  String get speechAndTranscriptionForTalk => 'گفتار و رونویسی برای «گفتگو»';
 
   @override
-  String get memoryModels => 'Memory models';
+  String get memoryModels => 'مدل‌های حافظه';
 
   @override
-  String get learningAndSemanticRecall => 'Learning and semantic recall';
+  String get learningAndSemanticRecall => 'یادگیری و بازیابی معنایی';
 
   @override
-  String get aiLog => 'AI log';
+  String get aiLog => 'گزارش هوش مصنوعی';
 
   @override
   String get whatPeopleAskedTheirDecillionAssistant =>
-      'What people asked their Decillion assistant';
+      'آنچه افراد از دستیار Decillion خود پرسیده‌اند';
 
   @override
-  String get siteEmailsAndWording => 'Site emails and wording';
+  String get siteEmailsAndWording => 'ایمیل‌ها و متن‌های سایت';
 
   @override
-  String get governance => 'Governance';
+  String get governance => 'حاکمیت';
 
   @override
-  String get policy => 'Policy';
+  String get policy => 'سیاست';
 
   @override
   String get whatAgentsMayDoAskAbout =>
-      'What agents may do, ask about or never do';
+      'آنچه عامل‌ها می‌توانند انجام دهند، دربارهٔ آن بپرسند یا هرگز انجام ندهند';
 
   @override
-  String get audit => 'Audit';
+  String get audit => 'ممیزی';
 
   @override
   String get everyAgentActionWhoStartedIt =>
-      'Every agent action, who started it and why';
+      'هر کنش عامل، چه کسی آن را آغاز کرد و چرا';
 
   @override
   String get agentsOnPeopleSOwnComputers =>
-      'Agents on people\'s own computers (off by default)';
+      'عامل‌ها روی رایانه‌های خود افراد (به‌طور پیش‌فرض خاموش)';
 
   @override
-  String get channels => 'Channels';
+  String get channels => 'کانال‌ها';
 
   @override
-  String get slackTeamsSms => 'Slack, Teams, SMS';
+  String get slackTeamsSms => 'Slack، Teams، SMS';
 
   @override
-  String get wherePeopleReachTheirAgents => 'Where people reach their agents';
+  String get wherePeopleReachTheirAgents =>
+      'جایی که افراد به عامل‌هایشان دسترسی دارند';
 
   @override
-  String get enterprise => 'Enterprise';
+  String get enterprise => 'سازمانی';
 
   @override
-  String get openidConnectProviders => 'OpenID Connect providers';
+  String get openidConnectProviders => 'ارائه‌دهندگان OpenID Connect';
 
   @override
-  String get directory => 'Directory';
+  String get directory => 'فهرست';
 
   @override
   String get scimOrganizationsAndWorkloadIdentity =>
-      'SCIM, organizations and workload identity';
+      'SCIM، سازمان‌ها و هویت بار کاری';
 
   @override
-  String get system => 'System';
+  String get system => 'سیستم';
 
   @override
-  String get deploymentChecklist => 'Deployment checklist';
+  String get deploymentChecklist => 'چک‌لیست استقرار';
 
   @override
-  String get hostMeshAndLiveTelemetry => 'Host, mesh and live telemetry';
+  String get hostMeshAndLiveTelemetry => 'میزبان، مش و تله‌متری زنده';
 
   @override
-  String get nodeModules => 'Node · Modules';
+  String get nodeModules => 'گره · ماژول‌ها';
 
   @override
   String get runtimeModulesAndActiveAdapters =>
-      'Runtime modules and active adapters';
+      'ماژول‌های زمان‌اجرا و آداپتورهای فعال';
 
   @override
-  String get nodeLogs => 'Node · Logs';
+  String get nodeLogs => 'گره · گزارش‌ها';
 
   @override
-  String get serverEventStream => 'Server event stream';
+  String get serverEventStream => 'جریان رویدادهای سرور';
 
   @override
-  String get sandboxes => 'Sandboxes';
+  String get sandboxes => 'جعبه‌شنی‌ها';
 
   @override
-  String get machinesRunningAtTheProvider => 'Machines running at the provider';
+  String get machinesRunningAtTheProvider =>
+      'ماشین‌های در حال اجرا نزد ارائه‌دهنده';
 
   @override
-  String get volumesAndProjectFiles => 'Volumes and project files';
+  String get volumesAndProjectFiles => 'حجم‌ها و فایل‌های پروژه';
 
   @override
-  String get settingsPricing => 'Settings · Pricing';
+  String get settingsPricing => 'تنظیمات · قیمت‌گذاری';
 
   @override
-  String get runtimeAndResourceRates => 'Runtime and resource rates';
+  String get runtimeAndResourceRates => 'نرخ‌های زمان‌اجرا و منابع';
 
   @override
-  String get settingsMachine => 'Settings · Machine';
+  String get settingsMachine => 'تنظیمات · ماشین';
 
   @override
-  String get computerSizeReserveAndCeiling =>
-      'Computer size, reserve and ceiling';
+  String get computerSizeReserveAndCeiling => 'اندازه، ذخیره و سقف رایانه';
 
   @override
-  String get settingsAgenticEngine => 'Settings · Agentic engine';
+  String get settingsAgenticEngine => 'تنظیمات · موتور عاملی';
 
   @override
   String get whatEveryAgentOnThisNode2 =>
-      'What every agent on this node runs on';
+      'آنچه هر عامل روی این گره بر پایهٔ آن اجرا می‌شود';
 
   @override
-  String get settingsAgentInstructions => 'Settings · Agent instructions';
+  String get settingsAgentInstructions => 'تنظیمات · دستورالعمل‌های عامل';
 
   @override
-  String get universalSystemInstructions => 'Universal system instructions';
+  String get universalSystemInstructions => 'دستورالعمل‌های سیستمی همگانی';
 
   @override
-  String get settingsCategories => 'Settings · Categories';
+  String get settingsCategories => 'تنظیمات · دسته‌ها';
 
   @override
-  String get marketplaceCategories => 'Marketplace categories';
+  String get marketplaceCategories => 'دسته‌های بازار';
 
   @override
-  String get closeAdminConsole => 'Close admin console';
+  String get closeAdminConsole => 'بستن کنسول مدیریت';
 
   @override
   String agentCapability(Object c) {
-    return 'Agent capability: $c';
+    return 'توانایی عامل: $c';
   }
 
   @override
   String get changesApplyToItsNextConversation =>
-      'Changes apply to its next conversation; its computer is recreated with them.';
+      'تغییرات در گفتگوی بعدی آن اعمال می‌شود؛ رایانهٔ آن با تغییرات دوباره ساخته می‌شود.';
 
   @override
   String get anAssistantThatWorksInYour =>
-      'An assistant that works in your rooms with its own model and instructions.';
+      'دستیاری که در اتاق‌های شما با مدل و دستورالعمل خودش کار می‌کند.';
 
   @override
   String get pleaseCompleteTheRequiredFields =>
-      'Please complete the required fields.';
+      'لطفاً فیلدهای لازم را تکمیل کنید.';
 
   @override
-  String get eGNovaHelper => 'e.g. Nova Helper';
+  String get eGNovaHelper => 'مثلاً دستیار نوا';
 
   @override
-  String get whatDoesItDo => 'What does it do?';
+  String get whatDoesItDo => 'چه کاری می‌کند؟';
 
   @override
   String get describeTheAgentSRoleGoals =>
-      'Describe the agent’s role, goals and constraints…';
+      'نقش، هدف‌ها و محدودیت‌های عامل را شرح دهید…';
 
   @override
-  String get stepsPerTask => 'Steps per task';
+  String get stepsPerTask => 'گام در هر وظیفه';
 
   @override
   String get howManyToolCallsAndReplies =>
-      'How many tool calls and replies it may take before stopping.';
+      'پیش از توقف، چند فراخوانی ابزار و پاسخ می‌تواند داشته باشد.';
 
   @override
-  String get replyLength => 'Reply length';
+  String get replyLength => 'طول پاسخ';
 
   @override
-  String get theMostTokensOneReplyMay => 'The most tokens one reply may use.';
+  String get theMostTokensOneReplyMay =>
+      'بیشترین توکنی که یک پاسخ می‌تواند مصرف کند.';
 
   @override
-  String get short1k => 'Short · 1K';
+  String get short1k => 'کوتاه · ۱K';
 
   @override
-  String get normal2k => 'Normal · 2K';
+  String get normal2k => 'معمولی · ۲K';
 
   @override
-  String get long4k => 'Long · 4K';
+  String get long4k => 'بلند · ۴K';
 
   @override
-  String get veryLong8k => 'Very long · 8K';
+  String get veryLong8k => 'بسیار بلند · ۸K';
 
   @override
   String custom2(Object maxTokens) {
-    return 'Custom · $maxTokens';
+    return 'سفارشی · $maxTokens';
   }
 
   @override
-  String get capabilities => 'Capabilities';
+  String get capabilities => 'توانایی‌ها';
 
   @override
   String couldNotLoadLlmModels(Object catalogError) {
-    return 'Could not load LLM models: $catalogError';
+    return 'مدل‌های LLM بارگیری نشدند: $catalogError';
   }
 
   @override
   String get noLlmProviderIsConfiguredOn =>
-      'No LLM provider is configured on this node yet. The node admin must add one in Admin console → LLM.';
+      'هنوز ارائه‌دهندهٔ LLM در این گره پیکربندی نشده است. مدیر گره باید یکی را در «کنسول مدیریت ← LLM» اضافه کند.';
 
   @override
   String inputOutputPer1mTokens(
     Object formatLedgerUsdPerMillion,
     Object formatLedgerUsdPerMillion2,
   ) {
-    return '$formatLedgerUsdPerMillion input · $formatLedgerUsdPerMillion2 output per 1M tokens';
+    return '$formatLedgerUsdPerMillion ورودی · $formatLedgerUsdPerMillion2 خروجی به‌ازای ۱ میلیون توکن';
   }
 
   @override
-  String get computerSize => 'Computer size';
+  String get computerSize => 'اندازهٔ رایانه';
 
   @override
   String get whatItsMachineIsCreatedWith =>
-      'What its machine is created with; bigger costs more per minute.';
+      'ماشین آن با چه مشخصاتی ساخته می‌شود؛ بزرگ‌تر یعنی هزینهٔ بیشتر در دقیقه.';
 
   @override
   String couldNotLoad2(Object e) {
-    return 'Could not load: $e';
+    return 'بارگیری نشد: $e';
   }
 
   @override
-  String get onlyTheAppSOwnerCan => 'Only the app’s owner can edit it.';
+  String get onlyTheAppSOwnerCan =>
+      'فقط مالک برنامه می‌تواند آن را ویرایش کند.';
 
   @override
   String get openTheAppFromAWorkspace =>
-      'Open the app from a workspace it was added to.';
+      'برنامه را از فضای کاری‌ای که به آن افزوده شده باز کنید.';
 
   @override
   String couldNotOpen(Object e) {
-    return 'Could not open: $e';
+    return 'باز نشد: $e';
   }
 
   @override
-  String get anAssistantWithItsOwnModel => 'An assistant with its own model';
+  String get anAssistantWithItsOwnModel => 'دستیاری با مدل خودش';
 
   @override
-  String get app => 'App';
+  String get app => 'برنامه';
 
   @override
   String get aBackendAndTheFrontendIt =>
-      'A backend and the frontend it is used through';
+      'یک بک‌اند و فرانت‌اندی که از طریق آن استفاده می‌شود';
 
   @override
   String get yourAgentsAndAppsCreateRun =>
-      'Your agents and apps — create, run, refine';
+      'عامل‌ها و برنامه‌های شما — بسازید، اجرا کنید، بهبود دهید';
 
   @override
-  String get noAgentsYet2 => 'No agents yet';
+  String get noAgentsYet2 => 'هنوز عاملی نیست';
 
   @override
   String get spinUpAnAssistantWithIts =>
-      'Spin up an assistant with its own model and skills.';
+      'دستیاری با مدل و مهارت‌های خودش راه بیندازید.';
 
   @override
-  String get total => 'Total';
+  String get total => 'مجموع';
 
   @override
-  String get running => 'Running';
+  String get running => 'در حال اجرا';
 
   @override
-  String get noAppsYet => 'No apps yet';
+  String get noAppsYet => 'هنوز برنامه‌ای نیست';
 
   @override
   String get buildABackendAndTheFrontend =>
-      'Build a backend and the frontend people use it through.';
+      'یک بک‌اند و فرانت‌اندی که مردم از طریق آن استفاده می‌کنند بسازید.';
 
   @override
-  String get managed => 'Managed';
+  String get managed => 'مدیریت‌شده';
 
   @override
-  String get installed => 'Installed';
+  String get installed => 'نصب‌شده';
 
   @override
-  String get stopped => 'Stopped';
+  String get stopped => 'متوقف‌شده';
 
   @override
-  String get agentPicture => 'agent picture';
+  String get agentPicture => 'تصویر عامل';
 
   @override
-  String get chat => 'Chat';
+  String get chat => 'گفتگو';
 
   @override
-  String get appPicture => 'app picture';
+  String get appPicture => 'تصویر برنامه';
 
   @override
   String get itsNameAndWhatPeopleAnd =>
-      'Its name and what people and agents read about it.';
+      'نام آن و آنچه مردم و عامل‌ها دربارهٔ آن می‌خوانند.';
 
   @override
-  String get nameTheApp => 'Name the app.';
+  String get nameTheApp => 'برای برنامه نام بگذارید.';
 
   @override
   String askAnything(Object name) {
-    return 'Ask $name anything.';
+    return 'هر چیزی از $name بپرسید.';
   }
 
   @override
-  String get message => 'Message...';
+  String get message => 'پیام...';
 
   @override
-  String get menu => 'Menu';
+  String get menu => 'منو';
 
   @override
-  String get reload => 'Reload';
+  String get reload => 'بارگذاری دوباره';
 
   @override
-  String get workspace => 'Workspace';
+  String get workspace => 'فضای کاری';
 
   @override
-  String get signOut => 'Sign out';
+  String get signOut => 'خروج';
 
   @override
   String couldNotWakeUp(Object wakeError) {
-    return 'Could not wake up: $wakeError';
+    return 'بیدار شدن ممکن نشد: $wakeError';
   }
 
   @override
   String get wakingUpThisTakesAMoment =>
-      'Waking up… this takes a moment the first time.';
+      'در حال بیدار شدن… بار اول کمی طول می‌کشد.';
 
   @override
-  String get tryAgain => 'Try again';
+  String get tryAgain => 'تلاش دوباره';
 
   @override
-  String get thisPlatformCouldNotBeReached =>
-      'This platform could not be reached';
+  String get thisPlatformCouldNotBeReached => 'به این پلتفرم دسترسی پیدا نشد';
 
   @override
-  String get continueWithGoogle => 'Continue with Google';
+  String get continueWithGoogle => 'ادامه با گوگل';
 
   @override
   String singleSignOnFailed(Object e) {
-    return 'Single sign-on failed: $e';
+    return 'ورود یکپارچه ناموفق بود: $e';
   }
 
   @override
-  String get continueWithSingleSignOn => 'Continue with single sign-on';
+  String get continueWithSingleSignOn => 'ادامه با ورود یکپارچه';
 
   @override
-  String get workEmail => 'Work email';
+  String get workEmail => 'ایمیل کاری';
 
   @override
   String get enterYourInviteCodeToCreate =>
-      'Enter your invite code to create an account.';
+      'برای ساخت حساب، کد دعوتتان را وارد کنید.';
 
   @override
-  String get authenticationFailed => 'Authentication failed';
+  String get authenticationFailed => 'احراز هویت ناموفق بود';
 
   @override
-  String get signInFailed => 'Sign-in failed';
+  String get signInFailed => 'ورود ناموفق بود';
 
   @override
   String googleSignInFailed(Object error) {
-    return 'Google sign-in failed: $error';
+    return 'ورود با گوگل ناموفق بود: $error';
   }
 
   @override
   String appleSignInFailed(Object error) {
-    return 'Apple sign-in failed: $error';
+    return 'ورود با اپل ناموفق بود: $error';
   }
 
   @override
-  String get resetPassword => 'Reset password';
+  String get resetPassword => 'بازنشانی رمز عبور';
 
   @override
-  String get verificationCode => 'Verification code';
+  String get verificationCode => 'کد تأیید';
 
   @override
-  String get code => 'Code';
+  String get code => 'کد';
 
   @override
-  String get chooseANewPassword => 'Choose a new password';
+  String get chooseANewPassword => 'رمز عبور تازه‌ای انتخاب کنید';
 
   @override
   String get passwordUpdatedYouCanSignIn =>
-      'Password updated. You can sign in now.';
+      'رمز عبور به‌روز شد. اکنون می‌توانید وارد شوید.';
 
   @override
   String passwordResetFailed(Object error) {
-    return 'Password reset failed: $error';
+    return 'بازنشانی رمز عبور ناموفق بود: $error';
   }
 
   @override
-  String get verifyEmail => 'Verify email';
+  String get verifyEmail => 'تأیید ایمیل';
 
   @override
-  String get n6DigitCodeAskTheNode =>
-      '6-digit code (ask the node\'s administrator)';
+  String get n6DigitCodeAskTheNode => 'کد ۶ رقمی (از مدیر گره بپرسید)';
 
   @override
   String n6DigitCodeSentTo(Object email) {
-    return '6-digit code sent to $email';
+    return 'کد ۶ رقمی به $email ارسال شد';
   }
 
   @override
-  String get emailVerified => 'Email verified';
+  String get emailVerified => 'ایمیل تأیید شد';
 
   @override
   String verificationFailed(Object error) {
-    return 'Verification failed: $error';
+    return 'تأیید ناموفق بود: $error';
   }
 
   @override
-  String get signInOrCreateYourAccount => 'Sign in or create your account';
+  String get signInOrCreateYourAccount => 'وارد شوید یا حساب خود را بسازید';
 
   @override
   String get yourFederatedAgenticWorkspace =>
-      'Your federated agentic workspace';
+      'فضای کاری عامل‌محور فدره‌شدهٔ شما';
 
   @override
-  String get handleOrEmail => 'Handle or email';
+  String get handleOrEmail => 'شناسه یا ایمیل';
 
   @override
-  String get handle => 'Handle';
+  String get handle => 'شناسه';
 
   @override
-  String get inviteCode => 'Invite code';
+  String get inviteCode => 'کد دعوت';
 
   @override
   String get thisNodeTakesNewPeopleBy =>
-      'This node takes new people by invitation';
+      'این گره افراد تازه را فقط با دعوت می‌پذیرد';
 
   @override
-  String get password => 'Password';
+  String get password => 'رمز عبور';
 
   @override
-  String get createAccount => 'Create account';
+  String get createAccount => 'ساخت حساب';
 
   @override
-  String get logIn => 'Log in';
+  String get logIn => 'ورود';
 
   @override
-  String get forgotPassword => 'Forgot password?';
+  String get forgotPassword => 'رمز عبور را فراموش کرده‌اید؟';
 
   @override
-  String get continueWithApple => 'Continue with Apple';
+  String get continueWithApple => 'ادامه با اپل';
 
   @override
   String continueWith(Object first) {
-    return 'Continue with $first';
+    return 'ادامه با $first';
   }
 
   @override
-  String get chats => 'Chats';
+  String get chats => 'گفتگوها';
 
   @override
-  String get account => 'Account';
+  String get account => 'حساب';
 
   @override
   String couldNotOpenThisArea(Object error) {
-    return 'Could not open this area: $error';
+    return 'باز کردن این بخش ممکن نشد: $error';
   }
 
   @override
-  String get minimise => 'Minimise';
+  String get minimise => 'کوچک‌سازی';
 
   @override
-  String get reopenFromGadgets => 'Reopen from Gadgets';
+  String get reopenFromGadgets => 'بازگشایی از ابزارک‌ها';
 
   @override
-  String get openAsPage => 'Open as page';
+  String get openAsPage => 'باز کردن به‌صورت صفحه';
 
   @override
   String move(Object name) {
-    return 'Move $name';
+    return 'جابه‌جایی $name';
   }
 
   @override
-  String get thisGadgetHasNoAppUi => 'This gadget has no App UI preview.';
+  String get thisGadgetHasNoAppUi => 'این ابزارک پیش‌نمایش رابط برنامه ندارد.';
 
   @override
-  String get gadgets => 'Gadgets';
+  String get gadgets => 'ابزارک‌ها';
 
   @override
-  String get manageGadgets => 'Manage gadgets';
+  String get manageGadgets => 'مدیریت ابزارک‌ها';
 
   @override
   String couldNotRemove(Object name, Object e) {
-    return 'Could not remove $name: $e';
+    return 'حذف $name ممکن نشد: $e';
   }
 
   @override
-  String get couldNotLoadYourGadgets => 'Could not load your gadgets';
+  String get couldNotLoadYourGadgets => 'ابزارک‌های شما بارگیری نشدند';
 
   @override
-  String get noGadgetsYet => 'No gadgets yet';
+  String get noGadgetsYet => 'هنوز ابزارکی نیست';
 
   @override
   String get askYourDecillionAssistantOrAn =>
-      'Ask your Decillion assistant, or an agent in a workspace, to make you one — a tracker, a board, a dashboard. It shows up here, ready to float on screen or tuck away.';
+      'از دستیار Decillion خود یا یک عامل در فضای کاری بخواهید یکی برایتان بسازد — ردیاب، تخته یا داشبورد. اینجا نمایش داده می‌شود، آمادهٔ شناور شدن روی صفحه یا کنار رفتن.';
 
   @override
   String nothing(Object toLowerCase) {
-    return 'Nothing $toLowerCase';
+    return 'هیچ $toLowerCase';
   }
 
   @override
   String get tryAnotherFilterToSeeThe =>
-      'Try another filter to see the rest of your gadgets.';
+      'فیلتر دیگری را امتحان کنید تا بقیهٔ ابزارک‌هایتان را ببینید.';
 
   @override
-  String get universal => 'Universal';
+  String get universal => 'همگانی';
 
   @override
-  String get yourAccountEverywhere => 'Your account · everywhere';
+  String get yourAccountEverywhere => 'حساب شما · همه‌جا';
 
   @override
-  String get thisWorkspace => 'This workspace';
+  String get thisWorkspace => 'این فضای کاری';
 
   @override
-  String get sharedWithItsMembers => 'Shared with its members';
+  String get sharedWithItsMembers => 'با اعضایش به اشتراک گذاشته شده';
 
   @override
-  String get madeForYouInCreatorMode => 'Made for you in Creator mode';
+  String get madeForYouInCreatorMode => 'ساخته‌شده برای شما در حالت سازنده';
 
   @override
   String onScreenMinimised(Object open, Object docked) {
-    return '$open on screen · $docked minimised';
+    return '$open روی صفحه · $docked کوچک‌شده';
   }
 
   @override
-  String get minimiseAll => 'Minimise all';
+  String get minimiseAll => 'کوچک‌سازی همه';
 
   @override
-  String get onScreen => 'On screen';
+  String get onScreen => 'روی صفحه';
 
   @override
-  String get minimised => 'Minimised';
+  String get minimised => 'کوچک‌شده';
 
   @override
-  String get ownPage => 'Own page';
+  String get ownPage => 'صفحهٔ مستقل';
 
   @override
-  String get floatsOnWorkspace => 'Floats on workspace';
+  String get floatsOnWorkspace => 'روی فضای کاری شناور است';
 
   @override
-  String get untitledGadget => 'Untitled gadget';
+  String get untitledGadget => 'ابزارک بدون عنوان';
 
   @override
-  String get web => 'Web';
+  String get web => 'وب';
 
   @override
   String get allowMicrophoneAccessToRecordA =>
-      'Allow microphone access to record a voice message.';
+      'برای ضبط پیام صوتی به میکروفون دسترسی بدهید.';
 
   @override
-  String get nothingWasRecorded => 'Nothing was recorded.';
+  String get nothingWasRecorded => 'چیزی ضبط نشد.';
 
   @override
-  String get discardVoiceMessage => 'Discard voice message';
+  String get discardVoiceMessage => 'کنار گذاشتن پیام صوتی';
 
   @override
-  String get pause => 'Pause';
+  String get pause => 'مکث';
 
   @override
-  String get play => 'Play';
+  String get play => 'پخش';
 
   @override
-  String get stopAndListenBeforeSending => 'Stop and listen before sending';
+  String get stopAndListenBeforeSending => 'توقف و گوش دادن پیش از ارسال';
 
   @override
-  String get sendVoiceMessage => 'Send voice message';
+  String get sendVoiceMessage => 'ارسال پیام صوتی';
 
   @override
-  String get allowMicrophoneAccessToTalk => 'Allow microphone access to talk.';
+  String get allowMicrophoneAccessToTalk =>
+      'برای صحبت کردن به میکروفون دسترسی بدهید.';
 
   @override
-  String get noSpeechCameBack => 'No speech came back.';
+  String get noSpeechCameBack => 'هیچ گفتاری برنگشت.';
 
   @override
-  String get gettingReady => 'Getting ready…';
+  String get gettingReady => 'در حال آماده‌سازی…';
 
   @override
-  String get listening => 'Listening…';
+  String get listening => 'در حال گوش دادن…';
 
   @override
-  String get thinking => 'Thinking…';
+  String get thinking => 'در حال فکر کردن…';
 
   @override
-  String get tapToInterrupt => 'Tap to interrupt';
+  String get tapToInterrupt => 'برای قطع کردن بزنید';
 
   @override
-  String get tapToTalk => 'Tap to talk';
+  String get tapToTalk => 'برای صحبت بزنید';
 
   @override
-  String get couldnTListen => 'Couldn’t listen';
+  String get couldnTListen => 'گوش دادن ممکن نشد';
 
   @override
-  String get noted => 'Noted.';
+  String get noted => 'ثبت شد.';
 
   @override
   String get voiceIsNotSetUpOn =>
-      'Voice is not set up on this node. Ask an admin to enable speech and transcription under Admin → AI → Voice.';
+      'صدا روی این گره برپا نشده است. از یک مدیر بخواهید گفتار و رونویسی را در مدیر ← هوش مصنوعی ← صدا فعال کند.';
 
   @override
   String get couldnTPlayTheSpokenAnswer =>
-      'Couldn’t play the spoken answer. Its text is on screen.';
+      'پاسخ گفتاری پخش نشد. متنش روی صفحه است.';
 
   @override
   String couldnTThatTryAgain(Object value) {
-    return 'Couldn’t $value that. Try again.';
+    return '$value نشد. دوباره تلاش کنید.';
   }
 
   @override
-  String get couldnTStartListening => 'Couldn’t start listening.';
+  String get couldnTStartListening => 'گوش دادن شروع نشد.';
 
   @override
-  String get tapConfirmOnTheScreenTo =>
-      'Tap Confirm on the screen to go ahead.';
+  String get tapConfirmOnTheScreenTo => 'برای ادامه روی صفحه «تأیید» را بزنید.';
 
   @override
-  String get couldnTSendThatTapTo => 'Couldn’t send that. Tap to try again.';
+  String get couldnTSendThatTapTo => 'ارسال نشد. برای تلاش دوباره بزنید.';
 
   @override
-  String get noAnswerCameTapToTry => 'No answer came. Tap to try again.';
+  String get noAnswerCameTapToTry => 'پاسخی نیامد. برای تلاش دوباره بزنید.';
 
   @override
-  String get balanceCapsAndHowToCall => 'Balance, caps and how to call the API';
+  String get balanceCapsAndHowToCall => 'اعتبار، سقف‌ها و نحوهٔ فراخوانی API';
 
   @override
-  String get apiKeys => 'API keys';
+  String get apiKeys => 'کلیدهای API';
 
   @override
   String get secretsThatCallTheDeveloperHost =>
-      'Secrets that call the developer host';
+      'رمزهایی که میزبان توسعه‌دهنده را فرا می‌خوانند';
 
   @override
-  String get team => 'Team';
+  String get team => 'تیم';
 
   @override
-  String get peopleInThisOrganization => 'People in this organization';
+  String get peopleInThisOrganization => 'افراد این سازمان';
 
   @override
-  String get metering => 'Metering';
+  String get metering => 'اندازه‌گیری مصرف';
 
   @override
-  String get spendAndVolumeOverTime => 'Spend and volume over time';
+  String get spendAndVolumeOverTime => 'هزینه و حجم در گذر زمان';
 
   @override
-  String get logs => 'Logs';
+  String get logs => 'گزارش‌ها';
 
   @override
-  String get recentRequestsForThisOrganization =>
-      'Recent requests for this organization';
+  String get recentRequestsForThisOrganization => 'درخواست‌های اخیر این سازمان';
 
   @override
-  String get modelsThisNodeOffers => 'Models this node offers';
+  String get modelsThisNodeOffers => 'مدل‌هایی که این گره ارائه می‌دهد';
 
   @override
-  String get playground => 'Playground';
+  String get playground => 'زمین بازی';
 
   @override
-  String get tryAModelAgainstThisOrganization =>
-      'Try a model against this organization';
+  String get tryAModelAgainstThisOrganization => 'امتحان یک مدل روی این سازمان';
 
   @override
-  String get compute => 'Compute';
+  String get compute => 'محاسبات';
 
   @override
   String get linuxMachinesDrivenThroughTheApi =>
-      'Linux machines driven through the API';
+      'ماشین‌های لینوکسی که از طریق API کنترل می‌شوند';
 
   @override
-  String get filesUploadedThroughTheApi => 'Files uploaded through the API';
+  String get filesUploadedThroughTheApi => 'فایل‌های بارگذاری‌شده از طریق API';
 
   @override
-  String get build => 'Build';
+  String get build => 'ساخت';
 
   @override
   String get yourIsolatedProductEnvironmentsAndTheir =>
-      'Your isolated product environments and their users';
+      'محیط‌های محصول مجزای شما و کاربرانشان';
 
   @override
-  String get platformApi => 'Platform API';
+  String get platformApi => 'API پلتفرم';
 
   @override
   String get everyNonAdminActionForA =>
-      'Every non-admin action for a full Buddy client';
+      'هر کنش غیرمدیریتی برای یک کلاینت کامل بادی';
 
   @override
-  String get workflows => 'Workflows';
+  String get workflows => 'گردش‌کارها';
 
   @override
   String get installAWholeProductFromOne =>
-      'Install a whole product from one JSON document';
+      'یک محصول کامل را از یک سند JSON نصب کنید';
 
   @override
-  String get newOrganization => 'New organization';
+  String get newOrganization => 'سازمان تازه';
 
   @override
   String get acmeLabs => 'Acme Labs';
 
   @override
-  String get newOrganization2 => '+ New organization';
+  String get newOrganization2 => '+ سازمان تازه';
 
   @override
   String invitedYouToAs(Object invitedBy, Object name, Object role) {
-    return '$invitedBy invited you to $name as $role.';
+    return '$invitedBy شما را به $name با نقش $role دعوت کرد.';
   }
 
   @override
-  String get join => 'Join';
+  String get join => 'پیوستن';
 
   @override
   String couldNotLoad3(Object error) {
-    return 'Could not load: $error';
+    return 'بارگیری نشد: $error';
   }
 
   @override
   String get keysModelsAndThePlatformCollection =>
-      'Keys, models and the platform collection';
+      'کلیدها، مدل‌ها و مجموعهٔ پلتفرم';
 
   @override
-  String get buildOnThisNode => 'Build on this node';
+  String get buildOnThisNode => 'ساخت روی این گره';
 
   @override
-  String get renamePlatform => 'Rename platform';
+  String get renamePlatform => 'تغییر نام پلتفرم';
 
   @override
   String newSignUpsToStopAnd(Object slug) {
-    return 'New sign-ups to @$slug stop and its frontend goes away. Accounts, spaces and agents already on it stay.';
+    return 'ثبت‌نام‌های تازه در @$slug متوقف می‌شود و رابطش از بین می‌رود. حساب‌ها، فضاها و عامل‌هایی که از قبل روی آن هستند می‌مانند.';
   }
 
   @override
-  String get publishAFrontend => 'Publish a frontend';
+  String get publishAFrontend => 'انتشار یک رابط';
 
   @override
   String get noAppsToPublishYetIn =>
-      'No apps to publish yet. In a space you belong to, ask its agents to build your platform\'s frontend (an app for the platform\'s people, wired to the space\'s agents and apps), then come back.';
+      'هنوز برنامه‌ای برای انتشار نیست. در فضایی که عضو آن هستید، از عامل‌هایش بخواهید رابط پلتفرم شما را بسازند (برنامه‌ای برای افراد پلتفرم، متصل به عامل‌ها و برنامه‌های فضا)، سپس برگردید.';
 
   @override
-  String get builtForPlatforms => 'Built for platforms';
+  String get builtForPlatforms => 'ساخته‌شده برای پلتفرم‌ها';
 
   @override
   String publish2(Object title) {
-    return 'Publish “$title”?';
+    return '«$title» منتشر شود؟';
   }
 
   @override
   String get thePlatformSPeopleWillOpen =>
-      'The platform\'s people will open it as the platform\'s frontend. Its use of the space\'s agents and apps runs as you and is billed to you, and reaches only what the app is wired to.';
+      'افراد پلتفرم آن را به‌عنوان رابط پلتفرم باز می‌کنند. استفادهٔ آن از عامل‌ها و برنامه‌های فضا به‌نام شما اجرا می‌شود، هزینه‌اش از شما کسر می‌شود و فقط به چیزهایی که برنامه به آن‌ها متصل است می‌رسد.';
 
   @override
   String couldNotOpen2(Object base, Object url) {
-    return 'Could not open $base$url';
+    return 'باز کردن $base$url ممکن نشد';
   }
 
   @override
-  String get takeTheFrontendDown => 'Take the frontend down?';
+  String get takeTheFrontendDown => 'رابط برداشته شود؟';
 
   @override
   String get thePlatformSPeopleWillNo =>
-      'The platform\'s people will no longer be able to open it.';
+      'افراد پلتفرم دیگر نمی‌توانند آن را باز کنند.';
 
   @override
-  String get frontend => 'Frontend';
+  String get frontend => 'رابط کاربری';
 
   @override
   String get publishAnAppTheAgentsOf =>
-      'Publish an app the agents of one of your spaces built — Elpian or web, with its own backend — as what this platform\'s people open. Its server and page keep using that space\'s agents and apps.';
+      'برنامه‌ای را که عامل‌های یکی از فضاهایتان ساخته‌اند — Elpian یا وب، با بک‌اند خودش — به‌عنوان چیزی که افراد این پلتفرم باز می‌کنند منتشر کنید. سرور و صفحه‌اش همچنان از عامل‌ها و برنامه‌های همان فضا استفاده می‌کنند.';
 
   @override
-  String get publishAnotherApp => 'Publish another app';
+  String get publishAnotherApp => 'انتشار برنامهٔ دیگر';
 
   @override
-  String get webApp => 'Web app';
+  String get webApp => 'برنامهٔ وب';
 
   @override
   String get elpianAppRunsNativelyInBuddy =>
-      'Elpian app · runs natively in Buddy clients';
+      'برنامهٔ Elpian · به‌صورت بومی در کلاینت‌های بادی اجرا می‌شود';
 
   @override
-  String get copyAddress => 'Copy address';
+  String get copyAddress => 'کپی نشانی';
 
   @override
-  String get inTheLoop => 'In the loop';
+  String get inTheLoop => 'در جریان کار';
 
   @override
   String get thisAppUsesNoAgentsOr =>
-      'This app uses no agents or apps of its space.';
+      'این برنامه از هیچ عامل یا برنامه‌ای از فضایش استفاده نمی‌کند.';
 
   @override
   String get peopleOfThisPlatformReachOnly =>
-      'People of this platform reach only these. Their use runs as the person who published the frontend and is billed to them.';
+      'افراد این پلتفرم فقط به این‌ها دسترسی دارند. استفادهٔ آن‌ها به‌نام کسی که رابط را منتشر کرده اجرا می‌شود و هزینه‌اش از او کسر می‌شود.';
 
   @override
-  String get androidApp => 'Android app';
+  String get androidApp => 'برنامهٔ اندروید';
 
   @override
-  String get buildAgain => 'Build again';
+  String get buildAgain => 'ساخت دوباره';
 
   @override
   String get aLightweightAppOfThisPlatform =>
-      'A lightweight app of this platform: the Elpian engine and its frontend, nothing else of Buddy. People sign in with their platform accounts, and opening it wakes the platform\'s computer wherever they are.';
+      'یک برنامهٔ سبک از این پلتفرم: موتور Elpian و رابط آن، و هیچ چیز دیگری از بادی. افراد با حساب‌های پلتفرم خود وارد می‌شوند و باز کردنش رایانهٔ پلتفرم را هر کجا که باشند بیدار می‌کند.';
 
   @override
-  String get n3dScenesGodotEngine => '3D scenes (Godot engine)';
+  String get n3dScenesGodotEngine => 'صحنه‌های سه‌بعدی (موتور Godot)';
 
   @override
   String get theNextBuildCarriesTheGodot =>
-      'The next build carries the Godot engine: Scene3D runs live. The app is much larger (arm64 only).';
+      'ساخت بعدی موتور Godot را دارد: Scene3D زنده اجرا می‌شود. برنامه بسیار بزرگ‌تر است (فقط arm64).';
 
   @override
   String get offAScene3dShowsItsPlaceholder =>
-      'Off: a Scene3D shows its placeholder and the app stays small.';
-
-  @override
-  String version(Object version, Object value) {
-    return 'Version $version$value';
-  }
+      'خاموش: Scene3D جایگزینش را نشان می‌دهد و برنامه کوچک می‌ماند.';
 
   @override
   String mb(Object value, Object appId) {
-    return '$value MB · $appId';
+    return '$value مگابایت · $appId';
   }
 
   @override
-  String get copyDownloadAddress => 'Copy download address';
+  String get copyDownloadAddress => 'کپی نشانی دانلود';
 
   @override
-  String get download => 'Download';
+  String get download => 'دانلود';
 
   @override
   String building(Object value, Object value2) {
-    return 'Building $value: $value2…';
+    return 'در حال ساخت $value: $value2…';
   }
 
   @override
   String theLastBuildFailed(Object value) {
-    return 'The last build failed: $value';
+    return 'آخرین ساخت ناموفق بود: $value';
   }
 
   @override
-  String get notBuiltYet => 'Not built yet.';
+  String get notBuiltYet => 'هنوز ساخته نشده.';
 
   @override
-  String get newPlatform => 'New platform';
+  String get newPlatform => 'پلتفرم تازه';
 
   @override
   String get acme => 'Acme';
 
   @override
-  String get next => 'Next';
+  String get next => 'بعدی';
 
   @override
-  String get urlSlug => 'URL slug';
+  String get urlSlug => 'شناسهٔ نشانی';
 
   @override
   String get eachPlatformIsAnIsolatedProduct =>
-      'Each platform is an isolated product of this organization, with its own accounts, spaces, agents and frontend.';
+      'هر پلتفرم یک محصول مجزا از این سازمان است، با حساب‌ها، فضاها، عامل‌ها و رابط خودش.';
 
   @override
-  String get noPlatformYet => 'No platform yet';
+  String get noPlatformYet => 'هنوز پلتفرمی نیست';
 
   @override
   String get createAnIsolatedProductEnvironmentFor =>
-      'Create an isolated product environment for this organization (it can have several). Its users, spaces and agents stay private unless the node admin bridges it to main Buddy. Auth (password, Google, Apple) is the same system — pass the platform slug when signing people up.';
+      'یک محیط محصول مجزا برای این سازمان بسازید (می‌تواند چندتا داشته باشد). کاربران، فضاها و عامل‌هایش خصوصی می‌مانند، مگر اینکه مدیر گره آن را به بادی اصلی پل کند. احراز هویت (رمز عبور، Google، Apple) همان سامانه است — هنگام ثبت‌نام افراد، شناسهٔ پلتفرم را بدهید.';
 
   @override
-  String get rename => 'Rename';
+  String get rename => 'تغییر نام';
 
   @override
-  String get agentsApps => 'Agents & apps';
+  String get agentsApps => 'عامل‌ها و برنامه‌ها';
 
   @override
   String get bridgedToMainBuddyYourUsers =>
-      'Bridged to main Buddy: your users and Buddy users can see each other.';
+      'به بادی اصلی پل شده: کاربران شما و کاربران بادی می‌توانند یکدیگر را ببینند.';
 
   @override
   String get isolatedOnlyThisPlatformSAccounts =>
-      'Isolated: only this platform’s accounts see its spaces and agents.';
+      'مجزا: فقط حساب‌های این پلتفرم فضاها و عامل‌های آن را می‌بینند.';
 
   @override
   String authRegisterLoginOauthWithPlatform(Object slug) {
-    return 'Auth: register / login / oauth_* with { \"platform\": \"$slug\" }';
+    return 'احراز هویت: register / login / oauth_* با { \"platform\": \"$slug\" }';
   }
 
   @override
-  String get localUsers => 'Local users';
+  String get localUsers => 'کاربران محلی';
 
   @override
   String get noPlatformLocalAccountsYetThey =>
-      'No platform-local accounts yet. They appear when people sign up with this platform slug.';
+      'هنوز حساب محلی پلتفرم نیست. وقتی افراد با شناسهٔ این پلتفرم ثبت‌نام کنند ظاهر می‌شوند.';
 
   @override
-  String get platformCollection => 'Platform collection';
+  String get platformCollection => 'مجموعهٔ پلتفرم';
 
   @override
   String get everyNonAdminProductActionOn =>
-      'Every non-admin product action on this node — the same surface the Buddy client uses — callable with a developer key that has Platform access.';
-
-  @override
-  String postNamespaceActionAuthorizationBearerDk(Object value) {
-    return 'POST $value/{namespace}/{action}\nAuthorization: Bearer dk_live_…\nContent-Type: application/json';
-  }
+      'هر کنش محصولی غیرمدیریتی در این گره — همان سطحی که کلاینت بادی استفاده می‌کند — با کلید توسعه‌دهنده‌ای که دسترسی پلتفرم دارد قابل فراخوانی است.';
 
   @override
   String actionsAcrossNamespacesNodeAdministrationAdm(
     Object count,
     Object count2,
   ) {
-    return '$count actions across $count2 namespaces. Node administration (admin.*, admin_*, and the developer console namespace) stays off this door.';
+    return '$count کنش در $count2 فضای نام. مدیریت گره (admin.*، admin_* و فضای نام کنسول توسعه‌دهنده) از این درگاه بیرون می‌ماند.';
   }
 
   @override
-  String get searchNamespaceOrAction => 'Search namespace or action';
+  String get searchNamespaceOrAction => 'جستجوی فضای نام یا کنش';
 
   @override
-  String get noActionsMatch => 'No actions match.';
+  String get noActionsMatch => 'هیچ کنشی مطابقت ندارد.';
 
   @override
-  String get copyPath => 'Copy path';
+  String get copyPath => 'کپی مسیر';
 
   @override
-  String get addFunds => 'Add funds';
+  String get addFunds => 'افزودن اعتبار';
 
   @override
-  String get amountInDollars => 'Amount in dollars';
+  String get amountInDollars => 'مبلغ به دلار';
 
   @override
-  String get monthlySpendingCap => 'Monthly spending cap';
+  String get monthlySpendingCap => 'سقف هزینهٔ ماهانه';
 
   @override
-  String get dollarsAMonth0NoCap => 'Dollars a month (0: no cap)';
+  String get dollarsAMonth0NoCap => 'دلار در ماه (۰: بدون سقف)';
 
   @override
-  String get renameOrganization => 'Rename organization';
+  String get renameOrganization => 'تغییر نام سازمان';
 
   @override
-  String get deleteThisOrganization => 'Delete this organization?';
+  String get deleteThisOrganization => 'این سازمان حذف شود؟';
 
   @override
   String get itsKeysStopWorkingAndIts =>
-      'Its keys stop working and its balance returns to you.';
+      'کلیدهایش از کار می‌افتند و اعتبارش به شما برمی‌گردد.';
 
   @override
-  String get callingTheApi => 'Calling the API';
+  String get callingTheApi => 'فراخوانی API';
 
   @override
-  String get copyBaseUrl => 'Copy base URL';
-
-  @override
-  String modelsOpenaiCompatibleBearerCallsTo(Object value) {
-    return 'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more$value.';
-  }
+  String get copyBaseUrl => 'کپی نشانی پایه';
 
   @override
   String get platformPostV1PlatformNamespaceAction =>
-      'Platform: POST /v1/platform/{namespace}/{action} with the same key to drive spaces, bots, tools, desk, messenger, finance, themes and the rest of the product (everything except node administration). Grant the key Platform access under API keys.';
+      'پلتفرم: POST /v1/platform/{namespace}/{action} با همین کلید برای کنترل فضاها، ربات‌ها، ابزارها، میز کار، پیام‌رسان، امور مالی، پوسته‌ها و بقیهٔ محصول (همه‌چیز به‌جز مدیریت گره). در بخش کلیدهای API به کلید دسترسی «پلتفرم» بدهید.';
 
   @override
-  String get yourOwnWallet => 'Your own wallet';
+  String get yourOwnWallet => 'کیف پول خودتان';
 
   @override
-  String get thisOrganization => 'This organization';
+  String get thisOrganization => 'این سازمان';
 
   @override
   String ofACap(Object usd) {
-    return 'of a $usd cap';
+    return 'از سقف $usd';
   }
 
   @override
-  String get noCap => 'No cap';
+  String get noCap => 'بدون سقف';
 
   @override
   String requestsFailed2(Object count, Object count2) {
-    return '$count requests · $count2 failed';
+    return '$count درخواست · $count2 ناموفق';
   }
 
   @override
-  String get recentMovements => 'Recent movements';
+  String get recentMovements => 'جابه‌جایی‌های اخیر';
 
   @override
-  String get deleteOrganization => 'Delete organization';
+  String get deleteOrganization => 'حذف سازمان';
 
   @override
   String platformOf(Object name) {
-    return 'Platform of $name';
+    return 'پلتفرم $name';
   }
 
   @override
-  String get newKey => 'New key';
+  String get newKey => 'کلید تازه';
 
   @override
-  String get noKeysYetMakeOneTo => 'No keys yet. Make one to call the API.';
+  String get noKeysYetMakeOneTo =>
+      'هنوز کلیدی نیست. برای فراخوانی API یکی بسازید.';
 
   @override
   String thisMonthRequestsLastUsed(Object usd, Object count, Object date) {
-    return '$usd this month · $count requests · last used $date';
+    return '$usd در این ماه · $count درخواست · آخرین استفاده $date';
   }
 
   @override
-  String get keyOptions => 'Key options';
+  String get keyOptions => 'گزینه‌های کلید';
 
   @override
-  String get callsWithItStopWorkingAt => 'Calls with it stop working at once.';
+  String get callsWithItStopWorkingAt =>
+      'فراخوانی‌ها با آن بی‌درنگ از کار می‌افتند.';
 
   @override
-  String get itIsRemovedWithItsHistory => 'It is removed with its history.';
+  String get itIsRemovedWithItsHistory => 'همراه با تاریخچه‌اش حذف می‌شود.';
 
   @override
-  String get platform2 => 'Platform…';
+  String get platform2 => 'پلتفرم…';
 
   @override
-  String get copyYourKeyNow => 'Copy your key now';
+  String get copyYourKeyNow => 'همین حالا کلید خود را کپی کنید';
 
   @override
-  String get itIsShownOnlyThisOnce2 => 'It is shown only this once.';
+  String get itIsShownOnlyThisOnce2 => 'فقط همین یک بار نمایش داده می‌شود.';
 
   @override
-  String get modelCalls => 'Model calls';
+  String get modelCalls => 'فراخوانی‌های مدل';
 
   @override
-  String get files => 'Files';
+  String get files => 'فایل‌ها';
 
   @override
-  String get newApiKey => 'New API key';
+  String get newApiKey => 'کلید API تازه';
 
   @override
-  String get productionServer => 'Production server';
+  String get productionServer => 'سرور تولید';
 
   @override
-  String get monthlyCap2 => 'Monthly cap (\$)';
+  String get monthlyCap2 => 'سقف ماهانه (\$)';
 
   @override
-  String get requestsAMinute => 'Requests a minute';
+  String get requestsAMinute => 'درخواست در دقیقه';
 
   @override
-  String get createKey => 'Create key';
+  String get createKey => 'ساخت کلید';
 
   @override
-  String get nothingYet => 'Nothing yet.';
+  String get nothingYet => 'هنوز چیزی نیست.';
 
   @override
   String requestsTokens(Object count, Object count2) {
-    return '$count requests · $count2 tokens';
+    return '$count درخواست · $count2 توکن';
   }
 
   @override
   String lastDays(Object days) {
-    return 'Last $days days';
+    return '$days روز گذشته';
   }
 
   @override
-  String get inOut => 'in / out';
+  String get inOut => 'ورودی / خروجی';
 
   @override
-  String get byModel => 'By model';
+  String get byModel => 'بر پایهٔ مدل';
 
   @override
-  String get byKey => 'By key';
+  String get byKey => 'بر پایهٔ کلید';
 
   @override
-  String get byService => 'By service';
+  String get byService => 'بر پایهٔ سرویس';
 
   @override
-  String statusMsModelKeyRequestResponse(
-    Object status,
-    Object latencyMs,
-    Object usd,
-    Object value,
-    Object value2,
-    Object keyName,
-    Object date,
-    Object value3,
-    Object pretty,
-    Object pretty2,
-  ) {
-    return 'Status $status · $latencyMs ms · $usd\nModel $value$value2\nKey $keyName · $date\n$value3\nRequest\n$pretty\n\nResponse\n$pretty2';
-  }
+  String get searchPathModelOrKey => 'جستجوی مسیر، مدل یا کلید';
 
   @override
-  String get searchPathModelOrKey => 'Search path, model or key';
-
-  @override
-  String get succeeded => 'Succeeded';
+  String get succeeded => 'موفق';
 
   @override
   String ms(Object date, Object value, Object keyName, Object latencyMs) {
-    return '$date · $value · $keyName · $latencyMs ms';
+    return '$date · $value · $keyName · $latencyMs میلی‌ثانیه';
   }
 
   @override
-  String get searchModels => 'Search models';
+  String get searchModels => 'جستجوی مدل‌ها';
 
   @override
-  String get copyModelId => 'Copy model id';
+  String get copyModelId => 'کپی شناسهٔ مدل';
 
   @override
-  String get tryAModel => 'Try a model';
+  String get tryAModel => 'امتحان یک مدل';
 
   @override
-  String get noLanguageModelIsOfferedYet => 'No language model is offered yet.';
+  String get noLanguageModelIsOfferedYet =>
+      'هنوز هیچ مدل زبانی ارائه نشده است.';
 
   @override
-  String get message2 => 'Message';
+  String get message2 => 'پیام';
 
   @override
   String get chargedToThisOrganizationLikeAny =>
-      'Charged to this organization like any API call.';
+      'مانند هر فراخوانی API از این سازمان هزینه گرفته می‌شود.';
 
   @override
   String inOutMs(Object count, Object count2, Object usd, Object latencyMs) {
-    return '$count in · $count2 out · $usd · $latencyMs ms';
+    return '$count ورودی · $count2 خروجی · $usd · $latencyMs میلی‌ثانیه';
   }
 
   @override
   String runOn(Object name) {
-    return 'Run on $name';
+    return 'اجرا روی $name';
   }
 
   @override
-  String get command => 'Command';
+  String get command => 'فرمان';
 
   @override
   String get lsLaWorkspace => 'ls -la /workspace';
 
   @override
   String exitMs(Object exitCode, Object ms) {
-    return 'Exit $exitCode · $ms ms';
+    return 'خروج $exitCode · $ms میلی‌ثانیه';
   }
 
   @override
-  String get newComputer => 'New computer';
+  String get newComputer => 'رایانهٔ تازه';
 
   @override
   String linuxMachinesYourCodeDrivesThrough(Object value) {
-    return 'Linux machines your code drives through the API. A running one is billed by the minute and stops after $value idle minutes.';
+    return 'ماشین‌های لینوکسی که کد شما از طریق API کنترل می‌کند. ماشین در حال اجرا دقیقه‌ای حساب می‌شود و پس از $value دقیقه بیکاری متوقف می‌شود.';
   }
 
   @override
-  String get noComputersYet => 'No computers yet.';
+  String get noComputersYet => 'هنوز رایانه‌ای نیست.';
 
   @override
   String vcpuGbMin(
@@ -5265,256 +5166,255 @@ class AppLocalizationsFa extends AppLocalizations {
     Object image,
     Object compactDecimal2,
   ) {
-    return '$status · $compactDecimal vCPU · $value GB · $image · $compactDecimal2 min';
+    return '$status · $compactDecimal vCPU · $value گیگابایت · $image · $compactDecimal2 دقیقه';
   }
 
   @override
-  String get runACommand => 'Run a command';
+  String get runACommand => 'اجرای یک فرمان';
 
   @override
-  String get theComputerAndItsFilesAre =>
-      'The computer and its files are removed.';
+  String get theComputerAndItsFilesAre => 'رایانه و فایل‌هایش حذف می‌شوند.';
 
   @override
   String gbMemory(Object value) {
-    return '$value GB memory';
+    return '$value گیگابایت حافظه';
   }
 
   @override
-  String get createAndStart => 'Create and start';
+  String get createAndStart => 'ساخت و راه‌اندازی';
 
   @override
-  String get stored => 'Stored';
+  String get stored => 'ذخیره‌شده';
 
   @override
-  String get aMonth => 'A month';
+  String get aMonth => 'یک ماه';
 
   @override
   String perGb(Object usd) {
-    return '$usd per GB';
+    return '$usd به‌ازای هر گیگابایت';
   }
 
   @override
-  String get largestFile => 'Largest file';
+  String get largestFile => 'بزرگ‌ترین فایل';
 
   @override
   String get filesYourCodeUploadsThroughThe =>
-      'Files your code uploads through the API (/v1/files) show up here.';
+      'فایل‌هایی که کد شما از طریق API (/v1/files) بارگذاری می‌کند اینجا نمایش داده می‌شوند.';
 
   @override
-  String get deleteFile => 'Delete file';
+  String get deleteFile => 'حذف فایل';
 
   @override
-  String get theFileIsRemovedForGood => 'The file is removed for good.';
+  String get theFileIsRemovedForGood => 'فایل برای همیشه حذف می‌شود.';
 
   @override
-  String get inviteSomeone => 'Invite someone';
+  String get inviteSomeone => 'دعوت از یک نفر';
 
   @override
   String joinsAs(Object value) {
-    return '@$value joins as';
+    return '@$value می‌پیوندد با نقش';
   }
 
   @override
-  String get yourPersonalOrganization => 'Your personal organization';
+  String get yourPersonalOrganization => 'سازمان شخصی شما';
 
   @override
   String get itIsYoursAloneAndUses =>
-      'It is yours alone and uses your own balance. Create an organization from the menu above to work with others and keep a separate balance.';
+      'فقط مال شماست و از اعتبار خودتان استفاده می‌کند. برای کار با دیگران و داشتن اعتبار جداگانه، از منوی بالا یک سازمان بسازید.';
 
   @override
-  String get invite => 'Invite';
+  String get invite => 'دعوت';
 
   @override
-  String get memberOptions => 'Member options';
+  String get memberOptions => 'گزینه‌های عضو';
 
   @override
   String make(Object r) {
-    return 'Make $r';
+    return 'ساخت $r';
   }
 
   @override
-  String get leave => 'Leave';
+  String get leave => 'ترک';
 
   @override
-  String get editHistory => 'Edit history';
+  String get editHistory => 'تاریخچهٔ ویرایش';
 
   @override
   String get earlierWordingOfThisMessageNewest =>
-      'Earlier wording of this message, newest change first.';
+      'عبارت‌های قبلی این پیام، تازه‌ترین تغییر در ابتدا.';
 
   @override
-  String get couldNotLoadEditHistory => 'Could not load edit history';
+  String get couldNotLoadEditHistory => 'تاریخچهٔ ویرایش بارگیری نشد';
 
   @override
-  String get current => 'Current';
+  String get current => 'فعلی';
 
   @override
-  String get original => 'Original';
+  String get original => 'اصلی';
 
   @override
-  String get earlier => 'Earlier';
+  String get earlier => 'قبلی';
 
   @override
   String get noEarlierWordingIsKeptFor =>
-      'No earlier wording is kept for this message yet.';
+      'هنوز عبارت قبلی برای این پیام نگه داشته نشده است.';
 
   @override
-  String get playVideo => 'Play video';
+  String get playVideo => 'پخش ویدیو';
 
   @override
-  String get invalidLink => 'Invalid link';
+  String get invalidLink => 'پیوند نامعتبر';
 
   @override
-  String get deliveredFile => 'Delivered file';
+  String get deliveredFile => 'فایل تحویلی';
 
   @override
-  String get websitePreview => 'Website preview';
+  String get websitePreview => 'پیش‌نمایش وب‌سایت';
 
   @override
-  String get unsupportedLink => 'Unsupported link';
+  String get unsupportedLink => 'پیوند پشتیبانی‌نشده';
 
   @override
-  String get couldNotOpenLink => 'Could not open link';
+  String get couldNotOpenLink => 'باز کردن پیوند ممکن نشد';
 
   @override
   String get couldNotOpenThisLinkThe =>
-      'Could not open this link. The file or preview may no longer be available.';
+      'باز کردن این پیوند ممکن نشد. شاید فایل یا پیش‌نمایش دیگر در دسترس نباشد.';
 
   @override
-  String get couldNotOpenPreview => 'Could not open preview';
+  String get couldNotOpenPreview => 'باز کردن پیش‌نمایش ممکن نشد';
 
   @override
-  String get newRoom => 'New room';
+  String get newRoom => 'اتاق تازه';
 
   @override
-  String get roomName => 'Room name';
+  String get roomName => 'نام اتاق';
 
   @override
-  String get whatIsItForOptional => 'What is it for? (optional)';
+  String get whatIsItForOptional => 'برای چیست؟ (اختیاری)';
 
   @override
-  String get eGLaunchTheSpringSale => 'e.g. Launch the spring sale';
+  String get eGLaunchTheSpringSale => 'مثلاً راه‌اندازی حراج بهاره';
 
   @override
   String downloaded(Object name) {
-    return 'Downloaded $name';
+    return '$name دانلود شد';
   }
 
   @override
   String downloaded2(Object name, Object saved) {
-    return 'Downloaded $name → $saved';
+    return '$name دانلود شد ← $saved';
   }
 
   @override
   String downloadFailed(Object e) {
-    return 'Download failed: $e';
+    return 'دانلود ناموفق بود: $e';
   }
 
   @override
-  String get video => 'Video';
+  String get video => 'ویدیو';
 
   @override
-  String get file => 'File';
+  String get file => 'فایل';
 
   @override
-  String get thisFileIsNoLongerAvailable => 'This file is no longer available.';
+  String get thisFileIsNoLongerAvailable => 'این فایل دیگر در دسترس نیست.';
 
   @override
-  String get forwardedMessage => '_Forwarded message_';
+  String get forwardedMessage => '_پیام بازارسال‌شده_';
 
   @override
   String forwardedFrom(Object escapeMd) {
-    return '_Forwarded from **$escapeMd**_';
+    return '_بازارسال از **$escapeMd**_';
   }
 
   @override
-  String get forwarded => 'Forwarded';
+  String get forwarded => 'بازارسال شد';
 
   @override
   String forwardedToChats(Object done) {
-    return 'Forwarded to $done chats';
+    return 'به $done گفتگو بازارسال شد';
   }
 
   @override
-  String get couldNotForwardTheMessage => 'Could not forward the message';
+  String get couldNotForwardTheMessage => 'بازارسال پیام ممکن نشد';
 
   @override
   String forwardedToFailed(Object done, Object failed) {
-    return 'Forwarded to $done; $failed failed';
+    return 'به $done بازارسال شد؛ $failed ناموفق بود';
   }
 
   @override
-  String get forwardTo => 'Forward to…';
+  String get forwardTo => 'بازارسال به…';
 
   @override
   String get directChatsAndProjectRoomsYou =>
-      'Direct chats and project rooms you can write in.';
+      'گفتگوهای مستقیم و اتاق‌های پروژه‌ای که می‌توانید در آن‌ها بنویسید.';
 
   @override
-  String get searchChats => 'Search chats';
+  String get searchChats => 'جستجوی گفتگوها';
 
   @override
-  String get chatsCouldNotBeLoaded => 'Chats could not be loaded';
+  String get chatsCouldNotBeLoaded => 'گفتگوها بارگیری نشدند';
 
   @override
-  String get noOtherChatsToForwardTo => 'No other chats to forward to yet.';
+  String get noOtherChatsToForwardTo => 'هنوز گفتگوی دیگری برای بازارسال نیست.';
 
   @override
   String noChatMatches(Object trim) {
-    return 'No chat matches “$trim”.';
+    return 'هیچ گفتگویی با «$trim» مطابقت ندارد.';
   }
 
   @override
-  String get addAMessageOptional => 'Add a message (optional)';
+  String get addAMessageOptional => 'افزودن پیام (اختیاری)';
 
   @override
-  String get pickOneOrMoreChats => 'Pick one or more chats';
+  String get pickOneOrMoreChats => 'یک یا چند گفتگو را برگزینید';
 
   @override
-  String get sending => 'Sending…';
+  String get sending => 'در حال ارسال…';
 
   @override
-  String get forward => 'Forward';
+  String get forward => 'بازارسال';
 
   @override
-  String get someone => 'Someone';
+  String get someone => 'یک نفر';
 
   @override
   String from(Object who) {
-    return 'From $who';
+    return 'از $who';
   }
 
   @override
-  String get n1File => '1 file';
+  String get n1File => '۱ فایل';
 
   @override
-  String get attachment => 'Attachment';
+  String get attachment => 'پیوست';
 
   @override
-  String get yourAssistant => 'Your assistant';
+  String get yourAssistant => 'دستیار شما';
 
   @override
-  String get directChat => 'Direct chat';
+  String get directChat => 'گفتگوی مستقیم';
 
   @override
   String room(Object spaceName) {
-    return 'Room · $spaceName';
+    return 'اتاق · $spaceName';
   }
 
   @override
   String video2(Object humanSize) {
-    return 'Video · $humanSize';
+    return 'ویدیو · $humanSize';
   }
 
   @override
   String audio(Object humanSize) {
-    return 'Audio · $humanSize';
+    return 'صدا · $humanSize';
   }
 
   @override
   String link(Object humanSize) {
-    return 'Link · $humanSize';
+    return 'پیوند · $humanSize';
   }
 
   @override
@@ -5524,1841 +5424,1799 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String tapToOpen(Object humanSize) {
-    return '$humanSize · tap to open';
+    return '$humanSize · برای باز کردن بزنید';
   }
 
   @override
   String couldNotSave(Object name) {
-    return 'Could not save $name';
+    return 'ذخیرهٔ $name ممکن نشد';
   }
 
   @override
-  String get cannotPlayHere => 'Cannot play here';
+  String get cannotPlayHere => 'اینجا قابل پخش نیست';
 
   @override
   String wasInterrupted(Object botName) {
-    return '$botName was interrupted';
+    return '$botName متوقف شد';
   }
 
   @override
   String couldnTFinish(Object botName) {
-    return '$botName couldn’t finish';
+    return '$botName نتوانست کار را تمام کند';
   }
 
   @override
   String couldnTFinish2(Object botName, Object error) {
-    return '$botName couldn’t finish: $error';
+    return '$botName نتوانست کار را تمام کند: $error';
   }
 
   @override
-  String get runAgain => 'Run again';
+  String get runAgain => 'اجرای دوباره';
 
   @override
-  String get yesGoAhead => 'Yes, go ahead';
+  String get yesGoAhead => 'بله، ادامه بده';
 
   @override
   String needsYourGoAhead(Object agent) {
-    return '$agent needs your go-ahead';
+    return '$agent منتظر تأیید شماست';
   }
 
   @override
   String answer(Object agent) {
-    return 'Answer $agent';
+    return 'پاسخ به $agent';
   }
 
   @override
-  String get usePlaceholdersForNow => 'Use placeholders for now';
+  String get usePlaceholdersForNow => 'فعلاً از جایگزین استفاده کن';
 
   @override
-  String get closeWork => 'Close work';
+  String get closeWork => 'بستن کار';
 
   @override
-  String get work => 'Work';
+  String get work => 'کار';
 
   @override
-  String get whatTheRoomSAgentsAre =>
-      'What the room’s agents are doing, and what they did.';
+  String get whatTheRoomSAgentsAre => 'عامل‌های اتاق چه می‌کنند و چه کرده‌اند.';
 
   @override
-  String get noAgentHasWorkedInThis => 'No agent has worked in this room yet.';
+  String get noAgentHasWorkedInThis =>
+      'هنوز هیچ عاملی در این اتاق کار نکرده است.';
 
   @override
   String dAgo(Object inDays) {
-    return '$inDays d ago';
+    return '$inDays روز پیش';
   }
 
   @override
   String minS(Object inMinutes, Object s) {
-    return '$inMinutes min $s s';
+    return '$inMinutes دقیقه و $s ثانیه';
   }
 
   @override
-  String get messageRoom => 'Message room…';
+  String get messageRoom => 'پیام به اتاق…';
 
   @override
   String get someWorkCouldNotBeStopped =>
-      'Some work could not be stopped: only the person who asked for it or a project manager can stop it.';
+      'برخی کارها متوقف نشدند: فقط درخواست‌دهنده یا مدیر پروژه می‌تواند آن را متوقف کند.';
 
   @override
   String couldNotAnswer(Object e) {
-    return 'Could not answer: $e';
+    return 'پاسخ دادن ممکن نشد: $e';
   }
 
   @override
   String get noAgentsInThisWorkspaceTo =>
-      'No agents in this workspace to mention.';
+      'عاملی در این فضای کاری برای اشاره نیست.';
 
   @override
-  String get mentionAnAgent => 'Mention an agent';
+  String get mentionAnAgent => 'اشاره به یک عامل';
 
   @override
-  String get deleteThisMessage => 'Delete this message?';
+  String get deleteThisMessage => 'این پیام حذف شود؟';
 
   @override
   String get itIsRemovedForEveryoneIn =>
-      'It is removed for everyone in the chat.';
+      'برای همهٔ افراد این گفتگو حذف می‌شود.';
 
   @override
   String reacted(Object emoji) {
-    return 'Reacted $emoji';
+    return 'واکنش $emoji داده شد';
   }
 
   @override
   String couldNotReact(Object e) {
-    return 'Could not react: $e';
+    return 'واکنش ممکن نشد: $e';
   }
 
   @override
-  String get hiddenForYou => 'Hidden for you';
+  String get hiddenForYou => 'برای شما پنهان شده';
 
   @override
   String couldNotHide(Object e) {
-    return 'Could not hide: $e';
+    return 'پنهان کردن ممکن نشد: $e';
   }
 
   @override
-  String get keptInYourStorage => 'Kept in your storage';
+  String get keptInYourStorage => 'در فضای ذخیرهٔ شما نگه داشته شد';
 
   @override
   String couldNotKeepFiles(Object e) {
-    return 'Could not keep files: $e';
+    return 'نگه داشتن فایل‌ها ممکن نشد: $e';
   }
 
   @override
-  String get editMessage => 'Edit message';
+  String get editMessage => 'ویرایش پیام';
 
   @override
   String replyTo(Object who) {
-    return 'Reply to $who';
+    return 'پاسخ به $who';
   }
 
   @override
-  String get cancelEdit => 'Cancel edit';
+  String get cancelEdit => 'لغو ویرایش';
 
   @override
-  String get cancelReply => 'Cancel reply';
+  String get cancelReply => 'لغو پاسخ';
 
   @override
-  String get interactiveUi => 'Interactive UI';
+  String get interactiveUi => 'رابط تعاملی';
 
   @override
-  String get attachment2 => '📎 Attachment';
+  String get attachment2 => '📎 پیوست';
 
   @override
-  String get you => 'You';
+  String get you => 'شما';
 
   @override
-  String get anEarlierMessage => 'An earlier message';
+  String get anEarlierMessage => 'یک پیام قبلی';
 
   @override
-  String get addToMessage => 'Add to message';
+  String get addToMessage => 'افزودن به پیام';
 
   @override
-  String get photoGif => 'Photo / GIF';
+  String get photoGif => 'عکس / GIF';
 
   @override
-  String get audioFile => 'Audio file';
+  String get audioFile => 'فایل صوتی';
 
   @override
-  String get document => 'Document';
+  String get document => 'سند';
 
   @override
-  String get projectFolder => 'Project folder';
+  String get projectFolder => 'پوشهٔ پروژه';
 
   @override
-  String get designAMessage => 'Design a message';
+  String get designAMessage => 'طراحی یک پیام';
 
   @override
-  String get images => 'Images';
+  String get images => 'تصاویر';
 
   @override
-  String get videos => 'Videos';
+  String get videos => 'ویدیوها';
 
   @override
-  String get audio2 => 'Audio';
+  String get audio2 => 'صدا';
 
   @override
-  String get documents => 'Documents';
+  String get documents => 'اسناد';
 
   @override
   String readFailed(Object e) {
-    return 'Read failed: $e';
+    return 'خواندن ناموفق بود: $e';
   }
 
   @override
   String get thatWasTooShortTapThe =>
-      'That was too short. Tap the mic and speak, then send.';
+      'خیلی کوتاه بود. روی میکروفون بزنید و صحبت کنید، سپس ارسال کنید.';
 
   @override
   String recordFailed(Object e) {
-    return 'Record failed: $e';
+    return 'ضبط ناموفق بود: $e';
   }
 
   @override
-  String get uploadFailed => 'Upload failed';
+  String get uploadFailed => 'بارگذاری ناموفق بود';
 
   @override
   String voiceSendFailed(Object e) {
-    return 'Voice send failed: $e';
+    return 'ارسال صدا ناموفق بود: $e';
   }
 
   @override
-  String get readyToSend => 'ready to send';
+  String get readyToSend => 'آمادهٔ ارسال';
 
   @override
-  String get waitingToStart => 'waiting to start';
+  String get waitingToStart => 'در انتظار شروع';
 
   @override
   String isTyping(Object first) {
-    return '$first is typing…';
+    return '$first در حال نوشتن است…';
   }
 
   @override
   String andAreTyping(Object value, Object value2) {
-    return '$value and $value2 are typing…';
+    return '$value و $value2 در حال نوشتن…';
   }
 
   @override
-  String get severalPeopleAreTyping => 'Several people are typing…';
+  String get severalPeopleAreTyping => 'چند نفر در حال نوشتن هستند…';
 
   @override
   String thread(Object threadTitle) {
-    return 'Thread · $threadTitle';
+    return 'رشته · $threadTitle';
   }
 
   @override
-  String get threads => 'Threads';
+  String get threads => 'رشته‌ها';
 
   @override
   String threadsIn(Object threadTitle) {
-    return 'Threads (in “$threadTitle”)';
+    return 'رشته‌ها (در «$threadTitle»)';
   }
 
   @override
-  String get roomActions => 'Room actions';
+  String get roomActions => 'کنش‌های اتاق';
 
   @override
-  String get routines => 'Routines';
+  String get routines => 'روال‌ها';
 
   @override
-  String get attachFile => 'Attach file';
+  String get attachFile => 'پیوست فایل';
 
   @override
   String answer2(Object agent) {
-    return 'Answer $agent…';
+    return 'پاسخ به $agent…';
   }
 
   @override
-  String get stopTheWorkInProgress => 'Stop the work in progress';
+  String get stopTheWorkInProgress => 'توقف کار در حال انجام';
 
   @override
-  String get recordAVoiceMessage => 'Record a voice message';
+  String get recordAVoiceMessage => 'ضبط پیام صوتی';
 
   @override
-  String get send => 'Send';
+  String get send => 'ارسال';
 
   @override
-  String get sandboxService => 'Sandbox service';
+  String get sandboxService => 'سرویس جعبه‌شنی';
 
   @override
-  String get seen => 'Seen';
+  String get seen => 'دیده شد';
 
   @override
   String get couldNotOpenPreviewTryAgain =>
-      'Could not open preview. Try again or download the delivered files.';
+      'باز کردن پیش‌نمایش ممکن نشد. دوباره تلاش کنید یا فایل‌های تحویلی را دانلود کنید.';
 
   @override
-  String get openOnTheDesk => 'Open on the desk';
+  String get openOnTheDesk => 'باز کردن روی میز کار';
 
   @override
-  String get openPage => 'Open page';
+  String get openPage => 'باز کردن صفحه';
 
   @override
-  String get openInBrowser => 'Open in browser';
+  String get openInBrowser => 'باز کردن در مرورگر';
 
   @override
-  String get noMessagesYet => 'No messages yet';
+  String get noMessagesYet => 'هنوز پیامی نیست';
 
   @override
   String get sayHelloOrMentionAnAgent =>
-      'Say hello, or mention an agent with @ to put it to work.';
+      'سلام کنید یا با @ یک عامل را صدا بزنید تا کار کند.';
 
   @override
-  String get viewEditHistory => 'View edit history';
+  String get viewEditHistory => 'مشاهدهٔ تاریخچهٔ ویرایش';
 
   @override
   String waiting2(Object waiting) {
-    return '+$waiting waiting';
+    return '+$waiting در انتظار';
   }
 
   @override
-  String get agentContribution => 'Agent contribution';
+  String get agentContribution => 'مشارکت عامل';
 
   @override
-  String get noOutput => '(no output)';
+  String get noOutput => '(بدون خروجی)';
 
   @override
   String downloadedBrowser(Object name) {
-    return 'Downloaded $name (browser)';
+    return '$name دانلود شد (مرورگر)';
   }
 
   @override
   String couldNotLoadThreads(Object e) {
-    return 'Could not load threads: $e';
+    return 'رشته‌ها بارگیری نشدند: $e';
   }
 
   @override
   String couldNotOpenAThread(Object e) {
-    return 'Could not open a thread: $e';
+    return 'باز کردن رشته ممکن نشد: $e';
   }
 
   @override
   String delete4(Object title) {
-    return 'Delete “$title”?';
+    return '«$title» حذف شود؟';
   }
 
   @override
   String get itsMessagesAreDeletedForEveryone =>
-      'Its messages are deleted for everyone, and the agents forget this conversation. The room and its other threads stay.';
+      'پیام‌هایش برای همه حذف می‌شود و عامل‌ها این گفتگو را فراموش می‌کنند. اتاق و رشته‌های دیگرش می‌مانند.';
 
   @override
   String get eachThreadHasItsOwnHistory =>
-      'Each thread has its own history and agent context.';
+      'هر رشته تاریخچه و زمینهٔ عامل مخصوص خودش را دارد.';
 
   @override
-  String get newThread => 'New thread';
+  String get newThread => 'رشتهٔ تازه';
 
   @override
-  String get theRoomSMainConversation => 'The room\'s main conversation';
+  String get theRoomSMainConversation => 'گفتگوی اصلی اتاق';
 
   @override
   String get noOtherThreadsYetOpenOne =>
-      'No other threads yet. Open one to start a separate conversation without the room\'s history.';
+      'هنوز رشتهٔ دیگری نیست. یکی باز کنید تا گفتگویی جدا و بدون تاریخچهٔ اتاق شروع شود.';
 
   @override
-  String get threadOptions => 'Thread options';
+  String get threadOptions => 'گزینه‌های رشته';
 
   @override
-  String get deleteThread => 'Delete thread';
+  String get deleteThread => 'حذف رشته';
 
   @override
-  String get renameThread => 'Rename thread';
+  String get renameThread => 'تغییر نام رشته';
 
   @override
-  String get title => 'Title';
+  String get title => 'عنوان';
 
   @override
-  String get byTheWay => 'By the way';
+  String get byTheWay => 'راستی';
 
   @override
   String get aQuickSideQuestionNoComputer =>
-      'A quick side question: no computer, and the room’s memory is left out.';
+      'یک پرسش جانبی سریع: بدون رایانه و بدون حافظهٔ اتاق.';
 
   @override
-  String get justAsk => 'Just ask';
+  String get justAsk => 'فقط بپرسید';
 
   @override
   String get answerFromWhatItKnowsNo =>
-      'Answer from what it knows: no computer, memory kept.';
+      'از دانسته‌هایش پاسخ بده: بدون رایانه، حافظه نگه داشته می‌شود.';
 
   @override
-  String get freshStart => 'Fresh start';
+  String get freshStart => 'شروع تازه';
 
   @override
   String get workWithoutTheRoomSMemory =>
-      'Work without the room’s memory of earlier conversations.';
+      'بدون حافظهٔ اتاق از گفتگوهای قبلی کار کن.';
 
   @override
-  String get connecting => 'Connecting…';
+  String get connecting => 'در حال اتصال…';
 
   @override
   String mediaUnavailable(Object e) {
-    return 'Media unavailable: $e';
+    return 'رسانه در دسترس نیست: $e';
   }
 
   @override
-  String get callEnded => 'Call ended';
+  String get callEnded => 'تماس پایان یافت';
 
   @override
   String callEnded2(Object end_reason) {
-    return 'Call ended ($end_reason)';
+    return 'تماس پایان یافت ($end_reason)';
   }
 
   @override
   String get connectedSignalingOnlyOnThisPlatform =>
-      'Connected (signaling only on this platform)';
+      'متصل (سیگنال‌دهی فقط در این پلتفرم)';
 
   @override
   String get mediaRunsOnTheMobileDesktop =>
-      'Media runs on the mobile/desktop app.';
+      'رسانه در برنامهٔ موبایل/رایانه اجرا می‌شود.';
 
   @override
-  String get unmute => 'Unmute';
+  String get unmute => 'صدادار';
 
   @override
-  String get mute => 'Mute';
+  String get mute => 'بی‌صدا';
 
   @override
-  String get camera => 'Camera';
+  String get camera => 'دوربین';
 
   @override
-  String get cameraOff => 'Camera off';
+  String get cameraOff => 'دوربین خاموش';
 
   @override
-  String get connected => 'Connected';
+  String get connected => 'متصل';
 
   @override
-  String get end => 'End';
+  String get end => 'پایان';
 
   @override
   String callFailed(Object e) {
-    return 'Call failed: $e';
+    return 'تماس ناموفق بود: $e';
   }
 
   @override
-  String get incomingCall => 'Incoming call';
+  String get incomingCall => 'تماس ورودی';
 
   @override
-  String get incomingVideoCall => 'Incoming video call';
+  String get incomingVideoCall => 'تماس تصویری ورودی';
 
   @override
-  String get incomingVoiceCall => 'Incoming voice call';
+  String get incomingVoiceCall => 'تماس صوتی ورودی';
 
   @override
-  String get theChat => 'the chat';
+  String get theChat => 'گفتگو';
 
   @override
-  String get couldNotOpenThatLink => 'Could not open that link.';
+  String get couldNotOpenThatLink => 'آن پیوند باز نشد.';
 
   @override
-  String get couldNotReadThatFile => 'Could not read that file.';
+  String get couldNotReadThatFile => 'آن فایل خوانده نشد.';
 
   @override
   String deleteMessages(Object count) {
-    return 'Delete $count messages?';
+    return '$count پیام حذف شود؟';
   }
 
   @override
   String itIsRemovedForEveryoneIn2(Object platformName) {
-    return 'It is removed for everyone in the chat on $platformName.';
+    return 'برای همهٔ افراد این گفتگو در $platformName حذف می‌شود.';
   }
 
   @override
   String get yourAgentsCanNoLongerRead =>
-      'Your agents can no longer read this chat.';
+      'عامل‌های شما دیگر نمی‌توانند این گفتگو را بخوانند.';
 
   @override
   String agentDesk(Object title) {
-    return 'Agent desk · $title';
+    return 'میز عامل · $title';
   }
 
   @override
-  String get thisChatIsNotAvailable => 'This chat is not available.';
+  String get thisChatIsNotAvailable => 'این گفتگو در دسترس نیست.';
 
   @override
-  String get latestMessages => 'Latest messages';
+  String get latestMessages => 'آخرین پیام‌ها';
 
   @override
   String get thisIsAMessageRequestNothing =>
-      'This is a message request. Nothing is sent until you reply.';
+      'این یک درخواست پیام است. تا پاسخ ندهید چیزی ارسال نمی‌شود.';
 
   @override
-  String get youBlockedThisChat => 'You blocked this chat.';
+  String get youBlockedThisChat => 'شما این گفتگو را مسدود کرده‌اید.';
 
   @override
-  String get clearSelection => 'Clear selection';
+  String get clearSelection => 'پاک کردن انتخاب';
 
   @override
-  String get askAnAgentAboutThese => 'Ask an agent about these';
+  String get askAnAgentAboutThese => 'دربارهٔ این‌ها از یک عامل بپرسید';
 
   @override
-  String get closeSearch => 'Close search';
+  String get closeSearch => 'بستن جستجو';
 
   @override
-  String get searchThisChat => 'Search this chat';
+  String get searchThisChat => 'جستجو در این گفتگو';
 
   @override
   String typing(Object value, Object value2) {
-    return '$value $value2 typing…';
+    return '$value $value2 در حال نوشتن…';
   }
 
   @override
-  String get yourAgentsMayReadThisChat => 'Your agents may read this chat';
+  String get yourAgentsMayReadThisChat =>
+      'عامل‌های شما می‌توانند این گفتگو را بخوانند';
 
   @override
-  String get agentsHaveNoAccessToThis => 'Agents have no access to this chat';
+  String get agentsHaveNoAccessToThis => 'عامل‌ها به این گفتگو دسترسی ندارند';
 
   @override
-  String get agentDesk2 => 'Agent desk';
+  String get agentDesk2 => 'میز عامل';
 
   @override
-  String get stopAgentsReadingThisChat => 'Stop agents reading this chat';
+  String get stopAgentsReadingThisChat => 'توقف خواندن این گفتگو توسط عامل‌ها';
 
   @override
-  String get clearWhatIAskedAgentsHere => 'Clear what I asked agents here';
+  String get clearWhatIAskedAgentsHere =>
+      'پاک کردن آنچه اینجا از عامل‌ها پرسیده‌ام';
 
   @override
   String sayHelloOn(Object platformName) {
-    return 'Say hello on $platformName.';
+    return 'در $platformName سلام کنید.';
   }
 
   @override
-  String get typeToSearch => 'Type to search';
+  String get typeToSearch => 'برای جستجو بنویسید';
 
   @override
-  String get olderMatch => 'Older match';
+  String get olderMatch => 'نتیجهٔ قدیمی‌تر';
 
   @override
-  String get newerMatch => 'Newer match';
+  String get newerMatch => 'نتیجهٔ جدیدتر';
 
   @override
-  String get n1UnreadMessage => '1 unread message';
+  String get n1UnreadMessage => '۱ پیام خوانده‌نشده';
 
   @override
   String unreadMessages(Object count) {
-    return '$count unread messages';
+    return '$count پیام خوانده‌نشده';
   }
 
   @override
   String sendTo(Object platformName) {
-    return 'Send to $platformName';
+    return 'ارسال به $platformName';
   }
 
   @override
-  String get thisChatTakesTextOnly => 'This chat takes text only.';
+  String get thisChatTakesTextOnly => 'این گفتگو فقط متن می‌پذیرد.';
 
   @override
-  String get howDoYouWantToConnect => 'How do you want to connect?';
+  String get howDoYouWantToConnect => 'چگونه می‌خواهید وصل شوید؟';
 
   @override
-  String get copyTheCode => 'Copy the code';
+  String get copyTheCode => 'کپی کد';
 
   @override
-  String get codeCopied => 'Code copied.';
+  String get codeCopied => 'کد کپی شد.';
 
   @override
   String thisKindOfSignInStep(Object type) {
-    return 'This kind of sign-in step ($type) is not supported in this version of the app.';
+    return 'این نوع مرحلهٔ ورود ($type) در این نسخهٔ برنامه پشتیبانی نمی‌شود.';
   }
 
   @override
-  String get waitingForYou => 'Waiting for you…';
+  String get waitingForYou => 'در انتظار شما…';
 
   @override
   String get theAddressWasCopiedOpenIt =>
-      'The address was copied: open it in a private window.';
+      'نشانی کپی شد: آن را در یک پنجرهٔ خصوصی باز کنید.';
 
   @override
   String get thisSignInStepDidNot =>
-      'This sign-in step did not say what it needs. Try again later.';
+      'این مرحلهٔ ورود نگفت چه چیزی لازم دارد. بعداً دوباره تلاش کنید.';
 
   @override
   String signsInOnItsOwnWeb(Object platformName) {
-    return '$platformName signs in on its own web page, and a web page cannot read another site\'s cookies. So do this on a computer, then paste the result here:';
+    return '$platformName در صفحهٔ وب خودش وارد می‌شود و یک صفحهٔ وب نمی‌تواند کوکی‌های سایت دیگر را بخواند. پس این کار را روی یک رایانه انجام دهید و نتیجه را اینجا جایگذاری کنید:';
   }
 
   @override
-  String get openTheSignInPage => 'Open the sign-in page';
+  String get openTheSignInPage => 'باز کردن صفحهٔ ورود';
 
   @override
-  String get copyTheAddress => 'Copy the address';
+  String get copyTheAddress => 'کپی نشانی';
 
   @override
-  String get addressCopied => 'Address copied.';
+  String get addressCopied => 'نشانی کپی شد.';
 
   @override
   String get thisNetworkAlsoNeedsAScript =>
-      'This network also needs a script to run on its page, which pasting cannot do: it may not work from here.';
+      'این شبکه به اسکریپتی هم نیاز دارد که در صفحه‌اش اجرا شود و جایگذاری نمی‌تواند این کار را بکند: ممکن است از اینجا کار نکند.';
 
   @override
   String get curlHttpsHCookie => 'curl \'https://…\' -H \'cookie: …\'';
 
   @override
   String get whatYouPasteIsSentTo =>
-      'What you paste is sent to your own server only, to sign you in. It is not stored by this app.';
+      'آنچه جایگذاری می‌کنید فقط به سرور خودتان فرستاده می‌شود تا وارد شوید. این برنامه آن را ذخیره نمی‌کند.';
 
   @override
-  String get messenger => 'Messenger';
+  String get messenger => 'پیام‌رسان';
 
   @override
   String get googleVoice => 'Google Voice';
 
   @override
-  String get webPage => 'Web page';
+  String get webPage => 'صفحهٔ وب';
 
   @override
-  String get showCode => 'Show code';
+  String get showCode => 'نمایش کد';
 
   @override
-  String get runPage => 'Run page';
+  String get runPage => 'اجرای صفحه';
 
   @override
   String get runsWithNoNetworkLinksOpen =>
-      'Runs with no network. Links open only when you tap them.';
+      'بدون شبکه اجرا می‌شود. پیوندها فقط با لمس شما باز می‌شوند.';
 
   @override
-  String get file2 => 'File…';
+  String get file2 => 'فایل…';
 
   @override
   String disconnect(Object label) {
-    return 'Disconnect $label?';
+    return 'قطع اتصال $label؟';
   }
 
   @override
   String itsChatsStopAppearingInYour(Object name, Object name2) {
-    return 'Its chats stop appearing in your Chats and $name will no longer be read or written from here. Nothing is deleted from $name2 itself.';
+    return 'گفتگوهای آن دیگر در گفتگوهای شما نمایش داده نمی‌شود و $name دیگر از اینجا خوانده یا نوشته نمی‌شود. چیزی از خود $name2 حذف نمی‌شود.';
   }
 
   @override
-  String get disconnect2 => 'Disconnect';
+  String get disconnect2 => 'قطع اتصال';
 
   @override
-  String get messengers => 'Messengers';
+  String get messengers => 'پیام‌رسان‌ها';
 
   @override
   String get openBuddyV1HealthOnThis =>
-      'Open /_buddy/v1/health on this address: it should answer {\"status\":\"ok\"}. If it shows the app\'s own page, this was deployed from app/Dockerfile (the app alone): build the Dockerfile in the repository root. Which networks are on is set with BUDDY_BRIDGES.';
+      '/_buddy/v1/health را روی این نشانی باز کنید: باید {\"status\":\"ok\"} پاسخ دهد. اگر صفحهٔ خود برنامه را نشان داد، از app/Dockerfile (فقط برنامه) مستقر شده است: Dockerfile ریشهٔ مخزن را بسازید. شبکه‌های روشن با BUDDY_BRIDGES تعیین می‌شوند.';
 
   @override
-  String get theMessengerGatewayDidNotAnswer =>
-      'The messenger gateway did not answer';
+  String get theMessengerGatewayDidNotAnswer => 'دروازهٔ پیام‌رسان پاسخ نداد';
 
   @override
   String get messengersNeedTheBuddyContainerWith =>
-      'Messengers need the Buddy container with its /_buddy/ route.';
+      'پیام‌رسان‌ها به کانتینر بادی با مسیر /_buddy/ نیاز دارند.';
 
   @override
-  String get yourAccounts => 'Your accounts';
+  String get yourAccounts => 'حساب‌های شما';
 
   @override
   String get theirChatsAreInYourChats =>
-      'Their chats are in your Chats tab. Disconnecting deletes nothing from the messenger.';
+      'گفتگوهایشان در زبانهٔ گفتگوهای شماست. قطع اتصال چیزی را از پیام‌رسان حذف نمی‌کند.';
 
   @override
-  String get signInAgain => 'Sign in again';
+  String get signInAgain => 'دوباره وارد شوید';
 
   @override
-  String get addAMessenger => 'Add a messenger';
+  String get addAMessenger => 'افزودن پیام‌رسان';
 
   @override
   String get onceConnectedAMessengerSChats =>
-      'Once connected, a messenger\'s chats appear in your Chats tab beside your agents, people and rooms.';
+      'پس از اتصال، گفتگوهای یک پیام‌رسان کنار عامل‌ها، افراد و اتاق‌هایتان در زبانهٔ گفتگوها نمایش داده می‌شود.';
 
   @override
-  String get nothingToConnectYet => 'Nothing to connect yet';
+  String get nothingToConnectYet => 'هنوز چیزی برای اتصال نیست';
 
   @override
-  String get noMessengerIsTurnedOnOn =>
-      'No messenger is turned on on this server.';
+  String get noMessengerIsTurnedOnOn => 'هیچ پیام‌رسانی در این سرور روشن نیست.';
 
   @override
-  String get notAvailableHere => 'Not available here';
+  String get notAvailableHere => 'اینجا در دسترس نیست';
 
   @override
   String needs(Object value) {
-    return ' (needs $value)';
+    return ' (نیازمند $value)';
   }
 
   @override
   String notTurnedOnOnThisServer(Object needs) {
-    return 'Not turned on on this server$needs.';
+    return 'در این سرور روشن نیست$needs.';
   }
 
   @override
-  String get notAvailable => 'Not available.';
+  String get notAvailable => 'در دسترس نیست.';
 
   @override
   String get connectYourAccountsTheirChatsJoin =>
-      'Connect your accounts. Their chats join your Chats tab.';
+      'حساب‌هایتان را وصل کنید. گفتگوهایشان به زبانهٔ گفتگوهای شما می‌پیوندد.';
 
   @override
   String get messengersAreNotAvailableOnThis =>
-      'Messengers are not available on this server.';
+      'پیام‌رسان‌ها در این سرور در دسترس نیستند.';
 
   @override
   String get followTheStepsToConnectYour =>
-      'Follow the steps to connect your account.';
+      'مراحل را دنبال کنید تا حساب شما وصل شود.';
 
   @override
   String get linkThisAppAsADevice =>
-      'Link this app as a device: scan a QR code in WhatsApp (Settings → Linked devices), or enter a pairing code on your phone.';
+      'این برنامه را به‌عنوان دستگاه پیوند دهید: در WhatsApp کد QR را اسکن کنید (تنظیمات ← دستگاه‌های پیوندشده) یا کد جفت‌سازی را روی تلفنتان وارد کنید.';
 
   @override
   String get signInWithYourPhoneNumber =>
-      'Sign in with your phone number and the code Telegram sends you, or scan a QR code from the Telegram app.';
+      'با شمارهٔ تلفن و کدی که Telegram برایتان می‌فرستد وارد شوید، یا کد QR را از برنامهٔ Telegram اسکن کنید.';
 
   @override
   String get onYourPhoneOpenSignalSettings =>
-      'On your phone open Signal → Settings → Linked devices → +, then scan the code shown here.';
+      'روی تلفنتان Signal ← تنظیمات ← دستگاه‌های پیوندشده ← + را باز کنید، سپس کد نمایش‌داده‌شده در اینجا را اسکن کنید.';
 
   @override
   String get signInToMessengerOnA =>
-      'Sign in to Messenger on a computer and paste the request here, or use your email and password with Messenger Lite.';
+      'روی یک رایانه وارد Messenger شوید و درخواست را اینجا جایگذاری کنید، یا با Messenger Lite از ایمیل و رمز عبورتان استفاده کنید.';
 
   @override
   String get signInToInstagramOnA =>
-      'Sign in to Instagram on a computer and paste the request here.';
+      'روی یک رایانه وارد Instagram شوید و درخواست را اینجا جایگذاری کنید.';
 
   @override
   String get signInWithYourGoogleAccount =>
-      'Sign in with your Google account on a computer and paste the request here, then tap the emoji shown on your phone.';
+      'روی یک رایانه با حساب Google خود وارد شوید و درخواست را اینجا جایگذاری کنید، سپس ایموجی نمایش‌داده‌شده روی تلفنتان را بزنید.';
 
   @override
   String get pasteYourDiscordUserTokenIt =>
-      'Paste your Discord user token. It gives full access to your account (and Discord\'s rules discourage using it), so treat it like a password.';
+      'توکن کاربر Discord خود را جایگذاری کنید. دسترسی کامل به حساب شما می‌دهد (و قوانین Discord استفاده از آن را توصیه نمی‌کند)، پس مثل رمز عبور با آن رفتار کنید.';
 
   @override
   String get signInWithAnEmailLink =>
-      'Sign in with an email link, a token from your browser, or your Slack app tokens.';
+      'با پیوند ایمیل، توکن مرورگرتان یا توکن‌های برنامهٔ Slack وارد شوید.';
 
   @override
   String get signInToXOnA =>
-      'Sign in to X on a computer and paste the request here, or use your password.';
+      'روی یک رایانه وارد X شوید و درخواست را اینجا جایگذاری کنید، یا از رمز عبورتان استفاده کنید.';
 
   @override
   String get signInToLinkedinOnA =>
-      'Sign in to LinkedIn on a computer and paste the request here, or use your password.';
+      'روی یک رایانه وارد LinkedIn شوید و درخواست را اینجا جایگذاری کنید، یا از رمز عبورتان استفاده کنید.';
 
   @override
-  String get youWillSignInWithYour =>
-      'You will sign in with your Google account.';
+  String get youWillSignInWithYour => 'با حساب Google خود وارد می‌شوید.';
 
   @override
-  String get useYourHandleAndAnApp => 'Use your handle and an app password.';
+  String get useYourHandleAndAnApp =>
+      'از شناسه و رمز برنامهٔ خود استفاده کنید.';
 
   @override
   String get useYourZulipAddressAndAn =>
-      'Use your Zulip address and an API key.';
+      'از نشانی Zulip و کلید API خود استفاده کنید.';
 
   @override
-  String get chooseANetworkAndANickname => 'Choose a network and a nickname.';
+  String get chooseANetworkAndANickname =>
+      'یک شبکه و یک نام مستعار انتخاب کنید.';
 
   @override
-  String get qrCodeToScanWithYour => 'QR code to scan with your phone';
+  String get qrCodeToScanWithYour => 'کد QR برای اسکن با تلفن شما';
 
   @override
-  String get reconnecting => 'Reconnecting…';
+  String get reconnecting => 'در حال اتصال دوباره…';
 
   @override
   String onlyVisibleToYouNotSent(Object platformName) {
-    return 'Only visible to you — not sent to $platformName';
+    return 'فقط برای شما نمایان است — به $platformName فرستاده نمی‌شود';
   }
 
   @override
-  String get letYourAgentsReadThisChat => 'Let your agents read this chat?';
+  String get letYourAgentsReadThisChat =>
+      'به عامل‌هایتان اجازهٔ خواندن این گفتگو داده شود؟';
 
   @override
   String whenYouAskAnAgentAbout(Object chatTitle) {
-    return 'When you ask an agent about \"$chatTitle\", the messages you choose are sent to your Decillion to be read and answered.';
+    return 'وقتی دربارهٔ «$chatTitle» از یک عامل می‌پرسید، پیام‌هایی که برمی‌گزینید برای Decillion شما فرستاده می‌شود تا خوانده و پاسخ داده شود.';
   }
 
   @override
-  String get allowForThisChat => 'Allow for this chat';
+  String get allowForThisChat => 'اجازه برای این گفتگو';
 
   @override
   String get onlyWhenYouAskAgentsDo =>
-      'Only when you ask. Agents do not read this chat on their own.';
+      'فقط وقتی بخواهید. عامل‌ها خودشان این گفتگو را نمی‌خوانند.';
 
   @override
   String whatTheyWriteStaysWithYou(Object platformName) {
-    return 'What they write stays with you. It is never sent to $platformName or to anyone in this chat.';
+    return 'آنچه می‌نویسند نزد شما می‌ماند. هرگز به $platformName یا به هیچ‌کس در این گفتگو فرستاده نمی‌شود.';
   }
 
   @override
   String get sendingSomethingIsAlwaysYourOwn =>
-      'Sending something is always your own, separate action.';
+      'ارسال هر چیز همیشه اقدامی جداگانه و مختص شماست.';
 
   @override
   String get youCanTurnThisOffFor =>
-      'You can turn this off for this chat at any time.';
+      'می‌توانید هر زمان این را برای این گفتگو خاموش کنید.';
 
   @override
-  String get askAnAgent => 'Ask an agent';
+  String get askAnAgent => 'پرسش از یک عامل';
 
   @override
-  String get ask => 'Ask';
+  String get ask => 'پرسیدن';
 
   @override
-  String about(Object value) {
-    return 'About $value';
-  }
-
-  @override
-  String get whatShouldItDo => 'What should it do?';
+  String get whatShouldItDo => 'چه کاری انجام دهد؟';
 
   @override
   String get askAnythingAboutThisConversation =>
-      'Ask anything about this conversation';
+      'هر چیزی دربارهٔ این گفتگو بپرسید';
 
   @override
-  String get decillionYours => 'Decillion (yours)';
+  String get decillionYours => 'Decillion (مال شما)';
 
   @override
-  String get useMyComputer => 'Use my computer';
+  String get useMyComputer => 'استفاده از رایانهٔ من';
 
   @override
   String get letsItRunCodeAndOpen =>
-      'Lets it run code and open files on your personal computer.';
+      'به آن اجازه می‌دهد کد اجرا کند و فایل‌ها را روی رایانهٔ شخصی شما باز کند.';
 
   @override
   String sendToAsYou(Object platformName) {
-    return 'Send to $platformName as you?';
+    return 'به نام شما به $platformName ارسال شود؟';
   }
 
   @override
   String thisWillBeSentNowAnd(Object text) {
-    return 'This will be sent now, and the people in this chat will see it as your message:\n\n“$text”';
+    return 'این پیام همین حالا ارسال می‌شود و افراد این گفتگو آن را به‌عنوان پیام شما می‌بینند:\n\n«$text»';
   }
 
   @override
-  String youAsked(Object value, Object value2) {
-    return 'You asked$value$value2';
-  }
+  String get working => 'در حال کار…';
 
   @override
-  String get working => 'Working…';
+  String get thisDidNotFinish => 'این کار تمام نشد.';
 
   @override
-  String get thisDidNotFinish => 'This did not finish.';
+  String get stopped2 => 'متوقف شد.';
 
   @override
-  String get stopped2 => 'Stopped.';
+  String get useAsDraft => 'استفاده به‌عنوان پیش‌نویس';
 
   @override
-  String get useAsDraft => 'Use as draft';
+  String get sendAsMe => 'ارسال به نام من…';
 
   @override
-  String get sendAsMe => 'Send as me…';
-
-  @override
-  String get answer3 => 'Answer';
+  String get answer3 => 'پاسخ';
 
   @override
   String get noneOfYourConnectedMessengersCan =>
-      'None of your connected messengers can start a chat from here.';
+      'هیچ‌یک از پیام‌رسان‌های متصل شما نمی‌تواند از اینجا گفتگو شروع کند.';
 
   @override
   String get theChatWasMadeItWill =>
-      'The chat was made. It will appear in a moment.';
+      'گفتگو ساخته شد. چند لحظهٔ دیگر نمایش داده می‌شود.';
 
   @override
-  String get newMessengerChat => 'New messenger chat';
+  String get newMessengerChat => 'گفتگوی تازهٔ پیام‌رسان';
 
   @override
   String get messageSomeoneOnOneOfYour =>
-      'Message someone on one of your connected messengers.';
+      'در یکی از پیام‌رسان‌های متصل خود به کسی پیام بدهید.';
 
   @override
-  String get startChat => 'Start chat';
+  String get startChat => 'شروع گفتگو';
 
   @override
-  String get who => 'Who?';
+  String get who => 'چه کسی؟';
 
   @override
-  String get photosAndVideos => 'Photos and videos';
+  String get photosAndVideos => 'عکس‌ها و ویدیوها';
 
   @override
   String thatFileIsTooBigFor(Object platformName, Object mb) {
-    return 'That file is too big for $platformName here (the limit is $mb MB).';
+    return 'آن فایل برای $platformName در اینجا بیش از حد بزرگ است (حد مجاز $mb مگابایت).';
   }
 
   @override
-  String get newPoll => 'New poll';
+  String get newPoll => 'نظرسنجی تازه';
 
   @override
   String get peopleInTheChatCanVote =>
-      'People in the chat can vote from their own app.';
+      'افراد این گفتگو می‌توانند از برنامهٔ خودشان رأی بدهند.';
 
   @override
-  String get sendPoll => 'Send poll';
+  String get sendPoll => 'ارسال نظرسنجی';
 
   @override
   String option(Object value) {
-    return 'Option $value';
+    return 'گزینهٔ $value';
   }
 
   @override
   String removeOption(Object value) {
-    return 'Remove option $value';
+    return 'حذف گزینهٔ $value';
   }
 
   @override
-  String get twoOptionsAreTheSame => 'Two options are the same.';
+  String get twoOptionsAreTheSame => 'دو گزینه یکسان‌اند.';
 
   @override
-  String get addOption => 'Add option';
+  String get addOption => 'افزودن گزینه';
 
   @override
-  String get allowSeveralAnswers => 'Allow several answers';
+  String get allowSeveralAnswers => 'اجازهٔ چند پاسخ';
 
   @override
-  String get hideResultsUntilThePollEnds => 'Hide results until the poll ends';
+  String get hideResultsUntilThePollEnds => 'پنهان کردن نتایج تا پایان نظرسنجی';
 
   @override
-  String get monday => 'Monday';
+  String get monday => 'دوشنبه';
 
   @override
-  String get tuesday => 'Tuesday';
+  String get tuesday => 'سه‌شنبه';
 
   @override
-  String get wednesday => 'Wednesday';
+  String get wednesday => 'چهارشنبه';
 
   @override
-  String get thursday => 'Thursday';
+  String get thursday => 'پنجشنبه';
 
   @override
-  String get friday => 'Friday';
+  String get friday => 'جمعه';
 
   @override
-  String get saturday => 'Saturday';
+  String get saturday => 'شنبه';
 
   @override
-  String get sunday => 'Sunday';
+  String get sunday => 'یکشنبه';
 
   @override
-  String get jan => 'Jan';
+  String get jan => 'ژانویه';
 
   @override
-  String get feb => 'Feb';
+  String get feb => 'فوریه';
 
   @override
-  String get mar => 'Mar';
+  String get mar => 'مارس';
 
   @override
-  String get apr => 'Apr';
+  String get apr => 'آوریل';
 
   @override
-  String get may => 'May';
+  String get may => 'مه';
 
   @override
-  String get jun => 'Jun';
+  String get jun => 'ژوئن';
 
   @override
-  String get jul => 'Jul';
+  String get jul => 'ژوئیه';
 
   @override
-  String get aug => 'Aug';
+  String get aug => 'اوت';
 
   @override
-  String get sep => 'Sep';
+  String get sep => 'سپتامبر';
 
   @override
-  String get oct => 'Oct';
+  String get oct => 'اکتبر';
 
   @override
-  String get nov => 'Nov';
+  String get nov => 'نوامبر';
 
   @override
-  String get dec => 'Dec';
+  String get dec => 'دسامبر';
 
   @override
-  String get editingMessage => 'Editing message';
+  String get editingMessage => 'در حال ویرایش پیام';
 
   @override
   String replyTo2(Object name) {
-    return 'Reply to $name';
+    return 'پاسخ به $name';
   }
 
   @override
-  String get attach => 'Attach';
+  String get attach => 'پیوست';
 
   @override
-  String get askAnAgentOnlyYouSee => 'Ask an agent (only you see this)';
+  String get askAnAgentOnlyYouSee => 'پرسش از یک عامل (فقط شما می‌بینید)';
 
   @override
   String message3(Object platformName) {
-    return 'Message $platformName';
+    return 'پیام به $platformName';
   }
 
   @override
-  String get saveEdit => 'Save edit';
+  String get saveEdit => 'ذخیرهٔ ویرایش';
 
   @override
-  String htmlrun(
-    Object text,
-    Object value,
-    Object value2,
-    Object value3,
-    Object value4,
-    Object value5,
-  ) {
-    return 'HtmlRun($text$value$value2$value3$value4$value5)';
-  }
-
-  @override
-  String get spoilerTapToShow => 'Spoiler · tap to show';
+  String get spoilerTapToShow => 'اسپویلر · برای نمایش بزنید';
 
   @override
   String removeReaction(Object e) {
-    return 'Remove reaction $e';
+    return 'حذف واکنش $e';
   }
 
   @override
   String react(Object e) {
-    return 'React $e';
+    return 'واکنش $e';
   }
 
   @override
-  String get reply => 'Reply';
+  String get reply => 'پاسخ';
 
   @override
-  String get select => 'Select';
+  String get select => 'انتخاب';
 
   @override
-  String get askAnAgentAboutThis => 'Ask an agent about this';
+  String get askAnAgentAboutThis => 'دربارهٔ این از یک عامل بپرسید';
 
   @override
-  String get onlyYouSeeTheAnswer => 'Only you see the answer';
+  String get onlyYouSeeTheAnswer => 'فقط شما پاسخ را می‌بینید';
 
   @override
-  String get messageDetails => 'Message details';
+  String get messageDetails => 'جزئیات پیام';
 
   @override
-  String get reactions => 'Reactions';
+  String get reactions => 'واکنش‌ها';
 
   @override
-  String get thisMessageWasDeleted => 'This message was deleted';
+  String get thisMessageWasDeleted => 'این پیام حذف شد';
 
   @override
-  String get earlierMessage => 'Earlier message';
+  String get earlierMessage => 'پیام قبلی';
 
   @override
-  String get notLoaded => 'Not loaded';
+  String get notLoaded => 'بارگیری نشده';
 
   @override
-  String get edited => 'edited · ';
+  String get edited => 'ویرایش‌شده · ';
 
   @override
-  String get theNetwork => 'the network';
+  String get theNetwork => 'شبکه';
 
   @override
   String sentHasNotConfirmedItYet(Object network) {
-    return 'Sent. $network has not confirmed it yet.';
+    return 'ارسال شد. $network هنوز آن را تأیید نکرده است.';
   }
 
   @override
-  String get saved => 'Saved';
+  String get saved => 'ذخیره شد';
 
   @override
-  String get addPeople => 'Add people';
+  String get addPeople => 'افزودن افراد';
 
   @override
   String added(Object label) {
-    return 'Added $label.';
+    return '$label افزوده شد.';
   }
 
   @override
   String addedPeople(Object added) {
-    return 'Added $added people.';
+    return '$added نفر افزوده شدند.';
   }
 
   @override
-  String get removeAsAdmin => 'Remove as admin';
+  String get removeAsAdmin => 'برداشتن از مدیریت';
 
   @override
-  String get makeAdmin => 'Make admin';
+  String get makeAdmin => 'مدیر کردن';
 
   @override
-  String get cancelInvitation => 'Cancel invitation';
+  String get cancelInvitation => 'لغو دعوت';
 
   @override
-  String get removeFromGroup => 'Remove from group';
+  String get removeFromGroup => 'حذف از گروه';
 
   @override
   String isNoLongerAnAdmin(Object name) {
-    return '$name is no longer an admin.';
+    return '$name دیگر مدیر نیست.';
   }
 
   @override
   String isAnAdminNow(Object name) {
-    return '$name is an admin now.';
+    return '$name اکنون مدیر است.';
   }
 
   @override
   String remove3(Object name) {
-    return 'Remove $name?';
+    return '$name حذف شود؟';
   }
 
   @override
   String theyWillBeTakenOutOf(Object network) {
-    return 'They will be taken out of the group on $network.';
+    return 'آن‌ها از گروه در $network خارج می‌شوند.';
   }
 
   @override
   String wasRemoved(Object name) {
-    return '$name was removed.';
+    return '$name حذف شد.';
   }
 
   @override
   String leave2(Object name) {
-    return 'Leave $name?';
+    return '$name ترک شود؟';
   }
 
   @override
   String youWillLeaveTheGroupOn(Object network) {
-    return 'You will leave the group on $network and stop getting its messages.';
+    return 'شما گروه را در $network ترک می‌کنید و دیگر پیام‌هایش را دریافت نخواهید کرد.';
   }
 
   @override
   String sentHasNotConfirmedThatYou(Object network) {
-    return 'Sent. $network has not confirmed that you left yet.';
+    return 'ارسال شد. $network هنوز تأیید نکرده که شما گروه را ترک کرده‌اید.';
   }
 
   @override
   String youLeft(Object name) {
-    return 'You left $name.';
+    return 'شما $name را ترک کردید.';
   }
 
   @override
-  String get groupInfo => 'Group info';
+  String get groupInfo => 'اطلاعات گروه';
 
   @override
-  String get leaveGroup => 'Leave group';
+  String get leaveGroup => 'ترک گروه';
 
   @override
-  String get invited => 'Invited';
+  String get invited => 'دعوت‌شده';
 
   @override
-  String get editGroup => 'Edit group';
+  String get editGroup => 'ویرایش گروه';
 
   @override
-  String get changePicture => 'Change picture';
+  String get changePicture => 'تغییر تصویر';
 
   @override
-  String get newPictureChosen => 'New picture chosen';
+  String get newPictureChosen => 'تصویر تازه انتخاب شد';
 
   @override
-  String get topic => 'Topic';
+  String get topic => 'موضوع';
 
   @override
   String noOneOnIsCalledThat(Object name) {
-    return 'No one on $name is called that.';
+    return 'هیچ‌کس در $name با این نام نیست.';
   }
 
   @override
   String peopleOn(Object name) {
-    return 'People on $name.';
+    return 'افراد در $name.';
   }
 
   @override
-  String get namePhoneNumberOrUsername => 'Name, phone number or username';
+  String get namePhoneNumberOrUsername => 'نام، شمارهٔ تلفن یا نام کاربری';
 
   @override
-  String get find => 'Find';
+  String get find => 'یافتن';
 
   @override
-  String get found => 'Found';
+  String get found => 'یافت‌شده';
 
   @override
-  String get contacts => 'Contacts';
+  String get contacts => 'مخاطبان';
 
   @override
-  String get typeWhoToAddAndPress => 'Type who to add and press Find.';
+  String get typeWhoToAddAndPress =>
+      'بنویسید چه کسی را اضافه کنید و «یافتن» را بزنید.';
 
   @override
   String get noneOfYourConnectedMessengersCan2 =>
-      'None of your connected messengers can make a group from here.';
+      'هیچ‌یک از پیام‌رسان‌های متصل شما نمی‌تواند از اینجا گروه بسازد.';
 
   @override
   String theGroupWasMadeButNot(Object value) {
-    return 'The group was made, but not everyone could be added.\n$value';
+    return 'گروه ساخته شد، اما همه نتوانستند اضافه شوند.\n$value';
   }
 
   @override
   String get theGroupWasMadeItWill =>
-      'The group was made. It will appear in a moment.';
+      'گروه ساخته شد. چند لحظهٔ دیگر نمایش داده می‌شود.';
 
   @override
-  String get newGroup => 'New group';
+  String get newGroup => 'گروه تازه';
 
   @override
-  String get kindOfGroup => 'Kind of group';
+  String get kindOfGroup => 'نوع گروه';
 
   @override
-  String get nameOptional => 'Name (optional)';
+  String get nameOptional => 'نام (اختیاری)';
 
   @override
-  String get topicOptional => 'Topic (optional)';
+  String get topicOptional => 'موضوع (اختیاری)';
 
   @override
-  String get usernameOptional => 'Username (optional)';
+  String get usernameOptional => 'نام کاربری (اختیاری)';
 
   @override
-  String get disappearingMessages => 'Disappearing messages';
+  String get disappearingMessages => 'پیام‌های ناپدیدشونده';
 
   @override
-  String get noOneYet => 'No one yet.';
+  String get noOneYet => 'هنوز کسی نیست.';
 
   @override
   String get thisKindOfGroupStartsWith =>
-      'This kind of group starts with just you.';
+      'این نوع گروه فقط با شما شروع می‌شود.';
 
   @override
   String createGroupOn(Object name) {
-    return 'Create group on $name';
+    return 'ساخت گروه در $name';
   }
 
   @override
   String people2(Object value) {
-    return 'People ($value)';
+    return 'افراد ($value)';
   }
 
   @override
-  String get groupPicture => 'Group picture';
+  String get groupPicture => 'تصویر گروه';
 
   @override
-  String get finalResults => 'Final results';
+  String get finalResults => 'نتایج نهایی';
 
   @override
-  String get resultsAreHiddenUntilThePoll =>
-      'Results are hidden until the poll ends';
+  String get resultsAreHiddenUntilThePoll => 'نتایج تا پایان نظرسنجی پنهان است';
 
   @override
-  String get selectOne => 'Select one';
+  String get selectOne => 'یکی را انتخاب کنید';
 
   @override
   String selectUpTo(Object maxSelections) {
-    return 'Select up to $maxSelections';
+    return 'حداکثر $maxSelections مورد انتخاب کنید';
   }
 
   @override
-  String get vote => 'Vote';
+  String get vote => 'رأی دادن';
 
   @override
-  String get n1PersonVoted => '1 person voted';
+  String get n1PersonVoted => '۱ نفر رأی داد';
 
   @override
   String peopleVoted(Object voters) {
-    return '$voters people voted';
+    return '$voters نفر رأی دادند';
   }
 
   @override
-  String get location => 'Location';
+  String get location => 'مکان';
 
   @override
-  String get theCodeDoesNotMatchIts => 'the code does not match its hash';
+  String get theCodeDoesNotMatchIts => 'کد با درهم‌ساز آن مطابقت ندارد';
 
   @override
-  String get identity => 'Identity';
+  String get identity => 'هویت';
 
   @override
-  String get emailStatus => 'Email status';
+  String get emailStatus => 'وضعیت ایمیل';
 
   @override
-  String get verified => 'Verified';
+  String get verified => 'تأییدشده';
 
   @override
-  String get notVerified => 'Not verified';
+  String get notVerified => 'تأیید نشده';
 
   @override
-  String get signInMethod => 'Sign-in method';
+  String get signInMethod => 'روش ورود';
 
   @override
-  String get manage => 'Manage';
+  String get manage => 'مدیریت';
 
   @override
-  String get sendVerificationEmail => 'Send verification email';
+  String get sendVerificationEmail => 'ارسال ایمیل تأیید';
 
   @override
-  String confirmThatIsYours(Object value) {
-    return 'Confirm that $value is yours';
-  }
+  String get editIdentity => 'ویرایش هویت';
 
   @override
-  String get editIdentity => 'Edit identity';
+  String get usernameAndEmail => 'نام کاربری و ایمیل';
 
   @override
-  String get usernameAndEmail => 'Username and email';
+  String get changePassword => 'تغییر رمز عبور';
 
   @override
-  String get changePassword => 'Change password';
-
-  @override
-  String get pushNotifications => 'Push notifications';
+  String get pushNotifications => 'اعلان‌های فوری';
 
   @override
   String get keepsProjectInvitationsDirectMessagesAnd =>
-      'Keeps project invitations, direct messages and agent events in sync on this device.';
+      'دعوت‌های پروژه، پیام‌های مستقیم و رویدادهای عامل را در این دستگاه همگام نگه می‌دارد.';
 
   @override
-  String get enableOnThisDevice => 'Enable on this device';
+  String get enableOnThisDevice => 'فعال کردن در این دستگاه';
 
   @override
-  String get disableOnThisDevice => 'Disable on this device';
+  String get disableOnThisDevice => 'غیرفعال کردن در این دستگاه';
 
   @override
-  String get dangerZone => 'Danger zone';
+  String get dangerZone => 'منطقهٔ خطر';
 
   @override
   String get permanentlyDeletesYourIdentityProjectsOwned =>
-      'Permanently deletes your identity, projects owned only by you, and wallet access.';
+      'هویت شما، پروژه‌هایی که فقط متعلق به شما هستند و دسترسی به کیف پول برای همیشه حذف می‌شود.';
 
   @override
-  String get addCredits => 'Add credits';
+  String get addCredits => 'افزودن اعتبار';
 
   @override
-  String get buyWithBale => 'Buy with Bale';
+  String get buyWithBale => 'خرید با بله';
 
   @override
-  String get availableBalance => 'Available balance';
+  String get availableBalance => 'موجودی قابل استفاده';
 
   @override
-  String get locked => 'Locked';
+  String get locked => 'قفل‌شده';
 
   @override
-  String get creditsThatExpire => 'Credits that expire';
+  String get creditsThatExpire => 'اعتبارهای دارای انقضا';
 
   @override
   String get grantedCreditsAreUsedFirstAnd =>
-      'Granted credits are used first and lapse on their date if any are left.';
+      'اعتبارهای اهداشده اول مصرف می‌شوند و اگر باقی بمانند، در تاریخ خود منقضی می‌شوند.';
 
   @override
   String expires2(Object date) {
-    return 'Expires $date';
+    return 'انقضا: $date';
   }
 
   @override
-  String get complimentaryCredits => 'Complimentary credits';
+  String get complimentaryCredits => 'اعتبار هدیه';
 
   @override
-  String get askTheNodeAdminForFree => 'Ask the node admin for free credits';
+  String get askTheNodeAdminForFree => 'از مدیر گره اعتبار رایگان بخواهید';
 
   @override
-  String get yourRequestIsWaitingForReview =>
-      'Your request is waiting for review';
+  String get yourRequestIsWaitingForReview => 'درخواست شما در انتظار بررسی است';
 
   @override
-  String get activity => 'Activity';
+  String get activity => 'فعالیت';
 
   @override
   String latestOfEntries(Object shown, Object count) {
-    return 'Latest $shown of $count entries.';
+    return 'آخرین $shown مورد از $count مورد.';
   }
 
   @override
-  String get noWalletActivityYet => 'No wallet activity yet';
+  String get noWalletActivityYet => 'هنوز فعالیتی در کیف پول نیست';
 
   @override
   String get topUpsGrantsAndSpendingWill =>
-      'Top-ups, grants and spending will appear here.';
+      'شارژها، اعتبارهای اهداشده و مصرف‌ها اینجا نمایش داده می‌شوند.';
 
   @override
-  String get walletEntry => 'Wallet entry';
+  String get walletEntry => 'ردیف کیف پول';
 
   @override
-  String get purchases => 'Purchases';
+  String get purchases => 'خریدها';
 
   @override
-  String get usageByProject => 'Usage by project';
+  String get usageByProject => 'مصرف به تفکیک پروژه';
 
   @override
   String totalAcrossProjects2(Object credits, Object usd, Object count) {
-    return 'Total $credits ($usd) across $count projects.';
+    return 'مجموع $credits ($usd) در $count پروژه.';
   }
 
   @override
-  String get noProjectUsageYet => 'No project usage yet';
+  String get noProjectUsageYet => 'هنوز مصرفی در پروژه‌ها نیست';
 
   @override
   String agentModels(Object credits, Object credits2) {
-    return 'Agent $credits · Models $credits2';
+    return 'عامل $credits · مدل‌ها $credits2';
   }
 
   @override
-  String invitedBy2(Object value, Object date) {
-    return 'Invited by @$value · $date';
-  }
+  String get reservedForActiveWork => 'رزرو برای کارهای در حال انجام';
 
   @override
-  String get reservedForActiveWork => 'Reserved for active work';
-
-  @override
-  String get lifetimeBought => 'Lifetime bought';
+  String get lifetimeBought => 'مجموع خرید';
 
   @override
   String creditPacks(Object count) {
-    return '$count credit packs';
+    return '$count بستهٔ اعتبار';
   }
 
   @override
-  String get lifetimeSpent => 'Lifetime spent';
+  String get lifetimeSpent => 'مجموع مصرف';
 
   @override
-  String get acrossProjects => 'Across projects';
+  String get acrossProjects => 'در همهٔ پروژه‌ها';
 
   @override
-  String get noWalletActivityYet2 => 'No wallet activity yet.';
+  String get noWalletActivityYet2 => 'هنوز فعالیتی در کیف پول نیست.';
 
   @override
-  String get type => 'Type';
+  String get type => 'نوع';
 
   @override
-  String get totalSpend => 'Total spend';
+  String get totalSpend => 'مجموع مصرف';
 
   @override
-  String get withRecordedUsage => 'With recorded usage';
+  String get withRecordedUsage => 'دارای مصرف ثبت‌شده';
 
   @override
-  String get events => 'Events';
+  String get events => 'رویدادها';
 
   @override
-  String get billableActivity => 'Billable activity';
+  String get billableActivity => 'فعالیت قابل‌صورتحساب';
 
   @override
-  String get noProjectUsageYet2 => 'No project usage yet.';
+  String get noProjectUsageYet2 => 'هنوز مصرفی در پروژه‌ها نیست.';
 
   @override
   String get askTheNodeAdminForFree2 =>
-      'Ask the node admin for free credits when you need them.';
+      'هر وقت نیاز داشتید، از مدیر گره اعتبار رایگان بخواهید.';
 
   @override
-  String get youHaveARequestWaitingFor =>
-      'You have a request waiting for review.';
+  String get youHaveARequestWaitingFor => 'درخواستی در انتظار بررسی شماست.';
 
   @override
-  String get requestPending => 'Request pending';
+  String get requestPending => 'درخواست در انتظار است';
 
   @override
-  String get applyForCredits => 'Apply for credits';
+  String get applyForCredits => 'درخواست اعتبار';
 
   @override
-  String get signInIdentity => 'Sign-in identity';
+  String get signInIdentity => 'هویت ورود';
 
   @override
-  String get authentication => 'Authentication';
+  String get authentication => 'احراز هویت';
 
   @override
-  String get profileAndPassword => 'Profile and password';
+  String get profileAndPassword => 'نمایه و رمز عبور';
 
   @override
   String get keepProjectInvitationsDirectMessagesAnd =>
-      'Keep project invitations, direct messages and agent events in sync.';
+      'دعوت‌های پروژه، پیام‌های مستقیم و رویدادهای عامل را همگام نگه دارید.';
 
   @override
-  String get enableNotifications => 'Enable notifications';
+  String get enableNotifications => 'فعال کردن اعلان‌ها';
 
   @override
-  String get disable => 'Disable';
+  String get disable => 'غیرفعال کردن';
 
   @override
   String get permanentlyDeleteYourIdentityProjectsOwned =>
-      'Permanently delete your identity, projects owned only by you, and wallet access.';
+      'هویت شما، پروژه‌هایی که فقط متعلق به شما هستند و دسترسی به کیف پول برای همیشه حذف می‌شود.';
 
   @override
-  String get invitations => 'Invitations';
+  String get invitations => 'دعوت‌نامه‌ها';
 
   @override
   String get projectInvitationsWaitingForYou =>
-      'Project invitations waiting for you';
+      'دعوت‌نامه‌های پروژه که منتظر شما هستند';
 
   @override
   String get balanceActivityTopUpsAndProject =>
-      'Balance, activity, top-ups and project usage';
+      'اعتبار، فعالیت، شارژها و مصرف پروژه';
 
   @override
   String get projectSpendEventsAndModelToken =>
-      'Project spend, events and model token accounting';
+      'هزینهٔ پروژه، رویدادها و حسابداری توکن مدل';
 
   @override
   String get signInIdentityPasswordAndAccount =>
-      'Sign-in identity, password and account controls';
+      'هویت ورود، رمز عبور و کنترل‌های حساب';
 
   @override
   String notifications2(Object value) {
-    return 'Notifications $value';
+    return 'اعلان‌ها $value';
   }
 
   @override
-  String get notificationPermissionWasNotGranted =>
-      'Notification permission was not granted';
+  String get notificationPermissionWasNotGranted => 'اجازهٔ اعلان داده نشد';
 
   @override
   String notificationUpdateFailed(Object error) {
-    return 'Notification update failed: $error';
+    return 'به‌روزرسانی اعلان ناموفق بود: $error';
   }
 
   @override
   String get tooManyAttemptsWaitAMinute =>
-      'Too many attempts. Wait a minute and try again.';
+      'تلاش‌های بیش از حد. یک دقیقه صبر کنید و دوباره تلاش کنید.';
 
   @override
   String get balePaymentsAreTurnedOffOn =>
-      'Bale payments are turned off on this server.';
+      'پرداخت با بله در این سرور خاموش است.';
 
   @override
   String get couldNotStartThePaymentCheck =>
-      'Could not start the payment. Check your connection and try again.';
+      'پرداخت شروع نشد. اتصال خود را بررسی و دوباره تلاش کنید.';
 
   @override
   String get couldNotOpenBaleCopyThe =>
-      'Could not open Bale. Copy the code and send it to the bot.';
+      'بله باز نشد. کد را کپی کنید و برای ربات بفرستید.';
 
   @override
-  String get buyCreditsWithBale => 'Buy credits with Bale';
+  String get buyCreditsWithBale => 'خرید اعتبار با بله';
 
   @override
   String get payInBaleAndTheCredits =>
-      'Pay in Bale and the credits land in your wallet';
+      'در بله پرداخت کنید تا اعتبار به کیف پولتان برسد';
 
   @override
-  String get chooseAPack => 'Choose a pack';
-
-  @override
-  String youWillBeTakenToThe(Object value) {
-    return 'You will be taken to the $value chat in Bale to pay. Prices are set by the server.';
-  }
+  String get chooseAPack => 'یک بسته انتخاب کنید';
 
   @override
   String creditsToman(Object groupDigits, Object groupDigits2) {
-    return '$groupDigits credits · $groupDigits2 toman';
+    return '$groupDigits اعتبار · $groupDigits2 تومان';
   }
 
   @override
-  String get yourCode => 'Your code';
+  String get yourCode => 'کد شما';
 
   @override
-  String get copyCode => 'Copy code';
+  String get copyCode => 'کپی کد';
 
   @override
-  String oneTimeCodeOnlySendIt(Object value, Object value2) {
-    return 'One-time code. ${value}Only send it to $value2.';
-  }
+  String get openBaleAgain => 'باز کردن دوبارهٔ بله';
 
   @override
-  String get openBaleAgain => 'Open Bale again';
+  String get openBale => 'باز کردن بله';
 
   @override
-  String get openBale => 'Open Bale';
+  String get link2 => 'پیوند';
 
   @override
-  String get link2 => 'Link';
+  String get copyBotLink => 'کپی پیوند ربات';
 
   @override
-  String get copyBotLink => 'Copy bot link';
-
-  @override
-  String get startAgain => 'Start again';
+  String get startAgain => 'شروع دوباره';
 
   @override
   String get youCanCloseThisOnceBale =>
-      'You can close this: once Bale confirms the payment the credits are added to your wallet on their own.';
+      'می‌توانید این را ببندید: به‌محض اینکه بله پرداخت را تأیید کند، اعتبار خودکار به کیف پولتان اضافه می‌شود.';
 
   @override
-  String get howPeopleSeeYouAcrossBuddy => 'How people see you across Buddy.';
+  String get howPeopleSeeYouAcrossBuddy =>
+      'چگونگی دیده شدن شما برای دیگران در بادی.';
 
   @override
-  String get saveProfile => 'Save profile';
+  String get saveProfile => 'ذخیرهٔ نمایه';
 
   @override
-  String get whatYouDoAndWhatYou => 'What you do and what you are good at';
+  String get whatYouDoAndWhatYou => 'کار شما و آنچه در آن مهارت دارید';
 
   @override
-  String get availableForHire => 'Available for hire';
+  String get availableForHire => 'آمادهٔ استخدام';
 
   @override
   String get listYourselfInTheTalentDirectory =>
-      'List yourself in the talent directory once an operator approves you.';
+      'پس از تأیید مدیر، خود را در فهرست استعدادها ثبت کنید.';
 
   @override
-  String get hourlyRate => 'Hourly rate';
+  String get hourlyRate => 'نرخ ساعتی';
 
   @override
-  String get discussWithEachClient => 'Discuss with each client';
+  String get discussWithEachClient => 'توافق با هر مشتری';
 
   @override
   String anHour2(Object formatLedgerUsd) {
-    return '≈ $formatLedgerUsd an hour';
+    return '≈ $formatLedgerUsd در هر ساعت';
   }
 
   @override
-  String get negotiable => 'Negotiable';
+  String get negotiable => 'قابل مذاکره';
 
   @override
   String creditsH(Object compactDecimal) {
-    return '$compactDecimal credits / h';
+    return '$compactDecimal اعتبار / ساعت';
   }
 
   @override
   String get yourUsernameIsYourPublicHandle =>
-      'Your username is your public @handle. A new email needs verifying again.';
+      'نام کاربری شما همان شناسهٔ عمومی @ شماست. ایمیل جدید باید دوباره تأیید شود.';
 
   @override
   String get lettersNumbersDotsDashesAndUnderscores =>
-      'Letters, numbers, dots, dashes and underscores';
+      'حروف، عدد، نقطه، خط تیره و زیرخط';
 
   @override
   String get otherDevicesStaySignedInUntil =>
-      'Other devices stay signed in until their session expires.';
+      'دستگاه‌های دیگر تا پایان اعتبار نشست خود وارد می‌مانند.';
 
   @override
-  String get currentPassword => 'Current password';
+  String get currentPassword => 'رمز عبور فعلی';
 
   @override
-  String get enterYourCurrentPassword => 'Enter your current password';
+  String get enterYourCurrentPassword => 'رمز عبور فعلی خود را وارد کنید';
 
   @override
-  String get requiredLabel => 'Required';
+  String get requiredLabel => 'الزامی';
 
   @override
-  String get requestAPayout => 'Request a payout';
+  String get requestAPayout => 'درخواست تسویه';
 
   @override
   String get theAmountIsReservedUntilAn =>
-      'The amount is reserved until an operator pays it or returns it to your wallet.';
+      'مبلغ تا زمانی که مدیر آن را پرداخت کند یا به کیف پول شما برگرداند، رزرو می‌ماند.';
 
   @override
   String requestCredits(Object compactDecimal) {
-    return 'Request $compactDecimal credits';
+    return 'درخواست $compactDecimal اعتبار';
   }
 
   @override
   String creditsAvailable2(Object compactDecimal, Object formatLedgerUsd) {
-    return '$compactDecimal credits available · ≈ $formatLedgerUsd';
+    return '$compactDecimal اعتبار موجود · ≈ $formatLedgerUsd';
   }
 
   @override
-  String get payMeBy => 'Pay me by';
+  String get payMeBy => 'پرداخت به من از طریق';
 
   @override
-  String get bank => 'Bank';
+  String get bank => 'بانک';
 
   @override
-  String get crypto => 'Crypto';
+  String get crypto => 'رمزارز';
 
   @override
-  String get accountHolder => 'Account holder';
+  String get accountHolder => 'صاحب حساب';
 
   @override
-  String get enterAValidIban => 'Enter a valid IBAN';
+  String get enterAValidIban => 'یک شمارهٔ IBAN معتبر وارد کنید';
 
   @override
   String get de89370400440532013000 => 'DE89 3704 0044 0532 0130 00';
 
   @override
-  String get swiftBicOptional => 'SWIFT / BIC (optional)';
+  String get swiftBicOptional => 'SWIFT / BIC (اختیاری)';
 
   @override
-  String get enterYourPaypalEmail => 'Enter your PayPal email';
+  String get enterYourPaypalEmail => 'ایمیل PayPal خود را وارد کنید';
 
   @override
-  String get paypalEmail => 'PayPal email';
+  String get paypalEmail => 'ایمیل PayPal';
 
   @override
-  String get network => 'Network';
+  String get network => 'شبکه';
 
   @override
-  String get base => 'Base';
+  String get base => 'پایه';
 
   @override
-  String get solana => 'Solana';
+  String get solana => 'سولانا';
 
   @override
-  String get bitcoin => 'Bitcoin';
+  String get bitcoin => 'بیت‌کوین';
 
   @override
-  String get walletAddress => 'Wallet address';
+  String get walletAddress => 'نشانی کیف پول';
 
   @override
-  String get closeTalentRequests => 'Close talent requests';
+  String get closeTalentRequests => 'بستن درخواست‌های استعداد';
 
   @override
-  String get development => 'Development';
+  String get development => 'توسعه';
 
   @override
-  String get design => 'Design';
+  String get design => 'طراحی';
 
   @override
-  String get marketing => 'Marketing';
+  String get marketing => 'بازاریابی';
 
   @override
-  String get community => 'Community';
+  String get community => 'جامعه';
 
   @override
-  String get research => 'Research';
+  String get research => 'پژوهش';
 
   @override
   String get postedHiringPartnersCanNowSee =>
-      'Posted. Hiring partners can now see it.';
+      'ثبت شد. شرکای استخدام اکنون می‌توانند آن را ببینند.';
 
   @override
-  String get deleteThisRequest => 'Delete this request?';
+  String get deleteThisRequest => 'این درخواست حذف شود؟';
 
   @override
   String isRemovedForGood(Object title) {
-    return '“$title” is removed for good.';
+    return '«$title» برای همیشه حذف شد.';
   }
 
   @override
-  String get hireTalent => 'Hire talent';
+  String get hireTalent => 'استخدام استعداد';
 
   @override
   String get postAJobHiringPartnersRead =>
-      'Post a job; hiring partners read the open ones';
+      'یک آگهی کار ثبت کنید؛ شرکای استخدام آگهی‌های باز را می‌خوانند';
 
   @override
-  String get newRequest => 'New request';
+  String get newRequest => 'درخواست تازه';
 
   @override
   String couldNotLoadRequests(Object error) {
-    return 'Could not load requests: $error';
+    return 'درخواست‌ها بارگیری نشدند: $error';
   }
 
   @override
-  String get noRequestsYet2 => 'No requests yet';
+  String get noRequestsYet2 => 'هنوز درخواستی نیست';
 
   @override
   String get describeTheWorkYouNeedHiring =>
-      'Describe the work you need: hiring partners see it and contact you.';
+      'کاری را که لازم دارید شرح دهید: شرکای استخدام آن را می‌بینند و با شما تماس می‌گیرند.';
 
   @override
-  String get requestOptions => 'Request options';
+  String get requestOptions => 'گزینه‌های درخواست';
 
   @override
-  String get takenDownByAdmins => 'Taken down by admins';
+  String get takenDownByAdmins => 'توسط مدیران برداشته شد';
 
   @override
   String get partnersNoLongerSeeThisRequest =>
-      'Partners no longer see this request.';
+      'شرکا دیگر این درخواست را نمی‌بینند.';
 
   @override
   String describeTheWorkIn50To(Object description) {
-    return 'Describe the work in 50 to 5,000 characters ($description so far).';
+    return 'کار را در ۵۰ تا ۵۰۰۰ نویسه شرح دهید ($description تا اینجا).';
   }
 
   @override
   String get enterABudgetInUsDollars =>
-      'Enter a budget in US dollars, up to \$1,000,000.';
+      'بودجه را به دلار آمریکا وارد کنید، حداکثر \$1,000,000.';
 
   @override
   String get nameTheCompanyOrProject2 =>
-      'Name the company or project (2 to 80 characters).';
+      'نام شرکت یا پروژه را بنویسید (۲ تا ۸۰ نویسه).';
 
   @override
-  String get newRequestForTalent => 'New request for talent';
+  String get newRequestForTalent => 'درخواست تازه برای استعداد';
 
   @override
   String get seniorFlutterDeveloperForASocial =>
-      'Senior Flutter developer for a social app';
+      'توسعه‌دهندهٔ ارشد Flutter برای یک برنامهٔ اجتماعی';
 
   @override
-  String get whatYouNeed => 'What you need';
+  String get whatYouNeed => 'آنچه نیاز دارید';
 
   @override
   String get theWorkTheSkillsItTakes =>
-      'The work, the skills it takes and how you will work together (at least 50 characters).';
+      'کار، مهارت‌های لازم و نحوهٔ همکاری شما (دست‌کم ۵۰ نویسه).';
 
   @override
-  String get inUsDollars => 'In US dollars';
+  String get inUsDollars => 'به دلار آمریکا';
 
   @override
-  String get companyOrProject => 'Company or project';
+  String get companyOrProject => 'شرکت یا پروژه';
 
   @override
-  String get timelineOptional => 'Timeline (optional)';
+  String get timelineOptional => 'زمان‌بندی (اختیاری)';
 
   @override
-  String get skillsOptional => 'Skills (optional)';
+  String get skillsOptional => 'مهارت‌ها (اختیاری)';
 
   @override
-  String get flutterGoPostgres => 'Flutter, Go, Postgres';
+  String get flutterGoPostgres => 'Flutter، Go، Postgres';
 
   @override
-  String get separatedByCommasUpTo10 => 'Separated by commas, up to 10.';
+  String get separatedByCommasUpTo10 => 'با ویرگول جدا شود، حداکثر ۱۰ مورد.';
 
   @override
   String get yourNameAndEmailAreShared =>
-      'Your name and email are shared with hiring partners so they can contact you. The project you post from is not.';
+      'نام و ایمیل شما با شرکای استخدام به اشتراک گذاشته می‌شود تا بتوانند با شما تماس بگیرند. پروژه‌ای که از آن ثبت می‌کنید به اشتراک گذاشته نمی‌شود.';
 
   @override
-  String get postRequest => 'Post request';
+  String get postRequest => 'ثبت درخواست';
 
   @override
-  String get thisVideoCannotBePlayedHere => 'This video cannot be played here.';
+  String get thisVideoCannotBePlayedHere => 'این ویدیو اینجا پخش نمی‌شود.';
 
   @override
-  String get thisAudioCannotBePlayedHere => 'This audio cannot be played here.';
+  String get thisAudioCannotBePlayedHere => 'این صدا اینجا پخش نمی‌شود.';
 
   @override
-  String get discardYourChanges => 'Discard your changes?';
+  String get discardYourChanges => 'تغییرات شما کنار گذاشته شود؟';
 
   @override
   String hasChangesThatAreNotSaved(Object name) {
-    return '$name has changes that are not saved.';
+    return '$name تغییرات ذخیره‌نشده دارد.';
   }
 
   @override
-  String get keepEditing => 'Keep editing';
+  String get keepEditing => 'ادامهٔ ویرایش';
 
   @override
-  String get discard => 'Discard';
+  String get discard => 'دور انداختن';
 
   @override
   String couldNotOpen3(Object name) {
-    return 'Could not open $name';
+    return 'باز کردن $name ممکن نشد';
   }
 
   @override
-  String get unsaved => 'Unsaved';
+  String get unsaved => 'ذخیره‌نشده';
 
   @override
-  String get stopEditing => 'Stop editing';
+  String get stopEditing => 'پایان ویرایش';
 
   @override
-  String get source => 'Source';
+  String get source => 'منبع';
 
   @override
   String copied2(Object name) {
-    return 'Copied $name';
+    return '$name کپی شد';
   }
 
   @override
-  String get thisPictureCouldNotBeDrawn => 'This picture could not be drawn.';
+  String get thisPictureCouldNotBeDrawn => 'این تصویر ترسیم نشد.';
 
   @override
-  String get thisPictureCouldNotBeShown => 'This picture could not be shown';
+  String get thisPictureCouldNotBeShown => 'این تصویر نمایش داده نشد';
 
   @override
   String cannotShow(Object name) {
-    return 'Cannot show $name';
+    return 'نمایش $name ممکن نیست';
   }
 
   @override
-  String get zoomOut => 'Zoom out';
+  String get zoomOut => 'کوچک‌نمایی';
 
   @override
-  String get fit => 'Fit';
+  String get fit => 'جا شدن';
 
   @override
-  String get zoomIn => 'Zoom in';
+  String get zoomIn => 'بزرگ‌نمایی';
 
   @override
-  String get thisPdfCouldNotBeOpened => 'This PDF could not be opened';
+  String get thisPdfCouldNotBeOpened => 'این PDF باز نشد';
 
   @override
-  String get previousPage => 'Previous page';
+  String get previousPage => 'صفحهٔ قبل';
 
   @override
-  String get nextPage => 'Next page';
+  String get nextPage => 'صفحهٔ بعد';
 
   @override
   String get theQuickBrownFoxJumpsOver =>
@@ -7369,114 +7227,109 @@ class AppLocalizationsFa extends AppLocalizations {
       'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n!@#\$%^&*()[]{\'}<>?';
 
   @override
-  String binaryFile(Object formatBytes, Object value) {
-    return 'Binary file · $formatBytes$value';
-  }
-
-  @override
-  String get wakeTheComputer => 'Wake the computer?';
+  String get wakeTheComputer => 'رایانه بیدار شود؟';
 
   @override
   String theComputerIsAsleepOtherChanges(Object message) {
-    return '$message The computer is asleep; other changes to its files do not need it.';
+    return '$message رایانه خواب است؛ سایر تغییرات فایل‌هایش به آن نیازی ندارند.';
   }
 
   @override
-  String get wakeAndContinue => 'Wake and continue';
+  String get wakeAndContinue => 'بیدار کن و ادامه بده';
 
   @override
-  String get giveItAName2 => 'Give it a name.';
+  String get giveItAName2 => 'برایش یک نام بگذارید.';
 
   @override
-  String get aNameCannotContainASlash => 'A name cannot contain a slash.';
+  String get aNameCannotContainASlash => 'نام نمی‌تواند اسلش داشته باشد.';
 
   @override
-  String get thatNameIsReserved => 'That name is reserved.';
+  String get thatNameIsReserved => 'این نام رزرو شده است.';
 
   @override
   String get theFolderAndEverythingInIt =>
-      'The folder and everything in it are deleted for everyone in this space.';
+      'پوشه و هر چه در آن است برای همهٔ افراد این فضا حذف می‌شود.';
 
   @override
   String get theFileIsDeletedForEveryone =>
-      'The file is deleted for everyone in this space.';
+      'فایل برای همهٔ افراد این فضا حذف می‌شود.';
 
   @override
-  String get newFile => 'New file';
+  String get newFile => 'فایل تازه';
 
   @override
   String isAlreadyThere(Object name) {
-    return '$name is already there.';
+    return '$name از قبل وجود دارد.';
   }
 
   @override
-  String get newFolder => 'New folder';
+  String get newFolder => 'پوشهٔ تازه';
 
   @override
   String isTooLargeToUploadHere(Object name) {
-    return '$name is too large to upload here.';
+    return '$name برای بارگذاری در اینجا بیش از حد بزرگ است.';
   }
 
   @override
-  String get uploaded => 'Uploaded';
+  String get uploaded => 'بارگذاری شد';
 
   @override
   String uploadedFiles(Object count) {
-    return 'Uploaded $count files';
+    return '$count فایل بارگذاری شد';
   }
 
   @override
-  String get uploadFiles => 'Upload files';
+  String get uploadFiles => 'بارگذاری فایل‌ها';
 
   @override
-  String get emptyFolder => 'Empty folder';
+  String get emptyFolder => 'پوشهٔ خالی';
 
   @override
-  String get newLabel2 => 'New';
+  String get newLabel2 => 'تازه';
 
   @override
-  String get collapseFolders => 'Collapse folders';
+  String get collapseFolders => 'بستن پوشه‌ها';
 
   @override
-  String get refreshFiles => 'Refresh files';
+  String get refreshFiles => 'تازه‌سازی فایل‌ها';
 
   @override
   String get noFilesYetFilesAgentsAnd =>
-      'No files yet. Files agents and people make in the workspace show up here.';
+      'هنوز فایلی نیست. فایل‌هایی که عامل‌ها و افراد در فضای کاری می‌سازند اینجا نمایش داده می‌شوند.';
 
   @override
-  String get thisDocumentIsEmpty => 'This document is empty.';
+  String get thisDocumentIsEmpty => 'این سند خالی است.';
 
   @override
-  String get thisSpreadsheetHasNoSheets => 'This spreadsheet has no sheets.';
+  String get thisSpreadsheetHasNoSheets => 'این صفحه‌گسترده برگه‌ای ندارد.';
 
   @override
-  String get thisSheetIsEmpty => 'This sheet is empty.';
+  String get thisSheetIsEmpty => 'این برگه خالی است.';
 
   @override
   String firstOfRows(Object maxRows, Object count) {
-    return 'First $maxRows of $count rows';
+    return '$maxRows ردیف اول از $count';
   }
 
   @override
-  String get thisPresentationHasNoSlides => 'This presentation has no slides.';
+  String get thisPresentationHasNoSlides => 'این ارائه اسلایدی ندارد.';
 
   @override
   String slide(Object value) {
-    return 'Slide $value';
+    return 'اسلاید $value';
   }
 
   @override
   String entriesInThisArchive(Object count) {
-    return '$count entries in this archive';
+    return '$count مورد در این آرشیو';
   }
 
   @override
-  String get thisFileIsNotAReadable => 'This file is not a readable document.';
+  String get thisFileIsNotAReadable => 'این فایل یک سند قابل‌خواندن نیست.';
 
   @override
   String thisDocumentHasNo(Object name) {
-    return 'This document has no $name.';
+    return 'این سند $name ندارد.';
   }
 
   @override
@@ -7486,193 +7339,192 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get thisArchiveCannotBeListedHere =>
-      'This archive cannot be listed here.';
+      'فهرست این آرشیو اینجا نمایش داده نمی‌شود.';
 
   @override
-  String get thisArchiveCouldNotBeRead => 'This archive could not be read.';
+  String get thisArchiveCouldNotBeRead => 'این آرشیو خوانده نشد.';
 
   @override
-  String get global => 'Global';
+  String get global => 'سراسری';
 
   @override
-  String get localCacheCleared => 'Local cache cleared';
+  String get localCacheCleared => 'حافظهٔ نهان محلی پاک شد';
 
   @override
-  String get clearLocalCache => 'Clear local cache?';
+  String get clearLocalCache => 'حافظهٔ نهان محلی پاک شود؟';
 
   @override
   String get savedDraftsAndCachedDataOn =>
-      'Saved drafts and cached data on this device are removed. You stay signed in.';
+      'پیش‌نویس‌ها و داده‌های نهان ذخیره‌شده روی این دستگاه حذف می‌شوند. وارد حساب می‌مانید.';
 
   @override
-  String get clearCache => 'Clear cache';
+  String get clearCache => 'پاک کردن حافظهٔ نهان';
 
   @override
-  String get small => 'Small';
+  String get small => 'کوچک';
 
   @override
-  String get defaultLabel => 'Default';
+  String get defaultLabel => 'پیش‌فرض';
 
   @override
-  String get large => 'Large';
+  String get large => 'بزرگ';
 
   @override
-  String get largest => 'Largest';
+  String get largest => 'بزرگ‌ترین';
 
   @override
-  String get light => 'Light';
+  String get light => 'روشن';
 
   @override
-  String get dark => 'Dark';
+  String get dark => 'تیره';
 
   @override
-  String get accountSignIn => 'Account & sign-in';
+  String get accountSignIn => 'حساب و ورود';
 
   @override
-  String get emailPasswordAndIdentity => 'Email, password and identity';
+  String get emailPasswordAndIdentity => 'ایمیل، رمز عبور و هویت';
 
   @override
-  String get nameBioAndLinks => 'Name, bio and links';
+  String get nameBioAndLinks => 'نام، معرفی و پیوندها';
 
   @override
-  String get balanceAndPayments => 'Balance and payments';
+  String get balanceAndPayments => 'اعتبار و پرداخت‌ها';
 
   @override
-  String get personalise => 'Personalise';
+  String get personalise => 'شخصی‌سازی';
 
   @override
-  String get appearance => 'Appearance';
+  String get appearance => 'ظاهر';
 
   @override
-  String get quietHoursOff => 'Quiet hours off';
+  String get quietHoursOff => 'ساعت‌های آرام خاموش';
 
   @override
   String quiet(Object quietHours) {
-    return 'Quiet $quietHours';
+    return 'آرام $quietHours';
   }
 
   @override
-  String get agentsActions => 'Agents & actions';
+  String get agentsActions => 'عامل‌ها و کنش‌ها';
 
   @override
-  String get confirmationsCurrencyLimits => 'Confirmations, currency, limits';
+  String get confirmationsCurrencyLimits => 'تأییدها، ارز، محدودیت‌ها';
 
   @override
-  String get approvals => 'Approvals';
+  String get approvals => 'تأییدها';
 
   @override
-  String get pendingPermissionRequests => 'Pending permission requests';
+  String get pendingPermissionRequests => 'درخواست‌های مجوز در انتظار';
 
   @override
-  String get connections => 'Connections';
+  String get connections => 'اتصال‌ها';
 
   @override
-  String get servicesAppsAndWallets => 'Services, apps and wallets';
+  String get servicesAppsAndWallets => 'سرویس‌ها، برنامه‌ها و کیف پول‌ها';
 
   @override
   String get whatsappTelegramSignalAndMore =>
-      'WhatsApp, Telegram, Signal and more';
+      'WhatsApp، Telegram، Signal و بیشتر';
 
   @override
-  String get setup => 'Setup';
+  String get setup => 'راه‌اندازی';
 
   @override
-  String get finishGettingStarted => 'Finish getting started';
+  String get finishGettingStarted => 'تکمیل شروع کار';
 
   @override
-  String get privacyData => 'Privacy & data';
+  String get privacyData => 'حریم خصوصی و داده';
 
   @override
-  String get privacySecurity => 'Privacy & security';
+  String get privacySecurity => 'حریم خصوصی و امنیت';
 
   @override
-  String get visibilityBiometricsAnalytics =>
-      'Visibility, biometrics, analytics';
+  String get visibilityBiometricsAnalytics => 'دیده‌شدن، زیست‌سنجی، تحلیل‌ها';
 
   @override
-  String get whereYouAreSignedIn => 'Where you are signed in';
+  String get whereYouAreSignedIn => 'جاهایی که وارد شده‌اید';
 
   @override
-  String get storageData => 'Storage & data';
+  String get storageData => 'فضا و داده';
 
   @override
   String cacheMedia(Object cacheSize, Object mediaQuality) {
-    return 'Cache $cacheSize · $mediaQuality media';
+    return 'حافظهٔ نهان $cacheSize · رسانهٔ $mediaQuality';
   }
 
   @override
-  String get aboutBuddy => 'About Buddy';
+  String get aboutBuddy => 'دربارهٔ بادی';
 
   @override
-  String get pricingAndHowItWorks => 'Pricing and how it works';
+  String get pricingAndHowItWorks => 'قیمت‌گذاری و نحوهٔ کار';
 
   @override
-  String get peopleRoomsMoneyAndTheNode => 'People, rooms, money and the node';
+  String get peopleRoomsMoneyAndTheNode => 'افراد، اتاق‌ها، پول و گره';
 
   @override
-  String get signInToManageYourAccount => 'Sign in to manage your account.';
+  String get signInToManageYourAccount => 'برای مدیریت حساب خود وارد شوید.';
 
   @override
-  String get mode => 'Mode';
+  String get mode => 'حالت';
 
   @override
-  String get themePack => 'Theme pack';
+  String get themePack => 'بستهٔ پوسته';
 
   @override
-  String get browseThemesInStore => 'Browse themes in Store';
+  String get browseThemesInStore => 'مرور پوسته‌ها در فروشگاه';
 
   @override
-  String get textSize => 'Text size';
+  String get textSize => 'اندازهٔ متن';
 
   @override
   String get theQuickBrownFoxJumpsOver2 =>
-      'The quick brown fox jumps over the lazy dog.';
+      'روباه قهوه‌ای چابک از روی سگ تنبل می‌پرد.';
 
   @override
-  String get motionNumbers => 'Motion & numbers';
+  String get motionNumbers => 'حرکت و اعداد';
 
   @override
-  String get reduceMotion => 'Reduce motion';
+  String get reduceMotion => 'کاهش حرکت';
 
   @override
   String get useSimplerInterfaceTransitions =>
-      'Use simpler interface transitions';
+      'استفاده از انتقال‌های ساده‌تر رابط';
 
   @override
-  String get compactNumbers => 'Compact numbers';
+  String get compactNumbers => 'اعداد فشرده';
 
   @override
-  String get show12kInsteadOf1 => 'Show 1.2K instead of 1,200';
+  String get show12kInsteadOf1 => 'نمایش ۱٫۲K به‌جای ۱٬۲۰۰';
 
   @override
-  String get connectedApps => 'Connected apps';
+  String get connectedApps => 'برنامه‌های متصل';
 
   @override
-  String get safety => 'Safety';
+  String get safety => 'ایمنی';
 
   @override
   String get agentsAlwaysAskFirstWhenA =>
-      'Agents always ask first when a rule here says so.';
+      'وقتی یک قاعدهٔ اینجا بگوید، عامل‌ها همیشه ابتدا می‌پرسند.';
 
   @override
-  String get confirmSensitiveActions => 'Confirm sensitive actions';
+  String get confirmSensitiveActions => 'تأیید کنش‌های حساس';
 
   @override
   String get askBeforeAnAgentTakesA =>
-      'Ask before an agent takes a sensitive action';
+      'پیش از اینکه عامل کنش حساسی انجام دهد بپرس';
 
   @override
-  String get approveNewPermissions => 'Approve new permissions';
+  String get approveNewPermissions => 'تأیید مجوزهای تازه';
 
   @override
   String get askBeforeAnAgentGetsA =>
-      'Ask before an agent gets a new capability';
+      'پیش از اینکه عامل قابلیت تازه‌ای بگیرد بپرس';
 
   @override
-  String get defaults => 'Defaults';
+  String get defaults => 'پیش‌فرض‌ها';
 
   @override
-  String get currency => 'Currency';
+  String get currency => 'ارز';
 
   @override
   String get usd => 'USD \$';
@@ -7687,1842 +7539,1816 @@ class AppLocalizationsFa extends AppLocalizations {
   String get jpy => 'JPY ¥';
 
   @override
-  String get region => 'Region';
+  String get region => 'منطقه';
 
   @override
-  String get unitedStates => 'United States';
+  String get unitedStates => 'ایالات متحده';
 
   @override
-  String get europe => 'Europe';
+  String get europe => 'اروپا';
 
   @override
-  String get asia => 'Asia';
+  String get asia => 'آسیا';
 
   @override
-  String get limits => 'Limits';
+  String get limits => 'محدودیت‌ها';
 
   @override
-  String get agentLimits => 'Agent limits';
+  String get agentLimits => 'محدودیت‌های عامل';
 
   @override
   String get spendingCapsAndAllowedActionDefaults =>
-      'Spending caps and allowed action defaults';
+      'سقف هزینه و پیش‌فرض‌های کنش‌های مجاز';
 
   @override
-  String get alerts => 'Alerts';
+  String get alerts => 'هشدارها';
 
   @override
-  String get agentAndWorkspaceAlerts => 'Agent and workspace alerts';
+  String get agentAndWorkspaceAlerts => 'هشدارهای عامل و فضای کاری';
 
   @override
   String get updatesFromAgentsAndSharedWorkspaces =>
-      'Updates from agents and shared workspaces';
+      'به‌روزرسانی‌های عامل‌ها و فضاهای کاری مشترک';
 
   @override
-  String get socialAndRoomActivity => 'Social and room activity';
+  String get socialAndRoomActivity => 'فعالیت اجتماعی و اتاق‌ها';
 
   @override
   String get repliesMentionsAndRoomMessages =>
-      'Replies, mentions and room messages';
+      'پاسخ‌ها، اشاره‌ها و پیام‌های اتاق';
 
   @override
-  String get doNotDisturb => 'Do not disturb';
+  String get doNotDisturb => 'مزاحم نشوید';
 
   @override
   String get noNotificationsDuringTheseHours =>
-      'No notifications during these hours.';
+      'در این ساعت‌ها اعلانی نمی‌آید.';
 
   @override
-  String get quietHours => 'Quiet hours';
+  String get quietHours => 'ساعت‌های آرام';
 
   @override
-  String get security => 'Security';
+  String get security => 'امنیت';
 
   @override
-  String get biometricUnlock => 'Biometric unlock';
+  String get biometricUnlock => 'بازگشایی زیستی';
 
   @override
   String get useFingerprintOrFaceToOpen =>
-      'Use fingerprint or face to open Buddy';
+      'برای باز کردن بادی از اثر انگشت یا چهره استفاده کنید';
 
   @override
-  String get passkeysAndTwoFactor => 'Passkeys and two-factor';
+  String get passkeysAndTwoFactor => 'گذرکلید و دومرحله‌ای';
 
   @override
-  String get yourData => 'Your data';
+  String get yourData => 'داده‌های شما';
 
   @override
-  String get shareAnonymousAnalytics => 'Share anonymous analytics';
+  String get shareAnonymousAnalytics => 'اشتراک تحلیل‌های ناشناس';
 
   @override
   String get helpsImproveBuddyNeverIncludesYour =>
-      'Helps improve Buddy. Never includes your content';
+      'به بهبود بادی کمک می‌کند. هرگز شامل محتوای شما نیست';
 
   @override
-  String get exportYourData => 'Export your data';
+  String get exportYourData => 'برون‌بری داده‌های شما';
 
   @override
   String get appliesToPhotosAndVideosYou =>
-      'Applies to photos and videos you upload.';
+      'برای عکس‌ها و ویدیوهایی که بارگذاری می‌کنید اعمال می‌شود.';
 
   @override
-  String get uploadQuality => 'Upload quality';
+  String get uploadQuality => 'کیفیت بارگذاری';
 
   @override
-  String get balancesQualityAndDataUse => 'Balances quality and data use';
+  String get balancesQualityAndDataUse => 'کیفیت و مصرف داده را متعادل می‌کند';
 
   @override
-  String get fullSizeUsesTheMostData => 'Full size, uses the most data';
+  String get fullSizeUsesTheMostData => 'اندازهٔ کامل، بیشترین مصرف داده';
 
   @override
-  String get dataSaver => 'Data saver';
+  String get dataSaver => 'صرفه‌جویی داده';
 
   @override
-  String get smallerFilesFasterUploads => 'Smaller files, faster uploads';
+  String get smallerFilesFasterUploads => 'فایل‌های کوچک‌تر، بارگذاری سریع‌تر';
 
   @override
-  String get onThisDevice => 'On this device';
+  String get onThisDevice => 'روی این دستگاه';
 
   @override
   String get clearsSavedDraftsAndCachedData =>
-      'Clears saved drafts and cached data. You stay signed in.';
+      'پیش‌نویس‌های ذخیره‌شده و داده‌های نهان را پاک می‌کند. وارد حساب می‌مانید.';
 
   @override
-  String get clearLocalCache2 => 'Clear local cache';
+  String get clearLocalCache2 => 'پاک کردن حافظهٔ نهان محلی';
 
   @override
   String uses(Object cacheSize) {
-    return 'Uses $cacheSize';
+    return 'مصرف $cacheSize';
   }
 
   @override
-  String get pricing => 'Pricing';
+  String get pricing => 'قیمت‌گذاری';
 
   @override
-  String get howItWorks => 'How it works';
+  String get howItWorks => 'چگونه کار می‌کند';
 
   @override
-  String get peopleRoomsMoneyAndTheNode2 =>
-      'People, rooms, money and the node.';
+  String get peopleRoomsMoneyAndTheNode2 => 'افراد، اتاق‌ها، پول و گره.';
 
   @override
-  String get openAdminConsole => 'Open admin console';
+  String get openAdminConsole => 'باز کردن کنسول مدیر';
 
   @override
-  String get soon => 'Soon';
+  String get soon => 'به‌زودی';
 
   @override
   String couldnTUpdateDevices(Object e) {
-    return 'Couldn’t update devices: $e';
+    return 'به‌روزرسانی دستگاه‌ها ممکن نشد: $e';
   }
 
   @override
   String signOut2(Object title) {
-    return 'Sign out “$title”?';
+    return '«$title» خارج شود؟';
   }
 
   @override
-  String get thatDeviceWillNeedToSign =>
-      'That device will need to sign in again.';
+  String get thatDeviceWillNeedToSign => 'آن دستگاه باید دوباره وارد شود.';
 
   @override
-  String get signOutEveryOtherDevice => 'Sign out every other device?';
+  String get signOutEveryOtherDevice => 'همهٔ دستگاه‌های دیگر خارج شوند؟';
 
   @override
   String get thisDeviceStaysSignedInThe =>
-      'This device stays signed in. The others will need your password again.';
+      'این دستگاه وارد می‌ماند. بقیه دوباره به رمز عبور شما نیاز دارند.';
 
   @override
-  String get signOutOthers => 'Sign out others';
+  String get signOutOthers => 'خروج بقیه';
 
   @override
-  String get signedIn => 'Signed in';
+  String get signedIn => 'وارد شده';
 
   @override
   String signedIn2(Object count) {
-    return 'Signed in ($count)';
+    return 'وارد شده ($count)';
   }
 
   @override
   String get eachDeviceHasItsOwnKey =>
-      'Each device has its own key. Signing one out does not affect the others.';
+      'هر دستگاه کلید خودش را دارد. خروج یکی بر بقیه اثر ندارد.';
 
   @override
-  String get noActiveSessions => 'No active sessions';
+  String get noActiveSessions => 'نشست فعالی نیست';
 
   @override
   String get signInOnAPhoneOr =>
-      'Sign in on a phone or browser and it will show up here.';
+      'روی تلفن یا مرورگر وارد شوید تا اینجا نمایش داده شود.';
 
   @override
-  String get signOutOtherDevices => 'Sign out other devices';
+  String get signOutOtherDevices => 'خروج دستگاه‌های دیگر';
 
   @override
-  String get keepOnlyThisDeviceSignedIn => 'Keep only this device signed in';
+  String get keepOnlyThisDeviceSignedIn => 'فقط این دستگاه وارد بماند';
 
   @override
   String get everyPlaceThisAccountIsSigned =>
-      'Every place this account is signed in. Each device has its own key and look.';
+      'هر جایی که این حساب در آن وارد شده است. هر دستگاه کلید و ظاهر خودش را دارد.';
 
   @override
-  String get thisDevice => 'This device';
+  String get thisDevice => 'این دستگاه';
 
   @override
-  String get contactsOnly => 'Contacts only';
+  String get contactsOnly => 'فقط مخاطبان';
 
   @override
-  String get nobody => 'Nobody';
+  String get nobody => 'هیچ‌کس';
 
   @override
   String couldNotSave2(Object e) {
-    return 'Could not save: $e';
+    return 'ذخیره ممکن نشد: $e';
   }
 
   @override
-  String get whoCanReachYou => 'Who can reach you';
+  String get whoCanReachYou => 'چه کسی می‌تواند به شما پیام دهد';
 
   @override
   String get appliesToEveryoneWhoIsNot =>
-      'Applies to everyone who is not already in your contacts.';
+      'برای همهٔ کسانی که از قبل در مخاطبان شما نیستند اعمال می‌شود.';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'حریم خصوصی';
 
   @override
-  String get whoMayReachYou => 'Who may reach you';
+  String get whoMayReachYou => 'چه کسی می‌تواند به شما برسد';
 
   @override
   String get muteAChatOrRoomFrom =>
-      'Mute a chat or room from its menu to silence its push alerts.';
+      'برای بی‌صدا کردن اعلان‌های یک گفتگو یا اتاق، از منوی آن بی‌صدایش کنید.';
 
   @override
   String roomsAndChatsAreMutedUnmute(Object mutedSpaces, Object mutedPeers) {
-    return '$mutedSpaces rooms and $mutedPeers chats are muted. Unmute them from each chat’s menu.';
+    return '$mutedSpaces اتاق و $mutedPeers گفتگو بی‌صدا هستند. از منوی هر گفتگو صدادارشان کنید.';
   }
 
   @override
-  String get mutedChatsAndRooms => 'Muted chats and rooms';
+  String get mutedChatsAndRooms => 'گفتگوها و اتاق‌های بی‌صدا';
 
   @override
   String get muteAChatOrRoomFrom2 =>
-      'Mute a chat or room from its menu. Muted threads stay quiet for push only.';
+      'یک گفتگو یا اتاق را از منویش بی‌صدا کنید. رشته‌های بی‌صدا فقط برای اعلان فشاری ساکت می‌مانند.';
 
   @override
-  String get whatBuddyMayAlertYouAbout => 'What Buddy may alert you about';
+  String get whatBuddyMayAlertYouAbout =>
+      'بادی دربارهٔ چه چیزهایی می‌تواند به شما هشدار دهد';
 
   @override
-  String get window => 'Window';
+  String get window => 'پنجره';
 
   @override
-  String get closeWidgetsLibrary => 'Close widgets library';
+  String get closeWidgetsLibrary => 'بستن کتابخانهٔ ابزارک‌ها';
 
   @override
-  String get couldNotLoadWorkspaces => 'Could not load workspaces';
+  String get couldNotLoadWorkspaces => 'فضاهای کاری بارگیری نشدند';
 
   @override
   String get pinnedWidgetsAndWindowsFromEvery =>
-      'Pinned widgets and windows from every workspace vault';
+      'ابزارک‌ها و پنجره‌های سنجاق‌شده از صندوق هر فضای کاری';
 
   @override
-  String get noWorkspacesYet => 'No workspaces yet';
+  String get noWorkspacesYet => 'هنوز فضای کاری نیست';
 
   @override
   String get joinOrCreateAWorkspaceTo =>
-      'Join or create a workspace to pin widgets and windows.';
+      'برای سنجاق کردن ابزارک‌ها و پنجره‌ها به یک فضای کاری بپیوندید یا بسازید.';
 
   @override
-  String get loadingPinnedWindows => 'Loading pinned windows…';
+  String get loadingPinnedWindows => 'در حال بارگیری پنجره‌های سنجاق‌شده…';
 
   @override
-  String get nothingPinnedYet => 'Nothing pinned yet';
+  String get nothingPinnedYet => 'هنوز چیزی سنجاق نشده';
 
   @override
   String lookingThrough(Object name) {
-    return 'Looking through $name…';
+    return 'در حال جستجو در $name…';
   }
 
   @override
   String pinAWindowFromADesk(Object name) {
-    return 'Pin a window from a desk in $name to keep it here.';
+    return 'یک پنجره را از میز کاری در $name سنجاق کنید تا اینجا بماند.';
   }
 
   @override
   String pinnedIn(Object count, Object name) {
-    return '$count pinned in $name';
+    return '$count سنجاق‌شده در $name';
   }
 
   @override
-  String get openWorkspace => 'Open workspace';
+  String get openWorkspace => 'باز کردن فضای کاری';
 
   @override
-  String get deskUnavailable => 'Desk unavailable';
+  String get deskUnavailable => 'میز کار در دسترس نیست';
 
   @override
   String only(Object name) {
-    return 'Only $name';
+    return 'فقط $name';
   }
 
   @override
-  String get showAll => 'Show all';
+  String get showAll => 'نمایش همه';
 
   @override
-  String get text => 'Text';
+  String get text => 'متن';
 
   @override
-  String get arrowLabel => 'Arrow label';
+  String get arrowLabel => 'برچسب پیکان';
 
   @override
-  String get whatTheArrowMeans => 'What the arrow means';
+  String get whatTheArrowMeans => 'معنی پیکان';
 
   @override
-  String get undoCtrlZ => 'Undo (Ctrl+Z)';
+  String get undoCtrlZ => 'واگرد (Ctrl+Z)';
 
   @override
-  String get redoCtrlShiftZ => 'Redo (Ctrl+Shift+Z)';
+  String get redoCtrlShiftZ => 'انجام دوباره (Ctrl+Shift+Z)';
 
   @override
-  String get resetZoom => 'Reset zoom';
+  String get resetZoom => 'بازنشانی بزرگ‌نمایی';
 
   @override
-  String get showEverything => 'Show everything';
+  String get showEverything => 'نمایش همه‌چیز';
 
   @override
-  String get newOutOfViewShow => 'New, out of view · Show';
+  String get newOutOfViewShow => 'تازه، خارج از دید · نمایش';
 
   @override
-  String get newOnTheBoardOutOf => 'New on the board, out of view · Show';
+  String get newOnTheBoardOutOf => 'تازه روی تخته، خارج از دید · نمایش';
 
   @override
-  String get appsOnThisBoard => 'Apps on this board';
+  String get appsOnThisBoard => 'برنامه‌های این تخته';
 
   @override
   String get noAppsYetAskAnAgent =>
-      'No apps yet — ask an agent, or open one from the library';
+      'هنوز برنامه‌ای نیست — از یک عامل بخواهید یا یکی را از کتابخانه باز کنید';
 
   @override
-  String open2(Object label) {
-    return 'Open $label';
-  }
+  String get pinnedDesk => 'میز سنجاق‌شده';
 
   @override
-  String get pinnedDesk => 'Pinned desk';
+  String get openAppsShowUpHere => 'برنامه‌های باز اینجا نمایش داده می‌شوند';
 
   @override
-  String get openAppsShowUpHere => 'Open apps show up here';
+  String get showAllWindows => 'نمایش همهٔ پنجره‌ها';
 
   @override
-  String get showAllWindows => 'Show all windows';
-
-  @override
-  String get n1Window => '1 window';
+  String get n1Window => '۱ پنجره';
 
   @override
   String showOnly(Object name) {
-    return 'Show only $name';
+    return 'فقط $name نمایش داده شود';
   }
 
   @override
   String close2(Object windows) {
-    return 'Close $windows';
+    return 'بستن $windows';
   }
 
   @override
-  String get showAsWidgetGrid => 'Show as widget grid';
+  String get showAsWidgetGrid => 'نمایش به‌صورت شبکهٔ ابزارک';
 
   @override
-  String get showAsWhiteboard => 'Show as whiteboard';
+  String get showAsWhiteboard => 'نمایش به‌صورت تخته‌سفید';
 
   @override
-  String get thisIsNotAPageOf => 'This is not a page of the space.';
+  String get thisIsNotAPageOf => 'این صفحه‌ای از فضا نیست.';
 
   @override
-  String get couldNotOpenTheBrowser => 'Could not open the browser.';
+  String get couldNotOpenTheBrowser => 'مرورگر باز نشد.';
 
   @override
-  String get opensInYourBrowser => 'Opens in your browser';
+  String get opensInYourBrowser => 'در مرورگر شما باز می‌شود';
 
   @override
   String get webPagesShowInTheApp =>
-      'Web pages show in the app on the web, Android, iOS, macOS and Windows.';
+      'صفحه‌های وب در برنامه روی وب، اندروید، iOS، macOS و ویندوز نمایش داده می‌شوند.';
 
   @override
-  String get openInTheBrowser => 'Open in the browser';
+  String get openInTheBrowser => 'باز کردن در مرورگر';
 
   @override
-  String get appOptions => 'App options';
+  String get appOptions => 'گزینه‌های برنامه';
 
   @override
   String appTapToOpenLongPress(Object label) {
-    return '$label, app. Tap to open, long-press to move.';
+    return '$label، برنامه. برای باز کردن بزنید، برای جابه‌جایی نگه دارید.';
   }
 
   @override
-  String get pinned => 'Pinned';
+  String get pinned => 'سنجاق‌شده';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'برداشتن سنجاق';
 
   @override
-  String get pinToThePinnedDesk => 'Pin to the pinned desk';
+  String get pinToThePinnedDesk => 'سنجاق به میز سنجاق‌شده';
 
   @override
-  String get minimize => 'Minimize';
+  String get minimize => 'کوچک‌سازی';
 
   @override
-  String get medium => 'Medium';
+  String get medium => 'متوسط';
 
   @override
-  String get squircle => 'Squircle';
+  String get squircle => 'اسکوئیرکل';
 
   @override
-  String get pill => 'Pill';
+  String get pill => 'قرص';
 
   @override
-  String get circle => 'Circle';
+  String get circle => 'دایره';
 
   @override
-  String get leaf => 'Leaf';
+  String get leaf => 'برگ';
 
   @override
-  String get boardWidget => 'Board widget';
+  String get boardWidget => 'ابزارک تخته';
 
   @override
-  String get shape => 'Shape';
+  String get shape => 'شکل';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'سنجاق';
 
   @override
-  String get deleteWindow => 'Delete window';
+  String get deleteWindow => 'حذف پنجره';
 
   @override
   String get windowsYouPinnedReadyToOpen =>
-      'Windows you pinned, ready to open again';
+      'پنجره‌هایی که سنجاق کرده‌اید، آمادهٔ باز شدن دوباره';
 
   @override
   String get pinAWindowFromItsTitle =>
-      'Pin a window from its title bar to keep it here.';
+      'یک پنجره را از نوار عنوانش سنجاق کنید تا اینجا بماند.';
 
   @override
-  String get openOnDesk => 'Open on desk';
+  String get openOnDesk => 'باز کردن روی میز کار';
 
   @override
-  String get compactWidget => 'Compact widget';
+  String get compactWidget => 'ابزارک فشرده';
 
   @override
-  String get maximize => 'Maximize';
+  String get maximize => 'بزرگ‌نمایی';
 
   @override
-  String get visualization => 'Visualization';
+  String get visualization => 'نمودار';
 
   @override
-  String get agUiTapToOpen => 'AG-UI · tap to open';
+  String get agUiTapToOpen => 'AG-UI · برای باز کردن بزنید';
 
   @override
-  String get emptyAgUiSurface => 'Empty AG-UI surface';
+  String get emptyAgUiSurface => 'سطح AG-UI خالی';
 
   @override
-  String get elpianReportTapToOpen => 'Elpian report · tap to open';
+  String get elpianReportTapToOpen => 'گزارش Elpian · برای باز کردن بزنید';
 
   @override
-  String get webReportTapToOpen => 'Web report · tap to open';
+  String get webReportTapToOpen => 'گزارش وب · برای باز کردن بزنید';
 
   @override
   String get thisWebReportNeedsAWeb =>
-      'This web report needs a web view, which this device does not have.';
+      'این گزارش وب به نمای وب نیاز دارد که این دستگاه ندارد.';
 
   @override
-  String get noteCard => 'Note card';
+  String get noteCard => 'کارت یادداشت';
 
   @override
-  String get arrow => 'Arrow';
+  String get arrow => 'پیکان';
 
   @override
-  String get pen => 'Pen';
+  String get pen => 'قلم';
 
   @override
-  String get color => 'Color';
+  String get color => 'رنگ';
 
   @override
   String shape2(Object key) {
-    return 'Shape ($key)';
+    return 'شکل ($key)';
   }
 
   @override
-  String get colorForNewThings => 'Color for new things';
+  String get colorForNewThings => 'رنگ موارد تازه';
 
   @override
-  String get addArrowhead => 'Add arrowhead';
+  String get addArrowhead => 'افزودن سر پیکان';
 
   @override
-  String get noArrowhead => 'No arrowhead';
+  String get noArrowhead => 'بدون سر پیکان';
 
   @override
-  String get label => 'Label';
+  String get label => 'برچسب';
 
   @override
-  String get smallerText => 'Smaller text';
+  String get smallerText => 'متن کوچک‌تر';
 
   @override
-  String get largerText => 'Larger text';
+  String get largerText => 'متن بزرگ‌تر';
 
   @override
-  String get bringToFront => 'Bring to front';
+  String get bringToFront => 'آوردن به جلو';
 
   @override
-  String get duplicateCtrlD => 'Duplicate (Ctrl+D)';
+  String get duplicateCtrlD => 'تکثیر (Ctrl+D)';
 
   @override
   String get thePageIsUnavailableItsServer =>
-      'The page is unavailable. Its server may have stopped or its access may have expired.';
+      'صفحه در دسترس نیست. شاید سرورش متوقف شده یا دسترسی‌اش منقضی شده است.';
 
   @override
   String thePageCouldNotLoad(Object value) {
-    return 'The page could not load ($value).';
+    return 'صفحه بارگیری نشد ($value).';
   }
 
   @override
   String get allowTheMicrophoneForBuddyTo =>
-      'Allow the microphone for Buddy to dictate.';
+      'برای دیکته کردن، دسترسی میکروفون را برای بادی مجاز کنید.';
 
   @override
-  String get dictate => 'Dictate';
+  String get dictate => 'دیکته';
 
   @override
-  String get stopAndWriteItDown => 'Stop and write it down';
+  String get stopAndWriteItDown => 'توقف و نوشتن';
 
   @override
-  String get todaySBrief => 'Today\'s brief';
+  String get todaySBrief => 'خلاصهٔ امروز';
 
   @override
   String needYou(Object needsYou, Object value) {
-    return '$needsYou need$value you';
+    return '$needsYou مورد منتظر شماست';
   }
 
   @override
   String inMotion(Object working) {
-    return '$working in motion';
+    return '$working در جریان';
   }
 
   @override
   String get nothingWaitingTapForYourBoard =>
-      'Nothing waiting · tap for your board';
+      'چیزی منتظر نیست · برای دیدن تخته‌تان بزنید';
 
   @override
-  String get waitingOnYou => 'Waiting on you';
+  String get waitingOnYou => 'منتظر شما';
 
   @override
   String get agentsAskBeforeTheySendPay =>
-      'Agents ask before they send, pay, sign or delete, or as your policy says.';
+      'عامل‌ها پیش از ارسال، پرداخت، امضا یا حذف، یا طبق سیاست شما، می‌پرسند.';
 
   @override
-  String get nothingIsWaiting => 'Nothing is waiting.';
+  String get nothingIsWaiting => 'چیزی منتظر نیست.';
 
   @override
-  String get alwaysAllowed => 'Always allowed';
+  String get alwaysAllowed => 'همیشه مجاز';
 
   @override
   String get whatYouLetAnAgentDo =>
-      'What you let an agent do without asking again, and where.';
+      'کارهایی که به عامل اجازه می‌دهید بدون پرسیدن دوباره انجام دهد، و محل آن.';
 
   @override
-  String get noStandingGrants => 'No standing grants.';
+  String get noStandingGrants => 'مجوز دائمی‌ای نیست.';
 
   @override
-  String get nothingIsWaiting2 => 'Nothing is waiting';
+  String get nothingIsWaiting2 => 'چیزی منتظر نیست';
 
   @override
-  String get youAreAllCaughtUp => 'You are all caught up.';
+  String get youAreAllCaughtUp => 'همه‌چیز را رسیدگی کرده‌اید.';
 
   @override
-  String get noStandingGrants2 => 'No standing grants';
+  String get noStandingGrants2 => 'مجوز دائمی‌ای نیست';
 
   @override
-  String connect2(Object value) {
-    return 'Connect $value';
-  }
-
-  @override
-  String get theSecretIsShownOnlyNow => 'The secret is shown only now.';
+  String get theSecretIsShownOnlyNow => 'رمز فقط همین حالا نمایش داده می‌شود.';
 
   @override
   String everyMin(Object interval_minutes) {
-    return 'every $interval_minutes min';
+    return 'هر $interval_minutes دقیقه';
   }
 
   @override
   String get giveAnAgentAnAreaIt =>
-      'Give an agent an area it owns: when a service, an app, an API or the clock says so, it acts on your instruction, under the project\'s policy, and the outcome lands in your Tasks.';
+      'به یک عامل حوزه‌ای بدهید که مسئول آن است: وقتی یک سرویس، برنامه، API یا ساعت اعلام کند، طبق دستور شما و تحت سیاست پروژه عمل می‌کند و نتیجه در وظایف شما می‌نشیند.';
 
   @override
   String firedTimes(Object value, Object value2) {
-    return 'Fired $value times$value2';
+    return '$value بار اجرا شد$value2';
   }
 
   @override
-  String get firedWithASampleEvent => 'Fired with a sample event';
+  String get firedWithASampleEvent => 'با یک رویداد نمونه اجرا شد';
 
   @override
-  String get test => 'Test';
+  String get test => 'آزمایش';
 
   @override
-  String get newResponsibility => 'New responsibility';
+  String get newResponsibility => 'مسئولیت تازه';
 
   @override
-  String get addAnAppToThisProject => 'Add an app to this project first.';
+  String get addAnAppToThisProject =>
+      'ابتدا یک برنامه به این پروژه اضافه کنید.';
 
   @override
-  String get whatTheAgentDoes => 'What the agent does';
+  String get whatTheAgentDoes => 'عامل چه کاری انجام می‌دهد';
 
   @override
-  String get gmailCalendarAndOtherAccounts =>
-      'Gmail, Calendar and other accounts';
+  String get gmailCalendarAndOtherAccounts => 'Gmail، تقویم و حساب‌های دیگر';
 
   @override
   String get accountsAreAppsAddGoogleOr =>
-      'Accounts are apps: add Google (or another app) to a project from its Apps, and connect your own account there. Connecting Google adds it to your home project.';
+      'حساب‌ها همان برنامه‌ها هستند: گوگل (یا برنامهٔ دیگر) را از بخش برنامه‌های یک پروژه به آن اضافه کنید و همان‌جا حساب خودتان را وصل کنید. وصل کردن گوگل آن را به پروژهٔ خانهٔ شما می‌افزاید.';
 
   @override
-  String get telegramSlackTeamsAndSms => 'Telegram, Slack, Teams and SMS';
+  String get telegramSlackTeamsAndSms => 'تلگرام، اسلک، تیمز و پیامک';
 
   @override
   String get talkToYourAgentsAnswerApprovals =>
-      'Talk to your agents, answer approvals and get your brief where you already are.';
+      'با عامل‌هایتان گفتگو کنید، به تأییدها پاسخ دهید و خلاصه‌تان را همان‌جا که هستید بگیرید.';
 
   @override
   String get noneSetUpOnThisNode =>
-      'None set up on this node: an administrator adds them under Admin → Channels.';
+      'هیچ‌کدام روی این گره راه‌اندازی نشده است: مدیر آن‌ها را در «مدیریت ← کانال‌ها» اضافه می‌کند.';
 
   @override
   String get sendMeBriefsAndFinishedTasks =>
-      'Send me briefs and finished tasks here';
+      'خلاصه‌ها و وظایف انجام‌شده را همین‌جا برایم بفرست';
 
   @override
   String unlink(Object provider) {
-    return 'Unlink $provider';
+    return 'قطع اتصال $provider';
   }
 
   @override
-  String get linkAnAccount => 'Link an account';
+  String get linkAnAccount => 'اتصال یک حساب';
 
   @override
-  String get noChannelsOnThisNode => 'No channels on this node';
+  String get noChannelsOnThisNode => 'هیچ کانالی روی این گره نیست';
 
   @override
   String get anAdministratorAddsThemUnderAdmin =>
-      'An administrator adds them under Admin → Channels.';
+      'مدیر آن‌ها را در «مدیریت ← کانال‌ها» اضافه می‌کند.';
 
   @override
   String unlink2(Object nameOf) {
-    return 'Unlink $nameOf';
+    return 'قطع اتصال $nameOf';
   }
 
   @override
-  String get onItsOwn => 'On its own';
+  String get onItsOwn => 'به‌صورت خودکار';
 
   @override
-  String whatYourAssistantDoesWhileYou(Object value) {
-    return '${value}What your assistant does while you are away. It only reads: anything else waits for you.';
-  }
-
-  @override
-  String get morningBrief => 'Morning brief';
+  String get morningBrief => 'خلاصهٔ صبحگاهی';
 
   @override
   String get onceADayWhatNeedsYou =>
-      'Once a day: what needs you, today’s calendar and your tasks';
+      'روزی یک‌بار: آنچه به شما نیاز دارد، تقویم امروز و وظایفتان';
 
   @override
-  String get backgroundResearch => 'Background research';
+  String get backgroundResearch => 'پژوهش در پس‌زمینه';
 
   @override
   String get lookForThingsWorthDoingAnd =>
-      'Look for things worth doing and suggest them';
+      'به‌دنبال کارهای شایستهٔ انجام بگرد و پیشنهاد بده';
 
   @override
-  String get lookEvery => 'Look every';
+  String get lookEvery => 'بررسی هر';
 
   @override
-  String get n3Hours => '3 hours';
+  String get n3Hours => '۳ ساعت';
 
   @override
-  String get n6Hours => '6 hours';
+  String get n6Hours => '۶ ساعت';
 
   @override
-  String get n12Hours => '12 hours';
+  String get n12Hours => '۱۲ ساعت';
 
   @override
-  String get onceADay => 'Once a day';
+  String get onceADay => 'روزی یک‌بار';
 
   @override
   String sendThisToTheBuddyApp(Object value, Object value2) {
-    return 'Send this to the Buddy app in $value within $value2 minutes:';
+    return 'این را ظرف $value2 دقیقه به برنامهٔ بادی در $value بفرستید:';
   }
 
   @override
   String get orForTelegramOpenThisLink =>
-      'Or, for Telegram, open this link and press Start:';
+      'یا برای تلگرام، این پیوند را باز کنید و Start را بزنید:';
 
   @override
   String get whatYourAssistantDoesWhileYou2 =>
-      'What your assistant does while you are away. It only reads: anything else waits for you.';
+      'کارهایی که دستیارتان در نبود شما انجام می‌دهد. فقط می‌خواند: هر کار دیگری منتظر شما می‌ماند.';
 
   @override
   String get onceADayWhatNeedsYou2 =>
-      'Once a day: what needs you, today\'s calendar and your tasks';
+      'روزی یک‌بار: آنچه به شما نیاز دارد، تقویم امروز و وظایفتان';
 
   @override
   String everyHoursLookForThingsWorth(Object hours) {
-    return 'Every $hours hours, look for things worth doing and suggest them';
+    return 'هر $hours ساعت، به‌دنبال کارهای شایستهٔ انجام بگرد و پیشنهاد بده';
   }
 
   @override
   String lastLook(Object last_result) {
-    return 'Last look: $last_result';
+    return 'آخرین بررسی: $last_result';
   }
 
   @override
-  String get anAgentWantsToRunA => 'An agent wants to run a command';
+  String get anAgentWantsToRunA => 'یک عامل می‌خواهد یک فرمان اجرا کند';
 
   @override
-  String get anAgentWantsToChangeA => 'An agent wants to change a file';
+  String get anAgentWantsToChangeA => 'یک عامل می‌خواهد یک فایل را تغییر دهد';
 
   @override
-  String get allow => 'Allow';
+  String get allow => 'اجازه';
 
   @override
-  String get shareWithMyAgents => 'Share with my agents';
+  String get shareWithMyAgents => 'اشتراک با عامل‌های من';
 
   @override
-  String get sharedFolders => 'Shared folders';
+  String get sharedFolders => 'پوشه‌های اشتراکی';
 
   @override
-  String get fromYourProjects => 'From your projects';
+  String get fromYourProjects => 'از پروژه‌های شما';
 
   @override
   String get shareAFolderOfAProject =>
-      'Share a folder of a project\'s computer with your agents in every project. It stays on that computer; they read it, or change it if you allow writing.';
+      'پوشه‌ای از رایانهٔ یک پروژه را با عامل‌هایتان در همهٔ پروژه‌ها به اشتراک بگذارید. روی همان رایانه می‌ماند؛ آن‌ها آن را می‌خوانند، یا اگر اجازهٔ نوشتن بدهید تغییرش می‌دهند.';
 
   @override
-  String get nothingSharedYet => 'Nothing shared yet.';
+  String get nothingSharedYet => 'هنوز چیزی به اشتراک گذاشته نشده است.';
 
   @override
-  String workspace2(Object value, Object path) {
-    return '$value · /workspace/$path';
-  }
+  String get read => 'خواندن';
 
   @override
-  String get read => 'Read';
+  String get readAndWrite => 'خواندن و نوشتن';
 
   @override
-  String get readAndWrite => 'Read and write';
+  String get stopSharing => 'توقف اشتراک';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get shareAFolder => 'اشتراک یک پوشه';
 
   @override
-  String get shareAFolder => 'Share a folder';
-
-  @override
-  String get thisComputer => 'This computer';
+  String get thisComputer => 'این رایانه';
 
   @override
   String get agentsCannotReachPeopleSOwn =>
-      'Agents cannot reach people\'s own computers on this node: an administrator decides that. Share folders from your projects instead.';
+      'عامل‌ها نمی‌توانند به رایانه‌های شخصی افراد در این گره دسترسی داشته باشند: این را مدیر تعیین می‌کند. به‌جای آن، پوشه‌هایی را از پروژه‌هایتان به اشتراک بگذارید.';
 
   @override
   String get yourAdministratorAllowsAgentsOnPeople =>
-      'Your administrator allows agents on people\'s own computers. They work only inside the folders you share here, and each command and write is asked here first.';
+      'مدیر شما به عامل‌ها اجازهٔ استفاده از رایانه‌های شخصی را داده است. آن‌ها فقط درون پوشه‌هایی که اینجا به اشتراک می‌گذارید کار می‌کنند و هر فرمان و نوشتن ابتدا همین‌جا پرسیده می‌شود.';
 
   @override
-  String get letAgentsUseThisComputer => 'Let agents use this computer';
+  String get letAgentsUseThisComputer =>
+      'اجازهٔ استفادهٔ عامل‌ها از این رایانه';
 
   @override
-  String get shareAFolderOfThisComputer => 'Share a folder of this computer';
+  String get shareAFolderOfThisComputer => 'اشتراک یک پوشه از این رایانه';
 
   @override
-  String get yourComputers => 'Your computers';
+  String get yourComputers => 'رایانه‌های شما';
 
   @override
-  String get noneConnected => 'None connected.';
+  String get noneConnected => 'هیچ‌کدام وصل نیست.';
 
   @override
-  String get attachAProjectFolder => 'Attach a project folder';
+  String get attachAProjectFolder => 'پیوست یک پوشهٔ پروژه';
 
   @override
-  String get manageSharedFolders => 'Manage shared folders';
+  String get manageSharedFolders => 'مدیریت پوشه‌های اشتراکی';
 
   @override
-  String get youHaveNoProjectsWithA =>
-      'You have no projects with a computer yet.';
+  String get youHaveNoProjectsWithA => 'هنوز پروژه‌ای با رایانه ندارید.';
 
   @override
   String write(Object path) {
-    return 'Write $path';
+    return 'نوشتن $path';
   }
 
   @override
   String wrote(Object path) {
-    return 'Wrote $path';
+    return '$path نوشته شد';
   }
 
   @override
   String unknownTool(Object tool) {
-    return 'unknown tool $tool';
+    return 'ابزار ناشناخته $tool';
   }
 
   @override
-  String get closeTasks => 'Close tasks';
+  String get closeTasks => 'بستن وظایف';
 
   @override
-  String get tasks => 'Tasks';
+  String get tasks => 'وظایف';
 
   @override
   String needYouWorking(Object needsYou, Object value, Object working) {
-    return '$needsYou need$value you · $working working';
+    return '$needsYou مورد منتظر شماست · $working در حال کار';
   }
 
   @override
   String inMotionSuggested(Object working, Object suggested) {
-    return '$working in motion · $suggested suggested';
+    return '$working در جریان · $suggested پیشنهادی';
   }
 
   @override
   String get whatYourAgentsAreDoingAnd =>
-      'What your agents are doing and what needs you';
+      'آنچه عامل‌هایتان انجام می‌دهند و آنچه به شما نیاز دارد';
 
   @override
-  String get look => 'Look';
+  String get look => 'بررسی';
 
   @override
-  String get lookNow => 'Look now';
+  String get lookNow => 'همین حالا بررسی کن';
 
   @override
-  String get quietBoard => 'Quiet board';
+  String get quietBoard => 'تختهٔ آرام';
 
   @override
   String onTheBoard(Object total) {
-    return '$total on the board';
+    return '$total مورد روی تخته';
   }
 
   @override
-  String get working2 => 'Working';
+  String get working2 => 'در حال کار';
 
   @override
-  String get suggested => 'Suggested';
+  String get suggested => 'پیشنهادی';
 
   @override
-  String get nothingInThisView => 'Nothing in this view';
+  String get nothingInThisView => 'چیزی در این نما نیست';
 
   @override
-  String get aClearBoard => 'A clear board';
+  String get aClearBoard => 'تخته‌ای خالی';
 
   @override
   String get tryAnotherFilterOrLookFor =>
-      'Try another filter, or look for new suggestions.';
+      'پالایهٔ دیگری امتحان کنید یا دنبال پیشنهادهای تازه بگردید.';
 
   @override
   String get yourAgentsSuggestTasksHereAs =>
-      'Your agents suggest tasks here as they notice things, and every task you start shows its progress.';
+      'عامل‌هایتان هنگام توجه به موارد، اینجا وظایفی پیشنهاد می‌دهند و هر وظیفه‌ای که شروع کنید پیشرفتش را نشان می‌دهد.';
 
   @override
   String yourBrief(Object value) {
-    return 'Your brief · $value';
+    return 'خلاصهٔ شما · $value';
   }
 
   @override
-  String get today => 'Today';
+  String get today => 'امروز';
 
   @override
-  String get allDay => 'All day';
+  String get allDay => 'تمام روز';
 
   @override
-  String get aQuietDayNothingNeedsYou => 'A quiet day: nothing needs you.';
+  String get aQuietDayNothingNeedsYou => 'روزی آرام: چیزی به شما نیاز ندارد.';
 
   @override
-  String get resolve => 'Resolve';
+  String get resolve => 'رسیدگی';
 
   @override
-  String get responsibilities => 'Responsibilities';
+  String get responsibilities => 'مسئولیت‌ها';
 
   @override
-  String get demonstrations => 'Demonstrations';
+  String get demonstrations => 'نمونه‌ها';
 
   @override
-  String get credentials => 'Credentials';
+  String get credentials => 'اعتبارنامه‌ها';
 
   @override
   String agents2(Object title) {
-    return '$title · Agents';
+    return '$title · عامل‌ها';
   }
 
   @override
-  String get keepThisSkill => 'Keep this skill';
+  String get keepThisSkill => 'نگه داشتن این مهارت';
 
   @override
-  String get stepsTheAgentFollows => 'Steps the agent follows';
+  String get stepsTheAgentFollows => 'گام‌هایی که عامل دنبال می‌کند';
 
   @override
-  String get runDailyAtHhMmOptional => 'Run daily at (HH:MM, optional)';
+  String get runDailyAtHhMmOptional => 'اجرای روزانه در (HH:MM، اختیاری)';
 
   @override
-  String get keep => 'Keep';
+  String get keep => 'نگه داشتن';
 
   @override
-  String get savedAsASkill => 'Saved as a skill';
+  String get savedAsASkill => 'به‌عنوان مهارت ذخیره شد';
 
   @override
   String get doATaskOnceOnThe =>
-      'Do a task once on the project computer while the Decillion assistant records it; an agent drafts a skill you review, then does it for you.';
+      'کاری را یک‌بار روی رایانهٔ پروژه انجام دهید تا دستیار Decillion آن را ضبط کند؛ یک عامل مهارتی را پیش‌نویس می‌کند که بررسی می‌کنید و سپس آن را برایتان انجام می‌دهد.';
 
   @override
   String get recordingWorkOnTheProjectComputer =>
-      'Recording: work on the project computer, then stop here';
+      'در حال ضبط: روی رایانهٔ پروژه کار کنید، سپس اینجا متوقف کنید';
 
   @override
-  String get startRecording => 'Start recording';
+  String get startRecording => 'شروع ضبط';
 
   @override
-  String get draftingASkillFromIt => 'Drafting a skill from it';
+  String get draftingASkillFromIt => 'در حال پیش‌نویس مهارت از روی آن';
 
   @override
-  String get stopAndDraftASkill => 'Stop and draft a skill';
+  String get stopAndDraftASkill => 'توقف و پیش‌نویس مهارت';
 
   @override
-  String get demonstration => 'Demonstration';
+  String get demonstration => 'نمایش';
 
   @override
-  String get reviewAndKeep => 'Review and keep';
+  String get reviewAndKeep => 'بررسی و نگه داشتن';
 
   @override
-  String get discarded => 'Discarded';
+  String get discarded => 'دور انداخته شد';
 
   @override
   String get youOrATeammateHoldThe =>
-      'You (or a teammate) hold the computer: the agents wait.';
+      'شما (یا یکی از هم‌تیمی‌ها) رایانه را در دست دارید: عامل‌ها منتظرند.';
 
   @override
   String anAgentAskedForAPerson(Object value) {
-    return 'An agent asked for a person: $value';
+    return 'یک عامل از یک فرد درخواست کرد: $value';
   }
 
   @override
-  String get theAgentsHoldTheComputer => 'The agents hold the computer.';
+  String get theAgentsHoldTheComputer => 'عامل‌ها رایانه را در دست دارند.';
 
   @override
-  String get couldNotLoadPolicy => 'Could not load policy';
+  String get couldNotLoadPolicy => 'سیاست بارگیری نشد';
 
   @override
-  String get actionPolicy => 'Action policy';
+  String get actionPolicy => 'سیاست اقدام‌ها';
 
   @override
   String get theDefaultPolicyIsInEffect =>
-      'The default policy is in effect: it asks before sending, paying, signing or deleting, and lets work started on its own only read.';
+      'سیاست پیش‌فرض اجرا می‌شود: پیش از ارسال، پرداخت، امضا یا حذف می‌پرسد و کارهایی را که خودکار آغاز شده‌اند فقط به خواندن محدود می‌کند.';
 
   @override
-  String get thisScopeHasItsOwnPolicy => 'This scope has its own policy.';
+  String get thisScopeHasItsOwnPolicy => 'این حوزه سیاست خودش را دارد.';
 
   @override
   String get oneCelRulePerLineA =>
-      'One CEL rule per line. A match refuses the action.';
+      'هر خط یک قانون CEL. مطابقت یعنی اقدام رد می‌شود.';
 
   @override
   String get aMatchAsksThePersonAllow =>
-      'A match asks the person (Allow once, Always allow, Refuse).';
+      'مطابقت یعنی از فرد پرسیده می‌شود (یک‌بار اجازه، همیشه اجازه، نپذیرفتن).';
 
   @override
   String get aMatchAllowsTheActionNothing =>
-      'A match allows the action. Nothing matching: refused.';
+      'مطابقت یعنی اقدام مجاز است. بدون مطابقت: رد می‌شود.';
 
   @override
-  String get savePolicy => 'Save policy';
+  String get savePolicy => 'ذخیرهٔ سیاست';
 
   @override
-  String get startFromTheDefault => 'Start from the default';
+  String get startFromTheDefault => 'شروع از پیش‌فرض';
 
   @override
-  String get tryAnAction => 'Try an action';
+  String get tryAnAction => 'امتحان یک اقدام';
 
   @override
   String get dryRunASampleRequestAgainst =>
-      'Dry-run a sample request against the rules above.';
+      'یک درخواست نمونه را در برابر قوانین بالا آزمایشی اجرا کنید.';
 
   @override
-  String get tool => 'Tool';
+  String get tool => 'ابزار';
 
   @override
-  String get effect => 'Effect';
+  String get effect => 'اثر';
 
   @override
-  String get startedBy => 'Started by';
+  String get startedBy => 'آغازشده توسط';
 
   @override
-  String get commandOptional => 'Command (optional)';
+  String get commandOptional => 'فرمان (اختیاری)';
 
   @override
-  String get decide => 'Decide';
+  String get decide => 'تصمیم‌گیری';
 
   @override
   String theFirstRows(Object cap) {
-    return ' (the first $cap rows)';
+    return ' ($cap ردیف نخست)';
   }
 
   @override
   String exportedRows(Object rows, Object note) {
-    return 'Exported $rows rows$note';
+    return '$rows ردیف خروجی گرفته شد$note';
   }
 
   @override
   String savedRowsTo(Object rows, Object note, Object saved) {
-    return 'Saved $rows rows$note to $saved';
+    return '$rows ردیف$note در $saved ذخیره شد';
   }
 
   @override
-  String get auditTrail => 'Audit trail';
+  String get auditTrail => 'سابقهٔ ممیزی';
 
   @override
   String get everyAgentActionWhoStartedIt2 =>
-      'Every agent action, who started it and what was decided.';
+      'هر اقدام عامل، آغازگر آن و تصمیمی که گرفته شد.';
 
   @override
-  String get exportCsv => 'Export CSV';
+  String get exportCsv => 'خروجی CSV';
 
   @override
-  String get decision => 'Decision';
+  String get decision => 'تصمیم';
 
   @override
-  String get anyDecision => 'Any decision';
+  String get anyDecision => 'هر تصمیمی';
 
   @override
-  String get initiator => 'Initiator';
+  String get initiator => 'آغازگر';
 
   @override
-  String get anyInitiator => 'Any initiator';
+  String get anyInitiator => 'هر آغازگری';
 
   @override
-  String get unattendedOnly => 'Unattended only';
+  String get unattendedOnly => 'فقط بدون حضور';
 
   @override
-  String get nothingRecorded => 'Nothing recorded';
+  String get nothingRecorded => 'چیزی ثبت نشده است';
 
   @override
-  String get nothingMatchesThisFilterYet => 'Nothing matches this filter yet.';
+  String get nothingMatchesThisFilterYet =>
+      'هنوز چیزی با این پالایه مطابقت ندارد.';
 
   @override
   String startedBy2(Object value) {
-    return 'started by $value';
+    return 'آغازشده توسط $value';
   }
 
   @override
   String ofLabel(Object value, Object count, Object total) {
-    return '$value–$count of $total';
+    return '$value–$count از $total';
   }
 
   @override
-  String get networkAccess => 'Network access';
+  String get networkAccess => 'دسترسی شبکه';
 
   @override
   String get whereThisProjectSComputerMay =>
-      'Where this project’s computer may connect.';
+      'جایی که رایانهٔ این پروژه می‌تواند به آن وصل شود.';
 
   @override
-  String get hosts => 'Hosts';
+  String get hosts => 'میزبان‌ها';
 
   @override
   String get onePerLineApiExampleCom =>
-      'One per line: api.example.com, or *.example.com for its subdomains';
+      'هر خط یکی: api.example.com، یا *.example.com برای زیردامنه‌های آن';
 
   @override
   String alwaysReachable(Object value) {
-    return 'Always reachable: $value';
+    return 'همیشه در دسترس: $value';
   }
 
   @override
   String get onlyTheProjectSOwnerChanges =>
-      'Only the project’s owner changes this.';
+      'فقط مالک پروژه این را تغییر می‌دهد.';
 
   @override
-  String get eGStripeKey => 'e.g. stripe_key';
+  String get eGStripeKey => 'مثلاً stripe_key';
 
   @override
   String valueOf(Object name) {
-    return 'Value of $name';
+    return 'مقدار $name';
   }
 
   @override
-  String get savedCredentials => 'Saved credentials';
+  String get savedCredentials => 'اعتبارنامه‌های ذخیره‌شده';
 
   @override
   String get namesAndLengthsOnlyNeverValues =>
-      'Names and lengths only — never values. Agents use them as {\'{secret:name}\'}.';
+      'فقط نام و طول — هرگز مقدار. عامل‌ها از آن‌ها به‌صورت {\'{secret:name}\'} استفاده می‌کنند.';
 
   @override
-  String get noSavedCredentials => 'No saved credentials';
+  String get noSavedCredentials => 'اعتبارنامهٔ ذخیره‌شده‌ای نیست';
 
   @override
   String get agentsAskForOneWithA =>
-      'Agents ask for one with a masked box when they need it.';
+      'عامل‌ها هنگام نیاز، با یک کادر پوشیده آن را می‌خواهند.';
 
   @override
   String useAsSecret(Object name) {
-    return 'use as {\'{secret:$name}\'}';
+    return 'استفاده به‌صورت {\'{secret:$name}\'}';
   }
 
   @override
   String ofReady(Object ready, Object count) {
-    return '$ready of $count ready';
+    return '$ready از $count آماده';
   }
 
   @override
-  String get optional => 'Optional';
+  String get optional => 'اختیاری';
 
   @override
-  String get allSet => 'All set';
+  String get allSet => 'همه‌چیز آماده است';
 
   @override
   String get everythingYourAssistantDependsOnIs =>
-      'Everything your assistant depends on is working.';
+      'هر آنچه دستیار شما به آن نیاز دارد کار می‌کند.';
 
   @override
   String get finishTheseSoYourAssistantCan =>
-      'Finish these so your assistant can do its job.';
+      'این‌ها را کامل کنید تا دستیارتان بتواند کارش را انجام دهد.';
 
   @override
-  String get nothingToSetUp => 'Nothing to set up';
+  String get nothingToSetUp => 'چیزی برای راه‌اندازی نیست';
 
   @override
-  String get desk => 'Desk';
+  String get desk => 'میز کار';
 
   @override
-  String get feed => 'Feed';
+  String get feed => 'فید';
 
   @override
-  String get docs => 'Docs';
+  String get docs => 'مستندات';
 
   @override
-  String get links => 'Links';
+  String get links => 'پیوندها';
 
   @override
-  String get previews => 'Previews';
+  String get previews => 'پیش‌نمایش‌ها';
 
   @override
-  String get workspaceSettings => 'Workspace settings';
+  String get workspaceSettings => 'تنظیمات فضای کاری';
 
   @override
   String find2(Object toLowerCase) {
-    return 'Find $toLowerCase';
+    return 'یافتن $toLowerCase';
   }
 
   @override
   String get openAWorkspaceToManageIts =>
-      'Open a workspace to manage its facilities.';
+      'برای مدیریت امکاناتش یک فضای کاری را باز کنید.';
 
   @override
   String get noAppsInThisWorkspaceYet =>
-      'No apps in this workspace yet — add one.';
+      'هنوز برنامه‌ای در این فضای کاری نیست — یکی اضافه کنید.';
 
   @override
-  String get needsYourSignIn => 'Needs your sign-in';
+  String get needsYourSignIn => 'به ورود شما نیاز دارد';
 
   @override
   String get nothingHereYetUploadFilesTo =>
-      'Nothing here yet. Upload files to your workspace.';
+      'هنوز اینجا چیزی نیست. فایل‌ها را در فضای کاری خود بارگذاری کنید.';
 
   @override
-  String get nothingHere => 'Nothing here';
+  String get nothingHere => 'اینجا چیزی نیست';
 
   @override
   String get noFilesInThisWorkspaceYet =>
-      'No files in this workspace yet. Upload one to see it here.';
+      'هنوز فایلی در این فضای کاری نیست. یکی بارگذاری کنید تا اینجا ببینید.';
 
   @override
-  String get workspaceFeedLiveNow => 'Workspace feed · live now';
+  String get workspaceFeedLiveNow => 'فید فضای کاری · هم‌اکنون زنده';
 
   @override
   String activeNew(Object value, Object value2) {
-    return '$value active · $value2 new';
+    return '$value فعال · $value2 تازه';
   }
 
   @override
-  String get roomProfile => 'Room profile';
+  String get roomProfile => 'نمایهٔ اتاق';
 
   @override
-  String get removeFromWorkspace => 'Remove from workspace';
+  String get removeFromWorkspace => 'حذف از فضای کاری';
 
   @override
-  String get mcpServerWithSignIn => 'MCP server, with sign-in';
+  String get mcpServerWithSignIn => 'سرور MCP، با ورود';
 
   @override
-  String get nothingToAdd => 'Nothing to add';
+  String get nothingToAdd => 'چیزی برای افزودن نیست';
 
   @override
   String get noBotsOfThisTypeAre =>
-      'No bots of this type are available yet. Create one in My bots or install from the market.';
+      'هنوز رباتی از این نوع در دسترس نیست. در «ربات‌های من» یکی بسازید یا از بازار نصب کنید.';
 
   @override
   String add3(Object label) {
-    return 'Add $label';
+    return 'افزودن $label';
   }
 
   @override
-  String get reconnectYourAccount => 'Reconnect your account';
+  String get reconnectYourAccount => 'حساب خود را دوباره وصل کنید';
 
   @override
-  String get connectYourAccount => 'Connect your account';
+  String get connectYourAccount => 'حساب خود را وصل کنید';
 
   @override
   String sendFailed(Object e) {
-    return 'Send failed: $e';
+    return 'ارسال ناموفق بود: $e';
   }
 
   @override
   String couldNotChangeIt(Object e) {
-    return 'Could not change it: $e';
+    return 'تغییر آن ممکن نشد: $e';
   }
 
   @override
   String createRoomFailed(Object e) {
-    return 'Create room failed: $e';
+    return 'ساخت اتاق ناموفق بود: $e';
   }
 
   @override
-  String get closeSpaceFeed => 'Close space feed';
+  String get closeSpaceFeed => 'بستن فید فضا';
 
   @override
-  String get roomsAndWorkspace => 'Rooms and workspace';
+  String get roomsAndWorkspace => 'اتاق‌ها و فضای کاری';
 
   @override
-  String get closeExplore => 'Close explore';
+  String get closeExplore => 'بستن کاوش';
 
   @override
-  String get messages => 'Messages';
+  String get messages => 'پیام‌ها';
 
   @override
-  String get explore => 'Explore';
+  String get explore => 'کاوش';
 
   @override
-  String get discover => 'Discover';
+  String get discover => 'کشف';
 
   @override
-  String get searchDiscover => 'Search & discover';
+  String get searchDiscover => 'جستجو و کشف';
 
   @override
   String search3(Object workspace) {
-    return 'Search $workspace…';
+    return 'جستجو در $workspace…';
   }
 
   @override
-  String get searchAllOfBuddy => 'Search all of Buddy…';
+  String get searchAllOfBuddy => 'جستجو در همهٔ بادی…';
 
   @override
   String inLabel(Object workspace) {
-    return 'In $workspace';
+    return 'در $workspace';
   }
 
   @override
-  String get exploreBuddy => 'Explore Buddy';
+  String get exploreBuddy => 'کاوش در بادی';
 
   @override
-  String get publicSpace => 'Public space';
+  String get publicSpace => 'فضای عمومی';
 
   @override
-  String get yourSpace => 'Your space';
+  String get yourSpace => 'فضای شما';
 
   @override
   String inTheMarket(Object kindLabel) {
-    return 'In the market · $kindLabel';
+    return 'در بازار · $kindLabel';
   }
 
   @override
-  String get fromYourFollowingFeed => 'From your Following feed';
+  String get fromYourFollowingFeed => 'از فید «دنبال‌شده‌ها»ی شما';
 
   @override
-  String get closePost => 'Close post';
+  String get closePost => 'بستن پست';
 
   @override
-  String get yourSpacesAndPublicSpaces => 'Your spaces and public spaces';
+  String get yourSpacesAndPublicSpaces => 'فضاهای شما و فضاهای عمومی';
 
   @override
   String get postsOfThePeopleYouFollow =>
-      'Posts of the people you follow and your spaces';
+      'پست‌های افرادی که دنبال می‌کنید و فضاهای شما';
 
   @override
   String get yourDirectChatsByWhoThey =>
-      'Your direct chats, by who they are with';
+      'گفتگوهای مستقیم شما، بر اساس طرف مقابل';
 
   @override
-  String get fromTheMarket => 'From the market';
+  String get fromTheMarket => 'از بازار';
 
   @override
-  String get discoverAcrossThePlatform => 'Discover across the platform';
+  String get discoverAcrossThePlatform => 'کشف در سراسر پلتفرم';
 
   @override
   String resultsFromWorkspace(Object workspace) {
-    return 'Results from $workspace workspace';
+    return 'نتایج از فضای کاری $workspace';
   }
 
   @override
-  String get noMatchingResults => 'No matching results';
+  String get noMatchingResults => 'نتیجهٔ مطابقی نیست';
 
   @override
   String get tryAnotherQueryOrClearFilters =>
-      'Try another query or clear filters.';
+      'عبارت دیگری را امتحان کنید یا فیلترها را پاک کنید.';
 
   @override
-  String get personOnBuddy => 'Person on Buddy';
+  String get personOnBuddy => 'شخص در بادی';
 
   @override
-  String get room2 => 'Room';
+  String get room2 => 'اتاق';
 
   @override
-  String get space => 'Space';
+  String get space => 'فضا';
 
   @override
-  String get post => 'Post';
+  String get post => 'پست';
 
   @override
-  String get result => 'Result';
+  String get result => 'نتیجه';
 
   @override
-  String get postedToThisWorkspace => 'Posted to this workspace';
+  String get postedToThisWorkspace => 'در این فضای کاری منتشر شد';
 
   @override
   String postFailed(Object e) {
-    return 'Post failed: $e';
+    return 'انتشار پست ناموفق بود: $e';
   }
 
   @override
   String writeTo(Object workspace) {
-    return 'Write to $workspace…';
+    return 'بنویسید برای $workspace…';
   }
 
   @override
-  String get universalFeed => 'Universal feed';
+  String get universalFeed => 'فید همگانی';
 
   @override
-  String get publicPlatformPosts => 'Public platform posts';
+  String get publicPlatformPosts => 'پست‌های عمومی پلتفرم';
 
   @override
-  String get postsFromThisWorkspace => 'Posts from this workspace';
+  String get postsFromThisWorkspace => 'پست‌های این فضای کاری';
 
   @override
-  String get noPostsInThisWorkspaceYet => 'No posts in this workspace yet.';
+  String get noPostsInThisWorkspaceYet => 'هنوز پستی در این فضای کاری نیست.';
 
   @override
-  String get writeAPostForThisWorkspace => 'Write a post for this workspace…';
+  String get writeAPostForThisWorkspace => 'برای این فضای کاری پستی بنویسید…';
 
   @override
-  String get theProjectSDesktop => 'The project’s desktop';
+  String get theProjectSDesktop => 'میز کار پروژه';
 
   @override
-  String get myDesk => 'My desk';
+  String get myDesk => 'میز کار من';
 
   @override
   String get aFreeWhiteboardAppsOpenHere =>
-      'A free whiteboard: apps open here as draggable widgets. Add notes, shapes and arrows from the bar below, or ask an agent to lay it out.';
+      'یک تخته‌سفید آزاد: برنامه‌ها اینجا به‌صورت ابزارک‌های قابل‌کشیدن باز می‌شوند. از نوار پایین یادداشت، شکل و پیکان اضافه کنید یا از یک عامل بخواهید چیدمان را انجام دهد.';
 
   @override
   String get appResultsOpenHereAsWindows =>
-      'App results open here as windows. Ask an agent, or open an app from the library.';
+      'نتایج برنامه اینجا به‌صورت پنجره باز می‌شوند. از یک عامل بپرسید یا برنامه‌ای را از کتابخانه باز کنید.';
 
   @override
-  String get tapToOpen2 => 'Tap to open';
+  String get tapToOpen2 => 'برای باز کردن بزنید';
 
   @override
-  String get anInteractivePageOfTheSpace => 'An interactive page of the space';
+  String get anInteractivePageOfTheSpace => 'یک صفحهٔ تعاملی از فضا';
 
   @override
-  String get thisApp => 'This app';
+  String get thisApp => 'این برنامه';
 
   @override
-  String get opensWithItsOwnInterface => 'Opens with its own interface';
+  String get opensWithItsOwnInterface => 'با رابط مخصوص خودش باز می‌شود';
 
   @override
-  String get closeProfile => 'Close profile';
+  String get closeProfile => 'بستن نمایه';
 
   @override
-  String get notFound => 'Not found';
+  String get notFound => 'پیدا نشد';
 
   @override
   String unfollowed(Object handle) {
-    return 'Unfollowed @$handle';
+    return '@$handle دیگر دنبال نمی‌شود';
   }
 
   @override
   String following(Object handle) {
-    return 'Following @$handle';
+    return '@$handle دنبال می‌شود';
   }
 
   @override
   String isAlreadyInThisWorkspace(Object name) {
-    return '$name is already in this workspace';
+    return '$name از قبل در این فضای کاری است';
   }
 
   @override
   String addedToThisWorkspace(Object name) {
-    return 'Added $name to this workspace';
+    return '$name به این فضای کاری افزوده شد';
   }
 
   @override
   String installed2(Object name) {
-    return 'Installed $name';
+    return '$name نصب شد';
   }
 
   @override
   String openAWorkspaceToInstall(Object name) {
-    return 'Open a workspace to install $name';
+    return 'برای نصب $name یک فضای کاری را باز کنید';
   }
 
   @override
   String youAreAlreadyAMemberOf(Object name) {
-    return 'You are already a member of $name';
+    return 'شما از قبل عضو $name هستید';
   }
 
   @override
   String joined2(Object name) {
-    return 'Joined $name';
+    return 'به $name پیوستید';
   }
 
   @override
   String joined3(Object spaceName) {
-    return 'Joined $spaceName';
+    return 'به $spaceName پیوستید';
   }
 
   @override
   String actionFailed(Object e) {
-    return 'Action failed: $e';
+    return 'کنش ناموفق بود: $e';
   }
 
   @override
   String by2(Object ownerHandle) {
-    return 'by @$ownerHandle';
+    return 'توسط @$ownerHandle';
   }
 
   @override
-  String get public => 'Public';
+  String get public => 'عمومی';
 
   @override
-  String get private => 'Private';
+  String get private => 'خصوصی';
 
   @override
   String onBuddy(Object name, Object handle) {
-    return '$name (@$handle) on Buddy';
+    return '$name (@$handle) در بادی';
   }
 
   @override
   String onBuddy2(Object singular, Object name) {
-    return '$singular \"$name\" on Buddy';
+    return '$singular «$name» در بادی';
   }
 
   @override
   String get sharingIsNotAvailableHereThe =>
-      'Sharing is not available here; the profile was copied';
+      'اشتراک‌گذاری اینجا در دسترس نیست؛ نمایه کپی شد';
 
   @override
-  String get following2 => 'Following';
+  String get following2 => 'دنبال‌شده‌ها';
 
   @override
-  String get followers => 'Followers';
+  String get followers => 'دنبال‌کنندگان';
 
   @override
-  String get noneYet => 'None yet';
+  String get noneYet => 'هنوز هیچ';
 
   @override
-  String get recentPosts => 'Recent posts';
+  String get recentPosts => 'پست‌های اخیر';
 
   @override
-  String get noPostsYet2 => 'No posts yet.';
+  String get noPostsYet2 => 'هنوز پستی نیست.';
 
   @override
-  String get entities => 'Entities';
+  String get entities => 'موجودیت‌ها';
 
   @override
-  String get noRoomsYet => 'No rooms yet.';
+  String get noRoomsYet => 'هنوز اتاقی نیست.';
 
   @override
-  String get recentRoomActivity => 'Recent room activity';
+  String get recentRoomActivity => 'فعالیت اخیر اتاق';
 
   @override
-  String get noMessagesYet2 => 'No messages yet.';
+  String get noMessagesYet2 => 'هنوز پیامی نیست.';
 
   @override
-  String get couldNotLoadWorkspaceSettings =>
-      'Could not load workspace settings.';
+  String get couldNotLoadWorkspaceSettings => 'تنظیمات فضای کاری بارگیری نشد.';
 
   @override
-  String get budgetSaved2 => 'Budget saved.';
+  String get budgetSaved2 => 'بودجه ذخیره شد.';
 
   @override
   String budgetFailed(Object e) {
-    return 'Budget failed: $e';
+    return 'ثبت بودجه ناموفق بود: $e';
   }
 
   @override
-  String get workspaceNameCannotBeEmpty => 'Workspace name cannot be empty.';
+  String get workspaceNameCannotBeEmpty => 'نام فضای کاری نمی‌تواند خالی باشد.';
 
   @override
-  String get workspaceSettingsSaved => 'Workspace settings saved.';
+  String get workspaceSettingsSaved => 'تنظیمات فضای کاری ذخیره شد.';
 
   @override
   String delete5(Object name) {
-    return 'Delete “$name”?';
+    return '«$name» حذف شود؟';
   }
 
   @override
   String get thisDeletesTheRoomAndIts =>
-      'This deletes the room and its messages. This cannot be undone.';
+      'این کار اتاق و پیام‌هایش را حذف می‌کند. قابل بازگشت نیست.';
 
   @override
-  String get deleteRoom => 'Delete room';
+  String get deleteRoom => 'حذف اتاق';
 
   @override
-  String get roomDeleted => 'Room deleted.';
+  String get roomDeleted => 'اتاق حذف شد.';
 
   @override
   String invitedTo(Object handle, Object name) {
-    return '@$handle invited to $name.';
+    return '@$handle به $name دعوت شد.';
   }
 
   @override
   String inviteFailed(Object e) {
-    return 'Invite failed: $e';
+    return 'دعوت ناموفق بود: $e';
   }
 
   @override
-  String get roleUpdated => 'Role updated.';
+  String get roleUpdated => 'نقش به‌روز شد.';
 
   @override
   String roleUpdateFailed(Object e) {
-    return 'Role update failed: $e';
+    return 'به‌روزرسانی نقش ناموفق بود: $e';
   }
 
   @override
-  String get thisMember => 'this member';
+  String get thisMember => 'این عضو';
 
   @override
   String remove4(Object handle) {
-    return 'Remove @$handle?';
+    return '@$handle حذف شود؟';
   }
 
   @override
   String theyWillLoseAccessToAnd(Object name) {
-    return 'They will lose access to $name and its rooms.';
+    return 'دسترسی آن‌ها به $name و اتاق‌هایش از بین می‌رود.';
   }
 
   @override
-  String get removeMember => 'Remove member';
+  String get removeMember => 'حذف عضو';
 
   @override
   String removed(Object handle) {
-    return '@$handle removed.';
+    return '@$handle حذف شد.';
   }
 
   @override
   String removeFailed(Object e) {
-    return 'Remove failed: $e';
+    return 'حذف ناموفق بود: $e';
   }
 
   @override
   String get youWillLoseAccessToThis =>
-      'You will lose access to this workspace, its rooms and its agents. You can rejoin later if you are invited again.';
+      'دسترسی شما به این فضای کاری، اتاق‌ها و عامل‌هایش از بین می‌رود. اگر دوباره دعوت شوید می‌توانید برگردید.';
 
   @override
-  String get leaveWorkspace => 'Leave workspace';
+  String get leaveWorkspace => 'ترک فضای کاری';
 
   @override
   String leaveFailed(Object e) {
-    return 'Leave failed: $e';
+    return 'ترک ناموفق بود: $e';
   }
 
   @override
   String get thisPermanentlyDeletesTheWorkspaceIts =>
-      'This permanently deletes the workspace, its rooms, files, posts and agents. This cannot be undone.';
+      'این کار فضای کاری و اتاق‌ها، فایل‌ها، پست‌ها و عامل‌هایش را برای همیشه حذف می‌کند. قابل بازگشت نیست.';
 
   @override
-  String get deleteWorkspace => 'Delete workspace';
+  String get deleteWorkspace => 'حذف فضای کاری';
 
   @override
   String wasDeleted(Object name) {
-    return '$name was deleted.';
+    return '$name حذف شد.';
   }
 
   @override
-  String get workspacePicture => 'workspace picture';
+  String get workspacePicture => 'تصویر فضای کاری';
 
   @override
   String get responsibilitiesDemonstrationsTheComputerIts =>
-      'Responsibilities, demonstrations, the computer, its network, credentials, policy and audit';
+      'مسئولیت‌ها، نمونه‌ها، رایانه، شبکه‌اش، اعتبارنامه‌ها، سیاست و ممیزی';
 
   @override
-  String get publicWorkspace => 'Public workspace';
+  String get publicWorkspace => 'فضای کاری عمومی';
 
   @override
   String get anyoneCanDiscoverAndJoinPrivate =>
-      'Anyone can discover and join. Private spaces require an invite.';
+      'هر کسی می‌تواند پیدا کند و بپیوندد. فضاهای خصوصی دعوت‌نامه می‌خواهند.';
 
   @override
   String get onlyTheWorkspaceOwnerCanChange =>
-      'Only the workspace owner can change visibility.';
+      'فقط مالک فضای کاری می‌تواند دیدپذیری را تغییر دهد.';
 
   @override
   String owner2(Object value) {
-    return 'OWNER · $value';
+    return 'مالک · $value';
   }
 
   @override
   String yourRole(Object toUpperCase) {
-    return 'YOUR ROLE · $toUpperCase';
+    return 'نقش شما · $toUpperCase';
   }
 
   @override
-  String get members => 'Members';
+  String get members => 'اعضا';
 
   @override
-  String get inviteMember => 'Invite member';
+  String get inviteMember => 'دعوت عضو';
 
   @override
   String get noMembersYetInviteSomeoneTo =>
-      'No members yet — invite someone to collaborate.';
+      'هنوز عضوی نیست — برای همکاری کسی را دعوت کنید.';
 
   @override
-  String get llmUsage => 'LLM usage';
+  String get llmUsage => 'مصرف مدل زبانی';
 
   @override
-  String inOutTokens(Object totalIn, Object totalOut, Object value) {
-    return '$totalIn in / $totalOut out tokens$value';
-  }
+  String get noTokenUsageYet => 'هنوز مصرف توکنی نیست.';
 
   @override
-  String get noTokenUsageYet => 'No token usage yet.';
+  String get perRoomChat => 'به‌ازای گفتگوی هر اتاق';
 
   @override
-  String get perRoomChat => 'Per room chat';
-
-  @override
-  String get perAgent => 'Per agent';
+  String get perAgent => 'به‌ازای هر عامل';
 
   @override
   String inOut2(Object usageTokens, Object usageTokens2) {
-    return '$usageTokens in / $usageTokens2 out';
+    return '$usageTokens ورودی / $usageTokens2 خروجی';
   }
 
   @override
   String get deleteThisWorkspaceForeverAllRooms =>
-      'Delete this workspace forever. All rooms, files, posts and agents will be removed. This cannot be undone.';
+      'این فضای کاری را برای همیشه حذف کنید. همهٔ اتاق‌ها، فایل‌ها، پست‌ها و عامل‌ها حذف می‌شوند. این کار قابل بازگشت نیست.';
 
   @override
   String get leaveThisWorkspaceYouWillLose =>
-      'Leave this workspace. You will lose access to its rooms and agents. The workspace remains available to its other members.';
+      'این فضای کاری را ترک کنید. دسترسی شما به اتاق‌ها و عامل‌های آن از بین می‌رود. فضای کاری برای سایر اعضایش باقی می‌ماند.';
 
   @override
-  String get manageMember => 'Manage member';
+  String get manageMember => 'مدیریت عضو';
 
   @override
-  String get setAsMember => 'Set as member';
+  String get setAsMember => 'تعیین به‌عنوان عضو';
 
   @override
-  String get setAsAdmin => 'Set as admin';
+  String get setAsAdmin => 'تعیین به‌عنوان مدیر';
 
   @override
-  String get setAsGuest => 'Set as guest';
+  String get setAsGuest => 'تعیین به‌عنوان مهمان';
 
   @override
-  String get inviteToWorkspace => 'Invite to workspace';
+  String get inviteToWorkspace => 'دعوت به فضای کاری';
 
   @override
-  String get searchByHandle => 'Search by handle';
+  String get searchByHandle => 'جستجو با شناسه';
 
   @override
-  String get sendInvite => 'Send invite';
+  String get sendInvite => 'ارسال دعوت';
 
   @override
   String delete6(Object value) {
-    return 'Delete \"$value\"?';
+    return '«$value» حذف شود؟';
   }
 
   @override
   String get itStopsFiringAndItsRun =>
-      'It stops firing and its run history is removed.';
+      'دیگر اجرا نمی‌شود و تاریخچهٔ اجرایش حذف می‌شود.';
 
   @override
   String scheduledTask(Object roomName, Object count, Object value) {
-    return '$roomName · $count scheduled task$value';
+    return '$roomName · $count کار زمان‌بندی‌شده';
   }
 
   @override
-  String get newRoutine => 'New routine';
+  String get newRoutine => 'روال تازه';
 
   @override
-  String get couldNotLoadRoutines => 'Could not load routines';
+  String get couldNotLoadRoutines => 'روال‌ها بارگیری نشدند';
 
   @override
-  String get noRoutinesYet => 'No routines yet';
+  String get noRoutinesYet => 'هنوز روالی نیست';
 
   @override
   String get scheduleADelayedOrPeriodicTask =>
-      'Schedule a delayed or periodic task: it fires by itself, passes to an agent, or runs inline.';
+      'یک کار با تأخیر یا دوره‌ای زمان‌بندی کنید: خودش اجرا می‌شود، به یک عامل می‌رسد یا درون‌خطی اجرا می‌شود.';
 
   @override
-  String get createFirstRoutine => 'Create first routine';
+  String get createFirstRoutine => 'ساخت نخستین روال';
 
   @override
   String noRoutines(Object value) {
-    return 'No $value routines';
+    return 'روالی با وضعیت $value نیست';
   }
 
   @override
   String routinesShowUpHereWhenThey(Object value) {
-    return 'Routines show up here when they are $value.';
+    return 'روال‌ها وقتی $value باشند اینجا نمایش داده می‌شوند.';
   }
 
   @override
-  String get nextRun => 'Next run · ';
+  String get nextRun => 'اجرای بعدی · ';
 
   @override
-  String get untitledRoutine => 'Untitled routine';
+  String get untitledRoutine => 'روال بدون عنوان';
 
   @override
   String every(Object fmtDur) {
-    return 'Every $fmtDur';
+    return 'هر $fmtDur';
   }
 
   @override
   String onceAfter(Object fmtDur) {
-    return 'Once, after $fmtDur';
+    return 'یک بار، پس از $fmtDur';
   }
 
   @override
-  String get runsInline => 'Runs inline';
+  String get runsInline => 'درون‌خطی اجرا می‌شود';
 
   @override
   String agent2(Object target) {
-    return 'Agent $target';
+    return 'عامل $target';
   }
 
   @override
   String next2(Object fmtRel) {
-    return 'Next $fmtRel';
+    return 'بعدی $fmtRel';
   }
 
   @override
   String last(Object fmtRel) {
-    return 'Last $fmtRel';
+    return 'آخرین $fmtRel';
   }
 
   @override
   String untilNextRun(Object round) {
-    return '$round% until next run';
+    return '$round٪ تا اجرای بعدی';
   }
 
   @override
-  String get routineActions => 'Routine actions';
+  String get routineActions => 'کنش‌های روال';
 
   @override
-  String get resume => 'Resume';
+  String get resume => 'ادامه';
 
   @override
   String onceFromNow(Object fmtDur) {
-    return 'once, $fmtDur from now';
+    return 'یک بار، $fmtDur دیگر';
   }
 
   @override
   String get aTaskThatRunsByItself =>
-      'A task that runs by itself, once or on a schedule.';
+      'کاری که خودش اجرا می‌شود، یک بار یا طبق زمان‌بندی.';
 
   @override
-  String get eGMorningScan => 'e.g. Morning scan';
+  String get eGMorningScan => 'مثلاً بررسی صبحگاهی';
 
   @override
-  String get once => 'Once';
+  String get once => 'یک بار';
 
   @override
-  String get runsASingleTimeAfterThe => 'Runs a single time after the delay.';
+  String get runsASingleTimeAfterThe => 'پس از تأخیر فقط یک بار اجرا می‌شود.';
 
   @override
-  String get repeating => 'Repeating';
+  String get repeating => 'تکرارشونده';
 
   @override
-  String get runsAgainAndAgainOnA =>
-      'Runs again and again on a fixed interval.';
+  String get runsAgainAndAgainOnA => 'با فاصلهٔ ثابت بارها اجرا می‌شود.';
 
   @override
-  String get runAfter => 'Run after';
+  String get runAfter => 'اجرا پس از';
 
   @override
-  String get runEvery => 'Run every';
+  String get runEvery => 'اجرا در هر';
 
   @override
-  String get whoDoesIt => 'Who does it';
+  String get whoDoesIt => 'چه کسی انجام می‌دهد';
 
   @override
-  String get theRoutineRunsTheTaskItself => 'The routine runs the task itself.';
+  String get theRoutineRunsTheTaskItself => 'روال خودش کار را اجرا می‌کند.';
 
   @override
-  String get theTaskIsHandedToThis => 'The task is handed to this agent.';
+  String get theTaskIsHandedToThis => 'کار به این عامل سپرده می‌شود.';
 
   @override
-  String get runInline => 'Run inline';
+  String get runInline => 'اجرای درون‌خطی';
 
   @override
-  String get currentAgent => 'Current agent';
+  String get currentAgent => 'عامل فعلی';
 
   @override
-  String get task => 'Task';
+  String get task => 'کار';
 
   @override
-  String get whatShouldTheRoutineDo => 'What should the routine do?';
+  String get whatShouldTheRoutineDo => 'روال چه کاری انجام دهد؟';
 
   @override
   String runs(Object preview) {
-    return 'Runs $preview';
+    return 'اجرا $preview';
   }
 
   @override
   String mS(Object m, Object s) {
-    return '${m}m ${s}s';
+    return '$m دقیقه و $s ثانیه';
   }
 
   @override
   String hM2(Object h, Object m) {
-    return '${h}h ${m}m';
+    return '$h ساعت و $m دقیقه';
   }
 
   @override
-  String get replaceTheComputer => 'Replace the computer?';
+  String get replaceTheComputer => 'رایانه جایگزین شود؟';
 
   @override
   String get itIsRebuiltFromTheLatest =>
-      'It is rebuilt from the latest image. Everything in its files is kept; programs running on it stop.';
+      'از آخرین تصویر دوباره ساخته می‌شود. همهٔ فایل‌هایش نگه داشته می‌شود؛ برنامه‌های در حال اجرا روی آن متوقف می‌شوند.';
 
   @override
-  String get replace => 'Replace';
+  String get replace => 'جایگزینی';
 
   @override
-  String get readingTheComputer => 'Reading the computer…';
+  String get readingTheComputer => 'در حال خواندن رایانه…';
 
   @override
   String sleepsAfterWithNothingUsingIt(Object minutes) {
-    return 'Sleeps after $minutes with nothing using it.';
+    return 'پس از $minutes بیکاری به خواب می‌رود.';
   }
 
   @override
   String get wakeItToStartTheProject =>
-      'Wake it to start the project’s computer.';
+      'برای راه‌اندازی رایانهٔ پروژه آن را بیدار کنید.';
 
   @override
-  String get itsFilesAreKeptWhileIt => 'Its files are kept while it sleeps.';
+  String get itsFilesAreKeptWhileIt =>
+      'فایل‌هایش تا زمانی که خواب است نگهداری می‌شود.';
 
   @override
-  String get thisTakesAFewSeconds => 'This takes a few seconds.';
+  String get thisTakesAFewSeconds => 'چند ثانیه طول می‌کشد.';
 
   @override
-  String get reconnectingToTheNode => 'Reconnecting to the node…';
+  String get reconnectingToTheNode => 'در حال اتصال دوباره به گره…';
 
   @override
-  String get sleep => 'Sleep';
+  String get sleep => 'خواب';
 
   @override
-  String get wakeUp => 'Wake up';
+  String get wakeUp => 'بیدار کردن';
 
   @override
   String decillionAgentsAgentsMd(Object agent) {
@@ -9530,194 +9356,195 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get memorySaved => 'Memory saved';
+  String get memorySaved => 'حافظه ذخیره شد';
 
   @override
   String get theseNotesHaveChangesThatAre =>
-      'These notes have changes that are not saved.';
+      'این یادداشت‌ها تغییرات ذخیره‌نشده دارند.';
 
   @override
   String get whatEveryAgentHereKnowsConventions =>
-      'What every agent here knows: conventions, decisions, where things are.';
+      'آنچه هر عامل اینجا می‌داند: قراردادها، تصمیم‌ها، جای چیزها.';
 
   @override
   String whatKeepsForItself(Object name) {
-    return 'What $name keeps for itself.';
+    return 'آنچه $name برای خودش نگه می‌دارد.';
   }
 
   @override
-  String get shared => 'Shared';
+  String get shared => 'اشتراکی';
 
   @override
-  String get loading2 => 'Loading…';
+  String get loading2 => 'در حال بارگیری…';
 
   @override
-  String get unsavedChanges => 'Unsaved changes';
+  String get unsavedChanges => 'تغییرات ذخیره‌نشده';
 
   @override
-  String get nothingWrittenYet => 'Nothing written yet.';
+  String get nothingWrittenYet => 'هنوز چیزی نوشته نشده است.';
 
   @override
   String remove5(Object title) {
-    return 'Remove $title?';
+    return '$title حذف شود؟';
   }
 
   @override
   String get itsLinkStopsWorkingTheApp =>
-      'Its link stops working. The app itself keeps running on the computer and can be published again.';
+      'پیوندش از کار می‌افتد. خود برنامه روی رایانه به اجرا ادامه می‌دهد و می‌توان دوباره منتشرش کرد.';
 
   @override
-  String get publishAPort => 'Publish a port';
+  String get publishAPort => 'انتشار یک درگاه';
 
   @override
-  String get noPreviewsYet => 'No previews yet';
+  String get noPreviewsYet => 'هنوز پیش‌نمایشی نیست';
 
   @override
   String get whenAnAppRunsOnThe =>
-      'When an app runs on the computer, publish its port to open it here. Agents publish what they build too.';
+      'وقتی برنامه‌ای روی رایانه اجرا می‌شود، درگاهش را منتشر کنید تا اینجا باز شود. عامل‌ها هم آنچه می‌سازند را منتشر می‌کنند.';
 
   @override
   String port(Object port) {
-    return 'Port $port';
+    return 'درگاه $port';
   }
 
   @override
-  String get copyLink => 'Copy link';
+  String get copyLink => 'کپی پیوند';
 
   @override
   String get givesWhatAnAppServesOn =>
-      'Gives what an app serves on the computer a private link that members of this space can open.';
+      'برای آنچه یک برنامه روی رایانه ارائه می‌دهد یک پیوند خصوصی می‌سازد که اعضای این فضا می‌توانند باز کنند.';
 
   @override
-  String get port2 => 'Port';
+  String get port2 => 'درگاه';
 
   @override
-  String get myApp => 'My app';
+  String get myApp => 'برنامهٔ من';
 
   @override
-  String get notStartedYet => 'Not started yet';
+  String get notStartedYet => 'هنوز راه‌اندازی نشده';
 
   @override
-  String get starting => 'Starting…';
+  String get starting => 'در حال راه‌اندازی…';
 
   @override
-  String get stoppedWithAnError => 'Stopped with an error';
+  String get stoppedWithAnError => 'با خطا متوقف شد';
 
   @override
-  String get wakingUp => 'Waking up…';
+  String get wakingUp => 'در حال بیدار شدن…';
 
   @override
-  String get goingToSleep => 'Going to sleep…';
+  String get goingToSleep => 'در حال رفتن به خواب…';
 
   @override
-  String get replacing => 'Replacing…';
+  String get replacing => 'در حال جایگزینی…';
 
   @override
   String computerScreen(Object label) {
-    return 'Computer screen, $label';
+    return 'صفحهٔ رایانه، $label';
   }
 
   @override
-  String get wakeItToStartItsDesktop => 'Wake it to start its desktop.';
+  String get wakeItToStartItsDesktop =>
+      'برای راه‌اندازی میز کارش آن را بیدار کنید.';
 
   @override
-  String get liveViewUnavailable => 'Live view unavailable';
+  String get liveViewUnavailable => 'نمایش زنده در دسترس نیست';
 
   @override
   String theDesktopCouldNotStart(Object reason) {
-    return 'The desktop could not start.\n$reason';
+    return 'میز کار راه‌اندازی نشد.\n$reason';
   }
 
   @override
-  String get startingTheDesktop => 'Starting the desktop…';
+  String get startingTheDesktop => 'در حال راه‌اندازی میز کار…';
 
   @override
   String theComputerDidNotWake(Object e) {
-    return 'The computer did not wake: $e';
+    return 'رایانه بیدار نشد: $e';
   }
 
   @override
-  String get reconnect => 'Reconnect';
+  String get reconnect => 'اتصال دوباره';
 
   @override
-  String get fullScreen => 'Full screen';
+  String get fullScreen => 'تمام‌صفحه';
 
   @override
-  String get thePage => 'the page';
+  String get thePage => 'صفحه';
 
   @override
   String didNotStartOnTheComputer(Object name) {
-    return '$name did not start on the computer.';
+    return '$name روی رایانه راه‌اندازی نشد.';
   }
 
   @override
   String nothingIsAnsweringForYetAsk(Object name) {
-    return 'Nothing is answering for $name yet. Ask the team to start it, then try again.';
+    return 'هنوز چیزی برای $name پاسخ نمی‌دهد. از تیم بخواهید آن را راه‌اندازی کند، سپس دوباره تلاش کنید.';
   }
 
   @override
   String theComputerCouldNotBeWoken(Object short) {
-    return 'The computer could not be woken: $short';
+    return 'رایانه بیدار نشد: $short';
   }
 
   @override
   String starting2(Object name) {
-    return 'Starting $name…';
+    return 'در حال راه‌اندازی $name…';
   }
 
   @override
-  String get wakingTheComputer => 'Waking the computer…';
+  String get wakingTheComputer => 'در حال بیدار کردن رایانه…';
 
   @override
   String get makingSureItIsRunningAnd =>
-      'Making sure it is running and reachable.';
+      'در حال اطمینان از اجرا و در دسترس بودن آن.';
 
   @override
   String get itSleptWhileNothingUsedIt =>
-      'It slept while nothing used it. This takes a few seconds.';
+      'تا وقتی کسی از آن استفاده نکرد خوابید. چند ثانیه طول می‌کشد.';
 
   @override
-  String get notAvailableRightNow => 'Not available right now';
+  String get notAvailableRightNow => 'اکنون در دسترس نیست';
 
   @override
-  String get theComputerFellAsleep => 'The computer fell asleep';
+  String get theComputerFellAsleep => 'رایانه به خواب رفت';
 
   @override
   String get nothingWasUsingItSoIt =>
-      'Nothing was using it, so it went to sleep. Its files are kept.';
+      'کسی از آن استفاده نمی‌کرد، پس به خواب رفت. فایل‌هایش نگه داشته شده است.';
 
   @override
   String computer2(Object toLowerCase) {
-    return 'Computer $toLowerCase';
+    return 'رایانهٔ $toLowerCase';
   }
 
   @override
-  String get opensInTheApp => 'Opens in the app';
+  String get opensInTheApp => 'در برنامه باز می‌شود';
 
   @override
-  String get asleepWakesWhenOpened => 'Asleep · wakes when opened';
+  String get asleepWakesWhenOpened => 'خواب · با باز کردن بیدار می‌شود';
 
   @override
-  String get linkCopied => 'Link copied';
+  String get linkCopied => 'پیوند کپی شد';
 
   @override
   String get createAProjectAddAgentsAnd =>
-      'Create a project, add agents and apps, and work in rooms and chats. Your personal Decillion assistant has a chat of its own. Invite people, share files, and let agents handle research and routine work with your approval.';
+      'یک پروژه بسازید، عامل‌ها و برنامه‌ها را اضافه کنید و در اتاق‌ها و گفتگوها کار کنید. دستیار شخصی Decillion شما گفتگوی مخصوص خودش را دارد. افراد را دعوت کنید، فایل‌ها را به اشتراک بگذارید و بگذارید عامل‌ها با تأیید شما پژوهش و کارهای روتین را انجام دهند.';
 
   @override
-  String get confirmAction => 'Confirm action';
+  String get confirmAction => 'تأیید کنش';
 
   @override
-  String get thisApp2 => 'this app';
+  String get thisApp2 => 'این برنامه';
 
   @override
   String connectYourAccount2(Object account) {
-    return 'Connect your $account account';
+    return 'حساب $account خود را وصل کنید';
   }
 
   @override
   String get everyoneInThisSpaceUsesIt =>
-      'Everyone in this space uses it with their own account. Connect yours to use it here.';
+      'همهٔ افراد این فضا با حساب خودشان از آن استفاده می‌کنند. حساب خودتان را برای استفاده اینجا وصل کنید.';
 
   @override
   String tool2(Object botId, Object identityHashCode) {
@@ -9725,145 +9552,147 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get thisAppHasNoScreen => 'This app has no screen.';
+  String get thisAppHasNoScreen => 'این برنامه صفحه‌ای ندارد.';
 
   @override
-  String get couldNotOpenTheApp => 'Could not open the app';
+  String get couldNotOpenTheApp => 'برنامه باز نشد';
 
   @override
-  String get program => 'Program';
+  String get program => 'برنامه';
 
   @override
-  String get elpianBytecode => 'Elpian bytecode';
+  String get elpianBytecode => 'بایت‌کد Elpian';
 
   @override
   String get uploadOrWriteTheBackendProgram =>
-      'Upload or write the backend program.';
+      'برنامهٔ بک‌اند را بارگذاری یا بنویسید.';
 
   @override
-  String get enterTheMcpServerUrl => 'Enter the MCP server URL.';
+  String get enterTheMcpServerUrl => 'نشانی سرور MCP را وارد کنید.';
 
   @override
   String get uploadOrWriteTheFrontendProgram =>
-      'Upload or write the frontend program.';
+      'برنامهٔ رابط را بارگذاری یا بنویسید.';
 
   @override
-  String get createApp => 'Create app';
+  String get createApp => 'ساخت برنامه';
 
   @override
   String get changeItsNameDescriptionBackendProgram =>
-      'Change its name, description, backend program or frontend. Where it runs stays as it is.';
+      'نام، توضیح، برنامهٔ بک‌اند یا رابط آن را تغییر دهید. محل اجرا همان می‌ماند.';
 
   @override
   String get aBackendWhoseMicrotoolsAgentsAnd =>
-      'A backend whose microtools agents and people use, and a frontend people use it through.';
+      'یک بک‌اند که عامل‌ها و افراد از ریزابزارهایش استفاده می‌کنند، و یک رابط که افراد از طریق آن به آن دسترسی دارند.';
 
   @override
-  String get eGWeatherDesk => 'e.g. Weather desk';
+  String get eGWeatherDesk => 'مثلاً میز کار آب‌وهوا';
 
   @override
-  String get whatItDoesAgentsReadThis => 'What it does — agents read this too';
+  String get whatItDoesAgentsReadThis =>
+      'کارش چیست — عامل‌ها هم این را می‌خوانند';
 
   @override
-  String get backend => 'Backend';
+  String get backend => 'بک‌اند';
 
   @override
-  String get whereItRuns => 'Where it runs';
+  String get whereItRuns => 'محل اجرا';
 
   @override
-  String get externalLabel => 'External';
+  String get externalLabel => 'بیرونی';
 
   @override
   String get anMcpServerYouAlreadyRun =>
-      'An MCP server you already run. Its tools become this app’s microtools.';
+      'یک سرور MCP که از قبل اجرا می‌کنید. ابزارهایش ریزابزارهای این برنامه می‌شوند.';
 
   @override
   String get runsOnThisNodeAsA =>
-      'Runs on this node as a service of its own, for every space it is added to; it knows which person or agent asks, from which space and room.';
+      'روی این گره به‌عنوان یک سرویس مستقل برای هر فضایی که اضافه‌اش کند اجرا می‌شود؛ می‌داند چه شخص یا عاملی، از کدام فضا و اتاق درخواست می‌دهد.';
 
   @override
   String get installedIntoTheSandboxOfEach =>
-      'Installed into the sandbox of each space that adds it, and serves only that space.';
+      'در جعبه‌شنی هر فضایی که آن را اضافه کند نصب می‌شود و فقط به همان فضا خدمت می‌کند.';
 
   @override
-  String get whatPeopleSee => 'What people see';
+  String get whatPeopleSee => 'آنچه افراد می‌بینند';
 
   @override
   String get onlyAgentsUseItThroughIts =>
-      'Only agents use it, through its microtools.';
+      'فقط عامل‌ها از طریق ریزابزارهایش از آن استفاده می‌کنند.';
 
   @override
-  String get staticLabel => 'Static';
+  String get staticLabel => 'ایستا';
 
   @override
   String get yourProgramOnTheElpianVm =>
-      'Your program, on the Elpian VM or QuickJS. It calls microtools with askHost(\'tool.call\', [name, args]).';
+      'برنامهٔ شما روی ماشین مجازی Elpian یا QuickJS. ریزابزارها را با askHost(\'tool.call\', [name, args]) فرا می‌خواند.';
 
   @override
-  String get mcpServerUrl => 'MCP server URL';
+  String get mcpServerUrl => 'نشانی سرور MCP';
 
   @override
-  String get eachPersonSignsIn => 'Each person signs in';
+  String get eachPersonSignsIn => 'هر فرد وارد می‌شود';
 
   @override
   String get otherwiseEveryoneUsesTheCredentialBelow =>
-      'Otherwise everyone uses the credential below.';
+      'در غیر این صورت همه از اعتبارنامهٔ زیر استفاده می‌کنند.';
 
   @override
-  String get accessTokenOptional => 'Access token (optional)';
+  String get accessTokenOptional => 'توکن دسترسی (اختیاری)';
 
   @override
-  String get elpianVm => 'Elpian VM';
+  String get elpianVm => 'ماشین مجازی Elpian';
 
   @override
   String get dartOrTheElpianJsSubset =>
-      'Dart or the Elpian JS subset, compiled to Elpian bytecode.';
+      'Dart یا زیرمجموعهٔ JS الپیان، کامپایل‌شده به بایت‌کد Elpian.';
 
   @override
-  String get plainJavascript => 'Plain JavaScript.';
+  String get plainJavascript => 'JavaScript ساده.';
 
   @override
   String get docker => 'Docker';
 
   @override
-  String get yourImageServingMcpOnIts => 'Your image, serving MCP on its port.';
+  String get yourImageServingMcpOnIts =>
+      'تصویر شما که روی درگاهش MCP ارائه می‌دهد.';
 
   @override
-  String get language => 'Language';
+  String get language => 'زبان';
 
   @override
   String get dart => 'Dart';
 
   @override
-  String get mcpPath => 'MCP path';
+  String get mcpPath => 'مسیر MCP';
 
   @override
-  String get backendProgram => 'Backend program';
+  String get backendProgram => 'برنامهٔ بک‌اند';
 
   @override
   String get whatItsServiceIsGivenBigger =>
-      'What its service is given; bigger costs more per minute.';
+      'آنچه به سرویسش داده می‌شود؛ بزرگ‌تر در هر دقیقه گران‌تر است.';
 
   @override
-  String get small256Mb => 'Small · 256 MB';
+  String get small256Mb => 'کوچک · ۲۵۶ مگابایت';
 
   @override
-  String get standard512Mb => 'Standard · 512 MB';
+  String get standard512Mb => 'استاندارد · ۵۱۲ مگابایت';
 
   @override
-  String get large2Gb => 'Large · 2 GB';
+  String get large2Gb => 'بزرگ · ۲ گیگابایت';
 
   @override
-  String get externalMcpServer => 'External MCP server';
+  String get externalMcpServer => 'سرور MCP بیرونی';
 
   @override
   String managed2(Object value) {
-    return 'Managed · $value';
+    return 'مدیریت‌شده · $value';
   }
 
   @override
   String installed3(Object value) {
-    return 'Installed · $value';
+    return 'نصب‌شده · $value';
   }
 
   @override
@@ -9873,445 +9702,439 @@ class AppLocalizationsFa extends AppLocalizations {
     Object port,
     Object path,
   ) {
-    return '$where — $image:$port$path. To run it elsewhere or from another image, create a new app.';
+    return '$where — $image:$port$path. برای اجرا در جای دیگر یا از تصویر دیگر، یک برنامهٔ تازه بسازید.';
   }
 
   @override
   String toRunItElsewhereCreateA(Object where) {
-    return '$where. To run it elsewhere, create a new app.';
+    return '$where. برای اجرا در جای دیگر، یک برنامهٔ تازه بسازید.';
   }
 
   @override
-  String get newAccessTokenOptional => 'New access token (optional)';
+  String get newAccessTokenOptional => 'توکن دسترسی تازه (اختیاری)';
 
   @override
   String get leaveBlankToKeepTheCurrent =>
-      'Leave blank to keep the current one';
+      'برای نگه داشتن مقدار فعلی خالی بگذارید';
 
   @override
   String get compiledToBytecodeByTheNode =>
-      'Compiled to bytecode by the node, or upload what elpian build produced.';
+      'توسط گره به بایت‌کد کامپایل می‌شود، یا خروجی elpian build را بارگذاری کنید.';
 
   @override
   String get uploadCompiledBytecodeBcOptional =>
-      'Upload compiled bytecode (.bc, optional)';
+      'بارگذاری بایت‌کد کامپایل‌شده (‎.bc، اختیاری)';
 
   @override
-  String get frontendProgram => 'Frontend program';
+  String get frontendProgram => 'برنامهٔ رابط';
 
   @override
   String get useTheDashboardExampleChartsA =>
-      'Use the dashboard example (charts, a table)';
+      'از نمونهٔ داشبورد استفاده کنید (نمودارها، یک جدول)';
 
   @override
-  String get upload => 'Upload';
+  String get upload => 'بارگذاری';
 
   @override
-  String get theAppCouldNotOpen => 'The app could not open';
+  String get theAppCouldNotOpen => 'برنامه باز نشد';
 
   @override
   String unchangedLines(Object count) {
-    return '$count unchanged lines';
+    return '$count خط بدون تغییر';
   }
 
   @override
-  String get tooLongForAQrCode => 'Too long for a QR code';
+  String get tooLongForAQrCode => 'برای کد QR بیش از حد طولانی است';
 
   @override
-  String get noData => 'No data';
+  String get noData => 'داده‌ای نیست';
 
   @override
   String qrCode(Object data) {
-    return 'QR code: $data';
+    return 'کد QR: $data';
   }
 
   @override
-  String get previousMonth => 'Previous month';
+  String get previousMonth => 'ماه قبل';
 
   @override
-  String get nextMonth => 'Next month';
+  String get nextMonth => 'ماه بعد';
 
   @override
-  String get previous => 'Previous';
+  String get previous => 'قبلی';
 
   @override
   String ofLabel2(Object value, Object value2, Object total) {
-    return '$value–$value2 of $total';
+    return '$value–$value2 از $total';
   }
 
   @override
-  String get tag => 'Tag';
+  String get tag => 'برچسب';
 
   @override
-  String get avatar => 'Avatar';
+  String get avatar => 'آواتار';
 
   @override
-  String get rating => 'Rating';
+  String get rating => 'امتیاز';
 
   @override
-  String get clock => 'Clock';
+  String get clock => 'ساعت';
 
   @override
-  String get countdown => 'Countdown';
+  String get countdown => 'شمارش معکوس';
 
   @override
-  String get pagination => 'Pagination';
+  String get pagination => 'صفحه‌بندی';
 
   @override
-  String continueLabel3(Object formatValue) {
-    return '↓ $formatValue continue';
-  }
+  String get increase => 'افزایش';
 
   @override
-  String get increase => 'Increase';
+  String get decrease => 'کاهش';
 
   @override
-  String get decrease => 'Decrease';
+  String get runningTotal => 'مجموع تجمعی';
 
   @override
-  String get runningTotal => 'Running total';
+  String get inLabel2 => 'ورودی';
 
   @override
-  String get inLabel2 => 'In';
+  String get out => 'خروجی';
 
   @override
-  String get out => 'Out';
+  String get flow => 'جریان';
 
   @override
-  String get flow => 'Flow';
+  String get january => 'ژانویه';
 
   @override
-  String get january => 'January';
+  String get february => 'فوریه';
 
   @override
-  String get february => 'February';
+  String get march => 'مارس';
 
   @override
-  String get march => 'March';
+  String get april => 'آوریل';
 
   @override
-  String get april => 'April';
+  String get june => 'ژوئن';
 
   @override
-  String get june => 'June';
+  String get july => 'ژوئیه';
 
   @override
-  String get july => 'July';
+  String get august => 'اوت';
 
   @override
-  String get august => 'August';
+  String get september => 'سپتامبر';
 
   @override
-  String get september => 'September';
+  String get october => 'اکتبر';
 
   @override
-  String get october => 'October';
+  String get november => 'نوامبر';
 
   @override
-  String get november => 'November';
+  String get december => 'دسامبر';
 
   @override
-  String get december => 'December';
+  String get aRadarNeedsThreeOrMore =>
+      'نمودار راداری به سه محور یا بیشتر نیاز دارد';
 
   @override
-  String get aRadarNeedsThreeOrMore => 'A radar needs three or more axes';
+  String get count => 'تعداد';
 
   @override
-  String get count => 'Count';
+  String get high => 'بالا';
 
   @override
-  String get high => 'High';
+  String get low => 'پایین';
 
   @override
-  String get low => 'Low';
+  String get max => 'بیشینه';
 
   @override
-  String get max => 'Max';
+  String get median => 'میانه';
 
   @override
-  String get median => 'Median';
+  String get min3 => 'کمینه';
 
   @override
-  String get min3 => 'Min';
+  String get outliers => 'داده‌های پرت';
 
   @override
-  String get outliers => 'Outliers';
+  String get weight => 'وزن';
 
   @override
-  String get weight => 'Weight';
-
-  @override
-  String get microtoolNameRequired => 'microtool name required';
+  String get microtoolNameRequired => 'نام ریزابزار الزامی است';
 
   @override
   String get toolCompactTakesASummaryObject =>
-      'tool.compact takes a summary object';
+      'tool.compact یک شیء خلاصه می‌گیرد';
 
   @override
   String get theBrowserBlockedTheSignIn =>
-      'The browser blocked the sign-in window. Allow popups for this site and try again.';
+      'مرورگر پنجرهٔ ورود را مسدود کرد. پنجره‌های بازشو را برای این سایت مجاز کنید و دوباره تلاش کنید.';
 
   @override
-  String get signInWasCancelled => 'Sign-in was cancelled.';
+  String get signInWasCancelled => 'ورود لغو شد.';
 
   @override
-  String get signInTookTooLongTry => 'Sign-in took too long. Try again.';
+  String get signInTookTooLongTry =>
+      'ورود بیش از حد طول کشید. دوباره تلاش کنید.';
 
   @override
-  String get finishSigningIn => 'Finish signing in';
+  String get finishSigningIn => 'تکمیل ورود';
 
   @override
   String get signInInTheBrowserWhen =>
-      'Sign in in the browser. When it lands on a page that says it is finishing sign-in, copy that page\'s address and paste it here.';
+      'در مرورگر وارد شوید. وقتی به صفحه‌ای رسید که می‌گوید ورود در حال پایان است، نشانی آن صفحه را کپی و اینجا جایگذاری کنید.';
 
   @override
-  String get addressAfterSigningIn => 'Address after signing in';
+  String get addressAfterSigningIn => 'نشانی پس از ورود';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'ورود';
 
   @override
   String get thatAddressAnsweredNotFoundCheck =>
-      'That address answered “not found”. Check the path: most servers end in /mcp.';
+      'آن نشانی «پیدا نشد» پاسخ داد. مسیر را بررسی کنید: بیشتر سرورها به /mcp ختم می‌شوند.';
 
   @override
   String get thatAddressRedirectsSomewhereElsePaste =>
-      'That address redirects somewhere else. Paste the final address.';
+      'آن نشانی به جای دیگری هدایت می‌کند. نشانی نهایی را جایگذاری کنید.';
 
   @override
   String get thatAddressAnsweredButNotAs =>
-      'That address answered, but not as an MCP server. Check that it is the server’s MCP endpoint.';
+      'آن نشانی پاسخ داد، اما نه به‌عنوان سرور MCP. بررسی کنید که نشانی نقطهٔ پایانی MCP سرور باشد.';
 
   @override
   String get theServerCouldNotBeReached =>
-      'The server could not be reached from here. Check the address, and that it is on the public internet.';
+      'از اینجا به سرور دسترسی پیدا نشد. نشانی را بررسی کنید و اینکه روی اینترنت عمومی باشد.';
 
   @override
   String signInWasCancelledSoWas(Object name) {
-    return 'Sign-in was cancelled, so $name was not added.';
+    return 'ورود لغو شد، پس $name اضافه نشد.';
   }
 
   @override
-  String get checkingTheServer => 'Checking the server…';
+  String get checkingTheServer => 'در حال بررسی سرور…';
 
   @override
   String wasAddedSignInToIt(Object name) {
-    return '$name was added. Sign in to it from the space’s apps to use it.';
+    return '$name افزوده شد. برای استفاده، از برنامه‌های فضا وارد آن شوید.';
   }
 
   @override
   String get appsGiveThisSpaceSAgents =>
-      'Apps give this space’s agents and people new abilities. Search the directory, and one that runs with your own account asks you to sign in at its own website, once.';
+      'برنامه‌ها به عامل‌ها و افراد این فضا توانایی‌های تازه می‌دهند. در فهرست جستجو کنید؛ برنامه‌ای که با حساب خودتان اجرا می‌شود یک بار از شما می‌خواهد در وب‌سایت خودش وارد شوید.';
 
   @override
-  String get findAnApp => 'Find an app';
+  String get findAnApp => 'یافتن یک برنامه';
 
   @override
-  String get onThisNode => 'On this node';
+  String get onThisNode => 'روی این گره';
 
   @override
   String get everyAvailableAppIsAlreadyHere =>
-      'Every available app is already here.';
+      'همهٔ برنامه‌های موجود از قبل اینجا هستند.';
 
   @override
-  String get signInWithYourOwnAccount => 'Sign in with your own account';
+  String get signInWithYourOwnAccount => 'ورود با حساب خودتان';
 
   @override
-  String get readyToUse => 'Ready to use';
+  String get readyToUse => 'آمادهٔ استفاده';
 
   @override
-  String get orConnectAnMcpServerBy =>
-      'Or connect an MCP server by its address';
+  String get orConnectAnMcpServerBy => 'یا با نشانی یک سرور MCP وصل کنید';
 
   @override
-  String get serverAddress => 'Server address';
+  String get serverAddress => 'نشانی سرور';
 
   @override
-  String get addServer => 'Add server';
+  String get addServer => 'افزودن سرور';
 
   @override
   String connectYour(Object label) {
-    return 'Connect your $label';
+    return 'اتصال $label شما';
   }
 
   @override
   String signInToInYourBrowser(Object name) {
-    return 'Sign in to $name in your browser, then come back.';
+    return 'در مرورگر خود وارد $name شوید، سپس برگردید.';
   }
 
   @override
   String reconnect2(Object name) {
-    return 'Reconnect $name';
+    return 'اتصال دوبارهٔ $name';
   }
 
   @override
   String connect3(Object name) {
-    return 'Connect $name';
+    return 'اتصال $name';
   }
 
   @override
   String eachPersonConnectsTheirOwnAccount(Object name) {
-    return 'Each person connects their own $name account. Agents and you then use it in this project as you.';
+    return 'هر فرد حساب $name خودش را وصل می‌کند. عامل‌ها و شما سپس در این پروژه به‌نام او از آن استفاده می‌کنید.';
   }
 
   @override
   String get thisProviderNeedsAnOauthClient =>
-      'This provider needs an OAuth client you create. Give it this redirect address, then paste the client id.';
+      'این ارائه‌دهنده به یک کلاینت OAuth نیاز دارد که خودتان می‌سازید. این نشانی تغییر مسیر را به آن بدهید، سپس شناسهٔ کلاینت را جایگذاری کنید.';
 
   @override
-  String get copyRedirectAddress => 'Copy redirect address';
+  String get copyRedirectAddress => 'کپی نشانی تغییر مسیر';
 
   @override
-  String get clientSecretIfItHasOne => 'Client secret (if it has one)';
+  String get clientSecretIfItHasOne => 'رمز کلاینت (اگر دارد)';
 
   @override
   String signInWith(Object name) {
-    return 'Sign in with $name';
+    return 'ورود با $name';
   }
 
   @override
-  String get useAKeyOrTokenInstead => 'Use a key or token instead';
+  String get useAKeyOrTokenInstead => 'به‌جای آن از کلید یا توکن استفاده کنید';
 
   @override
   String useTheLoginGaveYou(Object name) {
-    return 'Use the login $name gave you.';
+    return 'از ورودی که $name به شما داده استفاده کنید.';
   }
 
   @override
   String get thisAppHasNoSignIn =>
-      'This app has no sign-in page: it takes a key from its settings.';
+      'این برنامه صفحهٔ ورود ندارد: کلید را از تنظیماتش می‌گیرد.';
 
   @override
   String get itIsCheckedWithTheApp =>
-      'It is checked with the app, then kept encrypted on the node, for your account only.';
+      'با برنامه بررسی می‌شود، سپس رمزگذاری‌شده روی گره و فقط برای حساب شما نگه داشته می‌شود.';
 
   @override
-  String get headerOptional => 'Header (optional)';
+  String get headerOptional => 'سرایند (اختیاری)';
 
   @override
-  String get authorization => 'Authorization';
+  String get authorization => 'مجوز';
 
   @override
-  String get checking => 'Checking…';
+  String get checking => 'در حال بررسی…';
 
   @override
-  String get signInInstead => 'Sign in instead';
+  String get signInInstead => 'به‌جای آن وارد شوید';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => 'حالا نه';
 
   @override
   String signedInTo(Object name) {
-    return 'Signed in to $name';
+    return 'وارد $name شدید';
   }
 
   @override
   String needsNoSignIn(Object name) {
-    return '$name needs no sign-in';
+    return '$name نیازی به ورود ندارد';
   }
 
   @override
   String signInTo2(Object name) {
-    return 'Sign in to $name';
+    return 'ورود به $name';
   }
 
   @override
-  String get useAnotherAccount => 'Use another account';
+  String get useAnotherAccount => 'استفاده از حساب دیگر';
 
   @override
   String youSignInAtSOwn(Object name) {
-    return 'You sign in at $name’s own website. Nothing you sign in with is shown to the agents or kept in the chat.';
+    return 'شما در وب‌سایت خود $name وارد می‌شوید. چیزی که با آن وارد می‌شوید به عامل‌ها نشان داده نمی‌شود و در گفتگو نگه داشته نمی‌شود.';
   }
 
   @override
-  String get waitingForSignIn => 'Waiting for sign-in…';
+  String get waitingForSignIn => 'در انتظار ورود…';
 
   @override
-  String get viewOnGlama => 'View on Glama';
+  String get viewOnGlama => 'مشاهده در Glama';
 
   @override
   String get thisProviderNeedsAnOauthClient2 =>
-      'This provider needs an OAuth client you create.';
+      'این ارائه‌دهنده به یک کلاینت OAuth نیاز دارد که خودتان می‌سازید.';
 
   @override
-  String get theProvider => 'the provider';
+  String get theProvider => 'ارائه‌دهنده';
 
   @override
   String get thatAppAnsweredButNotAs =>
-      'That app answered, but not as an MCP server. It may have moved: try another.';
+      'آن برنامه پاسخ داد، اما نه به‌عنوان سرور MCP. شاید جابه‌جا شده باشد: دیگری را امتحان کنید.';
 
   @override
-  String get theMcpDirectoryCouldNotBe =>
-      'The MCP directory could not be reached just now.';
+  String get theMcpDirectoryCouldNotBe => 'اکنون به فهرست MCP دسترسی پیدا نشد.';
 
   @override
   String get theMcpDirectoryIsNotSet =>
-      'The MCP directory is not set up on this node yet. An administrator adds a Glama API key. You can still connect an app by its address below.';
+      'فهرست MCP هنوز روی این گره برپا نشده است. یک مدیر کلید API Glama را اضافه می‌کند. همچنان می‌توانید برنامه را با نشانی‌اش در پایین وصل کنید.';
 
   @override
   String get searchAppsGithubTicketsPayments =>
-      'Search apps (GitHub, tickets, payments…)';
+      'جستجوی برنامه‌ها (GitHub، تیکت‌ها، پرداخت‌ها…)';
 
   @override
   String get nothingIsListedForThisFilter =>
-      'Nothing is listed for this filter.';
+      'برای این فیلتر چیزی فهرست نشده است.';
 
   @override
   String get noMatchingAppsTryADifferent =>
-      'No matching apps. Try a different word, or connect the app by its address below.';
+      'برنامهٔ مطابقی نیست. واژهٔ دیگری را امتحان کنید یا برنامه را با نشانی‌اش در پایین وصل کنید.';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'نمایش بیشتر';
 
   @override
-  String get promoted => 'Promoted';
+  String get promoted => 'تبلیغ‌شده';
 
   @override
-  String get added2 => 'Added';
+  String get added2 => 'افزوده شد';
 
   @override
-  String get whatItCanDo => 'What it can do';
+  String get whatItCanDo => 'چه کارهایی می‌تواند بکند';
 
   @override
   String andMore(Object more) {
-    return 'and $more more';
+    return 'و $more مورد دیگر';
   }
 
   @override
   String toolQuality(Object qualityLabel) {
-    return 'Tool quality $qualityLabel';
+    return 'کیفیت ابزار $qualityLabel';
   }
 
   @override
-  String get login => 'Login';
+  String get login => 'ورود';
 
   @override
   String get youSignInWithYourOwn =>
-      'You sign in with your own account at the app’s own website.';
+      'با حساب خودتان در وب‌سایت خود برنامه وارد می‌شوید.';
 
   @override
   String get itNeedsAnApiKeyFrom =>
-      'It needs an API key from the app. You paste it once.';
+      'به کلید API از برنامه نیاز دارد. یک بار جایگذاری می‌کنید.';
 
   @override
   String get itNeedsAUsernameAndPassword =>
-      'It needs a username and password from the app. You enter them once.';
+      'به نام کاربری و رمز عبور از برنامه نیاز دارد. یک بار وارد می‌کنید.';
 
   @override
-  String get noSignInItWorksAs =>
-      'No sign-in: it works as soon as it is added.';
+  String get noSignInItWorksAs => 'بدون ورود: به‌محض افزودن کار می‌کند.';
 
   @override
-  String get notAnsweringLately => 'Not answering lately';
+  String get notAnsweringLately => 'اخیراً پاسخ نمی‌دهد';
 
   @override
-  String get noSignIn => 'No sign-in';
+  String get noSignIn => 'بدون ورود';
 
   @override
-  String get theToolReportedAnError => 'the tool reported an error';
+  String get theToolReportedAnError => 'ابزار خطا گزارش کرد';
 
   @override
-  String get widget => 'Widget';
+  String get widget => 'ابزارک';
 
   @override
   String buddyBrainByAvatarSkin(Object userId) {
@@ -10329,1185 +10152,1174 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get crop => 'Crop';
+  String get crop => 'برش';
 
   @override
-  String get waves => 'Waves';
+  String get waves => 'موج';
 
   @override
-  String get fluff => 'Fluff';
+  String get fluff => 'کرک';
 
   @override
-  String get sweep => 'Sweep';
+  String get sweep => 'جاروب';
 
   @override
-  String get silver => 'Silver';
+  String get silver => 'نقره‌ای';
 
   @override
-  String get closeAvatar => 'Close avatar';
+  String get closeAvatar => 'بستن آواتار';
 
   @override
-  String get n3dCompanionLook => '3D companion look';
+  String get n3dCompanionLook => 'ظاهر سه‌بعدی همراه';
 
   @override
-  String get n3dAgentLook => '3D agent look';
+  String get n3dAgentLook => 'ظاهر سه‌بعدی عامل';
 
   @override
   String get softClayStyleKeptOnThis =>
-      'Soft clay style — kept on this device.';
+      'سبک گل نرم — روی همین دستگاه نگه داشته می‌شود.';
 
   @override
   String get personal3dLookOnlyYouSee =>
-      'Personal 3D look — only you see this.';
+      'ظاهر سه‌بعدی شخصی — فقط شما این را می‌بینید.';
 
   @override
-  String get skin => 'Skin';
+  String get skin => 'پوست';
 
   @override
-  String get hair => 'Hair';
+  String get hair => 'مو';
 
   @override
-  String get accent => 'Accent';
+  String get accent => 'رنگ تأکیدی';
 
   @override
   String couldNotOpenDecillionAssistant(Object e) {
-    return 'Could not open Decillion assistant: $e';
+    return 'دستیار Decillion باز نشد: $e';
   }
 
   @override
-  String get decillionAssistant => 'Decillion assistant';
+  String get decillionAssistant => 'دستیار Decillion';
 
   @override
-  String get couldNotLoadSpaces => 'Could not load spaces';
+  String get couldNotLoadSpaces => 'فضاها بارگیری نشدند';
 
   @override
-  String get yourDesk => 'Your desk';
+  String get yourDesk => 'میز کار شما';
 
   @override
   String get openTheToolboxAndPlaceA =>
-      'Open the toolbox and place a pinned window from any space. Drag it anywhere on this desk.';
+      'جعبه‌ابزار را باز کنید و پنجرهٔ سنجاق‌شده‌ای از هر فضا را قرار دهید. آن را هر جای این میز کار بکشید.';
 
   @override
-  String get toolbox => 'Toolbox';
+  String get toolbox => 'جعبه‌ابزار';
 
   @override
-  String get placedWindowsShowUpHere => 'Placed windows show up here';
+  String get placedWindowsShowUpHere =>
+      'پنجره‌های قرارداده‌شده اینجا نمایش داده می‌شوند';
 
   @override
   String get pinnedWindowsFromEverySpaceAnd =>
-      'Pinned windows from every space and room';
+      'پنجره‌های سنجاق‌شده از هر فضا و اتاق';
 
   @override
-  String get searchPinsAndSpaces => 'Search pins and spaces';
+  String get searchPinsAndSpaces => 'جستجوی سنجاق‌ها و فضاها';
 
   @override
-  String get noSpacesYet => 'No spaces yet';
+  String get noSpacesYet => 'هنوز فضایی نیست';
 
   @override
-  String get lookingForPinnedWindows => 'Looking for pinned windows…';
+  String get lookingForPinnedWindows => 'در جستجوی پنجره‌های سنجاق‌شده…';
 
   @override
-  String get noPinnedWindows => 'No pinned windows';
+  String get noPinnedWindows => 'پنجرهٔ سنجاق‌شده‌ای نیست';
 
   @override
   String open3(Object name) {
-    return 'Open $name';
+    return 'باز کردن $name';
   }
 
   @override
-  String get addWidget => 'Add widget';
+  String get addWidget => 'افزودن ابزارک';
 
   @override
-  String get place => 'Place';
+  String get place => 'قرار دادن';
 
   @override
-  String get onYourDesk => 'On your desk';
+  String get onYourDesk => 'روی میز کار شما';
 
   @override
-  String get openImage => 'Open image';
+  String get openImage => 'باز کردن تصویر';
 
   @override
-  String get shareYourAnalysis => 'Share your analysis…';
+  String get shareYourAnalysis => 'تحلیل خود را به اشتراک بگذارید…';
 
   @override
-  String get postPublished => 'Post published';
+  String get postPublished => 'پست منتشر شد';
 
   @override
-  String get failedToPublish => 'Failed to publish';
+  String get failedToPublish => 'انتشار ناموفق بود';
 
   @override
-  String get newPost => 'New post';
+  String get newPost => 'پست تازه';
 
   @override
   String get couldNotOpenDecillionAssistant2 =>
-      'Could not open Decillion assistant';
+      'باز کردن دستیار Decillion ممکن نشد';
 
   @override
   String couldNotOpenDecillionAssistant3(Object buddyError) {
-    return 'Could not open Decillion assistant: $buddyError';
+    return 'باز کردن دستیار Decillion ممکن نشد: $buddyError';
   }
 
   @override
   String get nothingHereYetFollowPeopleOr =>
-      'Nothing here yet — follow people or join spaces to fill your feed.';
+      'هنوز اینجا چیزی نیست — افراد را دنبال کنید یا به فضاها بپیوندید تا فیدتان پر شود.';
 
   @override
-  String get searchPeopleAgentsPosts => 'Search people, agents, posts…';
+  String get searchPeopleAgentsPosts => 'جستجوی افراد، عامل‌ها، پست‌ها…';
 
   @override
-  String get peopleAgentsYourSpaces => 'People, agents & your spaces';
+  String get peopleAgentsYourSpaces => 'افراد، عامل‌ها و فضاهای شما';
 
   @override
-  String get tryADifferentSearchOrTab => 'Try a different search or tab';
+  String get tryADifferentSearchOrTab => 'جستجو یا زبانهٔ دیگری را امتحان کنید';
 
   @override
   String couldNotPostYourComment(Object e) {
-    return 'Could not post your comment: $e';
+    return 'ثبت نظر شما ممکن نشد: $e';
   }
 
   @override
-  String get deleteThisComment => 'Delete this comment?';
+  String get deleteThisComment => 'این نظر حذف شود؟';
 
   @override
-  String get itIsRemovedForEveryone => 'It is removed for everyone.';
+  String get itIsRemovedForEveryone => 'برای همه حذف می‌شود.';
 
   @override
   String couldNotDeleteTheComment(Object e) {
-    return 'Could not delete the comment: $e';
+    return 'حذف نظر ممکن نشد: $e';
   }
 
   @override
   String get thanksTheAdminsWillReviewThis =>
-      'Thanks — the admins will review this comment';
+      'سپاس — مدیران این نظر را بررسی می‌کنند';
 
   @override
   String couldNotReportTheComment(Object e) {
-    return 'Could not report the comment: $e';
+    return 'گزارش نظر ممکن نشد: $e';
   }
 
   @override
-  String get commentCopied => 'Comment copied';
+  String get commentCopied => 'نظر کپی شد';
 
   @override
-  String get comments => 'Comments';
+  String get comments => 'نظرها';
 
   @override
-  String get commentsCouldNotBeLoaded => 'Comments could not be loaded';
+  String get commentsCouldNotBeLoaded => 'نظرها بارگیری نشدند';
 
   @override
   String get checkYourConnectionAndTryAgain =>
-      'Check your connection and try again.';
+      'اتصال خود را بررسی کنید و دوباره تلاش کنید.';
 
   @override
-  String get noCommentsYet => 'No comments yet';
+  String get noCommentsYet => 'هنوز نظری نیست';
 
   @override
   String get startTheConversationBeTheFirst =>
-      'Start the conversation — be the first to reply.';
+      'گفتگو را شروع کنید — نخستین پاسخ‌دهنده باشید.';
 
   @override
-  String get writeAComment => 'Write a comment';
+  String get writeAComment => 'نوشتن نظر';
 
   @override
-  String get signInToComment => 'Sign in to comment';
+  String get signInToComment => 'برای نظر دادن وارد شوید';
 
   @override
-  String get addAComment => 'Add a comment…';
+  String get addAComment => 'افزودن نظر…';
 
   @override
-  String get postComment => 'Post comment';
+  String get postComment => 'ثبت نظر';
 
   @override
-  String get author => 'Author';
+  String get author => 'نویسنده';
 
   @override
-  String get like => 'Like';
+  String get like => 'پسندیدن';
 
   @override
-  String get unlike => 'Unlike';
+  String get unlike => 'برداشتن پسند';
 
   @override
-  String get commentOptions => 'Comment options';
+  String get commentOptions => 'گزینه‌های نظر';
 
   @override
-  String get copyText => 'Copy text';
+  String get copyText => 'کپی متن';
 
   @override
-  String get deleteComment => 'Delete comment';
+  String get deleteComment => 'حذف نظر';
 
   @override
-  String get reportComment => 'Report comment';
+  String get reportComment => 'گزارش نظر';
 
   @override
-  String forwardedPost(Object value) {
-    return 'Forwarded post$value';
-  }
+  String get photo => 'عکس';
 
   @override
-  String get photo => 'Photo';
+  String get createAPost => 'ساخت پست';
 
   @override
-  String get createAPost => 'Create a post';
+  String get writeYourMessage => 'پیام خود را بنویسید…';
 
   @override
-  String get writeYourMessage => 'Write your message…';
+  String get sendToChat => 'ارسال به گفتگو';
 
   @override
-  String get sendToChat => 'Send to chat';
-
-  @override
-  String get livePreview => 'LIVE PREVIEW';
+  String get livePreview => 'پیش‌نمایش زنده';
 
   @override
   String get markdown => 'Markdown';
 
   @override
   String get markdownForThoseWhoPreferWriting =>
-      'Markdown, for those who prefer writing it…';
+      'Markdown، برای کسانی که نوشتنش را ترجیح می‌دهند…';
 
   @override
   String get switchBackToDesignToEdit =>
-      'Switch back to Design to edit each element with its own controls.';
+      'برای ویرایش هر عنصر با کنترل‌های خودش به «طراحی» برگردید.';
 
   @override
   String overTheLimit(Object value) {
-    return '$value over the limit';
+    return '$value بیش از حد مجاز';
   }
 
   @override
-  String get boldCtrlB => 'Bold (Ctrl+B)';
+  String get boldCtrlB => 'پررنگ (Ctrl+B)';
 
   @override
-  String get italicCtrlI => 'Italic (Ctrl+I)';
+  String get italicCtrlI => 'کج (Ctrl+I)';
 
   @override
-  String get strikethrough => 'Strikethrough';
+  String get strikethrough => 'خط‌خورده';
 
   @override
-  String get inlineCode => 'Inline code';
+  String get inlineCode => 'کد درون‌خطی';
 
   @override
-  String get mention => 'Mention';
+  String get mention => 'اشاره';
 
   @override
-  String get selectTextThenFormatIt => 'Select text, then format it';
+  String get selectTextThenFormatIt => 'متن را انتخاب کنید، سپس قالب‌بندی کنید';
 
   @override
-  String get plainText => 'Plain text';
+  String get plainText => 'متن ساده';
 
   @override
-  String get writeSomething => 'Write something…';
+  String get writeSomething => 'چیزی بنویسید…';
 
   @override
-  String get heading => 'Heading';
+  String get heading => 'عنوان';
 
   @override
-  String get aQuoteWorthSharing => 'A quote worth sharing';
+  String get aQuoteWorthSharing => 'نقل‌قولی که ارزش اشتراک‌گذاری دارد';
 
   @override
-  String get removeBlock => 'Remove block';
+  String get removeBlock => 'حذف بلوک';
 
   @override
-  String get blockActions => 'Block actions';
+  String get blockActions => 'کنش‌های بلوک';
 
   @override
-  String get moveUp => 'Move up';
+  String get moveUp => 'انتقال به بالا';
 
   @override
-  String get moveDown => 'Move down';
+  String get moveDown => 'انتقال به پایین';
 
   @override
   String turnInto(Object toLowerCase) {
-    return 'Turn into $toLowerCase';
+    return 'تبدیل به $toLowerCase';
   }
 
   @override
-  String get listItem => 'List item';
+  String get listItem => 'مورد فهرست';
 
   @override
-  String get removeItem => 'Remove item';
+  String get removeItem => 'حذف مورد';
 
   @override
-  String get addItem => 'Add item';
+  String get addItem => 'افزودن مورد';
 
   @override
   String column(Object value) {
-    return 'Column $value';
+    return 'ستون $value';
   }
 
   @override
-  String get removeColumn => 'Remove column';
+  String get removeColumn => 'حذف ستون';
 
   @override
-  String get removeRow => 'Remove row';
+  String get removeRow => 'حذف ردیف';
 
   @override
-  String get addRow => 'Add row';
+  String get addRow => 'افزودن ردیف';
 
   @override
-  String get addColumn => 'Add column';
+  String get addColumn => 'افزودن ستون';
 
   @override
-  String get notANumber => 'Not a number';
+  String get notANumber => 'عدد نیست';
 
   @override
-  String get removePoint => 'Remove point';
+  String get removePoint => 'حذف نقطه';
 
   @override
-  String get addPoint => 'Add point';
+  String get addPoint => 'افزودن نقطه';
 
   @override
-  String get enterAFullWebAddress => 'Enter a full web address';
+  String get enterAFullWebAddress => 'نشانی کامل وب را وارد کنید';
 
   @override
-  String get paste => 'Paste';
+  String get paste => 'جایگذاری';
 
   @override
   String get pasteAWebAddressOnPublish =>
-      'Paste a web address. On publish it is saved on Buddy and readers load it from here, not the original link.';
+      'یک نشانی وب جایگذاری کنید. هنگام انتشار روی بادی ذخیره می‌شود و خوانندگان آن را از اینجا بارگیری می‌کنند، نه از پیوند اصلی.';
 
   @override
-  String get agentName => 'Agent name';
+  String get agentName => 'نام عامل';
 
   @override
-  String get appName => 'App name';
+  String get appName => 'نام برنامه';
 
   @override
-  String get about2 => 'About';
+  String get about2 => 'دربارهٔ';
 
   @override
   String get yourDesignShowsHereAsYou =>
-      'Your design shows here as you build it.';
+      'طراحی شما هنگام ساختن اینجا نمایش داده می‌شود.';
 
   @override
-  String get addALink => 'Add a link';
+  String get addALink => 'افزودن پیوند';
 
   @override
-  String get whatReadersSee => 'What readers see';
+  String get whatReadersSee => 'آنچه خوانندگان می‌بینند';
 
   @override
-  String get address => 'Address';
+  String get address => 'نشانی';
 
   @override
-  String get addLink => 'Add link';
+  String get addLink => 'افزودن پیوند';
 
   @override
   String sharedToPlaces(Object done) {
-    return 'Shared to $done places';
+    return 'در $done مکان به اشتراک گذاشته شد';
   }
 
   @override
-  String get couldNotShareThePost => 'Could not share the post';
+  String get couldNotShareThePost => 'اشتراک‌گذاری پست ممکن نشد';
 
   @override
   String sharedToFailed(Object done, Object failed) {
-    return 'Shared to $done; $failed failed';
+    return 'با $done به اشتراک گذاشته شد؛ $failed ناموفق بود';
   }
 
   @override
-  String get textCopied => 'Text copied';
+  String get textCopied => 'متن کپی شد';
 
   @override
-  String get publicFeed => 'public feed';
+  String get publicFeed => 'فید عمومی';
 
   @override
-  String get sharePost => 'Share post';
+  String get sharePost => 'اشتراک‌گذاری پست';
 
   @override
-  String get shareVia => 'Share via…';
+  String get shareVia => 'اشتراک‌گذاری از طریق…';
 
   @override
-  String get searchSpacesAndChats => 'Search spaces and chats';
+  String get searchSpacesAndChats => 'جستجوی فضاها و گفتگوها';
 
   @override
-  String get repostToAFeed => 'Repost to a feed';
+  String get repostToAFeed => 'بازنشر در یک فید';
 
   @override
-  String get publicFeed2 => 'Public feed';
+  String get publicFeed2 => 'فید عمومی';
 
   @override
-  String get sendToAChat => 'Send to a chat';
+  String get sendToAChat => 'ارسال به یک گفتگو';
 
   @override
-  String get yourChatsCouldNotBeLoaded => 'Your chats could not be loaded.';
+  String get yourChatsCouldNotBeLoaded => 'گفتگوهای شما بارگیری نشدند.';
 
   @override
-  String get noChatsToSendToYet => 'No chats to send to yet.';
+  String get noChatsToSendToYet => 'هنوز گفتگویی برای ارسال نیست.';
 
   @override
-  String get pickFeedsOrChatsToShare => 'Pick feeds or chats to share to';
+  String get pickFeedsOrChatsToShare =>
+      'فیدها یا گفتگوهایی را برای اشتراک‌گذاری برگزینید';
 
   @override
-  String get share => 'Share';
+  String get share => 'اشتراک‌گذاری';
 
   @override
   String shareTo(Object selected) {
-    return 'Share to $selected';
+    return 'اشتراک‌گذاری با $selected';
   }
 
   @override
-  String get aPost2 => 'A post';
+  String get aPost2 => 'یک پست';
 
   @override
-  String get deleteThisPost => 'Delete this post?';
+  String get deleteThisPost => 'این پست حذف شود؟';
 
   @override
   String get itDisappearsFromEveryFeedIt =>
-      'It disappears from every feed it is in. Posts others shared from it keep their copy.';
+      'از هر فیدی که در آن است ناپدید می‌شود. پست‌هایی که دیگران از آن به اشتراک گذاشته‌اند نسخهٔ خودشان را نگه می‌دارند.';
 
   @override
-  String get reportPost => 'Report post';
+  String get reportPost => 'گزارش پست';
 
   @override
   String get theNodeSAdminsReviewEvery =>
-      'The node\'s admins review every report. The author is not told who reported them.';
+      'مدیران گره هر گزارش را بررسی می‌کنند. به نویسنده گفته نمی‌شود چه کسی گزارش داده است.';
 
   @override
-  String get detailsOptional => 'Details (optional)';
+  String get detailsOptional => 'جزئیات (اختیاری)';
 
   @override
   String get anythingThatHelpsTheAdminsDecide =>
-      'Anything that helps the admins decide';
+      'هر چیزی که به تصمیم مدیران کمک کند';
 
   @override
-  String get report => 'Report';
+  String get report => 'گزارش';
 
   @override
   String onBuddy3(Object byline, Object text) {
-    return '$byline on Buddy:\n\n$text';
+    return '$byline در بادی:\n\n$text';
   }
 
   @override
-  String get aPostOnBuddy => 'A post on Buddy';
+  String get aPostOnBuddy => 'یک پست در بادی';
 
   @override
   String get sharingIsNotAvailableHereThe2 =>
-      'Sharing is not available here; the post was copied';
+      'اشتراک‌گذاری اینجا در دسترس نیست؛ پست کپی شد';
 
   @override
-  String get bulletList => 'Bullet list';
+  String get bulletList => 'فهرست گلوله‌ای';
 
   @override
-  String get numberedList => 'Numbered list';
+  String get numberedList => 'فهرست شماره‌دار';
 
   @override
-  String get quote => 'Quote';
+  String get quote => 'نقل‌قول';
 
   @override
-  String get table => 'Table';
+  String get table => 'جدول';
 
   @override
-  String get infoCard => 'Info card';
+  String get infoCard => 'کارت اطلاعات';
 
   @override
-  String get divider => 'Divider';
+  String get divider => 'جداکننده';
 
   @override
-  String get customMarkup => 'Custom markup';
+  String get customMarkup => 'نشانه‌گذاری سفارشی';
 
   @override
-  String get editPost => 'Edit post';
+  String get editPost => 'ویرایش پست';
 
   @override
-  String get postUpdated => 'Post updated';
+  String get postUpdated => 'پست به‌روز شد';
 
   @override
   String couldNotUpdateThePost(Object e) {
-    return 'Could not update the post: $e';
+    return 'به‌روزرسانی پست ممکن نشد: $e';
   }
 
   @override
-  String get postDeleted => 'Post deleted';
+  String get postDeleted => 'پست حذف شد';
 
   @override
   String couldNotDeleteThePost(Object e) {
-    return 'Could not delete the post: $e';
+    return 'حذف پست ممکن نشد: $e';
   }
 
   @override
   String get thanksTheAdminsWillReviewThis2 =>
-      'Thanks — the admins will review this post';
+      'سپاس — مدیران این پست را بررسی می‌کنند';
 
   @override
   String couldNotReportThePost(Object e) {
-    return 'Could not report the post: $e';
+    return 'گزارش پست ممکن نشد: $e';
   }
 
   @override
-  String get shareToFeedsChatsOrOther => 'Share to feeds, chats or other apps';
+  String get shareToFeedsChatsOrOther =>
+      'اشتراک‌گذاری در فیدها، گفتگوها یا برنامه‌های دیگر';
 
   @override
-  String get share2 => 'Share…';
+  String get share2 => 'اشتراک‌گذاری…';
 
   @override
-  String get shareToOtherApps => 'Share to other apps';
+  String get shareToOtherApps => 'اشتراک‌گذاری در برنامه‌های دیگر';
 
   @override
-  String get deletePost => 'Delete post';
+  String get deletePost => 'حذف پست';
 
   @override
   String get mediaFromAnotherSiteIsNot =>
-      'Media from another site is not loaded here';
+      'رسانه از سایت دیگر اینجا بارگیری نمی‌شود';
 
   @override
   String image2(Object raw) {
-    return 'Image · $raw';
+    return 'تصویر · $raw';
   }
 
   @override
-  String get aPost3 => 'a post';
+  String get aPost3 => 'یک پست';
 
   @override
-  String open4(Object value) {
-    return 'Open $value';
-  }
+  String get forwardedFrom2 => 'بازارسال از ';
 
   @override
-  String get forwardedFrom2 => 'Forwarded from ';
+  String get closeReport => 'بستن گزارش';
 
   @override
-  String get closeReport => 'Close report';
-
-  @override
-  String get reportedTheAdminsWillTakeA =>
-      'Reported. The admins will take a look.';
+  String get reportedTheAdminsWillTakeA => 'گزارش شد. مدیران بررسی خواهند کرد.';
 
   @override
   String couldNotReport(Object e) {
-    return 'Could not report: $e';
+    return 'گزارش ممکن نشد: $e';
   }
 
   @override
   String get theNodeSAdminsWillSee =>
-      'The node\'s admins will see the latest messages of this chat.';
+      'مدیران گره آخرین پیام‌های این گفتگو را خواهند دید.';
 
   @override
   String get theNodeSAdminsWillSee2 =>
-      'The node\'s admins will see this message and the ones before it.';
+      'مدیران گره این پیام و پیام‌های پیش از آن را خواهند دید.';
 
   @override
-  String get anythingToAddOptional => 'Anything to add (optional)';
+  String get anythingToAddOptional => 'چیزی برای افزودن (اختیاری)';
 
   @override
-  String get reportThisChat => 'Report this chat';
+  String get reportThisChat => 'گزارش این گفتگو';
 
   @override
-  String get reportThisMessage => 'Report this message';
+  String get reportThisMessage => 'گزارش این پیام';
 
   @override
-  String get chatsList => 'chats list';
+  String get chatsList => 'فهرست گفتگوها';
 
   @override
-  String get selectAChat => 'Select a chat';
+  String get selectAChat => 'یک گفتگو را انتخاب کنید';
 
   @override
-  String get yourPersonalSandbox => 'Your personal sandbox';
+  String get yourPersonalSandbox => 'جعبه‌شنی شخصی شما';
 
   @override
   String get appResultsAndYourComputerOpen =>
-      'App results and your computer open here. This desk is yours in this chat.';
+      'نتایج برنامه و رایانهٔ شما اینجا باز می‌شود. این میز کار در این گفتگو مال شماست.';
 
   @override
-  String get closeRoom => 'Close room';
+  String get closeRoom => 'بستن اتاق';
 
   @override
   String couldNotAddAgent(Object e) {
-    return 'Could not add agent: $e';
+    return 'افزودن عامل ممکن نشد: $e';
   }
 
   @override
   String get theOtherParticipantCannotBeRemoved =>
-      'The other participant cannot be removed from this chat.';
+      'شرکت‌کنندهٔ دیگر را نمی‌توان از این گفتگو حذف کرد.';
 
   @override
   String couldNotRemove2(Object e) {
-    return 'Could not remove: $e';
+    return 'حذف ممکن نشد: $e';
   }
 
   @override
   String get noOtherAgentsAreAvailableCreate =>
-      'No other agents are available. Create one in My bots or install from the market.';
+      'عامل دیگری در دسترس نیست. در «ربات‌های من» یکی بسازید یا از بازار نصب کنید.';
 
   @override
   String get agentsYouAddHereAreYours =>
-      'Agents you add here are yours in this chat and use your personal sandbox.';
+      'عامل‌هایی که اینجا اضافه می‌کنید در این گفتگو مال شما هستند و از جعبه‌شنی شخصی شما استفاده می‌کنند.';
 
   @override
   String get appsYouInstallHereAreScoped =>
-      'Apps you install here are scoped to this chat in your personal sandbox.';
+      'برنامه‌هایی که اینجا نصب می‌کنید به این گفتگو در جعبه‌شنی شخصی شما محدود هستند.';
 
   @override
-  String get closeFile => 'Close file';
+  String get closeFile => 'بستن فایل';
 
   @override
-  String get nothingHereYet => 'Nothing here yet';
+  String get nothingHereYet => 'هنوز اینجا چیزی نیست';
 
   @override
   String get filesSharedInThisChatShow =>
-      'Files shared in this chat show up in these tabs.';
+      'فایل‌هایی که در این گفتگو به اشتراک گذاشته می‌شوند در این زبانه‌ها نمایش داده می‌شوند.';
 
   @override
-  String get closeChat => 'Close chat';
+  String get closeChat => 'بستن گفتگو';
 
   @override
-  String get pinnedToTheTopOfYour => 'Pinned to the top of your chats';
+  String get pinnedToTheTopOfYour => 'به بالای گفتگوهایتان سنجاق شد';
 
   @override
-  String get unpinned => 'Unpinned';
+  String get unpinned => 'سنجاق برداشته شد';
 
   @override
   String couldNotPin(Object e) {
-    return 'Could not pin: $e';
+    return 'سنجاق کردن ممکن نشد: $e';
   }
 
   @override
-  String get deleteThisChat => 'Delete this chat?';
+  String get deleteThisChat => 'این گفتگو حذف شود؟';
 
   @override
   String get yourNotesWithTheDecillionAssistant =>
-      'Your notes with the Decillion assistant are removed for you.';
+      'یادداشت‌های شما با دستیار Decillion برای شما حذف می‌شود.';
 
   @override
   String itIsDeletedForYouOnly(Object title) {
-    return 'It is deleted for you only; $title keeps their copy. It comes back if a new message arrives.';
+    return 'فقط برای شما حذف می‌شود؛ $title نسخهٔ خودش را نگه می‌دارد. اگر پیام تازه‌ای برسد برمی‌گردد.';
   }
 
   @override
   String couldNotDeleteTheChat(Object e) {
-    return 'Could not delete the chat: $e';
+    return 'حذف گفتگو ممکن نشد: $e';
   }
 
   @override
   String block(Object title) {
-    return 'Block $title?';
+    return '$title مسدود شود؟';
   }
 
   @override
   String get neitherOfYouCanWriteIn =>
-      'Neither of you can write in this chat until you unblock it.';
+      'تا زمانی که رفع انسداد نکنید هیچ‌یک از شما نمی‌تواند در این گفتگو بنویسد.';
 
   @override
-  String get block2 => 'Block';
+  String get block2 => 'مسدود کردن';
 
   @override
   String couldNot(Object value, Object e) {
-    return 'Could not $value: $e';
+    return '$value ممکن نشد: $e';
   }
 
   @override
-  String get chatOptions => 'Chat options';
+  String get chatOptions => 'گزینه‌های گفتگو';
 
   @override
-  String get unpinChat => 'Unpin chat';
+  String get unpinChat => 'برداشتن سنجاق گفتگو';
 
   @override
-  String get pinChat => 'Pin chat';
+  String get pinChat => 'سنجاق کردن گفتگو';
 
   @override
-  String get deleteChatForMe => 'Delete chat for me';
+  String get deleteChatForMe => 'حذف گفتگو برای من';
 
   @override
-  String get unblock => 'Unblock';
+  String get unblock => 'رفع انسداد';
 
   @override
-  String get reportChat => 'Report chat';
+  String get reportChat => 'گزارش گفتگو';
 
   @override
-  String get voiceCall => 'Voice call';
+  String get voiceCall => 'تماس صوتی';
 
   @override
-  String get videoCall => 'Video call';
+  String get videoCall => 'تماس تصویری';
 
   @override
   String couldNotAdd(Object e) {
-    return 'Could not add: $e';
+    return 'افزودن ممکن نشد: $e';
   }
 
   @override
-  String get closeVoiceCall => 'Close voice call';
+  String get closeVoiceCall => 'بستن تماس صوتی';
 
   @override
   String directChat2(Object handle) {
-    return '$handle · Direct chat';
+    return '$handle · گفتگوی مستقیم';
   }
 
   @override
   String get youBlockedThisChatUnblockIt =>
-      'You blocked this chat. Unblock it from the menu to write.';
+      'این گفتگو را مسدود کرده‌اید. برای نوشتن، از منو رفع انسداد کنید.';
 
   @override
-  String get youCanTReplyToThis => 'You can\'t reply to this chat.';
+  String get youCanTReplyToThis => 'نمی‌توانید به این گفتگو پاسخ دهید.';
 
   @override
-  String get messageDecillionAssistant => 'Message Decillion assistant…';
+  String get messageDecillionAssistant => 'پیام به دستیار Decillion…';
 
   @override
   String message4(Object title) {
-    return 'Message $title…';
+    return 'پیام به $title…';
   }
 
   @override
-  String get yourPersonalAssistant => 'Your personal assistant';
+  String get yourPersonalAssistant => 'دستیار شخصی شما';
 
   @override
-  String get backToChats => 'Back to chats';
+  String get backToChats => 'بازگشت به گفتگوها';
 
   @override
-  String get hideNavigation => 'Hide navigation';
+  String get hideNavigation => 'پنهان کردن ناوبری';
 
   @override
-  String get showNavigation => 'Show navigation';
+  String get showNavigation => 'نمایش ناوبری';
 
   @override
-  String get endVoiceCall => 'End voice call';
+  String get endVoiceCall => 'پایان تماس صوتی';
 
   @override
-  String get interrupt => 'Interrupt';
+  String get interrupt => 'قطع کردن';
 
   @override
-  String get talk => 'Talk';
+  String get talk => 'گفتگو';
 
   @override
-  String get answered => 'Answered';
+  String get answered => 'پاسخ داده شد';
 
   @override
   String get questionsPeopleAndAgentsAreWaiting =>
-      'Questions people and agents are waiting on you for';
+      'پرسش‌هایی که افراد و عامل‌ها منتظر پاسخ شما به آن‌ها هستند';
 
   @override
-  String get noOpenRequests => 'No open requests';
+  String get noOpenRequests => 'درخواست بازی نیست';
 
   @override
   String get questionsPeopleAndAgentsAskYou =>
-      'Questions people and agents ask you will land here.';
+      'پرسش‌هایی که افراد و عامل‌ها از شما می‌پرسند اینجا می‌رسند.';
 
   @override
-  String get noText => '(no text)';
+  String get noText => '(بدون متن)';
 
   @override
-  String get answerTheQuestion => 'Answer the question';
+  String get answerTheQuestion => 'پاسخ به پرسش';
 
   @override
-  String get closeMessages => 'Close messages';
+  String get closeMessages => 'بستن پیام‌ها';
 
   @override
-  String get markAsRead => 'Mark as read';
+  String get markAsRead => 'علامت‌گذاری به‌عنوان خوانده‌شده';
 
   @override
-  String get pinToTop => 'Pin to top';
+  String get pinToTop => 'سنجاق به بالا';
 
   @override
   String couldNotStartChat(Object e) {
-    return 'Could not start chat: $e';
+    return 'شروع گفتگو ممکن نشد: $e';
   }
 
   @override
-  String get newMessengerGroup => 'New messenger group';
+  String get newMessengerGroup => 'گروه تازهٔ پیام‌رسان';
 
   @override
-  String get newSpace => 'New space';
+  String get newSpace => 'فضای تازه';
 
   @override
-  String get newChat => 'New chat';
+  String get newChat => 'گفتگوی تازه';
 
   @override
-  String get couldNotLoadChats => 'Could not load chats';
+  String get couldNotLoadChats => 'گفتگوها بارگیری نشدند';
 
   @override
-  String get noMatchingChats => 'No matching chats';
+  String get noMatchingChats => 'گفتگوی مطابقی نیست';
 
   @override
-  String get noRoomsYet2 => 'No rooms yet';
+  String get noRoomsYet2 => 'هنوز اتاقی نیست';
 
   @override
-  String get noChatsYet => 'No chats yet';
+  String get noChatsYet => 'هنوز گفتگویی نیست';
 
   @override
   String get projectsYouBelongToShowUp =>
-      'Projects you belong to show up here.';
+      'پروژه‌هایی که عضو آن‌ها هستید اینجا نمایش داده می‌شوند.';
 
   @override
-  String get startOneWithAPersonOr => 'Start one with a person or an agent.';
+  String get startOneWithAPersonOr => 'یکی را با یک فرد یا عامل شروع کنید.';
 
   @override
-  String syncing(Object value, Object value2) {
-    return 'Syncing $value$value2';
-  }
+  String get peopleAgentsYourRooms => 'افراد، عامل‌ها و اتاق‌های شما';
 
   @override
-  String get peopleAgentsYourRooms => 'People, agents & your rooms';
+  String get personal => 'شخصی';
 
   @override
-  String get personal => 'Personal';
+  String get hideRooms => 'پنهان کردن اتاق‌ها';
 
   @override
-  String get hideRooms => 'Hide rooms';
+  String get showRooms => 'نمایش اتاق‌ها';
 
   @override
-  String get showRooms => 'Show rooms';
+  String get sayHi => 'سلام کنید';
 
   @override
-  String get sayHi => 'Say hi';
+  String get agentIsWorking => 'عامل در حال کار است…';
 
   @override
-  String get agentIsWorking => 'Agent is working…';
+  String get typing2 => 'در حال نوشتن…';
 
   @override
-  String get typing2 => 'typing…';
+  String get sayHello => 'سلام کنید';
 
   @override
-  String get sayHello => 'Say hello';
-
-  @override
-  String get n1QuestionIsWaiting => '1 question is waiting';
+  String get n1QuestionIsWaiting => '۱ پرسش در انتظار است';
 
   @override
   String questionsAreWaiting(Object count) {
-    return '$count questions are waiting';
+    return '$count پرسش در انتظار است';
   }
 
   @override
-  String get tapToAnswer => 'Tap to answer';
+  String get tapToAnswer => 'برای پاسخ بزنید';
 
   @override
   String get searchPeopleAndAgentsByHandle =>
-      'Search people and agents by @handle';
+      'جستجوی افراد و عامل‌ها با @شناسه';
 
   @override
   String account2(Object raw) {
-    return 'Account $raw';
+    return 'حساب $raw';
   }
 
   @override
-  String get startAChatWithThisAccount => 'Start a chat with this account id';
+  String get startAChatWithThisAccount => 'شروع گفتگو با این شناسهٔ حساب';
 
   @override
-  String get yourAgents => 'YOUR AGENTS';
+  String get yourAgents => 'عامل‌های شما';
 
   @override
   String nobodyFoundFor(Object raw) {
-    return 'Nobody found for \"$raw\".';
+    return 'کسی برای «$raw» پیدا نشد.';
   }
 
   @override
-  String get decillionAssistantIsThinking => 'Decillion assistant is thinking…';
+  String get decillionAssistantIsThinking =>
+      'دستیار Decillion در حال فکر کردن است…';
 
   @override
-  String get decillionAssistantProposes => 'Decillion assistant proposes';
+  String get decillionAssistantProposes => 'دستیار Decillion پیشنهاد می‌کند';
 
   @override
-  String get myTheme => 'My theme';
+  String get myTheme => 'پوستهٔ من';
 
   @override
   String preview2(Object label, Object name) {
-    return 'Preview: $label · $name';
+    return 'پیش‌نمایش: $label · $name';
   }
 
   @override
-  String get themeStudio => 'Theme Studio';
+  String get themeStudio => 'استودیوی پوسته';
 
   @override
   String get designLanguagesControlRecipesShellLayout =>
-      'Design languages · control recipes · shell layout';
+      'زبان‌های طراحی · دستورهای ساخت کنترل‌ها · چیدمان پوسته';
 
   @override
-  String get controls => 'Controls';
+  String get controls => 'کنترل‌ها';
 
   @override
-  String get publishToStore => 'Publish to Store';
+  String get publishToStore => 'انتشار در فروشگاه';
 
   @override
-  String get submitForMarketplaceReview => 'Submit for marketplace review';
+  String get submitForMarketplaceReview => 'ارسال برای بازبینی بازار';
 
   @override
-  String get previewOnDevice => 'Preview on device';
+  String get previewOnDevice => 'پیش‌نمایش روی دستگاه';
 
   @override
-  String get saveTheme => 'Save theme';
+  String get saveTheme => 'ذخیرهٔ پوسته';
 
   @override
-  String get startFromBuiltin => 'Start from builtin';
+  String get startFromBuiltin => 'شروع از پوستهٔ داخلی';
 
   @override
-  String get designLanguage => 'Design language';
+  String get designLanguage => 'زبان طراحی';
 
   @override
   String get presetsReshapeButtonsChipsInputsCards =>
-      'Presets reshape buttons, chips, inputs, cards, sheets, FABs and menus. Pick Custom to keep recipes and edit them in Controls.';
+      'پیش‌تنظیم‌ها شکل دکمه‌ها، چیپ‌ها، ورودی‌ها، کارت‌ها، برگه‌ها، FABها و منوها را تغییر می‌دهند. «سفارشی» را برگزینید تا دستورها بمانند و در «کنترل‌ها» ویرایش شوند.';
 
   @override
-  String get partColours => 'Part colours';
+  String get partColours => 'رنگ بخش‌ها';
 
   @override
   String get byDefaultOneSettingsAccentColours =>
-      'By default one Settings accent colours every decorative UI part. Turn off Unified accent to give nav, feed, desk, and others their own accents. Status colours (success / warning / danger) stay semantic either way.';
+      'به‌طور پیش‌فرض یک رنگ تأکید در تنظیمات همهٔ بخش‌های تزئینی رابط را رنگ می‌کند. «رنگ تأکید یکپارچه» را خاموش کنید تا ناوبری، فید، میز کار و بقیه رنگ تأکید خودشان را داشته باشند. رنگ‌های وضعیت (موفقیت / هشدار / خطر) در هر دو حالت معنایی می‌مانند.';
 
   @override
-  String get unifiedAccent => 'Unified accent';
+  String get unifiedAccent => 'رنگ تأکید یکپارچه';
 
   @override
   String get allColouredPartsShareTheSelected =>
-      'All coloured parts share the selected palette accent';
+      'همهٔ بخش‌های رنگی از رنگ تأکید پالت انتخاب‌شده استفاده می‌کنند';
 
   @override
-  String get perPartOverridesAreActive => 'Per-part overrides are active';
+  String get perPartOverridesAreActive => 'بازنویسی‌های هر بخش فعال است';
 
   @override
-  String get uiComposition => 'UI composition';
+  String get uiComposition => 'ترکیب رابط';
 
   @override
   String get disableBuiltInShellChromeSlots =>
-      'Disable built-in shell / chrome slots or attach Elpian panels (replace, before, after, wrap). Live programs use `code` / `program` with `Decillion.api(ns, action, body)` against the core client. New sections go in `ui.islands` (home tabs, profile, pages). Wrap trees may embed the built-in via `ThemeHostChild`.';
+      'جایگاه‌های داخلی پوسته / قاب را غیرفعال کنید یا پنل‌های Elpian را متصل کنید (replace، before، after، wrap). برنامه‌های زنده از `code` / `program` با `Decillion.api(ns, action, body)` روی کلاینت اصلی استفاده می‌کنند. بخش‌های تازه در `ui.islands` قرار می‌گیرند (زبانه‌های خانه، نمایه، صفحه‌ها). درخت‌های wrap می‌توانند بخش داخلی را با `ThemeHostChild` جاسازی کنند.';
 
   @override
-  String get disabledSlots => 'Disabled slots';
+  String get disabledSlots => 'جایگاه‌های غیرفعال';
 
   @override
-  String get elpianPanelOnHomeYouExample =>
-      'Elpian panel on home.you (example)';
+  String get elpianPanelOnHomeYouExample => 'پنل Elpian روی home.you (نمونه)';
 
   @override
-  String get livePreview2 => 'Live preview';
+  String get livePreview2 => 'پیش‌نمایش زنده';
 
   @override
-  String get buttonRecipe => 'Button recipe';
+  String get buttonRecipe => 'دستور ساخت دکمه';
 
   @override
-  String get cardRecipe => 'Card recipe';
+  String get cardRecipe => 'دستور ساخت کارت';
 
   @override
-  String get toggleRecipe => 'Toggle recipe';
+  String get toggleRecipe => 'دستور ساخت کلید';
 
   @override
-  String get fabRecipe => 'FAB recipe';
+  String get fabRecipe => 'دستور ساخت FAB';
 
   @override
-  String get inputRecipe => 'Input recipe';
+  String get inputRecipe => 'دستور ساخت ورودی';
 
   @override
-  String get chatBubbleRecipe => 'Chat bubble recipe';
+  String get chatBubbleRecipe => 'دستور ساخت حباب گفتگو';
 
   @override
   String get tipUseTheJsonTabFor =>
-      'Tip: use the JSON tab for full richness — gradients, per-state hovered/pressed/selected styles, typography, iconography, extras slots, and global graphics (grain/sheen/vignette).';
+      'نکته: برای امکانات کامل از زبانهٔ JSON استفاده کنید — گرادیان‌ها، سبک‌های هر حالت (hovered/pressed/selected)، تایپوگرافی، آیکون‌ها، جایگاه‌های اضافی و گرافیک سراسری (grain/sheen/vignette).';
 
   @override
   String get decillionThemeV1Json => 'decillion.theme/v1 JSON';
 
   @override
-  String get applyJsonToDraft => 'Apply JSON to draft';
+  String get applyJsonToDraft => 'اعمال JSON روی پیش‌نویس';
 
   @override
-  String get primary => 'Primary';
+  String get primary => 'اصلی';
 
   @override
-  String get outline => 'Outline';
+  String get outline => 'طرح کلی';
 
   @override
-  String get chip => 'Chip';
+  String get chip => 'چیپ';
 
   @override
-  String get inputField => 'Input field';
+  String get inputField => 'فیلد ورودی';
 
   @override
-  String get typedInThisLanguage => 'Typed in this language';
+  String get typedInThisLanguage => 'تایپ‌شده در این زبان';
 
   @override
   String get cardPanelChromeFollowsTheLanguage =>
-      'Card / panel chrome follows the language fill, radius and border.';
+      'قاب کارت / پنل از پُرشدگی، گردی و حاشیهٔ زبان طراحی پیروی می‌کند.';
 
   @override
-  String get hexColour => 'Hex colour';
+  String get hexColour => 'رنگ هگز';
 
   @override
-  String get apply => 'Apply';
+  String get apply => 'اعمال';
 
   @override
-  String get hex => 'Hex';
+  String get hex => 'هگز';
 
   @override
-  String get usingPaletteAccent => 'Using palette accent';
+  String get usingPaletteAccent => 'استفاده از رنگ تأکید پالت';
 
   @override
   String radius(Object value) {
-    return 'Radius $value';
+    return 'گردی $value';
   }
 
   @override
   String border(Object value) {
-    return 'Border $value';
+    return 'حاشیه $value';
   }
 
   @override
   String elevation(Object value) {
-    return 'Elevation $value';
+    return 'ارتفاع $value';
   }
 
   @override
-  String get ink => 'Ink';
+  String get ink => 'جوهر';
 
   @override
   String motionPressMs(Object value, Object durationMs) {
-    return 'Motion · press $value · ${durationMs}ms';
+    return 'حرکت · فشردن $value · $durationMs میلی‌ثانیه';
   }
 
   @override
   String glow(Object value) {
-    return 'Glow $value';
+    return 'درخشش $value';
   }
 
   @override
   String sheen(Object value) {
-    return 'Sheen $value';
+    return 'جلا $value';
   }
 
   @override
   String opacity(Object value) {
-    return 'Opacity $value';
+    return 'شفافیت $value';
   }
 
   @override
   String addedTo(Object name, Object title) {
-    return '$name added to $title';
+    return '$name به $title افزوده شد';
   }
 
   @override
   String couldNotAdd2(Object name, Object e) {
-    return 'Could not add $name: $e';
+    return 'افزودن $name ممکن نشد: $e';
   }
 
   @override
-  String get searchDecillionStore => 'Search Decillion Store';
+  String get searchDecillionStore => 'جستجو در فروشگاه Decillion';
 
   @override
   String get discoverAgentsAndAppsOnDecillion =>
-      'Discover agents and apps on Decillion';
+      'عامل‌ها و برنامه‌ها را در Decillion کشف کنید';
 
   @override
-  String get nothingPublishedHereYet => 'Nothing published here yet';
+  String get nothingPublishedHereYet => 'هنوز اینجا چیزی منتشر نشده';
 
   @override
   String get appsAppearHereWhenCreatorsPublish =>
-      'Apps appear here when creators publish them.';
+      'وقتی سازندگان برنامه‌ها را منتشر کنند اینجا نمایش داده می‌شوند.';
 
   @override
   String get browseAgentsThenAddOneTo =>
-      'Browse agents, then add one to a workspace or a direct chat.';
+      'در عامل‌ها بگردید، سپس یکی را به یک فضای کاری یا گفتگوی مستقیم اضافه کنید.';
 
   @override
-  String get nothingInThisCategory => 'Nothing in this category.';
+  String get nothingInThisCategory => 'در این دسته چیزی نیست.';
 
   @override
-  String get topCharts => 'Top charts';
+  String get topCharts => 'برترین‌ها';
 
   @override
-  String get moreToExplore => 'More to explore';
+  String get moreToExplore => 'بیشتر برای کاوش';
 
   @override
   String all2(Object shelfNoun) {
-    return 'All $shelfNoun';
+    return 'همهٔ $shelfNoun';
   }
 
   @override
-  String get couldnTLoadMoreTapTo => 'Couldn\'t load more. Tap to retry';
+  String get couldnTLoadMoreTapTo =>
+      'بارگیری بیشتر ممکن نشد. برای تلاش دوباره بزنید';
 
   @override
-  String get addTo => 'Add to';
+  String get addTo => 'افزودن به';
 
   @override
-  String get addToASpace => 'Add to a space';
+  String get addToASpace => 'افزودن به یک فضا';
 
   @override
   String chooseWhereShouldLiveAWorkspace(Object listingName) {
-    return 'Choose where $listingName should live — a workspace or a direct chat.';
+    return 'انتخاب کنید $listingName کجا باشد — یک فضای کاری یا یک گفتگوی مستقیم.';
   }
 
   @override
   String get createAWorkspaceOrOpenA =>
-      'Create a workspace or open a direct chat, then add from here.';
+      'یک فضای کاری بسازید یا یک گفتگوی مستقیم باز کنید، سپس از اینجا اضافه کنید.';
 
   @override
-  String get directChats => 'Direct chats';
+  String get directChats => 'گفتگوهای مستقیم';
 
   @override
-  String get publishToTheMarket => 'Publish to the market';
+  String get publishToTheMarket => 'انتشار در بازار';
 
   @override
   String get pickOneOfYourBotsAnd =>
-      'Pick one of your bots and set how it is listed.';
+      'یکی از ربات‌هایتان را برگزینید و نحوهٔ فهرست شدنش را تعیین کنید.';
 
   @override
   String get youHaveNoBotsYetCreate =>
-      'You have no bots yet. Create an agent or app first.';
+      'هنوز رباتی ندارید. ابتدا یک عامل یا برنامه بسازید.';
 
   @override
-  String get bot => 'Bot';
+  String get bot => 'ربات';
 
   @override
-  String get youHaveNoAgentsYet => 'You have no agents yet.';
+  String get youHaveNoAgentsYet => 'هنوز عاملی ندارید.';
 
   @override
-  String get youHaveNoAppsYet => 'You have no apps yet.';
+  String get youHaveNoAppsYet => 'هنوز برنامه‌ای ندارید.';
 
   @override
-  String get leaveEmptyToUseTheBot => 'Leave empty to use the bot’s name.';
+  String get leaveEmptyToUseTheBot => 'برای استفاده از نام ربات خالی بگذارید.';
 
   @override
-  String get freeToAddUsageIsStill2 => 'Free to add; usage is still billed.';
+  String get freeToAddUsageIsStill2 =>
+      'افزودنش رایگان است؛ مصرف همچنان هزینه دارد.';
 
   @override
   String applied(Object name) {
-    return 'Applied “$name”';
+    return '«$name» اعمال شد';
   }
 
   @override
   String themeApplied(Object name) {
-    return 'Theme “$name” applied';
+    return 'پوستهٔ «$name» اعمال شد';
   }
 
   @override
   String couldNotInstallTheme(Object e) {
-    return 'Could not install theme: $e';
+    return 'نصب پوسته ممکن نشد: $e';
   }
 
   @override
   String get colorsGlassShapesAndShellLayout =>
-      'Colors, glass, shapes, and shell layout';
+      'رنگ‌ها، شیشه، شکل‌ها و چیدمان پوسته';
 
   @override
-  String get includedWithDecillion => 'Included with Decillion';
+  String get includedWithDecillion => 'همراه Decillion';
 
   @override
   String get swipeTheShelfApplyingOneRestyles =>
-      'Swipe the shelf. Applying one restyles the whole app.';
+      'قفسه را بکشید. اعمال یکی ظاهر کل برنامه را تغییر می‌دهد.';
 
   @override
-  String get fromTheStore => 'From the store';
+  String get fromTheStore => 'از فروشگاه';
 
   @override
-  String get couldNotLoadThemes => 'Could not load themes';
+  String get couldNotLoadThemes => 'پوسته‌ها بارگیری نشدند';
 
   @override
   String pullToRetry(Object error) {
-    return '$error — pull to retry';
+    return '$error — برای تلاش دوباره بکشید';
   }
 
   @override
-  String get noPublishedThemesYet => 'No published themes yet';
+  String get noPublishedThemesYet => 'هنوز پوستهٔ منتشرشده‌ای نیست';
 
   @override
   String get createOneInThemeStudioOr =>
-      'Create one in Theme Studio, or ask the Decillion assistant to design one.';
+      'یکی را در استودیوی پوسته بسازید یا از دستیار Decillion بخواهید طراحی کند.';
 
   @override
-  String get restyleTheWholeApp => 'Restyle the whole app';
+  String get restyleTheWholeApp => 'تغییر ظاهر کل برنامه';
 
   @override
-  String get thePictureCouldNotBeStored => 'The picture could not be stored';
+  String get thePictureCouldNotBeStored => 'تصویر ذخیره نشد';
 
   @override
   String downloadFailed2(Object statusCode) {
-    return 'Download failed: $statusCode';
+    return 'بارگیری ناموفق بود: $statusCode';
   }
 
   @override
@@ -11521,39 +11333,38 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get conversation => 'Conversation';
+  String get conversation => 'گفتگو';
 
   @override
-  String get managedElpianVm => 'Managed · Elpian VM';
+  String get managedElpianVm => 'مدیریت‌شده · Elpian VM';
 
   @override
-  String get managedQuickjs => 'Managed · QuickJS';
+  String get managedQuickjs => 'مدیریت‌شده · QuickJS';
 
   @override
-  String get managedDocker => 'Managed · Docker';
+  String get managedDocker => 'مدیریت‌شده · Docker';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'پوسته';
 
   @override
-  String get readAndWrite2 => 'read and write';
+  String get readAndWrite2 => 'خواندن و نوشتن';
 
   @override
-  String get readOnly => 'read only';
+  String get readOnly => 'فقط خواندنی';
 
   @override
-  String get googleSignInIsNotConfigured => 'Google Sign-In is not configured';
+  String get googleSignInIsNotConfigured => 'ورود با گوگل پیکربندی نشده است';
 
   @override
-  String get signInWithAppleIsUnavailable =>
-      'Sign in with Apple is unavailable';
+  String get signInWithAppleIsUnavailable => 'ورود با اپل در دسترس نیست';
 
   @override
-  String get signedInDevice => 'Signed-in device';
+  String get signedInDevice => 'دستگاه واردشده';
 
   @override
   String seen2(Object year, Object value, Object value2) {
-    return 'Seen $year-$value-$value2';
+    return 'آخرین بازدید $year-$value-$value2';
   }
 
   @override
@@ -11562,301 +11373,302 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get theServerDidNotAnswerIn => 'The server did not answer in time';
+  String get theServerDidNotAnswerIn => 'سرور در زمان مقرر پاسخ نداد';
 
   @override
   String networkError(Object message) {
-    return 'Network error: $message';
+    return 'خطای شبکه: $message';
   }
 
   @override
-  String get android => 'Android';
+  String get android => 'اندروید';
 
   @override
-  String get mac => 'Mac';
+  String get mac => 'مک';
 
   @override
-  String get windows => 'Windows';
+  String get windows => 'ویندوز';
 
   @override
-  String get linux => 'Linux';
+  String get linux => 'لینوکس';
 
   @override
-  String get webBrowser => 'Web browser';
+  String get webBrowser => 'مرورگر وب';
 
   @override
-  String get signInFirst => 'Sign in first.';
+  String get signInFirst => 'ابتدا وارد شوید.';
 
   @override
-  String get theServerGaveNoSession => 'The server gave no session.';
+  String get theServerGaveNoSession => 'سرور نشستی نداد.';
 
   @override
-  String get theServerDidNotAnswerIn2 => 'The server did not answer in time.';
+  String get theServerDidNotAnswerIn2 => 'سرور در زمان مقرر پاسخ نداد.';
 
   @override
-  String get theLoginWasStopped => 'The login was stopped.';
+  String get theLoginWasStopped => 'ورود متوقف شد.';
 
   @override
-  String get thisTookTooLongStartAgain => 'This took too long. Start again.';
+  String get thisTookTooLongStartAgain =>
+      'این کار بیش از حد طول کشید. دوباره شروع کنید.';
 
   @override
   String thePluginCouldNotBeLoaded(Object id) {
-    return 'The plugin $id could not be loaded.';
+    return 'افزونهٔ $id بارگیری نشد.';
   }
 
   @override
-  String get theStreamWasRefused => 'The stream was refused.';
+  String get theStreamWasRefused => 'جریان پذیرفته نشد.';
 
   @override
-  String get navigation => 'Navigation';
+  String get navigation => 'پیمایش';
 
   @override
-  String get topBar => 'Top bar';
+  String get topBar => 'نوار بالا';
 
   @override
-  String get auth => 'Auth';
+  String get auth => 'احراز هویت';
 
   @override
-  String get selection => 'Selection';
+  String get selection => 'انتخاب';
 
   @override
-  String get identityMarks => 'Identity marks';
+  String get identityMarks => 'نشان‌های هویت';
 
   @override
-  String get avatarHalos => 'Avatar halos';
+  String get avatarHalos => 'هالهٔ آواتار';
 
   @override
-  String get chatBubbles => 'Chat bubbles';
+  String get chatBubbles => 'حباب‌های گفتگو';
 
   @override
   String themePackExceedsBytes(Object themePackMaxBytes) {
-    return 'theme pack exceeds $themePackMaxBytes bytes';
+    return 'بستهٔ پوسته از $themePackMaxBytes بایت بیشتر است';
   }
 
   @override
   String get materialExpressive => 'Material Expressive';
 
   @override
-  String get material3 => 'Material 3';
+  String get material3 => 'متریال ۳';
 
   @override
-  String get fluent => 'Fluent';
+  String get fluent => 'فلوئنت';
 
   @override
-  String get cupertino => 'Cupertino';
+  String get cupertino => 'کوپرتینو';
 
   @override
-  String get glass => 'Glass';
+  String get glass => 'شیشه‌ای';
 
   @override
-  String get flat => 'Flat';
+  String get flat => 'تخت';
 
   @override
-  String get denseModern => 'Dense modern';
+  String get denseModern => 'مدرن فشرده';
 
   @override
-  String get assistant => 'Assistant';
+  String get assistant => 'دستیار';
 
   @override
-  String get advanced => 'Advanced';
+  String get advanced => 'پیشرفته';
 
   @override
   String get defaultBuddyGlassAndMaterial3 =>
-      'Default Buddy glass and Material 3 Expressive look.';
+      'ظاهر پیش‌فرض بادی با شیشه و متریال ۳ اکسپرسیو.';
 
   @override
-  String get blue => 'Blue';
+  String get blue => 'آبی';
 
   @override
-  String get violet => 'Violet';
+  String get violet => 'بنفش روشن';
 
   @override
-  String get teal => 'Teal';
+  String get teal => 'سبزآبی';
 
   @override
-  String get rose => 'Rose';
+  String get rose => 'گل‌سرخی';
 
   @override
   String get strongerBordersDenserInkReducedGlass =>
-      'Stronger borders, denser ink, reduced glass blur.';
+      'حاشیه‌های پررنگ‌تر، جوهر غلیظ‌تر و تاری شیشهٔ کمتر.';
 
   @override
-  String get forest => 'Forest';
+  String get forest => 'جنگلی';
 
   @override
-  String get amber => 'Amber';
+  String get amber => 'کهربایی';
 
   @override
   String get tighterSpacingSmallerRadiiPhoneTabs =>
-      'Tighter spacing, smaller radii, phone tabs reordered.';
+      'فاصله‌های کمتر، شعاع‌های کوچک‌تر و ترتیب جدید زبانه‌ها در تلفن.';
 
   @override
-  String get indigo => 'Indigo';
+  String get indigo => 'نیلی';
 
   @override
-  String get slate => 'Slate';
+  String get slate => 'سنگ‌لوحی';
 
   @override
   String get sharpIshCornersCompactControlsHighlight =>
-      'Sharp-ish corners, compact controls, highlight ink.';
+      'گوشه‌های نسبتاً تیز، کنترل‌های فشرده و جوهر پررنگ.';
 
   @override
-  String get purple => 'Purple';
+  String get purple => 'بنفش';
 
   @override
-  String get green => 'Green';
+  String get green => 'سبز';
 
   @override
-  String get orange => 'Orange';
+  String get orange => 'نارنجی';
 
   @override
   String get hardEdgesThickBordersOffsetShadows =>
-      'Hard edges, thick borders, offset shadows.';
+      'لبه‌های تیز، حاشیه‌های ضخیم و سایه‌های جابه‌جاشده.';
 
   @override
-  String get coral => 'Coral';
+  String get coral => 'مرجانی';
 
   @override
-  String get yellow => 'Yellow';
+  String get yellow => 'زرد';
 
   @override
-  String get lime => 'Lime';
+  String get lime => 'لیمویی';
 
   @override
-  String get magenta => 'Magenta';
+  String get magenta => 'سرخابی';
 
   @override
   String get iosLikeContinuousCornersAndHighlight =>
-      'iOS-like continuous corners and highlight presses.';
+      'گوشه‌های پیوستهٔ شبیه iOS و حالت پررنگ‌شدن هنگام لمس.';
 
   @override
-  String get pink => 'Pink';
+  String get pink => 'صورتی';
 
   @override
   String get flatMaterial3ExpressiveWarmPaper =>
-      'Flat Material 3 Expressive. Warm paper, grey accent, hairline surfaces.';
+      'متریال ۳ اکسپرسیو تخت. کاغذ گرم، رنگ تأکیدی خاکستری و سطوح با خطوط نازک.';
 
   @override
-  String get grey => 'Grey';
+  String get grey => 'خاکستری';
 
   @override
-  String get red => 'Red';
+  String get red => 'قرمز';
 
   @override
-  String get cyan => 'Cyan';
+  String get cyan => 'فیروزه‌ای';
 
   @override
-  String get blueVariant => 'Blue variant';
+  String get blueVariant => 'آبی (گونهٔ دیگر)';
 
   @override
-  String get baseline => 'Baseline';
+  String get baseline => 'پایه';
 
   @override
-  String get greyVariant => 'Grey variant';
+  String get greyVariant => 'خاکستری (گونهٔ دیگر)';
 
   @override
-  String get lagoon => 'Lagoon';
+  String get lagoon => 'تالاب';
 
   @override
-  String get sage => 'Sage';
+  String get sage => 'مریم‌گلی';
 
   @override
-  String get clay => 'Clay';
+  String get clay => 'خاکی';
 
   @override
-  String get copper => 'Copper';
+  String get copper => 'مسی';
 
   @override
-  String get plum => 'Plum';
+  String get plum => 'آلویی';
 
   @override
-  String get lapis => 'Lapis';
+  String get lapis => 'لاجورد';
 
   @override
-  String get firoozeh => 'Firoozeh';
+  String get firoozeh => 'فیروزه';
 
   @override
-  String get saffron => 'Saffron';
+  String get saffron => 'زعفرانی';
 
   @override
-  String get anar => 'Anar';
+  String get anar => 'انار';
 
   @override
-  String get kaghaz => 'Kaghaz';
+  String get kaghaz => 'کاغذ';
 
   @override
   String get isfahanTileworkColoursLapisFiroozehSaffron =>
-      'Isfahan tilework colours: lapis, firoozeh, saffron and anar on limestone paper, with a night-blue dark mode.';
+      'رنگ‌های کاشی‌کاری اصفهان: لاجورد، فیروزه، زعفرانی و انار روی کاغذ سنگ‌آهکی، با حالت تاریک شب‌آبی.';
 
   @override
   String resize(Object label) {
-    return 'Resize $label';
+    return 'تغییر اندازهٔ $label';
   }
 
   @override
   String hideLabel2(Object label) {
-    return 'Hide $label';
+    return 'پنهان کردن $label';
   }
 
   @override
-  String get swapSides => 'Swap sides';
+  String get swapSides => 'جابه‌جایی طرف‌ها';
 
   @override
   String showLabel2(Object label) {
-    return 'Show $label';
+    return 'نمایش $label';
   }
 
   @override
-  String get aCredential => 'a credential';
+  String get aCredential => 'یک اعتبارنامه';
 
   @override
   String signInToApp(Object app) {
-    return 'Sign in to $app';
+    return 'ورود به $app';
   }
 
   @override
-  String get anApp => 'an app';
+  String get anApp => 'یک برنامه';
 
   @override
   String confirmThatEmailIsYours(Object email) {
-    return 'Confirm that $email is yours';
+    return 'تأیید کنید که $email متعلق به شماست';
   }
 
   @override
-  String get yourEmail => 'your email';
+  String get yourEmail => 'ایمیل شما';
 
   @override
   String invitedByWhoOnDate(Object who, Object date) {
-    return 'Invited by @$who · $date';
+    return 'دعوت از طرف @$who · $date';
   }
 
   @override
-  String get aTeammate => 'a teammate';
+  String get aTeammate => 'یکی از هم‌تیمی‌ها';
 
   @override
   String youWillBeTakenToBaleChat(Object bot) {
-    return 'You will be taken to the $bot chat in Bale to pay. Prices are set by the server.';
+    return 'برای پرداخت به گفتگوی $bot در بله منتقل می‌شوید. قیمت‌ها را سرور تعیین می‌کند.';
   }
 
   @override
-  String get baleBotName => 'Bale bot';
+  String get baleBotName => 'ربات بله';
 
   @override
   String oneTimeCodeSendOnlyTo(Object valid, Object bot) {
-    return 'One-time code. ${valid}Only send it to $bot.';
+    return 'کد یک‌بارمصرف. $validفقط آن را برای $bot بفرستید.';
   }
 
   @override
   String validUntilClock(Object time) {
-    return 'Valid until $time. ';
+    return 'معتبر تا $time. ';
   }
 
   @override
-  String get theBot => 'the bot';
+  String get theBot => 'ربات';
 
   @override
   String skippedList(Object list) {
-    return 'Skipped: $list.';
+    return 'ردشده: $list.';
   }
 
   @override
@@ -11866,7 +11678,7 @@ class AppLocalizationsFa extends AppLocalizations {
     Object calls,
     Object date,
   ) {
-    return '$prefix…$last4 · $calls calls · last used $date';
+    return '$prefix…$last4 · $calls فراخوانی · آخرین استفاده $date';
   }
 
   @override
@@ -11876,96 +11688,96 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String deleteNameQuestion(Object name) {
-    return 'Delete $name?';
+    return '$name حذف شود؟';
   }
 
   @override
-  String get thisUser => 'this user';
+  String get thisUser => 'این کاربر';
 
   @override
-  String get thisProject => 'this project';
+  String get thisProject => 'این پروژه';
 
   @override
-  String get thisAgent => 'this agent';
+  String get thisAgent => 'این عامل';
 
   @override
   String editName(Object name) {
-    return 'Edit $name';
+    return 'ویرایش $name';
   }
 
   @override
   String signsInWithItFromNowOn(Object name) {
-    return '$name signs in with it from now on. Share it with them over a private channel.';
+    return '$name از این پس با آن وارد می‌شود. آن را از یک کانال خصوصی برایش بفرستید.';
   }
 
   @override
-  String get theUser => 'The user';
+  String get theUser => 'کاربر';
 
   @override
   String addedToWalletRightAway(Object wallet) {
-    return 'Added to $wallet right away. 100 credits = \$1.';
+    return 'بلافاصله به $wallet افزوده شد. ۱۰۰ اعتبار = ۱\$.';
   }
 
   @override
-  String get thisWallet => 'this wallet';
+  String get thisWallet => 'این کیف پول';
 
   @override
   String namesWallet(Object name) {
-    return '$name’s wallet';
+    return 'کیف پول $name';
   }
 
   @override
   String denyNameQuestion(Object name) {
-    return 'Deny $name?';
+    return '$name رد شود؟';
   }
 
   @override
-  String get thisListing => 'this listing';
+  String get thisListing => 'این آگهی';
 
   @override
   String updatedAtLive(Object time) {
-    return 'Updated $time · live every 3s';
+    return 'به‌روزرسانی $time · زنده، هر ۳ ثانیه';
   }
 
   @override
   String updatedAtPaused(Object time) {
-    return 'Updated $time · paused';
+    return 'به‌روزرسانی $time · متوقف';
   }
 
   @override
   String adminsAlreadyInStayMembers(Object project) {
-    return 'Admins already in $project stay members; new admins are no longer added.';
+    return 'مدیرانی که از قبل در $project هستند عضو می‌مانند؛ مدیران تازه دیگر افزوده نمی‌شوند.';
   }
 
   @override
-  String get theProject => 'the project';
+  String get theProject => 'پروژه';
 
   @override
   String reasonOnAPost(Object reason) {
-    return '$reason · a post';
+    return '$reason · یک پست';
   }
 
   @override
   String reasonOnAPostRemoved(Object reason) {
-    return '$reason · a post (removed)';
+    return '$reason · یک پست (حذف‌شده)';
   }
 
   @override
   String lastLookResult(Object result) {
-    return 'Last look: $result\n';
+    return 'آخرین بررسی: $result\n';
   }
 
   @override
   String get whatYourAssistantDoesAway =>
-      'What your assistant does while you are away. It only reads: anything else waits for you.';
+      'کارهایی که دستیارتان در نبود شما انجام می‌دهد. فقط می‌خواند: هر کار دیگری منتظر شما می‌ماند.';
 
   @override
   String connectSourceName(Object source) {
-    return 'Connect $source';
+    return 'اتصال $source';
   }
 
   @override
-  String get theSource => 'the source';
+  String get theSource => 'منبع';
 
   @override
   String projectWorkspacePath(Object project, Object path) {
@@ -11973,446 +11785,449 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aProject => 'A project';
+  String get aProject => 'یک پروژه';
 
   @override
-  String get aboutTheMessageYouChose => 'About the message you chose';
+  String get aboutTheMessageYouChose => 'دربارهٔ پیامی که برگزیدید';
 
   @override
   String aboutCountMessages(Object count) {
-    return 'About $count messages';
+    return 'دربارهٔ $count پیام';
   }
 
   @override
   String youAskedAgent(Object agent) {
-    return 'You asked $agent';
+    return 'از $agent خواستید';
   }
 
   @override
   String openNamed(Object name) {
-    return 'Open $name';
+    return 'باز کردن $name';
   }
 
   @override
-  String get pinnedApp => 'pinned app';
+  String get pinnedApp => 'برنامهٔ سنجاق‌شده';
 
   @override
   String modelsOpenAiCompatibleCalls(Object host) {
-    return 'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more$host.';
+    return 'مدل‌ها: فراخوانی‌های Bearer سازگار با OpenAI به /v1/chat/completions، /v1/embeddings، /v1/images/generations، /v1/models و بیشتر$host.';
   }
 
   @override
-  String get onYourNodesDeveloperHost => ' on your node\'s developer host';
+  String get onYourNodesDeveloperHost => ' روی میزبان توسعه‌دهندهٔ گره شما';
 
   @override
   String logStatusLine(Object status, Object latency, Object cost) {
-    return 'Status $status · $latency ms · $cost';
+    return 'وضعیت $status · $latency میلی‌ثانیه · $cost';
   }
 
   @override
   String logModelLine(Object model, Object asked) {
-    return 'Model $model$asked';
+    return 'مدل $model$asked';
   }
 
   @override
   String logAskedFor(Object model) {
-    return ' (asked for $model)';
+    return ' (درخواست‌شده: $model)';
   }
 
   @override
   String logKeyLine(Object key, Object date) {
-    return 'Key $key · $date';
+    return 'کلید $key · $date';
   }
 
   @override
   String logErrorLine(Object error) {
-    return 'Error $error';
+    return 'خطا $error';
   }
 
   @override
-  String get logRequestTitle => 'Request';
+  String get logRequestTitle => 'درخواست';
 
   @override
-  String get logResponseTitle => 'Response';
+  String get logResponseTitle => 'پاسخ';
 
   @override
   String versionNumber(Object version) {
-    return 'Version $version';
+    return 'نسخهٔ $version';
   }
 
   @override
   String versionNumberWithGodot(Object version) {
-    return 'Version $version · with Godot';
+    return 'نسخهٔ $version · با Godot';
   }
 
   @override
   String binaryFileSize(Object size) {
-    return 'Binary file · $size';
+    return 'فایل دودویی · $size';
   }
 
   @override
   String binaryFileSizeTruncated(Object size, Object limit) {
-    return 'Binary file · $size · first $limit shown';
+    return 'فایل دودویی · $size · $limit اول نمایش داده شد';
   }
 
   @override
   String tokensInOut(Object tokensIn, Object tokensOut) {
-    return '$tokensIn in / $tokensOut out tokens';
+    return '$tokensIn توکن ورودی / $tokensOut توکن خروجی';
   }
 
   @override
   String tokensInOutCost(Object tokensIn, Object tokensOut, Object cost) {
-    return '$tokensIn in / $tokensOut out tokens · $cost';
+    return '$tokensIn توکن ورودی / $tokensOut توکن خروجی · $cost';
   }
 
   @override
   String syncingNamesNoCount(Object names) {
-    return 'Syncing $names';
+    return 'در حال همگام‌سازی $names';
   }
 
   @override
   String syncingNamesOneChat(Object names) {
-    return 'Syncing $names · 1 chat';
+    return 'در حال همگام‌سازی $names · ۱ گفتگو';
   }
 
   @override
   String syncingNamesChats(Object names, Object count) {
-    return 'Syncing $names · $count chats';
+    return 'در حال همگام‌سازی $names · $count گفتگو';
   }
 
   @override
   String forwardedPostFrom(Object who) {
-    return 'Forwarded post from $who';
+    return 'پست بازارسال‌شده از $who';
   }
 
   @override
   String stagePercentContinue(Object value) {
-    return '↓ $value continue';
+    return '↓ $value ادامه می‌دهند';
   }
 
   @override
   String anAgentNeedsThing(Object thing) {
-    return 'An agent needs $thing';
+    return 'یک عامل به $thing نیاز دارد';
   }
 
   @override
-  String get thisAppLower => 'this app';
+  String get thisAppLower => 'این برنامه';
 
   @override
   String everyOneIsBilledByProvider(Object provider) {
-    return 'Every one is billed by $provider.';
+    return 'همهٔ آن‌ها توسط $provider صورتحساب می‌شوند.';
   }
 
   @override
-  String get youAskedPlain => 'You asked';
+  String get youAskedPlain => 'شما خواستید';
 
   @override
-  String get forwardedPostPlain => 'Forwarded post';
+  String get forwardedPostPlain => 'پست بازارسال‌شده';
 
   @override
-  String get justNow => 'just now';
+  String get justNow => 'همین الان';
 
   @override
   String mAgo(Object inMinutes) {
-    return '${inMinutes}m ago';
+    return '$inMinutes دقیقه پیش';
   }
 
   @override
   String hAgo(Object inHours) {
-    return '${inHours}h ago';
+    return '$inHours ساعت پیش';
   }
 
   @override
   String dAgo2(Object inDays) {
-    return '${inDays}d ago';
+    return '$inDays روز پیش';
   }
 
   @override
-  String get theFileIsEmpty => 'the file is empty';
+  String get theFileIsEmpty => 'فایل خالی است';
 
   @override
-  String get addAtLeastOneModel => 'Add at least one model.';
+  String get addAtLeastOneModel => 'دست‌کم یک مدل اضافه کنید.';
 
   @override
-  String get apiKeyRequired => 'API key required.';
+  String get apiKeyRequired => 'کلید API لازم است.';
 
   @override
   String get neverInventFactsFiguresOrDates =>
-      'Never invent facts, figures or dates; say when you are not sure.';
+      'هرگز حقایق، ارقام یا تاریخ‌ها را از خودت نساز؛ وقتی مطمئن نیستی بگو.';
 
   @override
   String took(Object ms) {
-    return ' · took $ms';
+    return ' · $ms طول کشید';
   }
 
   @override
-  String get deletedAccount => 'Deleted account';
+  String get deletedAccount => 'حساب حذف‌شده';
 
   @override
-  String get needsAPrice2 => 'needs a price';
+  String get needsAPrice2 => 'نیازمند قیمت';
 
   @override
   String get finishSigningInInYourBrowser =>
-      'Finish signing in in your browser; the web app opens signed in.';
+      'ورود را در مرورگر خود کامل کنید؛ برنامهٔ وب با ورود شما باز می‌شود.';
 
   @override
-  String get floatsOverHome => 'Floats over home';
+  String get floatsOverHome => 'روی صفحهٔ خانه شناور است';
 
   @override
-  String get aDeletedPlatform => 'a deleted platform';
+  String get aDeletedPlatform => 'یک پلتفرم حذف‌شده';
 
   @override
   String get useReasonablePlaceholdersForNowAnd =>
-      'Use reasonable placeholders for now and carry on; I will fill them in later.';
+      'فعلاً از جایگزین‌های معقول استفاده کن و ادامه بده؛ بعداً خودم پر می‌کنم.';
 
   @override
   String minAgo(Object inMinutes) {
-    return '$inMinutes min ago';
+    return '$inMinutes دقیقه پیش';
   }
 
   @override
   String hAgo2(Object inHours) {
-    return '$inHours h ago';
+    return '$inHours ساعت پیش';
   }
 
   @override
   String hMin2(Object inHours, Object value) {
-    return '$inHours h $value min';
+    return '$inHours ساعت و $value دقیقه';
   }
 
   @override
-  String get dispatching => 'Dispatching';
+  String get dispatching => 'در حال ارسال';
 
   @override
-  String get plan => 'Plan';
+  String get plan => 'طرح';
 
   @override
-  String get sandboxOutput => 'Sandbox output';
+  String get sandboxOutput => 'خروجی جعبه‌شنی';
 
   @override
-  String get calling => 'Calling…';
+  String get calling => 'در حال تماس…';
 
   @override
   String theLatestMessages(Object n) {
-    return 'the latest $n messages';
+    return '$n پیام آخر';
   }
 
   @override
-  String get yourAnswer2 => 'your answer';
+  String get yourAnswer2 => 'پاسخ شما';
 
   @override
-  String get notInTheExpectedFormat => 'Not in the expected format';
+  String get notInTheExpectedFormat => 'در قالب مورد انتظار نیست';
 
   @override
-  String get notRespondingRightNow => 'Not responding right now.';
+  String get notRespondingRightNow => 'اکنون پاسخ نمی‌دهد.';
 
   @override
   String doesNotTakeFilesInThis(Object platformName) {
-    return '$platformName does not take files in this chat.';
+    return '$platformName در این گفتگو فایل نمی‌پذیرد.';
   }
 
   @override
-  String get thatFileIsEmpty => 'That file is empty.';
+  String get thatFileIsEmpty => 'آن فایل خالی است.';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'دیروز';
 
   @override
-  String get deletedMessage => 'Deleted message';
+  String get deletedMessage => 'پیام حذف‌شده';
 
   @override
-  String get photo2 => '📷 Photo';
+  String get photo2 => '📷 عکس';
 
   @override
-  String get video3 => '🎬 Video';
+  String get video3 => '🎬 ویدیو';
 
   @override
-  String get voiceMessage => '🎤 Voice message';
+  String get voiceMessage => '🎤 پیام صوتی';
 
   @override
-  String get sticker => 'Sticker';
+  String get sticker => 'استیکر';
 
   @override
-  String get location2 => '📍 Location';
+  String get location2 => '📍 موقعیت مکانی';
 
   @override
   String get theyAreAlreadyInOrCannot =>
-      'They are already in, or cannot be added from here.';
+      'آن‌ها از قبل عضو هستند یا از اینجا قابل افزودن نیستند.';
 
   @override
-  String get giveTheGroupAName => 'Give the group a name.';
+  String get giveTheGroupAName => 'برای گروه یک نام بگذارید.';
 
   @override
   String theNameNeedsAtLeastCharacters(Object minLength) {
-    return 'The name needs at least $minLength characters.';
+    return 'نام دست‌کم به $minLength نویسه نیاز دارد.';
   }
 
   @override
   String theNameCanHaveCharactersAt(Object maxLength) {
-    return 'The name can have $maxLength characters at most.';
+    return 'نام حداکثر می‌تواند $maxLength نویسه باشد.';
   }
 
   @override
   String addAtLeast(Object minLength, Object value) {
-    return 'Add at least $minLength $value.';
+    return 'دست‌کم $minLength $value اضافه کنید.';
   }
 
   @override
-  String get addAtLeastOnePerson => 'Add at least one person.';
+  String get addAtLeastOnePerson => 'دست‌کم یک نفر اضافه کنید.';
 
   @override
   String aGroupHereCanHavePeople(Object maxLength) {
-    return 'A group here can have $maxLength people besides you at most.';
+    return 'یک گروه در اینجا حداکثر می‌تواند $maxLength نفر به‌جز شما داشته باشد.';
   }
 
   @override
-  String get thisKindOfGroupNeedsA => 'This kind of group needs a topic.';
+  String get thisKindOfGroupNeedsA => 'این نوع گروه به یک موضوع نیاز دارد.';
 
   @override
   String theTopicCanHaveCharactersAt(Object maxLength) {
-    return 'The topic can have $maxLength characters at most.';
+    return 'موضوع حداکثر می‌تواند $maxLength نویسه باشد.';
   }
 
   @override
-  String get thisKindOfGroupNeedsA2 => 'This kind of group needs a username.';
+  String get thisKindOfGroupNeedsA2 =>
+      'این نوع گروه به یک نام کاربری نیاز دارد.';
 
   @override
-  String get thisKindOfGroupNeedsA3 => 'This kind of group needs a picture.';
+  String get thisKindOfGroupNeedsA3 => 'این نوع گروه به یک تصویر نیاز دارد.';
 
   @override
-  String get theTitleNeeds5To120 => 'The title needs 5 to 120 characters.';
+  String get theTitleNeeds5To120 => 'عنوان به ۵ تا ۱۲۰ نویسه نیاز دارد.';
 
   @override
-  String get addAtMost10Skills => 'Add at most 10 skills.';
+  String get addAtMost10Skills => 'حداکثر ۱۰ مهارت اضافه کنید.';
 
   @override
-  String get hallRoom => 'Hall room';
+  String get hallRoom => 'اتاق سالن';
 
   @override
   String addFailed(Object e) {
-    return 'Add failed: $e';
+    return 'افزودن ناموفق بود: $e';
   }
 
   @override
   String sAgo(Object inSeconds) {
-    return '${inSeconds}s ago';
+    return '$inSeconds ثانیه پیش';
   }
 
   @override
   String inS(Object value) {
-    return 'in ${value}s';
+    return '$value ثانیه دیگر';
   }
 
   @override
   String inM(Object inMinutes) {
-    return 'in ${inMinutes}m';
+    return '$inMinutes دقیقه دیگر';
   }
 
   @override
   String inH(Object inHours) {
-    return 'in ${inHours}h';
+    return '$inHours ساعت دیگر';
   }
 
   @override
-  String get theDesktopDidNotSayWhere => 'The desktop did not say where it is.';
+  String get theDesktopDidNotSayWhere => 'میز کار نگفت کجاست.';
 
   @override
   String get buddyIsFreeToStartBuy =>
-      'Buddy is free to start. Buy credits for agent work, models and compute. Granted and purchased credits appear in your wallet; projects spend from the balance of whoever pays for the work.';
+      'بادی برای شروع رایگان است. برای کار عامل‌ها، مدل‌ها و محاسبات اعتبار بخرید. اعتبار اهدایی و خریداری‌شده در کیف پول شما نمایش داده می‌شود؛ پروژه‌ها از اعتبار کسی که هزینهٔ کار را می‌پردازد برداشت می‌کنند.';
 
   @override
-  String get enterTheDockerImage => 'Enter the docker image.';
+  String get enterTheDockerImage => 'تصویر Docker را وارد کنید.';
 
   @override
-  String get enterAPort165535 => 'Enter a port (1–65535).';
+  String get enterAPort165535 => 'یک درگاه وارد کنید (۱ تا ۶۵۵۳۵).';
 
   @override
-  String get theMcpPathStartsWith => 'The MCP path starts with /.';
+  String get theMcpPathStartsWith => 'مسیر MCP با / شروع می‌شود.';
 
   @override
-  String get theAppSentNothingToShow => 'the app sent nothing to show';
+  String get theAppSentNothingToShow => 'برنامه چیزی برای نمایش نفرستاد';
 
   @override
-  String get thatAppDidNotOfferA => 'That app did not offer a sign-in page.';
+  String get thatAppDidNotOfferA => 'آن برنامه صفحهٔ ورود ارائه نکرد.';
 
   @override
-  String get theProviderDidNotReturnAn =>
-      'The provider did not return an authorization code.';
+  String get theProviderDidNotReturnAn => 'ارائه‌دهنده کد مجوز برنگرداند.';
 
   @override
-  String get signInCameBackForA => 'Sign-in came back for a different attempt.';
+  String get signInCameBackForA => 'ورود برای تلاشی دیگر برگشت.';
 
   @override
-  String get couldNotCompleteSignInWith =>
-      'Could not complete sign-in with that app.';
+  String get couldNotCompleteSignInWith => 'ورود با آن برنامه کامل نشد.';
 
   @override
-  String get aiAgent => 'AI agent';
+  String get aiAgent => 'عامل هوش مصنوعی';
 
   @override
-  String get notesVoice => 'Notes & voice';
+  String get notesVoice => 'یادداشت و صدا';
 
   @override
-  String get main => 'Main';
+  String get main => 'اصلی';
 
   @override
-  String get invalidGatewayPreviewPath => 'Invalid gateway preview path';
+  String get invalidGatewayPreviewPath => 'مسیر پیش‌نمایش دروازه نامعتبر است';
 
   @override
-  String get folder => 'Folder';
+  String get folder => 'پوشه';
 
   @override
   String get useTheGoogleProvidedSignIn =>
-      'Use the Google-provided sign-in button on this platform';
+      'در این پلتفرم از دکمهٔ ورود خودِ گوگل استفاده کنید';
 
   @override
-  String get appleDidNotReturnAnIdentity =>
-      'Apple did not return an identity token';
+  String get appleDidNotReturnAnIdentity => 'اپل نشانهٔ هویت را برنگرداند';
 
   @override
   String n1Credit(Object sign) {
-    return '$sign<1 credit';
+    return '$signکمتر از ۱ اعتبار';
   }
 
   @override
-  String get activeNow => 'Active now';
+  String get activeNow => 'اکنون فعال است';
 
   @override
   String activeMinAgo(Object value) {
-    return 'Active $value min ago';
+    return '$value دقیقه پیش فعال بود';
   }
 
   @override
   String activeHAgo(Object value) {
-    return 'Active $value h ago';
+    return '$value ساعت پیش فعال بود';
   }
 
   @override
   String activeDAgo(Object value) {
-    return 'Active $value d ago';
+    return '$value روز پیش فعال بود';
   }
 
   @override
-  String get metaIdRequired => 'meta.id required';
+  String get metaIdRequired => 'meta.id لازم است';
 
   @override
-  String get metaNameRequired => 'meta.name required';
+  String get metaNameRequired => 'meta.name لازم است';
 
   @override
-  String get sky => 'Sky';
+  String get sky => 'آسمان';
 
   @override
-  String get highContrast => 'High contrast';
+  String get highContrast => 'کنتراست بالا';
 
   @override
-  String get compact => 'Compact';
+  String get compact => 'فشرده';
 
   @override
-  String get paper => 'Paper';
+  String get paper => 'کاغذ';
 
   @override
-  String get kashi => 'Kashi';
+  String get kashi => 'کاشی';
 
   @override
   String get vazirmatn => 'Vazirmatn';
+
+  @override
+  String packColour(Object pack) {
+    return 'رنگ $pack';
+  }
 }

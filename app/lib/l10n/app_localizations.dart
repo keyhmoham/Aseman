@@ -1160,12 +1160,6 @@ abstract class AppLocalizations {
   /// **'Admin'**
   String get admin;
 
-  /// No description provided for @msg.
-  ///
-  /// In en, this message translates to:
-  /// **'بادی'**
-  String get msg;
-
   /// No description provided for @spaces.
   ///
   /// In en, this message translates to:
@@ -1616,12 +1610,6 @@ abstract class AppLocalizations {
   /// **'Refuse'**
   String get refuse;
 
-  /// No description provided for @anAgentNeeds.
-  ///
-  /// In en, this message translates to:
-  /// **'An agent needs {value}'**
-  String anAgentNeeds(Object value);
-
   /// No description provided for @forLabel.
   ///
   /// In en, this message translates to:
@@ -1717,12 +1705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get start;
-
-  /// No description provided for @signInTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to {value}'**
-  String signInTo(Object value);
 
   /// No description provided for @openThisConversationInTheApp2.
   ///
@@ -2809,12 +2791,6 @@ abstract class AppLocalizations {
     Object compactDecimal,
   );
 
-  /// No description provided for @skipped.
-  ///
-  /// In en, this message translates to:
-  /// **'Skipped: {value}.'**
-  String skipped(Object value);
-
   /// No description provided for @needAPriceBeforeTheyAre.
   ///
   /// In en, this message translates to:
@@ -3545,17 +3521,6 @@ abstract class AppLocalizations {
   /// **'No partner keys yet.'**
   String get noPartnerKeysYet;
 
-  /// No description provided for @callsLastUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'{prefix}…{last4} · {integer} calls · last used {date}'**
-  String callsLastUsed(
-    Object prefix,
-    Object last4,
-    Object integer,
-    Object date,
-  );
-
   /// No description provided for @revoke.
   ///
   /// In en, this message translates to:
@@ -3898,12 +3863,6 @@ abstract class AppLocalizations {
   /// **'No lines yet for this filter. Reproduce the problem, then refresh.'**
   String get noLinesYetForThisFilter;
 
-  /// No description provided for @updated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated {value}{value2}'**
-  String updated(Object value, Object value2);
-
   /// No description provided for @started2.
   ///
   /// In en, this message translates to:
@@ -3927,12 +3886,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Running now'**
   String get runningNow;
-
-  /// No description provided for @everyOneIsBilledBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Every one is billed by {value}.'**
-  String everyOneIsBilledBy(Object value);
 
   /// No description provided for @noneRunning.
   ///
@@ -5330,12 +5283,6 @@ abstract class AppLocalizations {
   /// **'Minutes'**
   String get minutes;
 
-  /// No description provided for @vcpu.
-  ///
-  /// In en, this message translates to:
-  /// **'{compactDecimal} vCPU · {bytes}'**
-  String vcpu(Object compactDecimal, Object bytes);
-
   /// No description provided for @llmTokens.
   ///
   /// In en, this message translates to:
@@ -6026,12 +5973,6 @@ abstract class AppLocalizations {
   /// **'Stop using an admins space?'**
   String get stopUsingAnAdminsSpace;
 
-  /// No description provided for @adminsAlreadyInStayMembersNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Admins already in {value} stay members; new admins are no longer added.'**
-  String adminsAlreadyInStayMembersNew(Object value);
-
   /// No description provided for @stop.
   ///
   /// In en, this message translates to:
@@ -6164,12 +6105,6 @@ abstract class AppLocalizations {
   /// **'Posts people report in the feed show up here.'**
   String get postsPeopleReportInTheFeed;
 
-  /// No description provided for @aPost.
-  ///
-  /// In en, this message translates to:
-  /// **'{humanKey} · a post{value}'**
-  String aPost(Object humanKey, Object value);
-
   /// No description provided for @byReportedBy.
   ///
   /// In en, this message translates to:
@@ -6283,12 +6218,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview'**
   String get preview;
-
-  /// No description provided for @delete3.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete {value}?'**
-  String delete3(Object value);
 
   /// No description provided for @theAccountItsSignInAnd.
   ///
@@ -6548,12 +6477,6 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continueLabel2;
 
-  /// No description provided for @edit3.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit {value}'**
-  String edit3(Object value);
-
   /// No description provided for @identityRoleAndAccessOnlyWhat.
   ///
   /// In en, this message translates to:
@@ -6644,12 +6567,6 @@ abstract class AppLocalizations {
   /// **'Set a new password'**
   String get setANewPassword;
 
-  /// No description provided for @signsInWithItFromNow.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} signs in with it from now on. Share it with them over a private channel.'**
-  String signsInWithItFromNow(Object value);
-
   /// No description provided for @supportCredit.
   ///
   /// In en, this message translates to:
@@ -6679,12 +6596,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Testing'**
   String get testing;
-
-  /// No description provided for @addedToRightAway100Credits.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to {value} right away. 100 credits = \$1.'**
-  String addedToRightAway100Credits(Object value);
 
   /// No description provided for @grantCredits2.
   ///
@@ -7027,12 +6938,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description is unclear'**
   String get descriptionIsUnclear;
-
-  /// No description provided for @deny2.
-  ///
-  /// In en, this message translates to:
-  /// **'Deny {value}?'**
-  String deny2(Object value);
 
   /// No description provided for @theOwnerSeesWhyAndCan.
   ///
@@ -8777,12 +8682,6 @@ abstract class AppLocalizations {
   /// **'Off: a Scene3D shows its placeholder and the app stays small.'**
   String get offAScene3dShowsItsPlaceholder;
 
-  /// No description provided for @version.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version}{value}'**
-  String version(Object version, Object value);
-
   /// No description provided for @mb.
   ///
   /// In en, this message translates to:
@@ -8915,12 +8814,6 @@ abstract class AppLocalizations {
   /// **'Every non-admin product action on this node — the same surface the Buddy client uses — callable with a developer key that has Platform access.'**
   String get everyNonAdminProductActionOn;
 
-  /// No description provided for @postNamespaceActionAuthorizationBearerDk.
-  ///
-  /// In en, this message translates to:
-  /// **'POST {value}/\'{\'namespace\'}\'/\'{\'action\'}\'\nAuthorization: Bearer dk_live_…\nContent-Type: application/json'**
-  String postNamespaceActionAuthorizationBearerDk(Object value);
-
   /// No description provided for @actionsAcrossNamespacesNodeAdministrationAdm.
   ///
   /// In en, this message translates to:
@@ -9001,12 +8894,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy base URL'**
   String get copyBaseUrl;
-
-  /// No description provided for @modelsOpenaiCompatibleBearerCallsTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more{value}.'**
-  String modelsOpenaiCompatibleBearerCallsTo(Object value);
 
   /// No description provided for @platformPostV1PlatformNamespaceAction.
   ///
@@ -9199,23 +9086,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By service'**
   String get byService;
-
-  /// No description provided for @statusMsModelKeyRequestResponse.
-  ///
-  /// In en, this message translates to:
-  /// **'Status {status} · {latencyMs} ms · {usd}\nModel {value}{value2}\nKey {keyName} · {date}\n{value3}\nRequest\n{pretty}\n\nResponse\n{pretty2}'**
-  String statusMsModelKeyRequestResponse(
-    Object status,
-    Object latencyMs,
-    Object usd,
-    Object value,
-    Object value2,
-    Object keyName,
-    Object date,
-    Object value3,
-    Object pretty,
-    Object pretty2,
-  );
 
   /// No description provided for @searchPathModelOrKey.
   ///
@@ -11029,12 +10899,6 @@ abstract class AppLocalizations {
   /// **'Ask'**
   String get ask;
 
-  /// No description provided for @about.
-  ///
-  /// In en, this message translates to:
-  /// **'About {value}'**
-  String about(Object value);
-
   /// No description provided for @whatShouldItDo.
   ///
   /// In en, this message translates to:
@@ -11076,12 +10940,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will be sent now, and the people in this chat will see it as your message:\n\n“{text}”'**
   String thisWillBeSentNowAnd(Object text);
-
-  /// No description provided for @youAsked.
-  ///
-  /// In en, this message translates to:
-  /// **'You asked{value}{value2}'**
-  String youAsked(Object value, Object value2);
 
   /// No description provided for @working.
   ///
@@ -11370,19 +11228,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save edit'**
   String get saveEdit;
-
-  /// No description provided for @htmlrun.
-  ///
-  /// In en, this message translates to:
-  /// **'HtmlRun({text}{value}{value2}{value3}{value4}{value5})'**
-  String htmlrun(
-    Object text,
-    Object value,
-    Object value2,
-    Object value3,
-    Object value4,
-    Object value5,
-  );
 
   /// No description provided for @spoilerTapToShow.
   ///
@@ -11840,12 +11685,6 @@ abstract class AppLocalizations {
   /// **'Send verification email'**
   String get sendVerificationEmail;
 
-  /// No description provided for @confirmThatIsYours.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm that {value} is yours'**
-  String confirmThatIsYours(Object value);
-
   /// No description provided for @editIdentity.
   ///
   /// In en, this message translates to:
@@ -12019,12 +11858,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agent {credits} · Models {credits2}'**
   String agentModels(Object credits, Object credits2);
-
-  /// No description provided for @invitedBy2.
-  ///
-  /// In en, this message translates to:
-  /// **'Invited by @{value} · {date}'**
-  String invitedBy2(Object value, Object date);
 
   /// No description provided for @reservedForActiveWork.
   ///
@@ -12254,12 +12087,6 @@ abstract class AppLocalizations {
   /// **'Choose a pack'**
   String get chooseAPack;
 
-  /// No description provided for @youWillBeTakenToThe.
-  ///
-  /// In en, this message translates to:
-  /// **'You will be taken to the {value} chat in Bale to pay. Prices are set by the server.'**
-  String youWillBeTakenToThe(Object value);
-
   /// No description provided for @creditsToman.
   ///
   /// In en, this message translates to:
@@ -12277,12 +12104,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy code'**
   String get copyCode;
-
-  /// No description provided for @oneTimeCodeOnlySendIt.
-  ///
-  /// In en, this message translates to:
-  /// **'One-time code. {value}Only send it to {value2}.'**
-  String oneTimeCodeOnlySendIt(Object value, Object value2);
 
   /// No description provided for @openBaleAgain.
   ///
@@ -12853,12 +12674,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n!@#\$%^&*()[]\'{\'\'}\'<>?'**
   String get abcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqr;
-
-  /// No description provided for @binaryFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Binary file · {formatBytes}{value}'**
-  String binaryFile(Object formatBytes, Object value);
 
   /// No description provided for @wakeTheComputer.
   ///
@@ -13964,12 +13779,6 @@ abstract class AppLocalizations {
   /// **'No apps yet — ask an agent, or open one from the library'**
   String get noAppsYetAskAnAgent;
 
-  /// No description provided for @open2.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {label}'**
-  String open2(Object label);
-
   /// No description provided for @pinnedDesk.
   ///
   /// In en, this message translates to:
@@ -14390,12 +14199,6 @@ abstract class AppLocalizations {
   /// **'No standing grants'**
   String get noStandingGrants2;
 
-  /// No description provided for @connect2.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect {value}'**
-  String connect2(Object value);
-
   /// No description provided for @theSecretIsShownOnlyNow.
   ///
   /// In en, this message translates to:
@@ -14521,12 +14324,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On its own'**
   String get onItsOwn;
-
-  /// No description provided for @whatYourAssistantDoesWhileYou.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}What your assistant does while you are away. It only reads: anything else waits for you.'**
-  String whatYourAssistantDoesWhileYou(Object value);
 
   /// No description provided for @morningBrief.
   ///
@@ -14665,12 +14462,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing shared yet.'**
   String get nothingSharedYet;
-
-  /// No description provided for @workspace2.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} · /workspace/{path}'**
-  String workspace2(Object value, Object path);
 
   /// No description provided for @read.
   ///
@@ -16118,12 +15909,6 @@ abstract class AppLocalizations {
   /// **'LLM usage'**
   String get llmUsage;
 
-  /// No description provided for @inOutTokens.
-  ///
-  /// In en, this message translates to:
-  /// **'{totalIn} in / {totalOut} out tokens{value}'**
-  String inOutTokens(Object totalIn, Object totalOut, Object value);
-
   /// No description provided for @noTokenUsageYet.
   ///
   /// In en, this message translates to:
@@ -17233,12 +17018,6 @@ abstract class AppLocalizations {
   /// **'Pagination'**
   String get pagination;
 
-  /// No description provided for @continueLabel3.
-  ///
-  /// In en, this message translates to:
-  /// **'↓ {formatValue} continue'**
-  String continueLabel3(Object formatValue);
-
   /// No description provided for @increase.
   ///
   /// In en, this message translates to:
@@ -18229,12 +18008,6 @@ abstract class AppLocalizations {
   /// **'Report comment'**
   String get reportComment;
 
-  /// No description provided for @forwardedPost.
-  ///
-  /// In en, this message translates to:
-  /// **'Forwarded post{value}'**
-  String forwardedPost(Object value);
-
   /// No description provided for @photo.
   ///
   /// In en, this message translates to:
@@ -18799,12 +18572,6 @@ abstract class AppLocalizations {
   /// **'a post'**
   String get aPost3;
 
-  /// No description provided for @open4.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {value}'**
-  String open4(Object value);
-
   /// No description provided for @forwardedFrom2.
   ///
   /// In en, this message translates to:
@@ -19260,12 +19027,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start one with a person or an agent.'**
   String get startOneWithAPersonOr;
-
-  /// No description provided for @syncing.
-  ///
-  /// In en, this message translates to:
-  /// **'Syncing {value}{value2}'**
-  String syncing(Object value, Object value2);
 
   /// No description provided for @peopleAgentsYourRooms.
   ///
@@ -21359,6 +21120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vazirmatn'**
   String get vazirmatn;
+
+  /// No description provided for @packColour.
+  ///
+  /// In en, this message translates to:
+  /// **'{pack} colour'**
+  String packColour(Object pack);
 }
 
 class _AppLocalizationsDelegate

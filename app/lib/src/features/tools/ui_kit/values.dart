@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../elpian/core/lenient.dart';
 import '../../../elpian/widgets/elpian_icon.dart';
+import '../../../core/l10n/l10n.dart';
 
 num? asNum(Object? v) {
   if (v is num) return v.isFinite ? v : null;
@@ -434,7 +435,7 @@ const _months = [
 
 String formatDate(DateTime d, String kind) {
   String two(int x) => x.toString().padLeft(2, '0');
-  final date = '${_months[d.month - 1]} ${d.day}, ${d.year}';
+  final date = '${appL10n.data(_months[d.month - 1])} ${d.day}, ${d.year}';
   final time = '${two(d.hour)}:${two(d.minute)}';
   return switch (kind) {
     'time' => time,

@@ -536,7 +536,7 @@ class _GanttPainter extends CustomPainter {
       }
     }
     final grid = Paint()..color = p.grid..strokeWidth = 1;
-    final fmt = days > 120 ? (DateTime d) => '${monthNames[d.month - 1].substring(0, 3)}${d.month == 1 ? ' ${d.year}' : ''}' : (DateTime d) => formatValue(d.toIso8601String(), timeFormat ?? 'date').replaceAll(RegExp(r',? \d{4}$'), '');
+    final fmt = days > 120 ? (DateTime d) => '${appL10n.data(monthNames[d.month - 1].substring(0, 3))}${d.month == 1 ? ' ${d.year}' : ''}' : (DateTime d) => formatValue(d.toIso8601String(), timeFormat ?? 'date').replaceAll(RegExp(r',? \d{4}$'), '');
     var lastLabel = -1e9;
     for (final d in ticks) {
       final xx = x(d);

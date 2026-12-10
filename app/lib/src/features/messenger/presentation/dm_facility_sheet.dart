@@ -298,7 +298,7 @@ class _DmFacilitySheetState extends State<DmFacilitySheet> {
               ),
               const SizedBox(height: 8),
               SegmentedTabBar(
-                labels: DmFacilitySheet.labels,
+                labels: [for (final l in DmFacilitySheet.labels) context.l10n.data(l)],
                 icons: DmFacilitySheet.icons,
                 selectedIndex: _tab,
                 onTap: (i) => setState(() => _tab = i),

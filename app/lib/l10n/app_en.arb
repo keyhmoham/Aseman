@@ -253,7 +253,6 @@
   "spaceFeed": "Space feed",
   "widgetsWindows": "Widgets & windows",
   "admin": "Admin",
-  "msg": "بادی",
   "spaces": "Spaces",
   "switchWorkspace": "Switch workspace",
   "openAWorkspaceOrStartA": "Open a workspace or start a new one",
@@ -369,12 +368,6 @@
   "allowOnce": "Allow once",
   "alwaysAllow": "Always allow",
   "refuse": "Refuse",
-  "anAgentNeeds": "An agent needs {value}",
-  "@anAgentNeeds": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "forLabel": "For {site}",
   "@forLabel": {
     "placeholders": {
@@ -396,12 +389,6 @@
   "started": "Started",
   "seeItInTasks": "See it in Tasks",
   "start": "Start",
-  "signInTo": "Sign in to {value}",
-  "@signInTo": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "openThisConversationInTheApp2": "Open this conversation in the app to sign in.",
   "nothingToShow": "Nothing to show",
   "stat": "Stat",
@@ -650,12 +637,6 @@
       "compactDecimal": {}
     }
   },
-  "skipped": "Skipped: {value}.",
-  "@skipped": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "needAPriceBeforeTheyAre": "{count} need a price before they are served: {value}{value2}",
   "@needAPriceBeforeTheyAre": {
     "placeholders": {
@@ -831,15 +812,6 @@
   "partnersReadTheOpenRequestsOn": "Partners read the open requests on the developer host: GET /v1/partner/talent-requests with Authorization: Bearer pk_live_….",
   "newPartnerKey": "New partner key",
   "noPartnerKeysYet": "No partner keys yet.",
-  "callsLastUsed": "{prefix}…{last4} · {integer} calls · last used {date}",
-  "@callsLastUsed": {
-    "placeholders": {
-      "prefix": {},
-      "last4": {},
-      "integer": {},
-      "date": {}
-    }
-  },
   "revoke": "Revoke",
   "partnerName": "Partner name",
   "acmeRecruiting": "Acme Recruiting",
@@ -945,13 +917,6 @@
   "eventsPerMinute": "Events per minute",
   "filterByText": "Filter by text…",
   "noLinesYetForThisFilter": "No lines yet for this filter. Reproduce the problem, then refresh.",
-  "updated": "Updated {value}{value2}",
-  "@updated": {
-    "placeholders": {
-      "value": {},
-      "value2": {}
-    }
-  },
   "started2": "{id} · started {date}",
   "@started2": {
     "placeholders": {
@@ -962,12 +927,6 @@
   "openProject": "Open project",
   "terminate": "Terminate",
   "runningNow": "Running now",
-  "everyOneIsBilledBy": "Every one is billed by {value}.",
-  "@everyOneIsBilledBy": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "noneRunning": "None running",
   "projectsComputers": "Projects'' computers",
   "notUsedByAProject": "Not used by a project",
@@ -1350,13 +1309,6 @@
   "computers": "Computers",
   "noComputers": "No computers.",
   "minutes": "Minutes",
-  "vcpu": "{compactDecimal} vCPU · {bytes}",
-  "@vcpu": {
-    "placeholders": {
-      "compactDecimal": {},
-      "bytes": {}
-    }
-  },
   "llmTokens": "LLM tokens",
   "creators": "Creators",
   "last7Days": "Last 7 days",
@@ -1530,12 +1482,6 @@
   "theChosenProjectWasDeletedChoose": "The chosen project was deleted. Choose another one.",
   "noProjectChosenAdminsAreNot": "No project chosen. Admins are not added anywhere.",
   "stopUsingAnAdminsSpace": "Stop using an admins space?",
-  "adminsAlreadyInStayMembersNew": "Admins already in {value} stay members; new admins are no longer added.",
-  "@adminsAlreadyInStayMembersNew": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "stop": "Stop",
   "unknown": "Unknown",
   "openReports": "Open reports",
@@ -1575,13 +1521,6 @@
   "readTheReportedPostThenRemove": "Read the reported post, then remove it, resolve or dismiss.",
   "eachReportCarriesACopyOf2": "Each report carries a copy of the post as it was when it was filed.",
   "postsPeopleReportInTheFeed": "Posts people report in the feed show up here.",
-  "aPost": "{humanKey} · a post{value}",
-  "@aPost": {
-    "placeholders": {
-      "humanKey": {},
-      "value": {}
-    }
-  },
   "byReportedBy": "By {person} · reported by {person2} · {date}",
   "@byReportedBy": {
     "placeholders": {
@@ -1619,12 +1558,6 @@
   "noTemplatesConfigured": "No templates configured",
   "whenTheNodeRegistersSiteEmails": "When the node registers site emails they appear here.",
   "preview": "Preview",
-  "delete3": "Delete {value}?",
-  "@delete3": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "theAccountItsSignInAnd": "The account, its sign-in and its profile are removed. Projects it owns lose their owner. This cannot be undone.",
   "itsRoomsFilesMachineAndVolume": "Its rooms, files, machine and volume are removed for everyone in it. This cannot be undone.",
   "projectsUsingItLoseItAnd": "Projects using it lose it and its marketplace listing is removed. This cannot be undone.",
@@ -1668,12 +1601,6 @@
   "settingsSaved": "Settings saved",
   "check": "Check",
   "continueLabel2": "Continue",
-  "edit3": "Edit {value}",
-  "@edit3": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "identityRoleAndAccessOnlyWhat": "Identity, role and access. Only what you change is saved.",
   "saveChanges": "Save changes",
   "firstName": "First name",
@@ -1689,23 +1616,11 @@
   "shownInTheTalentDirectoryOnce": "Shown in the talent directory once approved.",
   "talentReview": "Talent review",
   "setANewPassword": "Set a new password",
-  "signsInWithItFromNow": "{value} signs in with it from now on. Share it with them over a private channel.",
-  "@signsInWithItFromNow": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "supportCredit": "Support credit",
   "welcomeBonus": "Welcome bonus",
   "refund": "Refund",
   "promotion": "Promotion",
   "testing": "Testing",
-  "addedToRightAway100Credits": "Added to {value} right away. 100 credits = $1.",
-  "@addedToRightAway100Credits": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "grantCredits2": "Grant {compactDecimal} credits",
   "@grantCredits2": {
     "placeholders": {
@@ -1824,12 +1739,6 @@
     }
   },
   "descriptionIsUnclear": "Description is unclear",
-  "deny2": "Deny {value}?",
-  "@deny2": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "theOwnerSeesWhyAndCan": "The owner sees why and can fix it and submit again.",
   "unclearDescription": "Unclear description",
   "doesNotWork": "Does not work",
@@ -2261,13 +2170,6 @@
   "n3dScenesGodotEngine": "3D scenes (Godot engine)",
   "theNextBuildCarriesTheGodot": "The next build carries the Godot engine: Scene3D runs live. The app is much larger (arm64 only).",
   "offAScene3dShowsItsPlaceholder": "Off: a Scene3D shows its placeholder and the app stays small.",
-  "version": "Version {version}{value}",
-  "@version": {
-    "placeholders": {
-      "version": {},
-      "value": {}
-    }
-  },
   "mb": "{value} MB · {appId}",
   "@mb": {
     "placeholders": {
@@ -2312,12 +2214,6 @@
   "noPlatformLocalAccountsYetThey": "No platform-local accounts yet. They appear when people sign up with this platform slug.",
   "platformCollection": "Platform collection",
   "everyNonAdminProductActionOn": "Every non-admin product action on this node — the same surface the Buddy client uses — callable with a developer key that has Platform access.",
-  "postNamespaceActionAuthorizationBearerDk": "POST {value}/'{'namespace'}'/'{'action'}'\nAuthorization: Bearer dk_live_…\nContent-Type: application/json",
-  "@postNamespaceActionAuthorizationBearerDk": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "actionsAcrossNamespacesNodeAdministrationAdm": "{count} actions across {count2} namespaces. Node administration (admin.*, admin_*, and the developer console namespace) stays off this door.",
   "@actionsAcrossNamespacesNodeAdministrationAdm": {
     "placeholders": {
@@ -2337,12 +2233,6 @@
   "itsKeysStopWorkingAndIts": "Its keys stop working and its balance returns to you.",
   "callingTheApi": "Calling the API",
   "copyBaseUrl": "Copy base URL",
-  "modelsOpenaiCompatibleBearerCallsTo": "Models: OpenAI-compatible Bearer calls to /v1/chat/completions, /v1/embeddings, /v1/images/generations, /v1/models and more{value}.",
-  "@modelsOpenaiCompatibleBearerCallsTo": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "platformPostV1PlatformNamespaceAction": "Platform: POST /v1/platform/'{'namespace'}'/'{'action'}' with the same key to drive spaces, bots, tools, desk, messenger, finance, themes and the rest of the product (everything except node administration). Grant the key Platform access under API keys.",
   "yourOwnWallet": "Your own wallet",
   "thisOrganization": "This organization",
@@ -2409,21 +2299,6 @@
   "byModel": "By model",
   "byKey": "By key",
   "byService": "By service",
-  "statusMsModelKeyRequestResponse": "Status {status} · {latencyMs} ms · {usd}\nModel {value}{value2}\nKey {keyName} · {date}\n{value3}\nRequest\n{pretty}\n\nResponse\n{pretty2}",
-  "@statusMsModelKeyRequestResponse": {
-    "placeholders": {
-      "status": {},
-      "latencyMs": {},
-      "usd": {},
-      "value": {},
-      "value2": {},
-      "keyName": {},
-      "date": {},
-      "value3": {},
-      "pretty": {},
-      "pretty2": {}
-    }
-  },
   "searchPathModelOrKey": "Search path, model or key",
   "succeeded": "Succeeded",
   "ms": "{date} · {value} · {keyName} · {latencyMs} ms",
@@ -3093,12 +2968,6 @@
   "youCanTurnThisOffFor": "You can turn this off for this chat at any time.",
   "askAnAgent": "Ask an agent",
   "ask": "Ask",
-  "about": "About {value}",
-  "@about": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "whatShouldItDo": "What should it do?",
   "askAnythingAboutThisConversation": "Ask anything about this conversation",
   "decillionYours": "Decillion (yours)",
@@ -3114,13 +2983,6 @@
   "@thisWillBeSentNowAnd": {
     "placeholders": {
       "text": {}
-    }
-  },
-  "youAsked": "You asked{value}{value2}",
-  "@youAsked": {
-    "placeholders": {
-      "value": {},
-      "value2": {}
     }
   },
   "working": "Working…",
@@ -3197,17 +3059,6 @@
     }
   },
   "saveEdit": "Save edit",
-  "htmlrun": "HtmlRun({text}{value}{value2}{value3}{value4}{value5})",
-  "@htmlrun": {
-    "placeholders": {
-      "text": {},
-      "value": {},
-      "value2": {},
-      "value3": {},
-      "value4": {},
-      "value5": {}
-    }
-  },
   "spoilerTapToShow": "Spoiler · tap to show",
   "removeReaction": "Remove reaction {e}",
   "@removeReaction": {
@@ -3389,12 +3240,6 @@
   "signInMethod": "Sign-in method",
   "manage": "Manage",
   "sendVerificationEmail": "Send verification email",
-  "confirmThatIsYours": "Confirm that {value} is yours",
-  "@confirmThatIsYours": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "editIdentity": "Edit identity",
   "usernameAndEmail": "Username and email",
   "changePassword": "Change password",
@@ -3446,13 +3291,6 @@
     "placeholders": {
       "credits": {},
       "credits2": {}
-    }
-  },
-  "invitedBy2": "Invited by @{value} · {date}",
-  "@invitedBy2": {
-    "placeholders": {
-      "value": {},
-      "date": {}
     }
   },
   "reservedForActiveWork": "Reserved for active work",
@@ -3508,12 +3346,6 @@
   "buyCreditsWithBale": "Buy credits with Bale",
   "payInBaleAndTheCredits": "Pay in Bale and the credits land in your wallet",
   "chooseAPack": "Choose a pack",
-  "youWillBeTakenToThe": "You will be taken to the {value} chat in Bale to pay. Prices are set by the server.",
-  "@youWillBeTakenToThe": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "creditsToman": "{groupDigits} credits · {groupDigits2} toman",
   "@creditsToman": {
     "placeholders": {
@@ -3523,13 +3355,6 @@
   },
   "yourCode": "Your code",
   "copyCode": "Copy code",
-  "oneTimeCodeOnlySendIt": "One-time code. {value}Only send it to {value2}.",
-  "@oneTimeCodeOnlySendIt": {
-    "placeholders": {
-      "value": {},
-      "value2": {}
-    }
-  },
   "openBaleAgain": "Open Bale again",
   "openBale": "Open Bale",
   "link2": "Link",
@@ -3681,13 +3506,6 @@
   "nextPage": "Next page",
   "theQuickBrownFoxJumpsOver": "The quick brown fox jumps over the lazy dog 0123456789",
   "abcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqr": "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n!@#$%^&*()[]'{''}'<>?",
-  "binaryFile": "Binary file · {formatBytes}{value}",
-  "@binaryFile": {
-    "placeholders": {
-      "formatBytes": {},
-      "value": {}
-    }
-  },
   "wakeTheComputer": "Wake the computer?",
   "theComputerIsAsleepOtherChanges": "{message} The computer is asleep; other changes to its files do not need it.",
   "@theComputerIsAsleepOtherChanges": {
@@ -3981,12 +3799,6 @@
   "newOnTheBoardOutOf": "New on the board, out of view · Show",
   "appsOnThisBoard": "Apps on this board",
   "noAppsYetAskAnAgent": "No apps yet — ask an agent, or open one from the library",
-  "open2": "Open {label}",
-  "@open2": {
-    "placeholders": {
-      "label": {}
-    }
-  },
   "pinnedDesk": "Pinned desk",
   "openAppsShowUpHere": "Open apps show up here",
   "showAllWindows": "Show all windows",
@@ -4093,12 +3905,6 @@
   "nothingIsWaiting2": "Nothing is waiting",
   "youAreAllCaughtUp": "You are all caught up.",
   "noStandingGrants2": "No standing grants",
-  "connect2": "Connect {value}",
-  "@connect2": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "theSecretIsShownOnlyNow": "The secret is shown only now.",
   "everyMin": "every {interval_minutes} min",
   "@everyMin": {
@@ -4141,12 +3947,6 @@
     }
   },
   "onItsOwn": "On its own",
-  "whatYourAssistantDoesWhileYou": "{value}What your assistant does while you are away. It only reads: anything else waits for you.",
-  "@whatYourAssistantDoesWhileYou": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "morningBrief": "Morning brief",
   "onceADayWhatNeedsYou": "Once a day: what needs you, today’s calendar and your tasks",
   "backgroundResearch": "Background research",
@@ -4186,13 +3986,6 @@
   "fromYourProjects": "From your projects",
   "shareAFolderOfAProject": "Share a folder of a project''s computer with your agents in every project. It stays on that computer; they read it, or change it if you allow writing.",
   "nothingSharedYet": "Nothing shared yet.",
-  "workspace2": "{value} · /workspace/{path}",
-  "@workspace2": {
-    "placeholders": {
-      "value": {},
-      "path": {}
-    }
-  },
   "read": "Read",
   "readAndWrite": "Read and write",
   "stopSharing": "Stop sharing",
@@ -4727,14 +4520,6 @@
   "inviteMember": "Invite member",
   "noMembersYetInviteSomeoneTo": "No members yet — invite someone to collaborate.",
   "llmUsage": "LLM usage",
-  "inOutTokens": "{totalIn} in / {totalOut} out tokens{value}",
-  "@inOutTokens": {
-    "placeholders": {
-      "totalIn": {},
-      "totalOut": {},
-      "value": {}
-    }
-  },
   "noTokenUsageYet": "No token usage yet.",
   "perRoomChat": "Per room chat",
   "perAgent": "Per agent",
@@ -5115,12 +4900,6 @@
   "clock": "Clock",
   "countdown": "Countdown",
   "pagination": "Pagination",
-  "continueLabel3": "↓ {formatValue} continue",
-  "@continueLabel3": {
-    "placeholders": {
-      "formatValue": {}
-    }
-  },
   "increase": "Increase",
   "decrease": "Decrease",
   "runningTotal": "Running total",
@@ -5406,12 +5185,6 @@
   "copyText": "Copy text",
   "deleteComment": "Delete comment",
   "reportComment": "Report comment",
-  "forwardedPost": "Forwarded post{value}",
-  "@forwardedPost": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "photo": "Photo",
   "createAPost": "Create a post",
   "writeYourMessage": "Write your message…",
@@ -5563,12 +5336,6 @@
     }
   },
   "aPost3": "a post",
-  "open4": "Open {value}",
-  "@open4": {
-    "placeholders": {
-      "value": {}
-    }
-  },
   "forwardedFrom2": "Forwarded from ",
   "closeReport": "Close report",
   "reportedTheAdminsWillTakeA": "Reported. The admins will take a look.",
@@ -5706,13 +5473,6 @@
   "noChatsYet": "No chats yet",
   "projectsYouBelongToShowUp": "Projects you belong to show up here.",
   "startOneWithAPersonOr": "Start one with a person or an agent.",
-  "syncing": "Syncing {value}{value2}",
-  "@syncing": {
-    "placeholders": {
-      "value": {},
-      "value2": {}
-    }
-  },
   "peopleAgentsYourRooms": "People, agents & your rooms",
   "personal": "Personal",
   "hideRooms": "Hide rooms",
@@ -6579,5 +6339,11 @@
   "compact": "Compact",
   "paper": "Paper",
   "kashi": "Kashi",
-  "vazirmatn": "Vazirmatn"
+  "vazirmatn": "Vazirmatn",
+  "packColour": "{pack} colour",
+  "@packColour": {
+    "placeholders": {
+      "pack": {}
+    }
+  }
 }

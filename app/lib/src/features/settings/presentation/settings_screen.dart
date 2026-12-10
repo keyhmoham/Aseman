@@ -351,7 +351,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final signedIn = widget.dependencies != null;
     final packs = ThemePackScope.maybeOf(context);
     final settings = AppSettingsScope.of(context);
-    final packName = (packs?.pack ?? DefaultThemePacks.kashi).meta.name;
+    final packName = context.l10n.data((packs?.pack ?? DefaultThemePacks.kashi).meta.name);
     final mode = switch (settings.themeMode) {
       ThemeMode.system => context.l10n.system,
       ThemeMode.light => context.l10n.light,
@@ -726,7 +726,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     for (final p in DefaultThemePacks.all)
                       ChoiceChip(
-                        label: Text(p.meta.name),
+                        label: Text(context.l10n.data(p.meta.name)),
                         selected: active == p.id,
                         onSelected: packs == null
                             ? null
@@ -752,7 +752,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SettingsCard(
-            caption: '${pack.meta.name} colour',
+            caption: context.l10n.packColour(context.l10n.data(pack.meta.name)),
             child: Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,

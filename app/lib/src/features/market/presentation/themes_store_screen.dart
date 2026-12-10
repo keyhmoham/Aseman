@@ -72,7 +72,7 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
     } catch (_) {}
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.applied(pack.meta.name))),
+      SnackBar(content: Text(context.l10n.applied(context.l10n.data(pack.meta.name)))),
     );
     setState(() {});
   }
@@ -151,8 +151,8 @@ class _ThemesStoreScreenState extends State<ThemesStoreScreen> {
                 return SizedBox(
                   width: 176,
                   child: _ThemePoster(
-                    name: pack.meta.name,
-                    description: pack.meta.description,
+                    name: context.l10n.data(pack.meta.name),
+                    description: context.l10n.data(pack.meta.description),
                     colors: pack.meta.previewColors,
                     active: activeId == pack.id,
                     onApply: () => _applyBuiltin(pack),

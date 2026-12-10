@@ -137,13 +137,17 @@ class _TasksPanelState extends State<TasksPanel> {
                 IconButton.filledTonal(
                   tooltip: context.l10n.refresh,
                   onPressed: _reload,
-                  style: IconButton.styleFrom(fixedSize: const Size.square(40)),
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(40),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   icon: const Icon(Icons.refresh_rounded),
                 ),
                 FilledButton.tonalIcon(
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(0, 40),
                     maximumSize: const Size(double.infinity, 40),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: _research,
                   icon: const Icon(Icons.travel_explore_rounded, size: 18),

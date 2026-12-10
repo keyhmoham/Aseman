@@ -593,7 +593,8 @@ void main() {
   });
 
   testWidgets('fa phone store · the header scrolls away with the list', (t) async {
-    t.view.physicalSize = const Size(390, 844);
+    // Short on purpose: the fake store has little to list, and a page that fits has nothing to scroll.
+    t.view.physicalSize = const Size(390, 480);
     t.view.devicePixelRatio = 1;
     await t.pumpWidget(host(Scaffold(body: SafeArea(child: BotsStoreScreen(dependencies: deps(), page: true)))));
     await settle(t);
@@ -602,7 +603,10 @@ void main() {
     final title = find.text(tt('Decillion Store'));
     expect(title, findsOneWidget);
     final before = t.getTopLeft(title).dy;
-    await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await t.drag(
+      find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first,
+      const Offset(0, -300),
+    );
     await settle(t);
     final after = title.evaluate().isEmpty ? -1000.0 : t.getTopLeft(title).dy;
     expect(after, lessThan(before - 50), reason: 'the store title did not move with the content');

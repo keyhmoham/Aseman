@@ -20,12 +20,30 @@ const String kApiBaseUrl = String.fromEnvironment(
   defaultValue: 'http://10.0.2.2:8080',
 );
 
+/// Where the messenger gateway (`/_buddy/v1`) lives, when it is not on the same
+/// server as the Decillion API. The web build is served by the Buddy container, so
+/// its gateway is on the page's own origin and this stays empty. A native build
+/// (Android, iOS, desktop) talks to the Decillion node for the API, and that node
+/// has no `/_buddy/` route: set this to the Buddy container's address
+/// (`--dart-define=MESSENGER_BASE_URL=https://...`) or the messengers cannot connect.
+/// Empty (or `same-origin`) means the gateway is beside the API.
+const String kMessengerBaseUrl = String.fromEnvironment('MESSENGER_BASE_URL');
+
 /// The effective API base URL (resolves `same-origin` on the web).
 String resolveApiBaseUrl() {
   if (kApiBaseUrl == 'same-origin' || kApiBaseUrl.isEmpty) {
     return kIsWeb ? Uri.base.origin : 'http://10.0.2.2:8080';
   }
   return kApiBaseUrl;
+}
+
+/// The effective messenger gateway base URL: [kMessengerBaseUrl] when set, else the
+/// API's own ([apiBase]). `same-origin` means the page's origin on the web.
+String resolveMessengerBaseUrl(String apiBase, {String configured = kMessengerBaseUrl}) {
+  final raw = configured.trim();
+  if (raw.isEmpty) return apiBase;
+  if (raw == 'same-origin') return kIsWeb ? Uri.base.origin : apiBase;
+  return raw.replaceAll(RegExp(r'/+$'), '');
 }
 
 /// App-level composition root. Provides the signed API client, the server
@@ -45,13 +63,18 @@ class AppDependencies {
     Avatars.resolve = service.avatarImage;
   }
 
-  factory AppDependencies.create({String? baseUrl}) {
+  factory AppDependencies.create({String? baseUrl, String? messengerBaseUrl}) {
     final client = BuddyApiClient(baseUrl: baseUrl ?? resolveApiBaseUrl());
     final service = BuddyService(client);
     final sessionController = SessionController(service);
-    // The messenger gateway lives beside the API on the same origin. A server
-    // without one answers 404 and the messenger features simply do not appear.
-    final gateway = MessengerGateway(baseUrl: client.baseUrl, session: () => client.session);
+    // The messenger gateway lives beside the API on the same origin unless
+    // MESSENGER_BASE_URL says otherwise (native builds: the API is a Decillion
+    // node, the gateway is the Buddy container). A server without one answers
+    // 404 and the messenger features simply do not appear.
+    final gateway = MessengerGateway(
+      baseUrl: messengerBaseUrl ?? resolveMessengerBaseUrl(client.baseUrl),
+      session: () => client.session,
+    );
     sessionController.addListener(() {
       if (!sessionController.isLoggedIn) gateway.reset();
     });

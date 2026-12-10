@@ -1009,15 +1009,19 @@ abstract final class ThemeChrome {
     final scheme = Theme.of(context).colorScheme;
     final tokens = BuddyTokens.maybeOf(context);
     final bubble = tokens?.control('chat_bubble');
-    final BorderRadius corners;
+    // The sharper tip sits on the side the message comes from: the leading
+    // corner of someone else's bubble, the trailing corner of your own. These
+    // are directional, so they swap sides in a right-to-left layout (where
+    // your own messages sit on the left).
+    final BorderRadiusGeometry corners;
     if (bubble == null) {
       const r = Radius.circular(20);
       const tip = Radius.circular(6);
-      corners = BorderRadius.only(
-        topLeft: !mine && !continued ? tip : r,
-        topRight: mine && !continued ? tip : r,
-        bottomLeft: r,
-        bottomRight: r,
+      corners = BorderRadiusDirectional.only(
+        topStart: !mine && !continued ? tip : r,
+        topEnd: mine && !continued ? tip : r,
+        bottomStart: r,
+        bottomEnd: r,
       );
     } else if (bubble.shape == ShapeKind.sharp) {
       corners = BorderRadius.zero;
@@ -1028,11 +1032,11 @@ abstract final class ThemeChrome {
       final tip = math.max(4.0, r * .3);
       final Radius big = Radius.circular(r);
       final Radius tail = Radius.circular(tip);
-      corners = BorderRadius.only(
-        topLeft: !mine && !continued ? tail : big,
-        topRight: mine && !continued ? tail : big,
-        bottomLeft: big,
-        bottomRight: big,
+      corners = BorderRadiusDirectional.only(
+        topStart: !mine && !continued ? tail : big,
+        topEnd: mine && !continued ? tail : big,
+        bottomStart: big,
+        bottomEnd: big,
       );
     }
     final Color fill;

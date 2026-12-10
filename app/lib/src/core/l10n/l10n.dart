@@ -13,6 +13,11 @@ abstract final class AppLocales {
 
   static const supported = <Locale>[english, persian];
 
+  /// The language currently shown, kept by the app root. Read through
+  /// [appL10n] by code that has no [BuildContext] (a service that throws a
+  /// message a person will read).
+  static Locale current = english;
+
   /// A language's own name, shown in that language wherever it is offered so
   /// a person can always find theirs (never translated).
   static String autonym(Locale locale) => switch (locale.languageCode) {
@@ -40,6 +45,11 @@ abstract final class AppLocales {
     return english;
   }
 }
+
+/// The strings for the language the app is showing, for code with no
+/// [BuildContext]. Widgets use `context.l10n`, which also rebuilds them when the
+/// language changes; this does not.
+AppLocalizations get appL10n => lookupAppLocalizations(AppLocales.current);
 
 final AppLocalizations _englishFallback = AppLocalizationsEn();
 

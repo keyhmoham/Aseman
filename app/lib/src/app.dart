@@ -108,7 +108,7 @@ class _BuddyAppState extends State<BuddyApp> {
         child: MaterialApp(
           navigatorKey: BuddyApp.navigatorKey,
           debugShowCheckedModeBanner: false,
-          title: PlatformMode.active ? PlatformMode.slug : 'Buddy',
+          title: PlatformMode.active ? PlatformMode.slug : context.l10n.buddy,
           theme: AppTheme.lightWith(
             settings.accent,
             pack: themePacks.pack,
@@ -135,7 +135,9 @@ class _BuddyAppState extends State<BuddyApp> {
               AppLocales.resolve(locales, supported),
           // Overlay above the navigator so the gadgets edge handle and
           // GadgetsScope cover home and every pushed workspace.
-          builder: (context, child) => _DesktopSnackBarWidth(
+          builder: (context, child) {
+            AppLocales.current = Localizations.localeOf(context);
+            return _DesktopSnackBarWidth(
             child: ThemeRuntimeScope(
               dependencies: widget.dependencies,
               child: AuthGate(
@@ -150,7 +152,8 @@ class _BuddyAppState extends State<BuddyApp> {
                 ),
               ),
             ),
-          ),
+          );
+          },
           // A platform's client opens on the platform's frontend.
           // Deferred so main Buddy builds do not ship PlatformHome's
           // Elpian host in the initial JS chunk.

@@ -22,6 +22,13 @@ flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080 \
   --dart-define=DEVELOPER_API_BASE=https://api.example.com/v1
 ```
 
+The messenger gateway (`/_buddy/v1`: Synapse + the mautrix bridges) is served by the Buddy
+container, not by the Decillion node `API_BASE_URL` points at. The web build is served by that
+container, so it finds the gateway on its own origin. A **native build (Android, iOS, desktop)
+must be told where it is**: `--dart-define=MESSENGER_BASE_URL=https://<buddy container host>`
+(the Android workflow sets it, default `https://aseman-vuri.onrender.com`). Left empty, the
+gateway is looked for beside the API and the messengers cannot connect.
+
 ## Finding and signing in to apps
 
 Apps are found in the **MCP directory** (Glama), read by the node with its own

@@ -14,16 +14,16 @@ import 'theme_pack.dart';
 
 abstract final class AppTheme {
   static ThemeData get dark =>
-      fromPack(DefaultThemePacks.kashi, Brightness.dark);
+      fromPack(DefaultThemePacks.defaultPack, Brightness.dark);
   static ThemeData get light =>
-      fromPack(DefaultThemePacks.kashi, Brightness.light);
+      fromPack(DefaultThemePacks.defaultPack, Brightness.light);
 
   static ThemeData darkWith(
     Color accent, {
     ThemePack? pack,
     String? paletteId,
   }) => fromPack(
-    pack ?? DefaultThemePacks.kashi,
+    pack ?? DefaultThemePacks.defaultPack,
     Brightness.dark,
     accent: accent,
     paletteId: paletteId,
@@ -34,7 +34,7 @@ abstract final class AppTheme {
     ThemePack? pack,
     String? paletteId,
   }) => fromPack(
-    pack ?? DefaultThemePacks.kashi,
+    pack ?? DefaultThemePacks.defaultPack,
     Brightness.light,
     accent: accent,
     paletteId: paletteId,
@@ -163,11 +163,16 @@ abstract final class AppTheme {
         danger: tokens.danger!,
       );
     } else if (paperPack) {
-      final tonal = ColorScheme.fromSeed(
+      // Muted accents (Taupe) use the low-chroma neutral scheme and lose a
+      // further share of saturation, keeping the hue but reading as warm grey.
+      final generated = ColorScheme.fromSeed(
         seedColor: palette.accent,
         brightness: brightness,
-        dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+        dynamicSchemeVariant: palette.muted
+            ? DynamicSchemeVariant.neutral
+            : DynamicSchemeVariant.tonalSpot,
       );
+      final tonal = palette.muted ? _mutedAccent(generated) : generated;
       final dangerSeed = tokens.danger ?? tonal.error;
       final danger = ColorScheme.fromSeed(
         seedColor: dangerSeed,
@@ -389,6 +394,40 @@ abstract final class AppTheme {
       tokens: extension,
     );
   }
+}
+
+/// Share of saturation a muted accent keeps. The neutral scheme's accent
+/// shades sit near chroma 8; this brings them to about 5, a little greyer than
+/// a tonal-spot tint, while surfaces and the error family stay as generated.
+const _mutedAccentKeep = .6;
+
+/// [scheme] with its primary and secondary families desaturated. HSL
+/// lightness is kept, so every on-colour keeps its contrast.
+ColorScheme _mutedAccent(ColorScheme scheme) {
+  Color grey(Color c) {
+    final hsl = HSLColor.fromColor(c);
+    return hsl.withSaturation(hsl.saturation * _mutedAccentKeep).toColor();
+  }
+
+  return scheme.copyWith(
+    primary: grey(scheme.primary),
+    onPrimary: grey(scheme.onPrimary),
+    primaryContainer: grey(scheme.primaryContainer),
+    onPrimaryContainer: grey(scheme.onPrimaryContainer),
+    primaryFixed: grey(scheme.primaryFixed),
+    primaryFixedDim: grey(scheme.primaryFixedDim),
+    onPrimaryFixed: grey(scheme.onPrimaryFixed),
+    onPrimaryFixedVariant: grey(scheme.onPrimaryFixedVariant),
+    secondary: grey(scheme.secondary),
+    onSecondary: grey(scheme.onSecondary),
+    secondaryContainer: grey(scheme.secondaryContainer),
+    onSecondaryContainer: grey(scheme.onSecondaryContainer),
+    secondaryFixed: grey(scheme.secondaryFixed),
+    secondaryFixedDim: grey(scheme.secondaryFixedDim),
+    onSecondaryFixed: grey(scheme.onSecondaryFixed),
+    onSecondaryFixedVariant: grey(scheme.onSecondaryFixedVariant),
+    inversePrimary: grey(scheme.inversePrimary),
+  );
 }
 
 /// Kashi roles: exact neutrals from the pack (limestone paper or night blue),

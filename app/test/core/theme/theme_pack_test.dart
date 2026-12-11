@@ -57,11 +57,14 @@ void main() {
     expect(pack.tokens.dark.blurSigma, 0);
     expect(pack.tokens.light.labelWeight, 500);
     expect(pack.tokens.light.scaffold, const Color(0xFFF6F1E8));
-    expect(pack.defaultPalette.id, 'grey');
-    expect(pack.defaultPalette.accent, const Color(0xFF5E5E5E));
+    expect(pack.defaultPalette.id, 'taupe');
+    expect(pack.defaultPalette.accent, DefaultThemePacks.taupeAccent);
+    expect(pack.defaultPalette.muted, isTrue);
+    expect(pack.palettes.first.id, 'taupe');
     expect(
       pack.palettes.map((p) => p.id),
       containsAll(<String>[
+        'taupe',
         'grey',
         'ink',
         'red',
@@ -93,10 +96,10 @@ void main() {
       pack.palettes.firstWhere((p) => p.id == 'blue').accent,
       const Color(0xFF1157CE),
     );
-    // Kashi is the default now; Paper stays selectable by id.
+    // Paper is the default pack; Kashi stays selectable by id.
     expect(
       AppTheme.light.extension<BuddyTokens>()!.packId,
-      DefaultThemePacks.kashiId,
+      DefaultThemePacks.paperId,
     );
     expect(DefaultThemePacks.byId(pack.id).id, pack.id);
 
@@ -1003,5 +1006,39 @@ void main() {
     expect(nav, navAccent);
     expect(feed, theme.colorScheme.primary);
     expect(nav, isNot(equals(feed)));
+  });
+
+  test('paper taupe accent is a muted warm grey in both modes', () {
+    final pack = DefaultThemePacks.paper;
+    final taupe = pack.palettes.first;
+    expect(taupe.id, 'taupe');
+
+    // The flag survives the pack's JSON round trip.
+    final again = ThemePack.decode(pack.encode());
+    expect(again.palettes.first.id, 'taupe');
+    expect(again.palettes.first.muted, isTrue);
+    expect(again.palettes.firstWhere((p) => p.id == 'grey').muted, isFalse);
+
+    double saturation(Color c) => HSLColor.fromColor(c).saturation;
+    for (final b in Brightness.values) {
+      final taupeScheme = AppTheme.fromPack(pack, b).colorScheme;
+      // Same hue family, but visibly greyer than the unmuted tonal accent.
+      final tonal = ColorScheme.fromSeed(
+        seedColor: taupe.accent,
+        brightness: b,
+      );
+      expect(
+        saturation(taupeScheme.primaryContainer),
+        lessThan(saturation(tonal.primaryContainer)),
+        reason: '${b.name} primary container',
+      );
+      expect(
+        saturation(taupeScheme.primary),
+        lessThan(.2),
+        reason: '${b.name} primary stays a grey',
+      );
+      // Still warm: red leads blue.
+      expect(taupeScheme.primary.r, greaterThan(taupeScheme.primary.b));
+    }
   });
 }

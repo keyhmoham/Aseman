@@ -14,7 +14,7 @@ class ThemePackController extends ChangeNotifier {
   static const idKey = 'buddy.theme_pack_id';
   static const listingKey = 'buddy.theme_listing_id';
 
-  ThemePack pack = DefaultThemePacks.kashi;
+  ThemePack pack = DefaultThemePacks.defaultPack;
   String? listingId;
   String? themeBotId;
 
@@ -72,7 +72,7 @@ class ThemePackController extends ChangeNotifier {
   Future<void> applyBuiltin(String id) =>
       apply(DefaultThemePacks.byId(id), listing: null, botId: null);
 
-  Future<void> clearToDefault() => applyBuiltin(DefaultThemePacks.kashiId);
+  Future<void> clearToDefault() => applyBuiltin(DefaultThemePacks.defaultPackId);
 
   /// Replace pack JSON from the server active-theme sync without wiping ids.
   Future<void> syncFromServer({

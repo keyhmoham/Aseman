@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('Kashi is the default built-in pack', () {
-    expect(DefaultThemePacks.all.first.id, DefaultThemePacks.kashiId);
-    expect(DefaultThemePacks.byId('missing').id, DefaultThemePacks.kashiId);
+  test('Paper is the default built-in pack, Kashi stays selectable', () {
+    expect(DefaultThemePacks.all.first.id, DefaultThemePacks.paperId);
+    expect(DefaultThemePacks.byId('missing').id, DefaultThemePacks.paperId);
+    expect(DefaultThemePacks.byId(DefaultThemePacks.kashiId).id,
+        DefaultThemePacks.kashiId);
     expect(DefaultThemePacks.kashi.defaultPalette.id, 'lapis');
   });
 

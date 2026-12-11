@@ -195,7 +195,7 @@ class BuddyTokens extends ThemeExtension<BuddyTokens> {
       maybeOf(context) ?? defaults(Theme.of(context).brightness);
 
   static BuddyTokens defaults(Brightness brightness) =>
-      fromPack(DefaultThemePacks.kashi, brightness);
+      fromPack(DefaultThemePacks.defaultPack, brightness);
 
   static BuddyTokens fromPack(ThemePack pack, Brightness brightness) {
     final tokens = pack.tokens.forBrightness(brightness);

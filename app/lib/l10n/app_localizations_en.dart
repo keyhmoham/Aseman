@@ -11554,6 +11554,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greyVariant => 'Grey variant';
 
   @override
+  String get taupe => 'Taupe';
+
+  @override
   String get lagoon => 'Lagoon';
 
   @override

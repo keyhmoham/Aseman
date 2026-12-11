@@ -165,11 +165,18 @@ class ThemePaletteOption {
     this.warning,
     this.danger,
     this.accentDark,
+    this.muted = false,
   });
 
   final String id;
   final String label;
   final Color accent;
+
+  /// Greyed accent. Packs that build their roles from the accent's hue (Paper)
+  /// use the low-chroma neutral scheme and strip a further share of the
+  /// accent's saturation, so primary and container shades read as warm greys
+  /// instead of a coloured tint. Only the hue of [accent] matters then.
+  final bool muted;
 
   /// Accent for dark mode when the light one is too deep to read on a dark
   /// surface. Null keeps [accent] in both modes.
@@ -191,6 +198,7 @@ class ThemePaletteOption {
               success: success,
               warning: warning,
               danger: danger,
+              muted: muted,
             )
           : this;
 
@@ -203,6 +211,7 @@ class ThemePaletteOption {
         if (success != null) 'success': colorToHex(success!),
         if (warning != null) 'warning': colorToHex(warning!),
         if (danger != null) 'danger': colorToHex(danger!),
+        if (muted) 'muted': true,
       };
 
   factory ThemePaletteOption.fromJson(Map<String, dynamic> json) =>
@@ -215,6 +224,7 @@ class ThemePaletteOption {
         success: parseColor(json['success']),
         warning: parseColor(json['warning']),
         danger: parseColor(json['danger']),
+        muted: json['muted'] == true,
       );
 }
 

@@ -16,9 +16,16 @@ void main() {
     expect(first.accent, AppSettingsController.defaultAccent);
     expect(
       first.accent.toARGB32(),
-      DefaultThemePacks.kashi.defaultPalette.accent.toARGB32(),
+      DefaultThemePacks.defaultPack.defaultPalette.accent.toARGB32(),
     );
-    expect(DefaultThemePacks.kashi.defaultPalette.id, 'lapis');
+    expect(DefaultThemePacks.defaultPack.defaultPalette.id, 'taupe');
+    // A fresh install (no palette id) lands on the default pack's first accent.
+    expect(
+      DefaultThemePacks.defaultPack
+          .resolvePalette(paletteId: first.paletteId, accent: first.accent)
+          .id,
+      'taupe',
+    );
 
     first.setThemeMode(ThemeMode.dark);
     first.setPalette(

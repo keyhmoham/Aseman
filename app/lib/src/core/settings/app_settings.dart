@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
+import '../theme/default_theme_packs.dart';
 import '../theme/theme_pack.dart';
 
 /// Device theme: light, dark, or system, plus the active pack's palette.
@@ -14,13 +15,13 @@ import '../theme/theme_pack.dart';
 /// `localStorage` on the web, so the choice survives a restart everywhere.
 class AppSettingsController extends ChangeNotifier {
   static const storageKey = 'buddy.theme';
-  /// Kashi lapis — matches [DefaultThemePacks.kashi] default palette.
-  static const defaultAccent = Color(0xFF23409A);
+  /// Paper taupe — matches [DefaultThemePacks.paper] default palette.
+  static const defaultAccent = DefaultThemePacks.taupeAccent;
 
   ThemeMode themeMode = ThemeMode.system;
   Color accent = defaultAccent;
   /// Empty until the user picks a pack palette (or restore finds one).
-  /// Fresh installs resolve to Paper's grey via [defaultAccent] matching.
+  /// Fresh installs resolve to Paper's taupe via [defaultAccent] matching.
   String paletteId = '';
 
   /// The language the person chose; null follows the device's.

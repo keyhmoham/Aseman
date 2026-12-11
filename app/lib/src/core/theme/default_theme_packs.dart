@@ -562,7 +562,12 @@ abstract final class DefaultThemePacks {
         ],
       );
 
-  /// Flat Material 3 Expressive: warm paper, grey accent, no sky glow or frost.
+  /// Paper's default accent: a warm greige (hue ~72°, chroma ~5.6). The
+  /// palette is [ThemePaletteOption.muted], so the hue seeds a low-chroma
+  /// neutral scheme with desaturated accent shades.
+  static const taupeAccent = Color(0xFF776E65);
+
+  /// Flat Material 3 Expressive: warm paper, taupe accent, no sky glow or frost.
   static DesignLanguage get paperLanguage {
     final base = DesignLanguage.presetOf(DesignLanguage.materialExpressive);
     ControlRecipe inked(
@@ -640,16 +645,16 @@ abstract final class DefaultThemePacks {
           author: 'Buddy',
           previewColors: [
             const Color(0xFFF6F1E8),
-            const Color(0xFF5E5E5E),
-            const Color(0xFFE4E4E4),
+            taupeAccent,
+            const Color(0xFF1C1916),
           ],
           builtin: true,
         ),
         language: paperLanguage,
         tokens: const ThemeTokenSet(
           light: ThemeTokens(
-            accent: Color(0xFF5E5E5E),
-            secondaryAccent: Color(0xFF5E5E5E),
+            accent: taupeAccent,
+            secondaryAccent: taupeAccent,
             scaffold: Color(0xFFF6F1E8),
             surface: Color(0xFFFFFBF5),
             surfaceHigh: Color(0xFFF3EDE3),
@@ -667,8 +672,8 @@ abstract final class DefaultThemePacks {
             fabMistAlpha: 0,
           ),
           dark: ThemeTokens(
-            accent: Color(0xFFE4E4E4),
-            secondaryAccent: Color(0xFFE4E4E4),
+            accent: Color(0xFFCDC4BA),
+            secondaryAccent: Color(0xFFCDC4BA),
             scaffold: Color(0xFF141210),
             surface: Color(0xFF1C1916),
             surfaceHigh: Color(0xFF26221E),
@@ -693,10 +698,20 @@ abstract final class DefaultThemePacks {
           backdropStyle: 'solid',
         ),
         shell: const ShellLayoutSpec(),
-        // Grey stays first so [ThemePack.defaultPalette] is the paper default.
-        // Ink and the Material 3 tone-40 primaries stay, then quieter colors
-        // chosen to sit on warm paper.
+        // Taupe stays first so [ThemePack.defaultPalette] is the paper default.
+        // Grey, ink and the Material 3 tone-40 primaries follow, then quieter
+        // colors chosen to sit on warm paper.
         palettes: [
+          ThemePaletteOption(
+            id: 'taupe',
+            label: appL10n.taupe,
+            accent: taupeAccent,
+            secondary: taupeAccent,
+            success: const Color(0xFF2E7D32),
+            warning: const Color(0xFFB45309),
+            danger: const Color(0xFFB3261E),
+            muted: true,
+          ),
           ThemePaletteOption(
             id: 'grey',
             label: appL10n.grey,
@@ -1042,10 +1057,14 @@ abstract final class DefaultThemePacks {
     return pack.copyWith(palettes: [...own, ...extra]);
   }
 
+  /// The pack a fresh install starts on.
+  static ThemePack get defaultPack => paper;
+  static const defaultPackId = paperId;
+
   static List<ThemePack> get all => [
+        _withKashiAccents(paper),
         kashi,
         for (final p in [
-          paper,
           sky,
           highContrast,
           compact,
@@ -1060,6 +1079,6 @@ abstract final class DefaultThemePacks {
     for (final pack in all) {
       if (pack.id == id) return pack;
     }
-    return kashi;
+    return defaultPack;
   }
 }

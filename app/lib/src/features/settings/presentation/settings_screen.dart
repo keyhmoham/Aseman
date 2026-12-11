@@ -351,7 +351,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final signedIn = widget.dependencies != null;
     final packs = ThemePackScope.maybeOf(context);
     final settings = AppSettingsScope.of(context);
-    final packName = context.l10n.data((packs?.pack ?? DefaultThemePacks.kashi).meta.name);
+    final packName = context.l10n.data((packs?.pack ?? DefaultThemePacks.defaultPack).meta.name);
     final mode = switch (settings.themeMode) {
       ThemeMode.system => context.l10n.system,
       ThemeMode.light => context.l10n.light,
@@ -675,8 +675,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           (a, b) => (a - textScale).abs() <= (b - textScale).abs() ? a : b,
         );
         final packs = ThemePackScope.maybeOf(context);
-        final active = packs?.pack.id ?? DefaultThemePacks.kashiId;
-        final pack = packs?.pack ?? DefaultThemePacks.kashi;
+        final active = packs?.pack.id ?? DefaultThemePacks.defaultPackId;
+        final pack = packs?.pack ?? DefaultThemePacks.defaultPack;
         final selected = pack.resolvePalette(
           paletteId: settings.paletteId,
           accent: settings.accent,

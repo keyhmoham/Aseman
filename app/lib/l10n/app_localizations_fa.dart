@@ -11567,6 +11567,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get greyVariant => 'خاکستری (گونهٔ دیگر)';
 
   @override
+  String get taupe => 'طوسی گرم';
+
+  @override
   String get lagoon => 'تالاب';
 
   @override

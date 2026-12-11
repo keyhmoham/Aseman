@@ -20108,6 +20108,12 @@ abstract class AppLocalizations {
   /// **'Grey variant'**
   String get greyVariant;
 
+  /// No description provided for @taupe.
+  ///
+  /// In en, this message translates to:
+  /// **'Taupe'**
+  String get taupe;
+
   /// No description provided for @lagoon.
   ///
   /// In en, this message translates to:

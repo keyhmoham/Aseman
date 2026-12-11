@@ -2259,7 +2259,7 @@ class _AgentStrip extends StatelessWidget {
             label: '${a.chat.title}, ${a.label}',
             excludeSemantics: true,
             child: Material(
-              color: scheme.surface,
+              color: ThemeChrome.cardFillColor(context),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
                 side: BorderSide(color: scheme.outlineVariant),
@@ -2447,7 +2447,9 @@ class _ChatGroup extends StatelessWidget {
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: scheme.surface,
+              // The pack's card fill (Paper: a tone off the page), not the
+              // page surface, so the list reads as a card in every theme.
+              color: ThemeChrome.cardFillColor(context),
               borderRadius: BorderRadius.circular(AppShape.innerOf(context)),
               border: Border.all(color: scheme.outlineVariant),
             ),
